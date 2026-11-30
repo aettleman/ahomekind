@@ -5243,7 +5243,7 @@
     "slug": "burts-bees",
     "name": "Burt's Bees",
     "tier": "check",
-    "note": "Certified cruelty-free by Leaping Bunny / Cruelty Free International. Listed by PETA as not testing on animals.",
+    "note": "Certified cruelty-free by Leaping Bunny / Cruelty Free International. Listed by PETA as not testing on animals. Leaping Bunny notes that its parent company isn't certified.",
     "parentCompany": "Clorox",
     "vegan": "unknown",
     "evidence": "",
@@ -8348,7 +8348,7 @@
     "slug": "dermalogica",
     "name": "Dermalogica",
     "tier": "warn",
-    "note": "Leaping Bunny and PETA certified cruelty-free, but owned by Unilever, which isn't cruelty-free. Almost all products are vegan (Dermalogica says Skin Perfect Primer contains pearl).",
+    "note": "Leaping Bunny and PETA certified cruelty-free, but owned by Unilever, which isn't cruelty-free. Almost all products are vegan (Dermalogica says Skin Perfect Primer contains pearl). Leaping Bunny notes that its parent company isn't certified.",
     "parentCompany": "Unilever",
     "vegan": "partial",
     "evidence": "",
@@ -8503,7 +8503,7 @@
     "slug": "devacurl",
     "name": "DevaCurl",
     "tier": "warn",
-    "note": "Certified cruelty-free by Leaping Bunny and PETA, but owned by Henkel, which says animal testing is still sometimes required by law.",
+    "note": "Certified cruelty-free by Leaping Bunny and PETA, but owned by Henkel, which says animal testing is still sometimes required by law. Leaping Bunny notes that its parent company isn't certified.",
     "parentCompany": "Henkel",
     "vegan": "unknown",
     "evidence": "",
@@ -9383,7 +9383,7 @@
     "slug": "drunk-elephant",
     "name": "Drunk Elephant",
     "tier": "warn",
-    "note": "Leaping Bunny certified itself, but owned by Shiseido, which isn't cruelty-free.",
+    "note": "Leaping Bunny certified itself, but owned by Shiseido, which isn't cruelty-free. Leaping Bunny notes that its parent company isn't certified.",
     "parentCompany": "Shiseido",
     "vegan": "partial",
     "evidence": "",
@@ -9919,7 +9919,7 @@
     "slug": "ecover",
     "name": "Ecover",
     "tier": "warn",
-    "note": "Leaping Bunny certified itself, but owned by SC Johnson, which isn't cruelty-free. Ecover says its products contain no animal by-products, but they aren't vegan certified.",
+    "note": "Leaping Bunny certified itself, but owned by SC Johnson, which isn't cruelty-free. Ecover says its products contain no animal by-products, but they aren't vegan certified. Leaping Bunny notes that its parent company isn't certified.",
     "parentCompany": "SC Johnson",
     "vegan": "full",
     "evidence": "",
@@ -15492,7 +15492,7 @@
     "slug": "jr-watkins",
     "name": "J.R. Watkins",
     "tier": "check",
-    "note": "Certified cruelty-free by Leaping Bunny / Cruelty Free International. Listed by PETA as not testing on animals.",
+    "note": "Certified cruelty-free by Leaping Bunny / Cruelty Free International. Listed by PETA as not testing on animals. Leaping Bunny notes that its parent company isn't certified.",
     "parentCompany": null,
     "vegan": "unknown",
     "evidence": "",
@@ -18233,7 +18233,7 @@
     "slug": "lime-crime",
     "name": "Lime Crime",
     "tier": "check",
-    "note": "PETA lists Lime Crime as cruelty-free and vegan, which means its whole range is free of animal-derived ingredients. Certified cruelty-free by Leaping Bunny / Cruelty Free International.",
+    "note": "PETA lists Lime Crime as cruelty-free and vegan, which means its whole range is free of animal-derived ingredients. Certified cruelty-free by Leaping Bunny / Cruelty Free International. Leaping Bunny notes that its parent company isn't certified.",
     "parentCompany": null,
     "vegan": "full",
     "evidence": "",
@@ -20663,7 +20663,7 @@
     "slug": "method",
     "name": "Method",
     "tier": "warn",
-    "note": "Leaping Bunny and PETA certified cruelty-free (PETA lists it as vegan too), owned by SC Johnson.",
+    "note": "Leaping Bunny and PETA certified cruelty-free (PETA lists it as vegan too), owned by SC Johnson. Leaping Bunny notes that its parent company isn't certified.",
     "parentCompany": "SC Johnson",
     "vegan": "full",
     "evidence": "",
@@ -21634,7 +21634,7 @@
     "slug": "mrs-meyers-clean-day",
     "name": "Mrs. Meyers Clean Day",
     "tier": "check",
-    "note": "Certified cruelty-free by Leaping Bunny / Cruelty Free International. Listed by PETA as not testing on animals.",
+    "note": "Certified cruelty-free by Leaping Bunny / Cruelty Free International. Listed by PETA as not testing on animals. Leaping Bunny notes that its parent company isn't certified.",
     "parentCompany": "The Caldrea Company",
     "vegan": "unknown",
     "evidence": "",
@@ -24924,7 +24924,7 @@
     "slug": "paulas-choice",
     "name": "Paula's Choice",
     "tier": "warn",
-    "note": "Leaping Bunny and PETA certified cruelty-free, but owned by Unilever, which isn't cruelty-free. Paula's Choice says not all of its products are vegan.",
+    "note": "Leaping Bunny and PETA certified cruelty-free, but owned by Unilever, which isn't cruelty-free. Paula's Choice says not all of its products are vegan. Leaping Bunny notes that its parent company isn't certified.",
     "parentCompany": "Unilever",
     "vegan": "partial",
     "evidence": "",
@@ -29305,7 +29305,7 @@
     "slug": "seventh-generation",
     "name": "Seventh Generation",
     "tier": "warn",
-    "note": "PETA lists Seventh Generation as cruelty-free and vegan, which means its whole range is free of animal-derived ingredients. Seventh Generation says it's a Leaping Bunny member and its products contain no animal ingredients, though they aren't vegan certified. Owned by Unilever, which isn't cruelty-free.",
+    "note": "PETA lists Seventh Generation as cruelty-free and vegan, which means its whole range is free of animal-derived ingredients. Seventh Generation says it's a Leaping Bunny member and its products contain no animal ingredients, though they aren't vegan certified. Owned by Unilever, which isn't cruelty-free. Leaping Bunny notes that its parent company isn't certified.",
     "parentCompany": "Unilever",
     "vegan": "full",
     "evidence": "",
@@ -31373,7 +31373,7 @@
     "slug": "sun-bum",
     "name": "Sun Bum",
     "tier": "check",
-    "note": "Certified cruelty-free by Leaping Bunny / Cruelty Free International. Listed by PETA as not testing on animals.",
+    "note": "Certified cruelty-free by Leaping Bunny / Cruelty Free International. Listed by PETA as not testing on animals. Leaping Bunny notes that its parent company isn't certified.",
     "parentCompany": null,
     "vegan": "unknown",
     "evidence": "",
@@ -31445,7 +31445,7 @@
     "slug": "sunday-riley-modern-skincare",
     "name": "Sunday Riley Modern Skincare",
     "tier": "check",
-    "note": "Listed by PETA as not testing on animals.",
+    "note": "Certified cruelty-free by Leaping Bunny. Listed by PETA as not testing on animals.",
     "parentCompany": null,
     "vegan": "unknown",
     "evidence": "",
@@ -31457,8 +31457,15 @@
     ],
     "region": "",
     "veganConfidence": "low",
-    "lastVerified": "2026-09-09",
+    "lastVerified": "2026-11-30",
     "sources": [
+      {
+        "label": "Leaping Bunny: lists Sunday Riley (trading as Sunday Riley Modern Skincare) as certified",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1509",
+        "kind": [
+          "cf"
+        ]
+      },
       {
         "label": "PETA: lists Sunday Riley Modern Skincare as cruelty-free",
         "url": "https://crueltyfree.peta.org/company/sunday-riley-modern-skincare/",
@@ -31468,7 +31475,7 @@
       }
     ],
     "certs": {
-      "lb": false,
+      "lb": true,
       "peta": true
     }
   },
@@ -36376,7 +36383,7 @@
     "slug": "youth-to-the-people",
     "name": "Youth To The People",
     "tier": "warn",
-    "note": "Certified cruelty-free by Leaping Bunny / Cruelty Free International. PETA lists Youth To The People as cruelty-free and vegan, which means its whole range is free of animal-derived ingredients. Owned by L'Oréal, which announced the purchase in December 2021, and which PETA lists as a company that tests on animals.",
+    "note": "Certified cruelty-free by Leaping Bunny / Cruelty Free International. PETA lists Youth To The People as cruelty-free and vegan, which means its whole range is free of animal-derived ingredients. Owned by L'Oréal, which announced the purchase in December 2021, and which PETA lists as a company that tests on animals. Leaping Bunny notes that its parent company isn't certified.",
     "parentCompany": "L'Oréal",
     "vegan": "full",
     "evidence": "",
@@ -44738,7 +44745,7 @@
     "slug": "morrocco-method",
     "name": "Morrocco Method",
     "tier": "check",
-    "note": "PETA lists Morrocco Method as cruelty-free. Morrocco Method says its products are vegan, but has no vegan certification. I couldn't find who owns the company, Morrocco Method International in California.",
+    "note": "Certified cruelty-free by Leaping Bunny, and PETA lists Morrocco Method as cruelty-free. Morrocco Method says its products are vegan, but has no vegan certification. I couldn't find who owns the company, Morrocco Method International in California.",
     "parentCompany": null,
     "vegan": "full",
     "veganConfidence": "medium",
@@ -44746,6 +44753,13 @@
       "haircare"
     ],
     "sources": [
+      {
+        "label": "Leaping Bunny: lists Morrocco Method (listed as \"Morrocco Method Int'l\") as certified",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2165",
+        "kind": [
+          "cf"
+        ]
+      },
       {
         "label": "PETA: lists Morrocco Method as cruelty-free",
         "url": "https://crueltyfree.peta.org/company/morrocco-method/",
@@ -44768,9 +44782,9 @@
     "links": [],
     "region": "",
     "claim": "",
-    "lastVerified": "2026-10-15",
+    "lastVerified": "2026-11-30",
     "certs": {
-      "lb": false,
+      "lb": true,
       "peta": true
     }
   },
@@ -45463,7 +45477,7 @@
     "slug": "babo-botanicals",
     "name": "Babo Botanicals",
     "tier": "check",
-    "note": "Certified cruelty-free by Leaping Bunny / Cruelty Free International. PETA lists Babo Botanicals as cruelty-free, but not as vegan. It says it does not test products or ingredients on animals, and that many of its products are vegan, but has no vegan certification. Founded in 2010 by Kate Solomon and describes itself as family-owned.",
+    "note": "Certified cruelty-free by Leaping Bunny / Cruelty Free International. PETA lists Babo Botanicals as cruelty-free, but not as vegan. It says it does not test products or ingredients on animals, and that many of its products are vegan, but has no vegan certification. Founded in 2010 by Kate Solomon and describes itself as family-owned. Leaping Bunny notes that its parent company isn't certified.",
     "parentCompany": null,
     "vegan": "partial",
     "veganConfidence": "medium",
@@ -46421,7 +46435,7 @@
     "slug": "w3ll-people",
     "name": "W3LL People",
     "tier": "check",
-    "note": "PETA lists W3LL People as cruelty-free, but not as a vegan company. I couldn't confirm whether its range is vegan, or find it on Leaping Bunny / Cruelty Free International. Owned by e.l.f. Beauty, which bought it in 2020; e.l.f. says all its own products are vegan and not tested on animals.",
+    "note": "Certified cruelty-free by Leaping Bunny (listed as Well People). PETA lists W3LL People as cruelty-free, but not as a vegan company. I couldn't confirm whether its range is vegan. Owned by e.l.f. Beauty, which bought it in 2020; e.l.f. says all its own products are vegan and not tested on animals.",
     "parentCompany": "e.l.f. Beauty",
     "vegan": "unknown",
     "veganConfidence": "low",
@@ -46429,6 +46443,13 @@
       "makeup-beauty"
     ],
     "sources": [
+      {
+        "label": "Leaping Bunny: lists W3LL People (listed as \"Well People\") as certified",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1525",
+        "kind": [
+          "cf"
+        ]
+      },
       {
         "label": "PETA: lists W3LL People as cruelty-free",
         "url": "https://crueltyfree.peta.org/company/w3ll-people/",
@@ -46451,9 +46472,9 @@
     "links": [],
     "region": "",
     "claim": "",
-    "lastVerified": "2026-10-15",
+    "lastVerified": "2026-11-30",
     "certs": {
-      "lb": false,
+      "lb": true,
       "peta": true
     }
   },
