@@ -5242,8 +5242,8 @@
   {
     "slug": "burts-bees",
     "name": "Burt's Bees",
-    "tier": "check",
-    "note": "Certified cruelty-free by Leaping Bunny / Cruelty Free International. Listed by PETA as not testing on animals. Leaping Bunny notes that its parent company isn't certified.",
+    "tier": "warn",
+    "note": "Certified cruelty-free by Leaping Bunny and listed by PETA, but owned by Clorox, whose own policy says it doesn't test on animals unless required by law. Leaping Bunny notes that its parent company isn't certified.",
     "parentCompany": "Clorox",
     "vegan": "unknown",
     "evidence": "",
@@ -5255,7 +5255,7 @@
     ],
     "region": "",
     "veganConfidence": "low",
-    "lastVerified": "2026-09-09",
+    "lastVerified": "2026-11-30",
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Burt's Bees)",
@@ -15492,8 +15492,8 @@
     "slug": "jr-watkins",
     "name": "J.R. Watkins",
     "tier": "check",
-    "note": "Certified cruelty-free by Leaping Bunny / Cruelty Free International. Listed by PETA as not testing on animals. Leaping Bunny notes that its parent company isn't certified.",
-    "parentCompany": null,
+    "note": "Certified cruelty-free by Leaping Bunny / Cruelty Free International. Listed by PETA as not testing on animals. Swander Pace Capital, an investment firm, bought the J.R. Watkins personal care business in 2018. I couldn't find an animal testing policy from it. Leaping Bunny notes that its parent company isn't certified.",
+    "parentCompany": "Swander Pace Capital",
     "vegan": "unknown",
     "evidence": "",
     "products": [],
@@ -15504,7 +15504,7 @@
     ],
     "region": "",
     "veganConfidence": "low",
-    "lastVerified": "2026-09-09",
+    "lastVerified": "2026-11-30",
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists J.R. Watkins)",
@@ -15518,6 +15518,13 @@
         "url": "https://crueltyfree.peta.org/company/jr-watkins-watkins-incorporated/",
         "kind": [
           "cf"
+        ]
+      },
+      {
+        "label": "Business Wire: Swander Pace partners with J.R. Watkins (2018)",
+        "url": "https://businesswire.com/news/home/20180118005699/en/Swander-Pace-Partners-J.R.-Watkins-Build-Household",
+        "kind": [
+          "owner"
         ]
       }
     ],
@@ -18233,8 +18240,8 @@
     "slug": "lime-crime",
     "name": "Lime Crime",
     "tier": "check",
-    "note": "PETA lists Lime Crime as cruelty-free and vegan, which means its whole range is free of animal-derived ingredients. Certified cruelty-free by Leaping Bunny / Cruelty Free International. Leaping Bunny notes that its parent company isn't certified.",
-    "parentCompany": null,
+    "note": "PETA lists Lime Crime as cruelty-free and vegan, which means its whole range is free of animal-derived ingredients. Certified cruelty-free by Leaping Bunny / Cruelty Free International. Owned by Tengram Capital Partners, an investment firm, since 2018. I couldn't find an animal testing policy from Tengram. Leaping Bunny notes that its parent company isn't certified.",
+    "parentCompany": "Tengram Capital Partners",
     "vegan": "full",
     "evidence": "",
     "products": [],
@@ -18245,7 +18252,7 @@
     ],
     "region": "",
     "veganConfidence": "low",
-    "lastVerified": "2026-09-09",
+    "lastVerified": "2026-11-30",
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Lime Crime)",
@@ -18260,6 +18267,13 @@
         "kind": [
           "cf",
           "vegan"
+        ]
+      },
+      {
+        "label": "PR Newswire: Lime Crime announces acquisition by Tengram Capital Partners (2018)",
+        "url": "https://prnewswire.com/news-releases/lime-crime-announces-acquisition-by-tengram-capital-partners-300667129.html",
+        "kind": [
+          "owner"
         ]
       }
     ],
@@ -21633,9 +21647,9 @@
   {
     "slug": "mrs-meyers-clean-day",
     "name": "Mrs. Meyers Clean Day",
-    "tier": "check",
-    "note": "Certified cruelty-free by Leaping Bunny / Cruelty Free International. Listed by PETA as not testing on animals. Leaping Bunny notes that its parent company isn't certified.",
-    "parentCompany": "The Caldrea Company",
+    "tier": "warn",
+    "note": "Certified cruelty-free by Leaping Bunny and listed by PETA, but owned by SC Johnson (through The Caldrea Company, which it bought in 2008). SC Johnson says it follows legal requirements in countries that require animal testing. Leaping Bunny notes that its parent company isn't certified.",
+    "parentCompany": "SC Johnson",
     "vegan": "unknown",
     "evidence": "",
     "products": [],
@@ -21646,7 +21660,7 @@
     ],
     "region": "",
     "veganConfidence": "low",
-    "lastVerified": "2026-09-09",
+    "lastVerified": "2026-11-30",
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Mrs. Meyer's Clean Day)",
@@ -21660,6 +21674,27 @@
         "url": "https://crueltyfree.peta.org/company/mrs-meyers-clean-day-the-caldrea-company/",
         "kind": [
           "cf"
+        ]
+      },
+      {
+        "label": "Star Tribune: SC Johnson buys The Caldrea Company, maker of Mrs. Meyer's (2008)",
+        "url": "https://www.startribune.com/article/18351899",
+        "kind": [
+          "owner"
+        ]
+      },
+      {
+        "label": "Twin Cities Business: SC Johnson integrating Caldrea / Mrs. Meyer's",
+        "url": "https://tcbmag.com/s-c-johnson-integrating-caldrea-mrs-meyers-in-racine-ceasing-minneapolis-operations/",
+        "kind": [
+          "owner"
+        ]
+      },
+      {
+        "label": "SC Johnson: its point of view on animal testing (follows legal requirements where testing is required)",
+        "url": "https://scjohnson.com/en/news-stories/official-communications/sc-johnson-point-of-view-on-animal-testing",
+        "kind": [
+          "owner"
         ]
       }
     ],
@@ -31372,9 +31407,9 @@
   {
     "slug": "sun-bum",
     "name": "Sun Bum",
-    "tier": "check",
-    "note": "Certified cruelty-free by Leaping Bunny / Cruelty Free International. Listed by PETA as not testing on animals. Leaping Bunny notes that its parent company isn't certified.",
-    "parentCompany": null,
+    "tier": "warn",
+    "note": "Certified cruelty-free by Leaping Bunny and listed by PETA, but owned by SC Johnson, which bought it in 2019 and says it follows legal requirements in countries that require animal testing. Leaping Bunny notes that its parent company isn't certified.",
+    "parentCompany": "SC Johnson",
     "vegan": "unknown",
     "evidence": "",
     "products": [],
@@ -31385,7 +31420,7 @@
     ],
     "region": "",
     "veganConfidence": "low",
-    "lastVerified": "2026-09-09",
+    "lastVerified": "2026-11-30",
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Sun Bum)",
@@ -31399,6 +31434,20 @@
         "url": "https://crueltyfree.peta.org/company/sun-bum/",
         "kind": [
           "cf"
+        ]
+      },
+      {
+        "label": "Drug Store News: SC Johnson acquires Sun Bum (2019)",
+        "url": "https://drugstorenews.com/beauty/sc-johnson-acquires-sun-bum",
+        "kind": [
+          "owner"
+        ]
+      },
+      {
+        "label": "SC Johnson: its point of view on animal testing (follows legal requirements where testing is required)",
+        "url": "https://scjohnson.com/en/news-stories/official-communications/sc-johnson-point-of-view-on-animal-testing",
+        "kind": [
+          "owner"
         ]
       }
     ],
@@ -45477,8 +45526,8 @@
     "slug": "babo-botanicals",
     "name": "Babo Botanicals",
     "tier": "check",
-    "note": "Certified cruelty-free by Leaping Bunny / Cruelty Free International. PETA lists Babo Botanicals as cruelty-free, but not as vegan. It says it does not test products or ingredients on animals, and that many of its products are vegan, but has no vegan certification. Founded in 2010 by Kate Solomon and describes itself as family-owned. Leaping Bunny notes that its parent company isn't certified.",
-    "parentCompany": null,
+    "note": "Certified cruelty-free by Leaping Bunny / Cruelty Free International. PETA lists Babo Botanicals as cruelty-free, but not as vegan. It says it does not test products or ingredients on animals, and that many of its products are vegan, but has no vegan certification. Founded in 2010 by Kate Solomon, and owned since 2018 by Laboratoires Expanscience, the company behind Mustela. I couldn't confirm Expanscience's animal testing policy. Leaping Bunny notes that its parent company isn't certified.",
+    "parentCompany": "Laboratoires Expanscience",
     "vegan": "partial",
     "veganConfidence": "medium",
     "category": [
@@ -45510,8 +45559,8 @@
         ]
       },
       {
-        "label": "Babo Botanicals: Our brand story (founder Kate Solomon, family-owned)",
-        "url": "https://www.babobotanicals.com/pages/our-brand-story",
+        "label": "PR Newswire: Laboratoires Expanscience acquires Babo Botanicals (2018)",
+        "url": "https://www.prnewswire.com/news-releases/laboratoires-expanscience-acquires-babo-botanicals-300739412.html",
         "kind": [
           "owner"
         ]
@@ -45523,7 +45572,7 @@
     "links": [],
     "region": "",
     "claim": "",
-    "lastVerified": "2026-10-15",
+    "lastVerified": "2026-11-30",
     "certs": {
       "lb": true,
       "peta": true
