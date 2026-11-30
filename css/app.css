@@ -3047,3 +3047,33 @@ footer.site-footer { text-align: left; }
 footer.site-footer { text-align: center; }
 footer.site-footer .foot-cols { justify-content: center; }
 footer.site-footer .foot-cols ul { text-align: left; }
+
+/* ------------------------------------------------------------------
+   Motion, 30 Nov 2026: calmer page changes, gentle reveals, soft taps
+   ------------------------------------------------------------------
+   Page changes: the header and the bottom bar stay put while the page
+   underneath fades out and the new one drifts up into place. Sections
+   further down the page rise in softly the first time they scroll into
+   view (anything already on screen when the page opens is left alone,
+   so nothing flickers). All of it switches off for reduce motion. */
+header.site-header { view-transition-name: ahk-header; }
+.bottom-nav { view-transition-name: ahk-tabbar; }
+@keyframes ahk-vt-out { to { opacity: 0; } }
+@keyframes ahk-vt-in { from { opacity: 0; transform: translateY(12px); } }
+::view-transition-old(root) { animation: ahk-vt-out 0.2s cubic-bezier(0.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: ahk-vt-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
+::view-transition-group(ahk-header), ::view-transition-group(ahk-tabbar) { animation-duration: 0.3s; }
+
+.ahk-rv { opacity: 0; transform: translateY(22px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+.ahk-rv.ahk-rv-in { opacity: 1; transform: none; }
+
+.k-btn-p, .k-tag, .k-ans-btn, .scan-cta, .shelf-cta, .ahk-share-btn, .filter-pill {
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1); }
+.k-btn-p:active, .k-tag:active, .k-ans-btn:active, .scan-cta:active, .shelf-cta:active, .ahk-share-btn:active, .filter-pill:active {
+  transform: scale(0.96); }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+  .ahk-rv { opacity: 1 !important; transform: none !important; transition: none !important; }
+}

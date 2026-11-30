@@ -924,3 +924,44 @@ if (links.ig) { brand.appendChild(document.createTextNode(' ')); brand.appendChi
 f.textContent = '';
 f.appendChild(brand); f.appendChild(wrap);
 })();
+
+// Gentle scroll reveals (30 Nov 2026). Sections below the fold rise softly
+// into place the first time they're scrolled to. Anything already on
+// screen at load is left exactly as it is, the games manage their own
+// motion, and reduce motion turns it off. If this never runs, everything
+// is simply visible, as before.
+document.addEventListener('DOMContentLoaded', function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window) || /\/games\//.test(location.pathname)) return;
+  var main = document.querySelector('main');
+  if (!main) return;
+  var picks = [];
+  function add(el){
+    if (!el || el.nodeType !== 1 || picks.indexOf(el) > -1) return;
+    if (/^(SCRIPT|STYLE|LINK|META|TEMPLATE)$/.test(el.tagName)) return;
+    if (el.matches('.home-card, .bottom-nav, #results, #reader, .camera-wrap, .scan-frame, [hidden]')) return;
+    if (el.querySelector('#reader, .camera-wrap, input:focus')) return;
+    picks.push(el);
+  }
+  var kids = main.children;
+  if (kids.length === 1 && kids[0].children.length > 1) kids = kids[0].children;
+  [].forEach.call(kids, add);
+  [].forEach.call(main.querySelectorAll('.k-sec, .vcard, .chain, .swp, .k-facts, .k-qa, section'), add);
+  var fold = window.innerHeight * 0.95;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (!en.isIntersecting) return;
+      var el = en.target;
+      io.unobserve(el);
+      el.classList.add('ahk-rv-in');
+      setTimeout(function(){ el.classList.remove('ahk-rv', 'ahk-rv-in'); }, 900);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  picks.forEach(function(el){
+    var r = el.getBoundingClientRect();
+    if (r.top < fold || r.height < 24) return;
+    if (el.parentElement && el.parentElement.closest('.ahk-rv')) return;
+    el.classList.add('ahk-rv');
+    io.observe(el);
+  });
+});
