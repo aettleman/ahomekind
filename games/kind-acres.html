@@ -377,7 +377,7 @@ h3.sec:first-child{margin-top:2px}
 .sheet h2{font:400 30px/1.05 var(--display);margin:4px 0 0;overflow-wrap:anywhere}
 .sheet .mood{font:600 14px/1.4 var(--body);color:var(--muted);margin-top:4px}
 .namefield{display:flex;gap:6px;margin-top:14px}
-.namefield input{flex:1;min-width:0;border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font:700 15px var(--body);color:var(--ink)}
+.namefield input{flex:1;min-width:0;border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font:700 16px var(--body);color:var(--ink)}
 .namefield input:focus{outline:none;border-color:var(--apricot)}
 .namefield button{flex:none;border:0;background:var(--plum);color:var(--paper);border-radius:12px;padding:0 14px;font:800 13px var(--body);cursor:pointer}
 .needs{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
@@ -456,6 +456,10 @@ h3.sec:first-child{margin-top:2px}
 @keyframes pop{from{opacity:0;scale:.85}to{opacity:1;scale:1}}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 @keyframes sheetin{from{transform:translateY(70px);opacity:0}to{transform:none;opacity:1}}
+@keyframes sheetdown{from{transform:translateY(-70px);opacity:0}to{transform:none;opacity:1}}
+/* sheets with a text box open from the top, so the keyboard never covers them */
+.sheet.top{align-items:flex-start}
+.sheet.top .in{border-radius:0 0 28px 28px;padding-top:calc(22px + env(safe-area-inset-top, 0px));padding-bottom:22px;animation:sheetdown .5s cubic-bezier(.2,1.25,.35,1)}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
 @keyframes shad{from{transform:scale(1)}to{transform:scale(.8);opacity:.7}}
 @keyframes tilt{0%,100%{rotate:0deg}25%,60%{rotate:8deg}}
@@ -1866,8 +1870,9 @@ function dailyGifts(){
    ====================================================================== */
 function openSheet(html, label){
   $('sheetIn').innerHTML = html; $('sheetIn').setAttribute('aria-label', label || 'Details');
+  $('sheet').classList.toggle('top', /<input/.test(html));
   $('sheet').hidden = false;
-  var f = $('sheetIn').querySelector('button,input'); if (f) f.focus();
+  var f = $('sheetIn').querySelector('button'); if (f && !matchMedia('(pointer: coarse)').matches) f.focus({preventScroll:true});
 }
 var sheetQueue = [];
 function queueSheet(fn){ if ($('sheet').hidden && !sheetQueue.length) fn(); else sheetQueue.push(fn); }
@@ -3266,8 +3271,9 @@ function boot(){
   S.animals.forEach(function(id){ var p = randomFree(id); spawn(id, p[0], p[1]); });
   size(); applyPhase(); refresh(); renderName();
   setTimeout(checkArrivals, 300); startAmbient(); nextWalk = Date.now() + 6000;
+  // First visit: how to play comes first, then Peggy, then naming the sanctuary
+  if (!S.helpSeen){ window.scrollTo(0, 0); setTimeout(function(){ queueSheet(showHelp); }, 400); }
   if (!S.sname && !S.nameAsked){ S.nameAsked = true; setTimeout(function(){ queueSheet(renameSanctuary); }, 1800); }
-  if (!S.helpSeen){ setTimeout(function(){ queueSheet(showHelp); }, 2000); }
   jobNext = Date.now() + 4000;
   var gift = Math.min(60, Math.floor(away / 180000) * (S.animals.filter(happy).length + stalls()));
   if (gift > 0){ setTimeout(function(){ gain(gift); toast('Visitors came by while you were away and left ' + gift + ' hearts.'); }, 700); }
