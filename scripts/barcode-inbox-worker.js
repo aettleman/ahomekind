@@ -5,6 +5,9 @@
 // Needs: KV binding named SUBMISSIONS, and a secret named ADMIN_KEY.
 
 const ORIGINS = ["https://ahomekind.com", "https://www.ahomekind.com"];
+// The iOS and Android apps send their requests natively, with no Origin
+// header, so they identify themselves with this header instead.
+const fromApp = (req) => req.headers.get("X-AHK-Client") === "app";
 const J = (o, status = 200, h = {}) =>
   new Response(JSON.stringify(o), { status, headers: { "Content-Type": "application/json", ...h } });
 const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -33,7 +36,7 @@ export default {
 
     // ---------- public: submit ----------
     if (url.pathname === "/submit" && req.method === "POST") {
-      if (!ORIGINS.includes(origin)) return J({ error: "not allowed" }, 403, cors);
+      if (!ORIGINS.includes(origin) && !fromApp(req)) return J({ error: "not allowed" }, 403, cors);
       let b;
       try { b = await req.json(); } catch (e) { return J({ error: "bad request" }, 400, cors); }
       if (b.website) return J({ ok: true }, 200, cors); // hidden field: bots fill it in
