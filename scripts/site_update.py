@@ -93,7 +93,8 @@ for b in brands:
              "Tesco": "https://www.tesco.com/groceries/en-GB/search?query=%s", "Morrisons": "https://groceries.morrisons.com/search?entry=%s"}
     shops = b.get("stockists") or (["Boots", "Superdrug", "Sephora UK"] if set(b.get("category") or []) & {"skincare", "makeup-beauty", "body-shower", "haircare", "dental", "period-menstrual"} else [])
     shops = [x for x in shops if x in SHOPS]
-    if b.get("tier") in ("good", "check", "warn") and shops:
+    # Shop search links removed from brand pages at Ash's request (30 Nov 2026)
+    if False and b.get("tier") in ("good", "check", "warn") and shops:
         q = urllib.parse.quote(b["name"])
         links = " &middot; ".join('<a href="%s" target="_blank" rel="noopener">%s</a>' % (SHOPS[x] % q, x) for x in shops)
         shop = ('<div class="k-sec" style="margin:24px 0"><p class="section-label">where to look in the UK</p><p style="font-size:13.5px;margin:0 0 8px">Search for %s at: %s</p>'

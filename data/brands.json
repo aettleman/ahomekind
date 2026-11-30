@@ -51900,5 +51900,37 @@
     },
     "lastVerified": "2026-10-26",
     "veganBasis": "brand"
+  },
+  {
+    "slug": "willow-and-watch",
+    "name": "Willow & Watch",
+    "tier": "check",
+    "parentCompany": null,
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "category": [
+      "body-shower"
+    ],
+    "region": "",
+    "vegan": "no",
+    "veganConfidence": "medium",
+    "note": "Leaping Bunny certified, so not tested on animals. Leaping Bunny describes Willow & Watch as small-batch tallow body care, made by hand in College Station, Texas. Tallow is rendered animal fat, usually beef fat, so its products are not vegan. This part is my own opinion, not part of the certification. Leaping Bunny certifies that a brand doesn't test on animals, and Willow & Watch meets that. But tallow is fat from animals, so animals are still harmed to make these products. They just aren't tested on. If that matters to you too, look for brands marked cruelty-free and vegan.",
+    "sources": [
+      {
+        "label": "Leaping Bunny: Willow & Watch, \"small-batch tallow body care\"",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2528",
+        "kind": [
+          "cf",
+          "vegan"
+        ]
+      }
+    ],
+    "certs": {
+      "lb": true,
+      "peta": false
+    },
+    "lastVerified": "2026-11-30"
   }
 ]
