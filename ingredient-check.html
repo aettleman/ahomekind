@@ -25,25 +25,6 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="A Home Kind">
 <style>
-.vf { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; min-height:300px; padding:40px 28px; background:#FBF4EF; border-radius:26px; cursor:pointer; margin-bottom:16px; color:#2A1630; }
-.vf:focus-within, .vf:hover { background:#FFF8F3; }
-.vf-c { position:absolute; width:34px; height:34px; border:3px solid #E8804C; }
-.vf-a { top:22px; left:22px; border-right:0; border-bottom:0; border-radius:10px 0 0 0; }
-.vf-b { top:22px; right:22px; border-left:0; border-bottom:0; border-radius:0 10px 0 0; }
-.vf-cc { bottom:22px; left:22px; border-right:0; border-top:0; border-radius:0 0 0 10px; }
-.vf-d { bottom:22px; right:22px; border-left:0; border-top:0; border-radius:0 0 10px 0; }
-.vf-body { display:flex; flex-direction:column; align-items:center; }
-.vf-body svg { color:#3A1F3D; margin-bottom:12px; }
-.vf-h { font:400 26px/1.15 'Gloock', Georgia, serif; margin-bottom:6px; }
-.vf-s { color:#6A535D; font-size:15px; }
-.vf #preview { margin:0; max-height:420px; object-fit:contain; }
-.vf-btn { display:block; width:100%; text-align:center; background:#3A1F3D; color:#FBF4EF; border-radius:16px; padding:18px; font:700 17px 'Hanken Grotesk', system-ui, sans-serif; cursor:pointer; margin-bottom:12px; }
-.vf.has-photo { min-height:0; padding:18px; }
-.vf.has-photo #preview { max-height:260px; width:auto; border-radius:14px; }
-.vf-btn.link { background:none; color:#3A1F3D; border:0; padding:8px; font-size:15px; text-decoration:underline; text-underline-offset:3px; }
-.vf-btn.alt { background:transparent; color:#3A1F3D; border:1.5px solid #3A1F3D; }
-.vf-chip { display:flex; align-items:center; justify-content:center; gap:8px; margin:12px auto 0; padding:12px 18px; background:transparent; border:1.5px solid #E6D2C7; border-radius:99px; font:700 15px 'Hanken Grotesk', system-ui, sans-serif; color:#3A1F3D; cursor:pointer; }
-.vf-chip:focus-visible, .vf-btn:focus-visible, .vf:focus-within { outline:3px solid #E8804C; outline-offset:3px; }
 .beta-foot { text-align:center; color:#6A535D; font-size:13.5px; margin:18px 0 8px; }
 .beta-foot a { color:#2A1630; font-weight:600; }
 .drop { border:1.5px dashed #E0C9BE; border-radius:14px; padding:36px 20px; text-align:center; background:#F1E0D7; margin-bottom:16px; }
@@ -53,38 +34,7 @@
 .bar { height:6px; background:#E5CFC4; border-radius:4px; overflow:hidden; margin:14px 0; display:none; }
 .bar span { display:block; height:100%; width:0%; background:#7C9A78; transition:width 0.3s; }
 
-/* Two ways in: a photo of the label, or a barcode scan. Same page, same
-   dictionary underneath -- someone reaching for the barcode scanner by
-   habit lands in the right place either way. */
-.ic-tabs { display:flex; gap:8px; margin-bottom:18px; }
-.ic-tab { flex:1; padding:12px 10px; border:1px solid #E0C9BE; border-radius:10px; background:#F1E0D7; font-family:'Hanken Grotesk',sans-serif; font-weight:600; font-size:12.5px; letter-spacing:0.5px; color:#5A4550; cursor:pointer; text-align:center; }
-.ic-tab.active { background:#3A1F3D; color:#FBF4EF; border-color:#3A1F3D; }
-.ic-panel { display:none; }
-.ic-panel.active { display:block; }
-.camera-wrap { position:relative; max-width:420px; margin:0 auto 12px; }
-#bcReader { width:100%; display:block; border-radius:12px; overflow:hidden; background:#E5CFC4; }
-.camera-controls { position:absolute; left:0; right:0; bottom:14px; display:flex; justify-content:center; gap:10px; }
-.camera-controls button { background:rgba(28,14,32,0.62); backdrop-filter:blur(3px); color:#FBF4EF; font-family:'Hanken Grotesk',sans-serif; font-weight:600; font-size:11.5px; letter-spacing:1.2px; text-transform:uppercase; padding:11px 18px; border:1px solid rgba(251,244,239,0.4); border-radius:30px; cursor:pointer; }
-.camera-controls button.snap { background:#F6C6A8; color:#3A1F3D; border-color:#F6C6A8; }
-.camera-controls button.snap:hover { background:#F2B896; }
-.manual { display:flex; gap:8px; max-width:420px; margin:0 auto 20px; }
-/* min-width:0 matters: a text input has a built-in minimum width, and
-   without this a flex item refuses to shrink below it. On a 320px
-   phone (an iPhone SE) that pushed the "check" button 36px off the
-   right-hand edge of the screen. */
-.manual input { flex:1 1 0; min-width:0; padding:14px 16px; border:0.5px solid #E0C9BE; border-radius:6px; background:#F1E0D7; font-family:'Hanken Grotesk',sans-serif; font-size:15px; color:#3A1F3D; }
-.manual .big-btn { flex:0 0 auto; }
-@media (max-width:360px){ .manual .big-btn { padding:14px 14px !important; } .manual input { font-size:14px; } }
-.manual-lead { text-align:center; font-size:12px; color:#6A535D; margin:0 0 10px; }
 
-/* Same barcode alignment guide as scan.html: a dashed band roughly
-   where the bars sit, with a faint row of "ghost" digits standing in
-   for the number line most barcodes print underneath. */
-.barcode-guide { position:absolute; left:9%; right:9%; top:34%; height:20%; border:2px dashed rgba(251,244,239,0.85); border-radius:6px; pointer-events:none; }
-.barcode-guide-label { position:absolute; top:-13px; left:50%; transform:translateX(-50%); white-space:nowrap; font-size:10.5px; letter-spacing:1px; text-transform:uppercase; color:#FBF4EF; background:rgba(28,14,32,0.72); padding:5px 10px; border-radius:20px; }
-.barcode-guide-numbers { position:absolute; left:9%; right:9%; top:calc(34% + 20% + 6px); text-align:center; font-family:'Hanken Grotesk',sans-serif; font-size:13px; letter-spacing:3px; color:rgba(251,244,239,0.55); pointer-events:none; margin:0; }
-.shelf-cta { display:inline-flex; align-items:center; gap:6px; border:1px solid #7C9A78; border-radius:30px; padding:8px 16px; font-family:'Hanken Grotesk',sans-serif; font-weight:600; font-size:11.5px; letter-spacing:0.3px; color:#3A1F3D; background:none; cursor:pointer; }
-.shelf-cta:hover, .shelf-cta:focus-visible { background:#F1E0D7; color:#3A1F3D; }
 
 /* Overall verdict banner -- the one thing someone standing in an aisle
    actually needs at a glance, before they read the ingredient-by-
@@ -134,6 +84,76 @@
 #iwList .iw-note { font-size:14px; }
 .iw-lookup .iw-key { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 12px; }
 .iw-lookup .iw-key > span { display:inline-flex; align-items:center; margin:0; background:#F1DFD6; border-radius:99px; padding:6px 12px; font-size:12.5px; font-weight:600; color:#3A1F3D; }
+
+/* Ingredients, Dec 2026: camera first, like the barcode scanner */
+.icx-hero { position:relative; display:flex; flex-direction:column; align-items:center; width:100%; max-width:460px; margin:4px auto 0; padding:22px 20px 20px; border:0; border-radius:30px; overflow:hidden; cursor:pointer; text-align:center; color:#FBF4EF; background:radial-gradient(130% 90% at 100% 0%, #5A3460 0%, #3A1F3D 50%, #2A1630 100%); box-shadow:0 28px 50px -26px rgba(42,22,48,.75); font:inherit; -webkit-tap-highlight-color:transparent; transition:transform .2s cubic-bezier(.22,1,.36,1); }
+.icx-hero::before { content:""; position:absolute; right:-60px; top:-40px; width:230px; height:300px; border-radius:999px 999px 0 0; background:rgba(251,244,239,.05); pointer-events:none; }
+.icx-hero:active { transform:scale(.98); }
+.icx-hero:focus-visible, .icx-check:focus-visible, .icx-photo:focus-visible { outline:3px solid #E8804C; outline-offset:3px; }
+.icx-vf { position:relative; display:flex; align-items:center; justify-content:center; width:210px; height:126px; margin:0 auto 14px; }
+.icx-vf b { position:absolute; width:28px; height:28px; border:3px solid #E8804C; }
+.icx-vf b:nth-child(1) { top:0; left:0; border-right:0; border-bottom:0; border-radius:12px 0 0 0; }
+.icx-vf b:nth-child(2) { top:0; right:0; border-left:0; border-bottom:0; border-radius:0 12px 0 0; }
+.icx-vf b:nth-child(3) { bottom:0; left:0; border-right:0; border-top:0; border-radius:0 0 0 12px; }
+.icx-vf b:nth-child(4) { bottom:0; right:0; border-left:0; border-top:0; border-radius:0 0 12px 0; }
+.icx-label { width:152px; padding:10px 12px; background:#fff; border-radius:11px; transform:rotate(-3deg); text-align:left; font:500 10.5px/1.5 'Hanken Grotesk', sans-serif !important; letter-spacing:0 !important; text-transform:none !important; color:#6A535D; box-shadow:0 14px 26px -12px rgba(0,0,0,.55); }
+.icx-label em { display:block; font-style:normal; font-weight:800; font-size:8.5px; letter-spacing:.14em; text-transform:uppercase; color:#2A1630; margin-bottom:3px; }
+.icx-label mark { background:rgba(232,128,76,.3); color:#2A1630; font-weight:700; border-radius:3px; padding:0 2px; }
+.icx-title { display:block; font-family:'Gloock', Georgia, serif !important; font-weight:400 !important; font-size:34px !important; line-height:1.05 !important; letter-spacing:0 !important; text-transform:none !important; margin:0 0 16px; }
+.icx-go { display:flex; align-self:stretch; justify-content:center; align-items:center; gap:8px; padding:15px 18px; border-radius:999px; background:#E8804C; color:#2A1630; font:700 15.5px 'Hanken Grotesk', sans-serif !important; letter-spacing:0 !important; text-transform:none !important; box-shadow:0 10px 22px -8px rgba(232,128,76,.7); }
+.icx-go svg { width:18px; height:18px; }
+.icx-type { max-width:460px; margin:14px auto 0; background:#FBF4EF; border:1px solid #E5CFC4; border-radius:26px; padding:16px 14px 14px 18px; box-shadow:0 18px 36px -26px rgba(42,22,48,.55); }
+.icx-type-h { display:block; font:800 11px 'Hanken Grotesk', sans-serif; letter-spacing:.2em; text-transform:uppercase; color:#C2613A; margin:2px 0 8px; }
+.icx-type textarea { display:block; width:100%; min-height:72px; resize:none; border:0; background:transparent; padding:0; margin:0; font:400 17px/1.45 'Hanken Grotesk', sans-serif; color:#2A1630; outline:none; box-shadow:none; }
+.icx-type textarea::placeholder { color:#9A8590; }
+.icx-type-row { display:flex; justify-content:flex-end; margin-top:6px; }
+.icx-check { border:0; border-radius:999px; padding:11px 22px; background:#3A1F3D; color:#FBF4EF; cursor:pointer; font:700 15px 'Hanken Grotesk', sans-serif !important; letter-spacing:0 !important; text-transform:none !important; }
+.icx-photo { display:flex; align-items:center; justify-content:center; gap:8px; width:max-content; margin:16px auto 0; padding:6px 10px; font:600 14.5px 'Hanken Grotesk', sans-serif; color:#5A4550; cursor:pointer; text-decoration:underline; text-decoration-color:#D9C3B7; text-underline-offset:4px; }
+.icx-photo svg { flex:none; }
+.icx-status { text-align:center; color:#6A535D; font-size:14px; line-height:1.55; max-width:420px; margin:14px auto 0; }
+.icx-status:empty { display:none; }
+#results { max-width:460px; margin:22px auto 0; scroll-margin-top:84px; }
+#results:empty { display:none; }
+.icx-rhead { display:flex; align-items:center; gap:14px; margin:0 0 12px; }
+.icx-rhead img { flex:none; width:58px; height:58px; object-fit:cover; border-radius:14px; box-shadow:0 8px 18px -10px rgba(42,22,48,.6); }
+.icx-rhead p { margin:0; font:800 11px 'Hanken Grotesk', sans-serif; letter-spacing:.16em; text-transform:uppercase; color:#6A535D; }
+.icx-again { margin-top:5px; padding:0; border:0; background:none; cursor:pointer; color:#2A1630; font:700 15px 'Hanken Grotesk', sans-serif !important; letter-spacing:0 !important; text-transform:none !important; text-decoration:underline; text-underline-offset:3px; }
+.icx-reading { display:flex; align-items:center; gap:14px; padding:14px; background:#FBF4EF; border-radius:20px; }
+.icx-reading img { flex:none; width:58px; height:58px; object-fit:cover; border-radius:12px; }
+.icx-reading p { margin:0 0 8px; font-size:14.5px; color:#2A1630; font-weight:600; }
+.icx-bar { height:5px; background:#E5CFC4; border-radius:5px; overflow:hidden; }
+.icx-bar span { display:block; height:100%; width:4%; background:#E8804C; border-radius:5px; transition:width .3s; }
+
+/* the full-screen camera */
+.ic-cam { position:fixed; inset:0; z-index:3000; background:#140A18; color:#FBF4EF; overflow:hidden; opacity:0; transition:opacity .28s ease; -webkit-user-select:none; user-select:none; }
+.ic-cam[hidden] { display:none; }
+.ic-cam.on { opacity:1; }
+.ic-cam video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#140A18; }
+.ic-top { position:absolute; left:0; right:0; top:0; z-index:2; display:grid; grid-template-columns:44px 1fr 44px; align-items:center; padding:calc(env(safe-area-inset-top) + 12px) 16px 10px; }
+.ic-round { width:44px; height:44px; padding:0; border:0; border-radius:50%; display:grid; place-items:center; background:rgba(20,10,24,.5); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); color:#FBF4EF; cursor:pointer; }
+.ic-round[hidden] { display:none; }
+.ic-round.on { background:#F6C6A8; color:#2A1630; }
+.ic-cam-title { text-align:center; font:700 15px 'Hanken Grotesk', sans-serif; letter-spacing:.02em; text-shadow:0 1px 8px rgba(0,0,0,.4); }
+.ic-frame { position:absolute; left:50%; top:calc(env(safe-area-inset-top) + 80px); width:min(86vw, 460px); height:min(48vh, 520px); transform:translateX(-50%); border-radius:22px; box-shadow:0 0 0 200vmax rgba(20,10,24,.52); z-index:1; pointer-events:none; }
+.ic-frame b { position:absolute; width:36px; height:36px; border:4px solid #E8804C; }
+.ic-frame b:nth-child(1) { top:-2px; left:-2px; border-right:0; border-bottom:0; border-radius:22px 0 0 0; }
+.ic-frame b:nth-child(2) { top:-2px; right:-2px; border-left:0; border-bottom:0; border-radius:0 22px 0 0; }
+.ic-frame b:nth-child(3) { bottom:-2px; left:-2px; border-right:0; border-top:0; border-radius:0 0 0 22px; }
+.ic-frame b:nth-child(4) { bottom:-2px; right:-2px; border-left:0; border-top:0; border-radius:0 0 22px 0; }
+.ic-scan { display:none; position:absolute; left:16px; right:16px; top:8%; height:2px; border-radius:2px; background:linear-gradient(90deg, transparent, #E8804C 20%, #F6C3A3 50%, #E8804C 80%, transparent); box-shadow:0 0 18px 3px rgba(232,128,76,.55); animation:icScan 1.6s ease-in-out infinite alternate; }
+@keyframes icScan { from { top:8%; } to { top:92%; } }
+.ic-hint { position:absolute; left:-12px; right:-12px; top:calc(100% + 16px); margin:0; text-align:center; font:600 15px/1.45 'Hanken Grotesk', sans-serif; color:#FBF4EF; text-shadow:0 1px 10px rgba(0,0,0,.45); }
+.ic-bottom { position:absolute; left:0; right:0; bottom:0; max-width:520px; margin:0 auto; z-index:2; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; padding:18px 24px calc(env(safe-area-inset-bottom) + 24px); transition:opacity .25s; }
+.ic-side { justify-self:center; display:flex; flex-direction:column; align-items:center; gap:7px; padding:0; border:0; background:none; color:#FBF4EF; cursor:pointer; font:600 12.5px 'Hanken Grotesk', sans-serif !important; letter-spacing:.02em !important; text-transform:none !important; }
+.ic-side-ic { width:52px; height:52px; border-radius:50%; display:grid; place-items:center; background:rgba(251,244,239,.16); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
+.ic-shutter { width:80px; height:80px; padding:5px; border:4px solid #FBF4EF; border-radius:50%; background:transparent; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.ic-shutter span { display:block; width:100%; height:100%; border-radius:50%; background:#E8804C; transition:transform .15s ease; }
+.ic-shutter:active span { transform:scale(.86); }
+.ic-cam.reading .ic-scan { display:block; }
+.ic-cam.reading .ic-bottom { opacity:.35; pointer-events:none; }
+.ic-cam.reading .ic-frame { box-shadow:0 0 0 200vmax rgba(20,10,24,.7); }
+.ic-round:focus-visible, .ic-side:focus-visible, .ic-shutter:focus-visible { outline:3px solid #F6C6A8; outline-offset:3px; }
+@media (prefers-reduced-motion: reduce) { .ic-scan { animation:none; top:50%; } .ic-cam { transition:none; } }
 </style>
 </head>
 <body>
@@ -157,53 +177,24 @@
 <main class="page-shell" id="main">
 <div class="pagehead k-scan-head">
 <p class="k-kick">ingredients</p>
-<h1 class="scan-h1 k-h1">Is it vegan? Check the ingredients</h1>
+<h1 class="scan-h1 k-h1">Is it vegan?</h1>
 </div>
 
-<div class="ic-tabs" style="display:none">
-<button type="button" class="ic-tab active" id="tabPhoto"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h3l1.4-2h7.2L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.3"/></svg>photograph the label<span class="ic-tab-sub">no barcode? use this</span></button>
-<button type="button" class="ic-tab" id="tabBarcode"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M10.5 8v8M14 8v8M17 8v8"/></svg>scan a barcode<span class="ic-tab-sub">quickest, most accurate</span></button>
-</div>
+<button type="button" class="icx-hero" id="icOpen">
+<span class="icx-vf" aria-hidden="true"><b></b><b></b><b></b><b></b><span class="icx-label"><em>Ingredients</em> Aqua, Glycerin, <mark>Beeswax</mark>, Shea Butter, <mark>Lanolin</mark>, Parfum</span></span>
+<span class="icx-title">Check the ingredients</span>
+<span class="icx-go">Open camera <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+</button>
 
-<div class="ic-panel active" id="panelPhoto">
-<label class="vf" id="drop" for="file">
-<i class="vf-c vf-a"></i><i class="vf-c vf-b"></i><i class="vf-c vf-cc"></i><i class="vf-c vf-d"></i>
-<img id="preview" alt="your ingredients list photo">
-<span class="vf-body" id="vfBody"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.4-2h7.2L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.3"/></svg><span class="vf-h">Tap to photograph<br>the ingredients</span><span class="vf-s">or pick one from your camera roll</span></span>
-</label>
-<input type="file" id="file" accept="image/*" style="display:none;">
-<div class="bar" id="bar"><span id="barfill"></span></div>
-<div id="status" style="text-align:center; color:#6A535D; font-size:14px; min-height:22px;" aria-live="polite"></div>
-<button class="vf-btn alt" id="go" style="display:none;">Read it again</button>
-<label class="vf-btn" for="file" id="pickBtn">Take or choose a photo</label>
-<button type="button" class="vf-chip" id="toBarcode"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10.5 8v8M14 8v8M17 8v8"/></svg>Has a barcode? Scan it instead</button>
+<div class="icx-type">
+<label class="icx-type-h" for="icText">Or type them in</label>
+<textarea id="icText" rows="3" placeholder="Paste or type the ingredients, e.g. aqua, glycerin, beeswax" autocomplete="off" autocapitalize="none" spellcheck="false"></textarea>
+<div class="icx-type-row"><button type="button" class="icx-check" id="icCheck">Check</button></div>
 </div>
+<label class="icx-photo" for="file"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5.2-5.2a1.5 1.5 0 0 0-2.1 0L5 19.5"/></svg>Or choose a photo</label>
+<input type="file" id="file" accept="image/*" hidden>
+<div id="status" class="icx-status" aria-live="polite"></div>
 
-<div class="ic-panel" id="panelBarcode">
-<div class="camera-wrap" id="bcCameraWrap" style="display:none;">
-<video id="bcReader" muted playsinline></video>
-<div class="barcode-guide" aria-hidden="true"><span class="barcode-guide-label">line up the barcode</span></div>
-<p class="barcode-guide-numbers" aria-hidden="true">0 123456 789012</p>
-<p id="bcTorchHint" style="display:none; position:absolute; top:10px; left:10px; right:10px; text-align:center; font-size:12px; line-height:1.5; color:#FBF4EF; background:rgba(28,14,32,0.62); backdrop-filter:blur(3px); border-radius:10px; padding:10px 12px;">Too dark? This device won't let me switch the flash on from here - try turning your flashlight on from Control Center instead, then come back and scan.</p>
-<div class="camera-controls" id="bcCameraControls" style="display:none;">
-<button type="button" id="bcSnapBtn" class="snap">&#128247; snap</button>
-<button type="button" id="bcTorchBtn" style="display:none;">&#128161; flash</button>
-<button type="button" id="bcStopBtn">&#10005; stop</button>
-</div>
-</div>
-<button class="big-btn" id="bcStartBtn" style="display:none;">open the camera</button>
-<p class="manual-lead" style="margin-top:16px;">can't scan it? enter the barcode manually</p>
-<div class="manual">
-<label for="bcManualCode" class="visually-hidden">Barcode number</label>
-<input type="text" id="bcManualCode" inputmode="numeric" placeholder="e.g. 3600542525831">
-<button class="big-btn" style="width:auto; margin:0; padding:14px 20px;" id="bcLookupBtn">check</button>
-</div>
-<div id="bcStatus" style="text-align:center; color:#6A535D; font-size:13px; min-height:22px;"></div>
-<button type="button" class="vf-chip" id="toPhoto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.4-2h7.2L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.3"/></svg>Photograph the label instead</button>
-<p style="font-size:12px; color:#6A535D; margin-top:4px;">This only checks the ingredients, not brand policy - for the full cruelty-free verdict too, use the <a href="scan.html">brand scanner</a> instead.</p>
-</div>
-
-<p class="beta-foot">Something not working? <a href="mailto:hello@ahomekind.com">hello@ahomekind.com</a></p>
 
 <div id="results"></div>
 
@@ -226,48 +217,34 @@
 <p class="iw-empty" id="iwNone" hidden>Nothing matching that. It might still be animal-derived - this list isn't exhaustive.</p>
 </section>
 
-<p style="margin-top:30px; font-size:12.5px; color:#6A535D; line-height:1.9;">For the clearest read: fill the frame with just the ingredients text, hold the phone straight-on rather than at an angle, and make sure there's no glare across the panel. This only recognises ingredient names already in my dictionary and can miss things a photo reads badly - it's a helpful first pass, not a guarantee, and it's not a substitute for a brand's own vegan claim. "Fragrance"/"parfum" can legally hide undisclosed ingredients that no OCR tool can see. Nothing leaves your phone - the reading happens in your browser.</p>
+<p style="margin-top:30px; font-size:12.5px; color:#6A535D; line-height:1.9;">For the clearest read: fit just the ingredients text inside the frame, hold the phone straight-on rather than at an angle, and make sure there's no glare across the panel. This only recognises ingredient names already in my dictionary and can miss things a photo reads badly - it's a helpful first pass, not a guarantee, and it's not a substitute for a brand's own vegan claim. "Fragrance"/"parfum" can legally hide undisclosed ingredients that no OCR tool can see. Nothing leaves your phone - the reading happens in your browser.</p>
+<p class="beta-foot">Something not working? <a href="mailto:hello@ahomekind.com">hello@ahomekind.com</a></p>
 </main>
+<div class="ic-cam" id="icCam" role="dialog" aria-modal="true" aria-label="Photograph the ingredients" hidden>
+<video id="icVideo" playsinline muted autoplay></video>
+<div class="ic-top"><button type="button" class="ic-round" id="icClose" aria-label="Close the camera"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span class="ic-cam-title">Ingredients</span><button type="button" class="ic-round" id="icTorch" aria-label="Flash" aria-pressed="false" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13.5H12L11 22l8.5-11.5H12L13 2z"/></svg></button></div>
+<div class="ic-frame" id="icFrame"><b></b><b></b><b></b><b></b><span class="ic-scan"></span><p class="ic-hint" id="icHint" aria-live="polite">Fit the ingredients list inside the frame</p></div>
+<div class="ic-bottom"><label class="ic-side" for="file"><span class="ic-side-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5.2-5.2a1.5 1.5 0 0 0-2.1 0L5 19.5"/></svg></span>Photo</label><button type="button" class="ic-shutter" id="icShutter" aria-label="Take the photo"><span></span></button><button type="button" class="ic-side" id="icType"><span class="ic-side-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M8 14h8"/></svg></span>Type</button></div>
+</div>
+
 
 <footer class="site-footer">a home kind. &middot; est. 2026 &middot; <a href="about.html">about</a> &middot; <a href="how-i-decide.html">how I decide</a> &middot; <a href="parent-companies.html">parent companies</a> &middot; <a href="how-this-site-is-funded.html">how this site is funded</a> &middot; <a href="take-action.html">take action</a> &middot; <a href="privacy.html">privacy</a> &middot; <a href="https://ko-fi.com/ahomekind" target="_blank" rel="noopener">support a home kind</a> &middot; <a href="https://instagram.com/ahomekind" target="_blank" rel="noopener" aria-label="a home kind on Instagram" class="footer-ig"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="vertical-align:-3px;"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg></a></footer>
 <script src="./js/site.js?v=9"></script>
 <script src="https://unpkg.com/tesseract.js@5/dist/tesseract.min.js"></script>
-<script src="https://unpkg.com/@zxing/library@latest/umd/index.min.js"></script>
 <script>
 (function(){
 function el(id){ return document.getElementById(id); }
 
-// Tab switching between the two ways in.
-var tabPhoto = el("tabPhoto"), tabBarcode = el("tabBarcode");
-var panelPhoto = el("panelPhoto"), panelBarcode = el("panelBarcode");
-function showTab(which){
-var isPhoto = which === "photo";
-tabPhoto.classList.toggle("active", isPhoto);
-tabBarcode.classList.toggle("active", !isPhoto);
-panelPhoto.classList.toggle("active", isPhoto);
-panelBarcode.classList.toggle("active", !isPhoto);
-el("results").innerHTML = "";
-if(isPhoto){ stopBcCamera(); return; }
-// Selecting "scan a barcode" is the trigger now - there's no separate
-// "open the camera" button to press afterwards.
-startBcScan();
-}
-tabPhoto.addEventListener("click", function(){ showTab("photo"); });
-tabBarcode.addEventListener("click", function(){ showTab("barcode"); });
-el("toBarcode").addEventListener("click", function(){ showTab("barcode"); });
-el("toPhoto").addEventListener("click", function(){ showTab("photo"); });
-// Opens on "photograph the label"; the camera only starts if someone picks the barcode option.
 function escapeHtml(s){
 return String(s || "").split("&").join("&amp;").split('"').join("&quot;").split("<").join("&lt;").split(">").join("&gt;").split("'").join("&#x27;");
 }
 
-var imgData = null;
 var DICT = [];
 
 // Same glossary the barcode scanner's "ingredient watch" uses (see
 // scan.html) - one dictionary, so a term added or corrected there
 // automatically improves this page too, and vice versa.
-fetch("data/ingredients.json").then(function(r){ return r.json(); }).then(function(d){ DICT = d || []; }).catch(function(){ DICT = []; });
+var DICT_P = fetch("data/ingredients.json").then(function(r){ return r.json(); }).then(function(d){ DICT = d || []; }).catch(function(){ DICT = []; });
 
 /* The browsable list underneath. It merges the cosmetics dictionary this
    page scans with (ingredients.json) and the food one the swap guide uses,
@@ -370,24 +347,6 @@ Promise.all([
 });
 })();
 
-el("file").addEventListener("change", function(e){
-var f = e.target.files && e.target.files[0];
-if(!f) return;
-var reader = new FileReader();
-reader.onload = function(ev){
-imgData = ev.target.result;
-el("preview").src = imgData;
-el("preview").style.display = "block";
-el("vfBody").style.display = "none";
-el("pickBtn").textContent = "Use a different photo"; el("pickBtn").classList.add("link");
-el("drop").classList.add("has-photo");
-el("results").innerHTML = "";
-el("status").textContent = "";
-el("go").click(); // read it straight away, no extra button to find
-};
-reader.readAsDataURL(f);
-});
-
 // Same greyscale-normalise pass used by the shelf scanner -- OCR reads
 // a flat, contrasty image far more reliably than a photo with real-world
 // lighting/shadow variation across the label.
@@ -470,17 +429,17 @@ return found;
 }
 
 var BRAND_VEGAN = /[?&]vegan=1/.test(location.search);
-function renderVerdict(found, certifiedVegan){
+function renderVerdict(found, certifiedVegan, typed){
 var always = found.filter(function(f){ return f.type === "animal"; });
 var sometimes = found.filter(function(f){ return f.type === "ambiguous"; });
 if(always.length){
-return "<div class=\"verdict bad\"><p class=\"verdict-title\">Not vegan</p><p class=\"verdict-body\">Contains " + always.map(function(f){ return escapeHtml(f.name); }).join(", ") + ". A photo reading badly is the single most common cause of a wrong result here - the raw text below is opened automatically so you can check these words are actually there before trusting the verdict.</p></div>";
+return "<div class=\"verdict bad\"><p class=\"verdict-title\">Not vegan</p><p class=\"verdict-body\">Contains " + always.map(function(f){ return escapeHtml(f.name); }).join(", ") + ". " + (typed ? "See what each one is below." : "A photo reading badly is the most common cause of a wrong result here, so the text I read is opened below. Check these words are really there before trusting it.") + "</p></div>";
 }
 if(sometimes.length && certifiedVegan){
 return "<div class=\"verdict good\"><p class=\"verdict-title\">" + (BRAND_VEGAN ? "Vegan (brand is fully vegan)" : "Vegan (officially certified)") + "</p><p class=\"verdict-body\">" + (BRAND_VEGAN ? "This brand is listed as fully vegan, so " : "This product carries an official vegan certification, so ") + sometimes.map(function(f){ return escapeHtml(f.name.toLowerCase()); }).join(", ") + " here is very likely the plant-derived version, even though the ingredient list itself doesn't say - the certification is a stronger signal than the wording, so it's trusted over the flag below.</p></div>";
 }
 if(sometimes.length){
-return "<div class=\"verdict warn\"><p class=\"verdict-title\">Possibly not vegan</p><p class=\"verdict-body\">Contains ingredients that are sometimes animal-derived and sometimes plant-based - see below, and check the brand's own vegan claim if it doesn't say. Also worth checking the raw text below turned out clean, since a misread photo is the most common cause of a wrong result.</p></div>";
+return "<div class=\"verdict warn\"><p class=\"verdict-title\">Possibly not vegan</p><p class=\"verdict-body\">Contains ingredients that are sometimes animal-derived and sometimes plant-based. See below, and check the brand's own vegan claim if it doesn't say." + (typed ? "" : " It's also worth checking the text I read below, since a misread photo is the most common cause of a wrong result.") + "</p></div>";
 }
 return "<div class=\"verdict good\"><p class=\"verdict-title\">No animal-derived ingredients recognised</p><p class=\"verdict-body\">Nothing in my dictionary turned up - but this checks against a list, not against every ingredient that exists, and can't see inside an unspecified \"fragrance\". Not a guarantee.</p></div>";
 }
@@ -499,9 +458,12 @@ if(/(^| )(vegan|vegans)( |$)/.test(t.replace(/\b(non|not) vegan\b/g, ""))) out.p
 if(!out.length && /(cruelty free|not tested on animals|never tested on animals)/.test(t)) out.push("a cruelty-free claim");
 return out;
 }
-function render(found, rawText, certifiedVegan){
-try { if(window.posthog) posthog.capture('scan_completed', { scanner: 'ingredient_photo', animal_found: found.some(function(f){ return f.type === "animal"; }), ambiguous_found: found.some(function(f){ return f.type === "ambiguous"; }) }); } catch(e){}
-var html = renderVerdict(found, certifiedVegan);
+function render(found, rawText, certifiedVegan, source, img){
+var typed = source === "typed";
+try { if(window.posthog) posthog.capture('scan_completed', { scanner: typed ? 'ingredient_typed' : 'ingredient_photo', animal_found: found.some(function(f){ return f.type === "animal"; }), ambiguous_found: found.some(function(f){ return f.type === "ambiguous"; }) }); } catch(e){}
+var html = "";
+if(img) html += "<div class=\"icx-rhead\"><img src=\"" + img + "\" alt=\"\"><div><p>From your photo</p><button type=\"button\" class=\"icx-again\" id=\"icAgain\">Take another photo</button></div></div>";
+html += renderVerdict(found, certifiedVegan, typed);
 if(found.length){
 html += "<div class=\"ing-list\">";
 found.forEach(function(f){
@@ -514,279 +476,194 @@ html += "</div>";
 });
 html += "</div>";
 }
-var mentions = packMentions(rawText);
+var mentions = typed ? [] : packMentions(rawText);
 if(mentions.length){
 html += "<div class=\"verdict warn\" style=\"margin-top:14px;\"><p class=\"verdict-title\">Also printed on the pack</p><p class=\"verdict-body\">I could read " + mentions.map(escapeHtml).join(", ") + " in the photo. That is what the packaging says, not something I have checked, because a brand can print any words or symbol it likes. To check the logos themselves, look for the Leaping Bunny or Vegan Society symbol on the pack and search the brand on this site.</p></div>";
 }
 var openAttr = found.some(function(f){ return f.type === "animal"; }) ? " open" : "";
-html += "<details class=\"ing-raw\"" + openAttr + "><summary>what I actually read from the photo</summary><pre>" + escapeHtml(rawText || "(nothing readable)") + "</pre></details>";
+if(!typed) html += "<details class=\"ing-raw\"" + openAttr + "><summary>what I actually read from the photo</summary><pre>" + escapeHtml(rawText || "(nothing readable)") + "</pre></details>";
 el("results").innerHTML = html;
+if(el("icAgain")) el("icAgain").addEventListener("click", openCam);
 }
 
-el("go").addEventListener("click", function(){
-if(!imgData) return;
-if(typeof Tesseract === "undefined"){
-el("status").textContent = "The text reader did not load - check your connection and try again.";
-el("go").style.display = "block";
-return;
+// Reading text from a picture. One reader, made once and reused, so a
+// second photo doesn't wait for it to load again. It starts warming up as
+// soon as the camera opens.
+var workerP = null, progressFn = null;
+function getWorker(){
+if(workerP) return workerP;
+if(typeof Tesseract === "undefined" || !Tesseract.createWorker) return Promise.reject(new Error("no-reader"));
+workerP = Tesseract.createWorker("eng", 1, { logger: function(m){ if(progressFn) progressFn(m); } })
+.then(function(w){ return w.setParameters({ tessedit_pageseg_mode: "6", preserve_interword_spaces: "1" }).then(function(){ return w; }); })
+.catch(function(e){ workerP = null; throw e; });
+return workerP;
 }
-el("go").style.display = "none";
-el("bar").style.display = "block";
-el("status").textContent = "Reading the ingredients...";
-el("results").innerHTML = "";
-preprocessForOCR(imgData, function(processedData){
-Tesseract.recognize(processedData, "eng", {
-  tessedit_pageseg_mode: "6",
-  preserve_interword_spaces: "1",
-logger: function(m){
-if(m.status === "recognizing text"){
-el("barfill").style.width = Math.round(m.progress * 100) + "%";
+function readText(dataUrl, onProgress){
+progressFn = onProgress || null;
+return new Promise(function(res){ preprocessForOCR(dataUrl, res); })
+.then(function(img){ return getWorker().then(function(w){ return w.recognize(img); }); })
+.then(function(r){ progressFn = null; return (r && r.data && r.data.text) || ""; },
+      function(e){ progressFn = null; throw e; });
 }
-}
-}).then(function(res){
-el("bar").style.display = "none";
-el("go").style.display = "block";
-el("go").textContent = "Read it again";
-el("status").textContent = "";
-var found = findIngredients(res.data.text || "");
-render(found, res.data.text || "", BRAND_VEGAN);
-try { el("results").scrollIntoView({ behavior: "smooth", block: "start" }); } catch(e){}
-}).catch(function(){
-el("bar").style.display = "none";
-el("go").style.display = "block";
-el("status").textContent = "Could not read that image. A closer, straighter photo of just the ingredients text usually helps.";
-});
-});
-});
-// Barcode path: pull the ingredients text straight from Open Food/Beauty
-// Facts (whichever has it) and run it through the exact same dictionary
-// and verdict rendering as the photo path above - one checker, two doors
-// in. This deliberately does NOT touch brand/cruelty-free tier at all;
-// that's what the brand scanner (scan.html) is for.
-function bcSetStatus(t, loading){
-var s = el("bcStatus");
-s.textContent = t;
-s.classList.toggle("status-loading", !!loading);
-}
-function lookupIngredientsByBarcode(code){
-code = (code || "").replace(/[^0-9]/g, "");
-if(code.length < 6){ bcSetStatus("That does not look like a barcode."); return; }
-bcSetStatus("looking it up…", true);
-el("results").innerHTML = "";
-function tryBeauty(){
-fetch("https://world.openbeautyfacts.org/api/v2/product/" + code + ".json")
-.then(function(r){ return r.json(); })
-.then(function(d){
-bcSetStatus("");
-var p = d && d.status === 1 ? d.product : null;
-handleBarcodeProduct(p, code);
-})
-.catch(function(){
-bcSetStatus("");
-el("results").innerHTML = bcScanAgainMarkup() + "<p style=\"font-size:13.5px; color:#6A535D;\">Could not reach the product database. Try the photo instead, or check back shortly.</p>";
-wireBcScanAgain();
+function letterCount(t){ return ((t || "").match(/[a-z]/gi) || []).length; }
+function setStatus(t){ el("status").textContent = t || ""; }
+function showResult(text, img, source){
+DICT_P.then(function(){
+render(findIngredients(text), text, BRAND_VEGAN, source, img);
+try { el("results").scrollIntoView({ behavior: "smooth", block: "start" }); } catch(e){ el("results").scrollIntoView(); }
 });
 }
-fetch("https://world.openfoodfacts.org/api/v2/product/" + code + ".json?product_type=all")
-.then(function(r){ return r.json(); })
-.then(function(d){
-var p = d && d.status === 1 ? d.product : null;
-if(p && p.ingredients_text){ bcSetStatus(""); handleBarcodeProduct(p, code); }
-else { tryBeauty(); }
-})
-.catch(tryBeauty);
+function readError(e){
+return (e && e.message === "no-reader")
+? "The text reader needs a connection the first time it's used. You can type the ingredients instead."
+: "I couldn't read that. Check your connection and try again, or type the ingredients instead.";
 }
-function handleBarcodeProduct(product, code){
-if(!product){
-try { if(window.posthog) posthog.capture('scan_completed', { scanner: 'ingredient_barcode', outcome: 'not_found' }); } catch(e){}
-el("results").innerHTML = bcScanAgainMarkup() + "<p style=\"font-size:13.5px; color:#6A535D;\">Nothing found for that barcode in the public database. This can also mean a barcode was misread rather than genuinely missing, especially if the scan happened quickly - scanning again often fixes it. Otherwise, try photographing the ingredients list instead - it works on anything, database or not.</p>";
-wireBcScanAgain();
-return;
-}
-var name = product.product_name || product.generic_name || "";
-var text = product.ingredients_text || "";
-var header = "";
-if(name) header = "<p style=\"font-family:'Gloock',serif; font-size:17px; color:#3A1F3D; margin-bottom:10px;\">" + escapeHtml(name) + "</p>";
-if(!text){
-try { if(window.posthog) posthog.capture('scan_completed', { scanner: 'ingredient_barcode', outcome: 'no_ingredients_listed' }); } catch(e){}
-el("results").innerHTML = bcScanAgainMarkup() + header + "<p style=\"font-size:13.5px; color:#6A535D;\">Found the product, but it has no ingredients list on file. Try photographing the pack instead.</p>";
-wireBcScanAgain();
-return;
-}
-var found = findIngredients(text);
-// Open Food Facts' own "labels" data flags recognised third-party vegan
-// certifications (Vegan Society trademark, V-Label, etc). That's a
-// stronger signal than an ambiguous ingredient like lecithin, which can
-// be plant or animal-derived depending on source -- a certified product
-// has already had that verified, so trust the certification over the
-// dictionary flag rather than contradicting it.
-var labels = (product.labels_tags || []).join(" ");
-var certifiedVegan = /en:vegan\b|vegan-society|v-label-vegan/i.test(labels);
-render(found, text, certifiedVegan || BRAND_VEGAN);
-el("results").innerHTML = bcScanAgainMarkup() + header + el("results").innerHTML;
-wireBcScanAgain();
-}
-el("bcLookupBtn").addEventListener("click", function(){ lookupIngredientsByBarcode(el("bcManualCode").value); });
-el("bcManualCode").addEventListener("keydown", function(e){ if(e.key === "Enter") lookupIngredientsByBarcode(el("bcManualCode").value); });
 
-var bcCodeReader = null;
-var bcCaptured = false;
-var bcTorchOn = false;
-
-// Same flash/torch handling as scan.html: only Chrome-family browsers on
-// Android currently expose torch control to a web page, so the button
-// only appears when the camera track itself reports it's actually there.
-function bcGetVideoTrack(){
-var video = el("bcReader");
-var stream = video && video.srcObject;
-return stream ? stream.getVideoTracks()[0] : null;
+// ----- the full-screen camera -----
+var cam = el("icCam"), video = el("icVideo"), stream = null, torchOn = false, busy = false;
+var IN_APP = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+function setHint(t){ el("icHint").textContent = t; }
+function camTrack(){ return stream && stream.getVideoTracks ? stream.getVideoTracks()[0] : null; }
+function stopStream(){
+if(stream){ stream.getTracks().forEach(function(t){ try { t.stop(); } catch(e){} }); }
+stream = null; video.srcObject = null; torchOn = false;
+el("icTorch").hidden = true; el("icTorch").classList.remove("on"); el("icTorch").setAttribute("aria-pressed", "false");
 }
-function bcSetupTorchButton(){
-var track = bcGetVideoTrack();
-var torchBtn = el("bcTorchBtn");
-var torchHint = el("bcTorchHint");
-torchBtn.style.display = "none";
-torchHint.style.display = "none";
-if(!track || typeof track.getCapabilities !== "function"){
-torchHint.style.display = "block";
-return;
+function closeCam(){
+stopStream(); busy = false;
+cam.classList.remove("on", "reading");
+document.documentElement.style.overflow = "";
+setTimeout(function(){ if(!cam.classList.contains("on")) cam.hidden = true; }, 280);
 }
-var caps;
-try { caps = track.getCapabilities(); } catch(e){ caps = null; }
-if(caps && caps.torch){
-bcTorchOn = false;
-torchBtn.innerHTML = "&#128161; flash on";
-torchBtn.style.display = "inline-block";
+function camFailed(err){
+closeCam();
+var name = err && err.name;
+if(name === "NotAllowedError" || name === "SecurityError"){
+setStatus(IN_APP
+? "Camera access is off for a home kind. You can turn it on in your phone's Settings, or type the ingredients instead."
+: "The camera is blocked for this site. You can allow it in your browser settings, or type the ingredients instead.");
 } else {
-torchHint.style.display = "block";
+setStatus("I couldn't open the camera here. You can type the ingredients or choose a photo instead.");
 }
 }
-function bcToggleTorch(){
-var track = bcGetVideoTrack();
-if(!track) return;
-bcTorchOn = !bcTorchOn;
-track.applyConstraints({ advanced: [{ torch: bcTorchOn }] }).then(function(){
-el("bcTorchBtn").innerHTML = bcTorchOn ? "&#128161; flash off" : "&#128161; flash on";
-}).catch(function(){
-bcSetStatus("Couldn't switch the flash on this device.");
-});
+function openCam(){
+setStatus("");
+if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ camFailed(null); return; }
+cam.hidden = false; cam.classList.remove("reading");
+setHint("Fit the ingredients list inside the frame");
+document.documentElement.style.overflow = "hidden";
+requestAnimationFrame(function(){ cam.classList.add("on"); });
+getWorker().catch(function(){});
+navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: "environment" }, width: { ideal: 3840 }, height: { ideal: 2160 } } })
+.catch(function(){ return navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: "environment" } } }); })
+.then(function(s){
+if(!cam.classList.contains("on")){ s.getTracks().forEach(function(t){ t.stop(); }); return; }
+stream = s; video.srcObject = s;
+var p = video.play(); if(p && p.catch) p.catch(function(){});
+var tr = camTrack(), caps = tr && tr.getCapabilities ? tr.getCapabilities() : {};
+if(caps && caps.torch) el("icTorch").hidden = false;
+try { tr.applyConstraints({ advanced: [{ focusMode: "continuous" }] }).catch(function(){}); } catch(e){}
+})
+.catch(camFailed);
 }
-el("bcTorchBtn").addEventListener("click", bcToggleTorch);
-
-function stopBcCamera(){
-if(bcCodeReader){ try { bcCodeReader.reset(); } catch(e){} }
-el("bcStartBtn").style.display = "block";
-el("bcCameraWrap").style.display = "none";
-el("bcCameraControls").style.display = "none";
-el("bcTorchBtn").style.display = "none";
-el("bcTorchHint").style.display = "none";
-bcTorchOn = false;
-bcCaptured = false;
-bcSetStatus("");
-}
-// Same rotate-and-retry helper as scan.html's barcode scanner.
-function bcRotatedCanvas(source, deg){
-var w = source.videoWidth || source.width, h = source.videoHeight || source.height;
-var rc = document.createElement("canvas");
-if(deg === 90 || deg === 270){ rc.width = h; rc.height = w; } else { rc.width = w; rc.height = h; }
-var ctx = rc.getContext("2d");
-ctx.translate(rc.width / 2, rc.height / 2);
-ctx.rotate(deg * Math.PI / 180);
-ctx.drawImage(source, -w / 2, -h / 2);
-return rc;
-}
-// Manual capture: grabs the current frame and tries every rotation
-// (0/90/180/270) on demand, for lining the barcode up in the guide and
-// choosing the exact moment to read it, instead of relying only on the
-// continuous live scan.
-function bcCaptureAndDecode(){
-if(bcCaptured || !bcCodeReader) return;
-var video = el("bcReader");
-if(!video.videoWidth){ bcSetStatus("Camera's not ready yet - give it a second and try again."); return; }
-bcSetStatus("reading that frame…", true);
-var angles = [0, 90, 180, 270];
-var i = 0;
-function frameAt(deg){
-if(deg === 0){
+// Crops the picture to what's inside the frame, at the camera's full
+// resolution, so the reader only sees the ingredients.
+function grabFrame(){
+var vw = video.videoWidth, vh = video.videoHeight;
+var r = video.getBoundingClientRect(), f = el("icFrame").getBoundingClientRect();
+var s = Math.max(r.width / vw, r.height / vh);
+var ox = r.left + (r.width - vw * s) / 2, oy = r.top + (r.height - vh * s) / 2;
+var pad = 10;
+var sx = Math.max(0, (f.left - pad - ox) / s), sy = Math.max(0, (f.top - pad - oy) / s);
+var sw = Math.min(vw - sx, (f.width + pad * 2) / s), sh = Math.min(vh - sy, (f.height + pad * 2) / s);
+var up = sw < 1500 ? Math.min(2, 1500 / sw) : 1;
 var c = document.createElement("canvas");
-c.width = video.videoWidth; c.height = video.videoHeight;
-c.getContext("2d").drawImage(video, 0, 0);
-return c;
+c.width = Math.round(sw * up); c.height = Math.round(sh * up);
+var ctx = c.getContext("2d");
+ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+ctx.drawImage(video, sx, sy, sw, sh, 0, 0, c.width, c.height);
+return c.toDataURL("image/jpeg", 0.92);
 }
-return bcRotatedCanvas(video, deg);
-}
-function attempt(){
-if(bcCaptured) return;
-if(i >= angles.length){ bcSetStatus("Couldn't find a barcode in that frame - line it up in the guide and try again, or type the number in below."); return; }
-var rc = frameAt(angles[i]);
-var img = new Image();
-img.onload = function(){
-var result = null;
-try { result = bcCodeReader.decode(img); } catch(e){}
-if(result && !bcCaptured){
-bcCaptured = true;
-if(navigator.vibrate) navigator.vibrate(60);
-stopBcCamera();
-lookupIngredientsByBarcode(result.getText());
+function snap(){
+if(busy || !stream || !video.videoWidth) return;
+busy = true;
+try { var H = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.Haptics; if(H) H.impact({ style: "LIGHT" }); } catch(e){}
+var shot = grabFrame();
+video.pause();
+cam.classList.add("reading");
+setHint("Reading the ingredients…");
+readText(shot, function(m){
+if(m.status === "recognizing text") setHint("Reading the ingredients… " + Math.round(m.progress * 100) + "%");
+else if(/load|init/i.test(m.status || "")) setHint("Getting ready to read…");
+}).then(function(text){
+if(letterCount(text) < 12){
+busy = false; cam.classList.remove("reading");
+var p = video.play(); if(p && p.catch) p.catch(function(){});
+setHint("I couldn't read much there. Move a little closer, hold steady and try again.");
 return;
 }
-i++;
-attempt();
+closeCam();
+showResult(text, shot, "photo");
+}).catch(function(e){
+busy = false; cam.classList.remove("reading");
+var p = video.play(); if(p && p.catch) p.catch(function(){});
+setHint(readError(e));
+});
+}
+el("icOpen").addEventListener("click", openCam);
+el("icClose").addEventListener("click", closeCam);
+el("icShutter").addEventListener("click", snap);
+el("icType").addEventListener("click", function(){
+closeCam();
+var t = el("icText"); t.focus();
+try { t.scrollIntoView({ block: "center" }); } catch(e){}
+});
+el("icTorch").addEventListener("click", function(){
+var tr = camTrack(); if(!tr) return;
+torchOn = !torchOn;
+tr.applyConstraints({ advanced: [{ torch: torchOn }] }).catch(function(){ torchOn = false; });
+this.classList.toggle("on", torchOn); this.setAttribute("aria-pressed", torchOn ? "true" : "false");
+});
+document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !cam.hidden) closeCam(); });
+document.addEventListener("visibilitychange", function(){ if(document.hidden && !cam.hidden && !busy) closeCam(); });
+
+// ----- a photo from the phone -----
+el("file").addEventListener("change", function(e){
+var f = e.target.files && e.target.files[0];
+e.target.value = "";
+if(!f) return;
+closeCam(); setStatus("");
+var reader = new FileReader();
+reader.onload = function(ev){
+var data = ev.target.result;
+el("results").innerHTML = "<div class=\"icx-reading\"><img src=\"" + data + "\" alt=\"\"><div style=\"flex:1\"><p id=\"icReadMsg\">Reading the ingredients…</p><div class=\"icx-bar\"><span id=\"icReadBar\"></span></div></div></div>";
+try { el("results").scrollIntoView({ behavior: "smooth", block: "start" }); } catch(e2){}
+readText(data, function(m){
+if(m.status === "recognizing text" && el("icReadBar")) el("icReadBar").style.width = Math.max(4, Math.round(m.progress * 100)) + "%";
+}).then(function(text){
+if(letterCount(text) < 12){
+el("results").innerHTML = "";
+setStatus("I couldn't read much in that photo. A closer, straight-on photo of just the ingredients works best.");
+return;
+}
+showResult(text, data, "photo");
+}).catch(function(err){ el("results").innerHTML = ""; setStatus(readError(err)); });
 };
-img.onerror = function(){ i++; attempt(); };
-img.src = rc.toDataURL("image/png");
-}
-attempt();
-}
-
-function startBcScan(){
-if(typeof ZXing === "undefined"){
-bcSetStatus("Camera scanning did not load. Type the numbers instead.");
-return;
-}
-bcSetStatus("Asking for camera permission...", true);
-bcCaptured = false;
-try {
-var hints = new Map();
-hints.set(ZXing.DecodeHintType.TRY_HARDER, true);
-bcCodeReader = new ZXing.BrowserMultiFormatReader(hints);
-bcCodeReader.decodeFromConstraints({ video: { facingMode: "environment" } }, "bcReader", function(result){
-if(result && !bcCaptured){
-bcCaptured = true;
-if(navigator.vibrate) navigator.vibrate(60);
-stopBcCamera();
-lookupIngredientsByBarcode(result.getText());
-}
-}).then(function(){
-bcSetStatus("Point at a barcode - it reads automatically, or line it up in the guide and tap snap.");
-el("bcStartBtn").style.display = "none";
-el("bcCameraWrap").style.display = "block";
-el("bcCameraControls").style.display = "flex";
-bcSetupTorchButton();
-}).catch(function(){
-bcSetStatus("Could not open the camera. Type the numbers instead.");
+reader.readAsDataURL(f);
 });
-} catch(e){
-bcSetStatus("Camera scanning is not available here.");
-}
-}
-el("bcStartBtn").addEventListener("click", startBcScan);
-el("bcStopBtn").addEventListener("click", stopBcCamera);
-el("bcSnapBtn").addEventListener("click", bcCaptureAndDecode);
 
-// Same "scan again" convenience as the barcode brand-scanner: a button
-// right at the top of a barcode result so a wrong or empty scan can be
-// retried in one tap instead of scrolling back up to the barcode tab.
-function bcScanAgainMarkup(){
-return "<div class=\"scan-again-wrap\" style=\"text-align:center; margin-bottom:16px;\"><button type=\"button\" class=\"shelf-cta\" id=\"bcScanAgainBtn\">&#8635; scan again</button></div>";
-}
-function wireBcScanAgain(){
-var btn = el("bcScanAgainBtn");
-if(!btn) return;
-btn.addEventListener("click", function(){
-document.getElementById("panelBarcode").scrollIntoView({ behavior: "smooth", block: "start" });
-startBcScan();
+// ----- typed or pasted -----
+el("icCheck").addEventListener("click", function(){
+var t = el("icText").value.trim();
+if(!t){ el("icText").focus(); return; }
+el("icText").blur(); setStatus("");
+showResult(t, null, "typed");
 });
+
+// From the scan page's "Check the ingredients", the camera opens straight away.
+if(/[?&]camera=1/.test(location.search)){
+try { history.replaceState(null, "", location.pathname + location.search.replace(/([?&])camera=1&?/, "$1").replace(/[?&]$/, "") + location.hash); } catch(e){}
+openCam();
 }
 })();
 </script>

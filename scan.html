@@ -703,7 +703,7 @@ body.scan-v2.scan-result-page .sv-answers { display:none !important; }
 <span class="sv-art" aria-hidden="true"><span class="sv-vf"><b></b><b></b><b></b><b></b><span class="sv-bars"><i style="width:3px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:3px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:1px"></i><i style="width:2px"></i></span><span class="sv-line"></span></span></span>
 <span class="sv-title">Scan a barcode</span><span class="sv-go">Open camera <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
 </button>
-<a class="sv-hero sv-hero-ingr" href="ingredient-check.html"><span class="sv-txt"><span class="sv-k">Is it vegan?</span><span class="sv-title">Check the ingredients</span><span class="sv-sub">See if anything in it comes from animals.</span><span class="sv-go">Snap the label <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="sv-label" aria-hidden="true"><em>Ingredients</em> Aqua, Glycerin, <mark>Beeswax</mark>, Shea Butter, <mark>Lanolin</mark>, Parfum</span></a>
+<a class="sv-hero sv-hero-ingr" href="ingredient-check.html?camera=1"><span class="sv-txt"><span class="sv-k">Is it vegan?</span><span class="sv-title">Check the ingredients</span><span class="sv-sub">See if anything in it comes from animals.</span><span class="sv-go">Snap the label <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="sv-label" aria-hidden="true"><em>Ingredients</em> Aqua, Glycerin, <mark>Beeswax</mark>, Shea Butter, <mark>Lanolin</mark>, Parfum</span></a>
 
 
 <p class="scan-or" id="scanOr" style="display:none;">or</p>
@@ -1270,8 +1270,8 @@ if(labels.indexOf(L.keys[k]) !== -1){ chips += "<span class=\"chip yes\">" + L.l
 });
 head += chips ? ("<div style=\"margin-bottom:10px;\">" + chips + "</div>") : "";
 if(product.ingredients_text) head += "<div id=\"ingredientWatch\"></div>";
-else if(window.AHK_KNOWN_VEGAN) head += "<p class=\"rcard-note\" style=\"margin-top:10px;\">No ingredients list on file for this one, but this one is known to be vegan. <a href=\"ingredient-check.html?vegan=1\">Photograph the label</a> if you want me to read it.</p>";
-else head += "<p class=\"rcard-note\" style=\"margin-top:10px;\">No ingredients list on file for this one, so I can't tell you whether this product is vegan. <a href=\"ingredient-check.html\">Photograph the label</a> and I'll read it directly.</p>";
+else if(window.AHK_KNOWN_VEGAN) head += "<p class=\"rcard-note\" style=\"margin-top:10px;\">No ingredients list on file for this one, but this one is known to be vegan. <a href=\"ingredient-check.html?vegan=1&camera=1\">Photograph the label</a> if you want me to read it.</p>";
+else head += "<p class=\"rcard-note\" style=\"margin-top:10px;\">No ingredients list on file for this one, so I can't tell you whether this product is vegan. <a href=\"ingredient-check.html?camera=1\">Photograph the label</a> and I'll read it directly.</p>";
 head += "</div>";
 }
 
@@ -1289,7 +1289,7 @@ if (window.ahkShowKofiFloat) window.ahkShowKofiFloat();
 // wrongly read as a total dead end even though we do have a result.
 out += "<div class=\"rcard v-unknown\">";
 out += "<div class=\"rcard-top\"><div class=\"rcard-badge\" aria-hidden=\"true\">?</div><div><div class=\"rcard-name\">not on my list yet</div><div class=\"rcard-headline\">let's try another way</div></div></div>";
-out += "<p class=\"rcard-note\">The public barcode database doesn't have every product - own-brand and retailer ranges especially. That doesn't mean the brand itself isn't covered. Got the packet in your hand? You can also <a href=\"ingredient-check.html\">photograph the ingredients list</a> instead and I'll read it directly, no barcode needed.</p>";
+out += "<p class=\"rcard-note\">The public barcode database doesn't have every product - own-brand and retailer ranges especially. That doesn't mean the brand itself isn't covered. Got the packet in your hand? You can also <a href=\"ingredient-check.html?camera=1\">photograph the ingredients list</a> instead and I'll read it directly, no barcode needed.</p>";
 out += brandSearchWidget();
 out += "</div>";
 }
@@ -1300,7 +1300,7 @@ if(!brand && identified){
 // before it.
 out += "<div class=\"card\">";
 out += "<p class=\"section-label\" style=\"margin-top:0;\">cruelty-free status</p>";
-out += "<p style=\"font-size:13.5px; color:#5A4550; margin-bottom:14px;\">I don't have this brand in my cruelty-free list yet, so I can't give a verdict on it. You can also <a href=\"ingredient-check.html\">photograph the ingredients list</a> to check what's actually in it.</p>";
+out += "<p style=\"font-size:13.5px; color:#5A4550; margin-bottom:14px;\">I don't have this brand in my cruelty-free list yet, so I can't give a verdict on it. You can also <a href=\"ingredient-check.html?camera=1\">photograph the ingredients list</a> to check what's actually in it.</p>";
 out += brandSearchWidget();
 out += "</div>";
 }

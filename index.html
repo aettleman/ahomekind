@@ -243,6 +243,93 @@
 <style>@media (min-width:900px){ .k-duo.solo.k-duo-games { max-width:1240px; padding-top:24px; } .k-games { flex-direction:row; align-items:center; gap:40px; padding:44px 0 0 64px; border-radius:40px; } .k-games-tx { flex:1; padding-bottom:44px; } .k-games h3 { font-size:40px !important; margin-bottom:12px !important; } .k-games p { font-size:19px; max-width:52ch; } .k-games-kick { font-size:12.5px !important; } .k-games b { font-size:15px; margin-top:16px; } .k-games img { flex:none; width:420px; max-width:none; margin:0 30px 0 0; align-self:flex-end; } }</style>
 <style>@media (min-width:900px){ .k-duo.solo.k-duo-quiz { max-width:1240px; } .k-duo-quiz .k-quiz-teaser { gap:44px; padding:52px 64px; border-radius:40px; } .k-duo-quiz .k-quiz-teaser-mark { width:120px; height:120px; font-size:52px; } .k-duo-quiz .k-quiz-teaser h3 { font-size:40px !important; margin-bottom:12px !important; } .k-duo-quiz .k-quiz-teaser p { font-size:20px; max-width:62ch; } .k-duo-quiz .k-quiz-teaser span.k-quiz-teaser-kick { font-size:12.5px; } .k-duo-quiz .k-quiz-teaser b { font-size:15px; margin-top:16px; } }</style>
 <style>.k-strip-wrap{position:relative}.k-strip figure{width:200px!important}.k-strip img{height:210px!important}.k-strip figcaption span{font-size:13px!important}.k-src{display:block;margin-top:8px;font:500 11px/1.35 'Hanken Grotesk',sans-serif;color:var(--ahk-text-muted);text-decoration:underline;text-underline-offset:2px}.k-strip-btn{display:none}@media (min-width:900px){.k-strip figure{width:250px!important}.k-strip img{height:270px!important}.k-strip figcaption span{font-size:14px!important}.k-src{font-size:12px}.k-strip-btn{display:grid;place-items:center;position:absolute;top:150px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#2A1630;font:400 30px/1 'Gloock',serif;box-shadow:0 3px 14px rgba(42,22,48,.22);cursor:pointer;z-index:2}.k-strip-btn.prev{left:max(14px,calc(50% - 650px))}.k-strip-btn.next{right:max(14px,calc(50% - 650px))}.k-strip-btn:hover{background:#FBE3D3}.k-strip-btn:focus-visible{outline:3px solid #E8804C;outline-offset:2px}}</style>
+<style>
+/* Homepage, Dec 2026: shorter to scroll */
+.k-four > .k-four-bar { display:flex !important; flex-direction:row; gap:2px; height:8px; padding:0 !important; border:0 !important; background:none !important; border-radius:8px !important; overflow:hidden; margin:2px 0 8px; }
+.k-four-bar i { display:block; min-width:3px; }
+@media (max-width:899px){
+  .k-four-wrap { padding-top:30px; }
+  .k-four { display:block; margin-top:12px; background:var(--ahk-card); border:1px solid rgba(42,22,48,0.13); border-radius:24px; padding:16px 16px 4px; }
+  .k-four > div:not(.k-four-bar) { display:grid; grid-template-columns:34px 1fr auto; grid-template-areas:"s t n" "s d n"; column-gap:12px; row-gap:2px; align-items:center; background:none; border:0; border-radius:0; padding:11px 0; }
+  .k-four > div:not(.k-four-bar) + div { border-top:1px solid rgba(42,22,48,0.09); }
+  .k-four .ahk-stamp { grid-area:s; align-self:start; margin-top:1px; }
+  .k-four b.k-n { grid-area:n; font:400 24px/1 'Gloock',serif; color:var(--ahk-heading); font-variant-numeric:tabular-nums; }
+  .k-four b:not(.k-n) { grid-area:t; font-size:16.5px; }
+  .k-four span:not(.ahk-stamp) { grid-area:d; font-size:12.5px; }
+}
+.k-ex-wrap { display:block; padding:34px 0 0; }
+.k-ex-head { display:flex; align-items:center; justify-content:space-between; padding:0 22px; }
+.k-ex-hint { font:600 12px 'Hanken Grotesk',sans-serif; color:var(--ahk-text-muted); display:inline-flex; align-items:center; gap:6px; }
+.k-ex-hint::after { content:"\2192"; font-size:14px; animation:kExNudge 1.6s ease-in-out infinite; }
+@keyframes kExNudge { 50% { transform:translateX(4px); } }
+.k-ex { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding:0 22px; padding:14px 22px 8px; scrollbar-width:none; overscroll-behavior-x:contain; }
+.k-ex::-webkit-scrollbar { display:none; }
+.k-ex:focus-visible { outline:3px solid #E8804C; outline-offset:-3px; border-radius:26px; }
+.k-exc { flex:none; width:min(76vw, 300px); min-height:348px; scroll-snap-align:start; display:flex; flex-direction:column; align-items:flex-start; border-radius:26px; padding:20px; text-decoration:none; overflow:hidden; color:var(--ahk-heading); -webkit-tap-highlight-color:transparent; transition:transform .25s cubic-bezier(.22,1,.36,1); }
+a.k-exc:active { transform:scale(.98); }
+.k-exc-kick { font:700 10.5px 'Hanken Grotesk',sans-serif; letter-spacing:.16em; text-transform:uppercase; }
+.k-exc h3 { font:400 28px/1.05 'Gloock',serif !important; margin:8px 0 0 !important; letter-spacing:-0.01em !important; text-transform:none !important; color:inherit !important; text-wrap:balance; }
+.k-exc p { font-size:14px; line-height:1.5; margin:8px 0 0; }
+.k-exc-go { display:block; margin-top:auto; padding-top:16px; font:700 12.5px 'Hanken Grotesk',sans-serif; letter-spacing:.12em; text-transform:uppercase; }
+.k-exc-kl { background:#3A1F3D; color:#FBF4EF; }
+.k-exc-kl .k-exc-kick { color:#F6C6A8; margin-top:14px; }
+.k-exc-kl p { color:#D9C3CF; }
+.k-exc-arch { width:72px; height:90px; border-radius:999px 999px 12px 12px; background:#F6C6A8; color:#3A1F3D; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding-bottom:11px; }
+.k-exc-arch b { font:400 27px/1 'Gloock',serif; }
+.k-exc-arch span { font:700 8.5px 'Hanken Grotesk',sans-serif; letter-spacing:.14em; text-transform:uppercase; margin-top:3px; }
+.k-exc-btns { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin-top:auto; padding-top:16px; }
+.k-exc-dl { background:#E8804C; color:#2A1630; border-radius:99px; padding:10px 18px; font:700 14px 'Hanken Grotesk',sans-serif; text-decoration:none; }
+.k-exc-read { color:#FBF4EF; font:600 14px 'Hanken Grotesk',sans-serif; text-decoration:underline; text-decoration-color:rgba(251,244,239,.4); text-underline-offset:4px; }
+.k-exc-dl:focus-visible, .k-exc-read:focus-visible, a.k-exc:focus-visible { outline:3px solid #E8804C; outline-offset:3px; }
+.k-exc-act { background:#E8804C; color:#2A1630; }
+.k-exc-act h3 { font-size:38px !important; margin-top:auto !important; padding-top:18px; }
+.k-exc-act p { color:#3A1F3D; }
+.k-exc-act .k-exc-go { margin-top:0; padding-top:18px; }
+.k-exc-quiz { background:#FBE3D3; }
+.k-exc-quiz .k-exc-kick { color:#C2613A; margin-top:14px; }
+.k-exc-quiz p { color:var(--ahk-text); }
+.k-exc-quiz .k-exc-go { color:#C2613A; }
+.k-exc-mark { width:54px; height:54px; border-radius:50%; background:#E8804C; color:#FBF4EF; display:grid; place-items:center; font:400 28px/1 'Gloock',serif; }
+.k-exc-game { background:#3A1F3D; color:#FBF4EF; padding-bottom:0; }
+.k-exc-game .k-exc-kick, .k-exc-game .k-exc-go { color:#F6C6A8; }
+.k-exc-game p { color:#D9C3CF; }
+.k-exc-game .k-exc-go { margin-top:0; padding-top:12px; }
+.k-exc-game img { display:block; width:100%; height:auto; margin-top:auto; padding-top:8px; }
+.k-exc-imp { background:#DCE6D6; color:#2F4A2C; }
+.k-exc-num { font:400 120px/0.9 'Gloock',serif; color:#3E5E3A; margin-top:6px; }
+.k-exc-imp p { color:#3E5E3A; font-size:15px; }
+.k-ex-dots { display:flex; justify-content:center; gap:6px; margin-top:8px; }
+.k-ex-dots i { width:6px; height:6px; border-radius:6px; background:rgba(42,22,48,.18); transition:width .3s, background .3s; }
+.k-ex-dots i.on { width:18px; background:#E8804C; }
+@media (min-width:900px){
+  .k-ex-wrap { max-width:1240px; margin:0 auto; padding:64px 40px 0; }
+  .k-four > .k-four-bar { display:none !important; }
+  .k-ex-head { padding:0; }
+  .k-ex { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:14px; overflow:visible; padding:18px 0 0; scroll-snap-type:none; }
+  .k-exc { width:auto; min-height:400px; padding:26px; border-radius:30px; }
+  .k-exc h3 { font-size:30px !important; }
+  .k-exc-act h3 { font-size:42px !important; }
+  .k-exc p { font-size:15px; }
+  a.k-exc:hover { transform:translateY(-4px); }
+}
+.k-strip figure.k-myth { width:250px !important; }
+.k-strip figure.k-myth .k-myth-card { display:flex; flex-direction:column; align-items:center; justify-content:center; height:210px; padding:44px 16px 16px; border-radius:999px 999px 26px 26px; background:#3A1F3D; color:#FBF4EF; text-align:center; }
+.k-myth-card em { font:700 10px 'Hanken Grotesk',sans-serif; font-style:normal; letter-spacing:.2em; text-transform:uppercase; color:#F6C6A8; margin-bottom:8px; }
+.k-myth-card p { font:400 15px/1.25 'Gloock',serif; margin:0; color:#FBF4EF; }
+@media (min-width:900px){ .k-strip figure.k-myth { width:300px !important; } .k-strip figure.k-myth .k-myth-card { height:270px; padding:64px 22px 22px; } .k-myth-card p { font-size:17px; } }
+.k-letter-more { display:inline-block; margin-top:10px; font:700 12.5px 'Hanken Grotesk',sans-serif; letter-spacing:.12em; text-transform:uppercase; color:var(--ahk-heading); text-decoration:none; }
+.k-letter-more:hover { color:#C2613A; }
+.k-stick { position:fixed; left:12px; right:158px; top:calc(env(safe-area-inset-top, 0px) + 5px); z-index:250; opacity:0; transform:translateY(-70px); transition:transform .34s cubic-bezier(.22,1,.36,1), opacity .25s ease; pointer-events:none; }
+.k-stick.on { transform:none; opacity:1; pointer-events:auto; }
+.k-stick-box { display:flex; align-items:center; gap:8px; height:40px; padding:0 14px; background:rgba(251,244,239,.94); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); border:1px solid rgba(42,22,48,.1); border-radius:99px; box-shadow:0 10px 24px -12px rgba(42,22,48,.5); }
+.k-stick-box svg { width:17px; height:17px; flex:none; color:var(--ahk-heading); }
+.k-stick-box input { flex:1; min-width:0; border:0; background:none; outline:none; padding:0; font:400 16px 'Gloock',serif; color:var(--ahk-heading); -webkit-appearance:none; }
+.k-stick-box input::placeholder { color:var(--ahk-text-muted); }
+.k-stick-box:focus-within { border-color:var(--ahk-heading); }
+@media (min-width:761px){ .k-stick { display:none !important; } }
+.ahk-app .k-stick { display:none !important; }
+@media (prefers-reduced-motion: reduce){ .k-stick, .k-exc { transition:none; } .k-ex-hint::after { animation:none; } }
+</style>
 </head>
 <body>
 <a href="#main" class="skip-link">skip to content</a>
@@ -262,6 +349,7 @@
 </div>
 </header>
 
+<div class="k-stick" id="kStick" aria-hidden="true"><form class="k-stick-box" action="brand-check.html" method="get" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg><label for="stickSearch" class="visually-hidden">Search any brand</label><input type="search" id="stickSearch" name="q" placeholder="Search any brand" autocomplete="off" enterkeyhint="search" tabindex="-1"></form></div>
 <section class="k-dh">
 <div class="k-hero">
 <span class="kick-dot"><span data-ahk-count="total">1,073</span> brands checked so far</span>
@@ -293,36 +381,38 @@
 <div class="k-four-wrap ahk-reveal">
 <div class="k-four-grid">
 <div class="k-four-main">
-<span class="kick-dot"><span class="k-mob">five possible answers</span><span class="k-dsk">what <span data-ahk-count="total">1,073</span> checks found</span></span>
+<span class="kick-dot">what <span data-ahk-count="total">1,073</span> checks found</span>
 <h2 class="k-dsk k-d-h2">Five possible answers.</h2>
 <div class="k-four">
+<div class="k-four-bar k-mob" aria-hidden="true"><i data-ahk-bar="good" style="flex:37;background:#7C9A78"></i><i data-ahk-bar="check" style="flex:641;background:#A9C4A3"></i><i data-ahk-bar="warn" style="flex:56;background:#E8804C"></i><i data-ahk-bar="bad" style="flex:317;background:#D7708A"></i><i data-ahk-bar="unverified" style="flex:23;background:#A8949F"></i></div>
+
 <div>
 <span class="ahk-stamp tier-good"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18c-1-7 3-12 13-13 .5 9-4 14-11 13.5"/><path d="M6 18c2-3 5-6 8-7.5"/></svg></span>
-<b class="k-n k-dsk" data-ahk-count="good">37</b>
+<b class="k-n" data-ahk-count="good">37</b>
 <b>Cruelty-free &amp; vegan</b>
 <span>Not tested, nothing from animals.</span>
 </div>
 <div>
 <span class="ahk-stamp tier-check"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
-<b class="k-n k-dsk" data-ahk-count="check">641</b>
+<b class="k-n" data-ahk-count="check">641</b>
 <b>Cruelty-free</b>
 <span>Not tested. Vegan varies by product.</span>
 </div>
 <div>
 <span class="ahk-stamp tier-warn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2.8 19.5h18.4L12 4Z"/><path d="M12 10v4.2M12 17.2v.1"/></svg></span>
-<b class="k-n k-dsk" data-ahk-count="warn">56</b>
+<b class="k-n" data-ahk-count="warn">56</b>
 <b>Owner isn't</b>
 <span>Certified brand, but their parent company tests.</span>
 </div>
 <div>
 <span class="ahk-stamp tier-bad"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></span>
-<b class="k-n k-dsk" data-ahk-count="bad">317</b>
+<b class="k-n" data-ahk-count="bad">317</b>
 <b>Tested</b>
 <span>Tests on animals, or sells where it's legally required. <a href="take-action.html" class="k-inline-link">That's a law we can change</a>.</span>
 </div>
 <div class="k-five">
 <span class="ahk-stamp tier-unverified"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></span>
-<b class="k-n k-dsk" data-ahk-count="unverified">23</b>
+<b class="k-n" data-ahk-count="unverified">23</b>
 <b>Not certified</b>
 <span>Says it's cruelty-free, but no Leaping Bunny or PETA certification.</span>
 </div>
@@ -330,114 +420,88 @@
 </div>
 </div>
 </div>
-<div class="k-count ahk-reveal">
-<span class="k-count-kick">what <span data-ahk-count="total">1,073</span> checks found</span>
-<div class="k-count-num"><span data-ahk-count="total">1,073</span><span class="ahk-hand">so far</span></div>
-<div class="k-bars">
-<i data-ahk-bar="cf" style="flex:678;background:#9DBB98"></i>
-<i data-ahk-bar="warn" style="flex:56;background:#E8804C"></i>
-<i data-ahk-bar="bad" style="flex:317;background:#D7708A"></i>
-<i data-ahk-bar="unverified" style="flex:22;background:#8C7A88"></i>
-</div>
-<div class="k-count-row">
-<div><b data-ahk-count="cf">678</b>cruelty-free</div>
-<div><b data-ahk-count="warn">56</b>owner isn't</div>
-<div><b data-ahk-count="bad">317</b>tested</div>
-</div>
-</div>
-<div class="k-kl-wrap ahk-reveal">
-<aside class="k-kl" aria-labelledby="klTitle">
-<div class="k-kl-arch" aria-hidden="true"><b>788</b><span>brands</span></div>
-<div class="k-kl-body">
-<span class="k-kl-kick">free download &middot; updated monthly</span>
+<main id="main" class="k-ex-wrap ahk-reveal">
+<div class="k-ex-head"><span class="kick-dot">explore</span><span class="k-ex-hint k-mob" aria-hidden="true">swipe</span></div>
+<div class="k-ex" id="exploreRow" role="region" aria-label="Explore, scroll sideways for more" tabindex="0">
+<article class="k-exc k-exc-kl" aria-labelledby="klTitle">
+<div class="k-exc-arch" aria-hidden="true"><b>788</b><span>brands</span></div>
+<span class="k-exc-kick">free download &middot; updated monthly</span>
 <h3 id="klTitle">The kind list.</h3>
-<p>Every certified cruelty-free brand checked so far, sorted by what you&rsquo;re buying. A printable A4 PDF, no sign-up.</p>
-<div class="k-kl-btns">
-<a class="k-kl-dl" href="downloads/the-kind-list.pdf" download="the-kind-list-a-home-kind.pdf">download the PDF</a>
-<a class="k-kl-read" href="downloads/the-kind-list.pdf" target="_blank" rel="noopener">read it first &#8599;</a>
-</div>
-<span class="ahk-hand k-kl-hand">your annoying vegan friend x</span>
-</div>
-</aside>
-</div>
-<main id="main" class="k-act-wrap">
-<a href="take-action.html" class="k-act ahk-reveal">
-<span class="k-act-kick">petitions &amp; letters</span>
-<h2>Take action.</h2>
+<p>Every certified cruelty-free brand checked so far, sorted by what you&rsquo;re buying. A printable PDF, no sign-up.</p>
+<div class="k-exc-btns"><a class="k-exc-dl" href="downloads/the-kind-list.pdf" download="the-kind-list-a-home-kind.pdf">Download</a><a class="k-exc-read" href="downloads/the-kind-list.pdf" target="_blank" rel="noopener">Read it first &#8599;</a></div>
+</article>
+<a class="k-exc k-exc-act" href="take-action.html">
+<span class="k-exc-kick">petitions &amp; letters</span>
+<h3>Take action.</h3>
 <p>Your voice reaches further than your basket. Sign a live petition or write to your MP in two minutes.</p>
-<span class="k-act-btn">take action &rarr;</span>
+<b class="k-exc-go">Take action &rarr;</b>
 </a>
-</main>
-<div class="k-duo solo k-duo-quiz">
-<a href="quiz.html" class="k-quiz-teaser ahk-reveal">
-<div class="k-quiz-teaser-mark" aria-hidden="true">?</div>
-<div>
-<span class="k-quiz-teaser-kick">a two-minute quiz</span>
+<a class="k-exc k-exc-quiz" href="quiz.html">
+<span class="k-exc-mark" aria-hidden="true">?</span>
+<span class="k-exc-kick">a two-minute quiz</span>
 <h3>Where do you draw the line?</h3>
-<p>Some quick questions about right, wrong, and the everyday choices in between. Just for you, nothing saved or sent.</p>
-<b>take the quiz &rarr;</b>
-</div>
+<p>Quick questions about right, wrong, and the everyday choices in between. Nothing saved or sent.</p>
+<b class="k-exc-go">Take the quiz &rarr;</b>
 </a>
-</div>
-<div class="k-duo solo k-duo-games">
-<a href="/games" class="k-games ahk-reveal">
-<div class="k-games-tx">
-<span class="k-games-kick">a free game</span>
+<a class="k-exc k-exc-game" href="/games">
+<span class="k-exc-kick">a free game</span>
 <h3>Peggy needs a straw bed.</h3>
-<p>Build a home for rescued animals in Kind Acres. No sign-up, and every animal fact is real.</p>
-<b>play now &rarr;</b>
-</div>
+<p>Build a home for rescued animals in Kind Acres. Every animal fact is real.</p>
+<b class="k-exc-go">Play now &rarr;</b>
 <img src="images/games-trio.webp" width="360" height="200" alt="Cartoon Peggy the pig, Callie the cow, Rubie the rabbit and Rosie the rat" loading="lazy">
 </a>
+<a class="k-exc k-exc-imp" href="impact.html">
+<div class="k-exc-num" id="impactTeaserNum">7</div>
+<p>animals a year not killed for you, from three plant-based days a week.</p>
+<b class="k-exc-go">Work out yours &rarr;</b>
+</a>
 </div>
-
-
+<div class="k-ex-dots k-mob" id="exploreDots" aria-hidden="true"></div>
+</main>
 
 <div class="k-idea ahk-reveal">
-<span class="kick-dot" style="margin-left:0">the idea behind this</span>
+<span class="kick-dot" style="margin-left:0">did you know</span>
 <h2>Someone, not something.</h2>
-<p>Every product has a story behind it - sometimes it's who it was tested on, sometimes it's what's on your plate. Meet a few of them below, then make a kinder choice on your next purchase.</p>
+<p>Every product has a story behind it, sometimes who it was tested on, sometimes what's on your plate. Meet a few of them below, with a few myths along the way.</p>
 </div>
 
 <div class="k-strip-wrap">
 <button type="button" class="k-strip-btn prev" aria-label="Previous animal">&#8249;</button>
-<div class="k-strip" id="animalStrip" tabindex="0" role="region" aria-label="Animal facts, scroll sideways for more">
+<div class="k-strip" id="animalStrip" tabindex="0" role="region" aria-label="Animal facts and myths, scroll sideways for more">
 <figure><img src="images/animal-rabbit.jpg" alt="A rabbit" style="object-position:50% 32%;"><figcaption>Rabbit<span>Leaps and twists in mid-air, called a binky, when it feels safe, happy and full of life.</span><a class="k-src" href="https://www.torontohumanesociety.com/why-do-rabbits-binky/" target="_blank" rel="noopener">Source: Toronto Humane Society</a></figcaption></figure>
+<figure class="k-myth"><div class="k-myth-card"><em>myth</em><p>"Cruelty-free" means a product was never tested on animals, full stop.</p></div><figcaption>The reality<span>Usually it just means the finished product wasn’t tested by that brand. The individual ingredients, or the wider parent company, can still be tested elsewhere, especially if the brand also sells in mainland China, where animal testing on cosmetics can be legally required. That’s why a certification (Leaping Bunny, PETA, Cruelty Free International) matters more than the words on the label.</span></figcaption></figure>
 <figure><img src="images/animal-beagle.jpg" alt="A beagle"><figcaption>Beagle<span>Dogs tear up when they're reunited with the person they love. Tear volume rose after reuniting with their owner, but not after meeting a familiar person who wasn't.</span><a class="k-src" href="https://pubmed.ncbi.nlm.nih.gov/35998592/" target="_blank" rel="noopener">Source: Current Biology, 2022 (Azabu University)</a></figcaption></figure>
+<figure class="k-myth"><div class="k-myth-card"><em>myth</em><p>Vegan and cruelty-free are basically the same thing.</p></div><figcaption>The reality<span>They’re answering two different questions. Vegan means no animal-derived ingredients, cruelty-free means not tested on animals. A product can be vegan and still tested on animals, or cruelty-free and still contain things like beeswax, lanolin or carmine. Checking one tells you nothing about the other.</span></figcaption></figure>
 <figure><img src="images/animal-rat.jpg" alt="A rat" style="object-position:50% 35%;"><figcaption>Rat<span>Can learn to play hide and seek with a person, swapping between hiding and seeking, and squeals with joy when it finds them.</span><a class="k-src" href="https://neurocure.de/118/rats-play-hide-and-seek.html" target="_blank" rel="noopener">Source: Science, 2019 (Reinhold et al.)</a></figcaption></figure>
+<figure class="k-myth"><div class="k-myth-card"><em>myth</em><p>Leather is just a by-product of the meat industry, so it doesn’t really add to the harm.</p></div><figcaption>The reality<span>For cattle it’s more accurately a co-product: the hide is sold alongside the meat and adds to what the animal is worth, which supports the overall economics of slaughter. For some animals, like exotic reptiles or certain cattle raised specifically for premium hides, leather is the primary product and meat is the secondary one.</span></figcaption></figure>
 <figure><img src="images/animal-piglet.jpg" alt="A piglet" style="object-position:40% center;"><figcaption>Pig<span>With space, straw and toys, a pig walks up to something new hopefully. A pig in a bare pen holds back.</span><a class="k-src" href="https://www.sciencedaily.com/releases/2010/07/100727201515.htm" target="_blank" rel="noopener">Source: Newcastle University, 2010</a></figcaption></figure>
+<figure class="k-myth"><div class="k-myth-card"><em>myth</em><p>"Natural" or "organic" on the label means it’s cruelty-free.</p></div><figcaption>The reality<span>Natural and organic describe where the ingredients came from, not whether the finished product or its ingredients were tested on animals, or whether the company sells somewhere that requires it. They’re unrelated claims. The only reliable way to know is a genuine third-party certification.</span></figcaption></figure>
 <figure><img src="images/animal-lamb.jpg" alt="A lamb"><figcaption>Lamb<span>Never forgets a face. Sheep can remember 50 other sheep faces for more than two years.</span><a class="k-src" href="https://www.nature.com/articles/35102669" target="_blank" rel="noopener">Source: Nature, 2001 (Kendrick et al.)</a></figcaption></figure>
+<figure class="k-myth"><div class="k-myth-card"><em>myth</em><p>If it’s legal to sell here, it can’t have been tested on animals.</p></div><figcaption>The reality<span>The UK and EU ban animal testing on finished cosmetics and most ingredients sold here. But a brand that also sells in a country with its own testing requirements can still commission tests on the same formula for that market, and the UK/EU ban doesn’t stop that happening elsewhere.</span></figcaption></figure>
 <figure><img src="images/animal-cow.jpg" alt="A cow"><figcaption>Cow<span>Has favourite friends in the herd. Researchers found cows pick preferred companions, and the bonds are strongest in young cows.</span><a class="k-src" href="https://pure.northampton.ac.uk/en/studentTheses/85b46e67-8f98-48de-b9c0-5824c5a068ee" target="_blank" rel="noopener">Source: University of Northampton, doctoral thesis, 2013</a></figcaption></figure>
+<figure class="k-myth"><div class="k-myth-card"><em>myth</em><p>Unless I go fully vegan and cruelty-free overnight, it doesn’t really make a difference.</p></div><figcaption>The reality<span>Every swap is a real, cumulative reduction, not an all-or-nothing switch. Cutting meat a few days a week or swapping a couple of bathroom products both add up over a year, in ways you can actually see for yourself on the impact calculator. Perfection was never the bar.</span></figcaption></figure>
 <figure><img src="images/animal-chick.jpg" alt="A chick" style="object-position:50% 55%;"><figcaption>Chick<span>When her chicks are upset, a mother hen's heart beats faster and she calls to them more.</span><a class="k-src" href="https://www.bristol.ac.uk/news/2011/7525.html" target="_blank" rel="noopener">Source: Proc. Royal Society B, 2011 (Edgar et al.)</a></figcaption></figure>
 <figure><img src="images/animal-tuna.jpg" alt="A bluefin tuna" style="object-position:50% 55%;"><figcaption>Tuna<span>Swims right across entire oceans. Tagged Atlantic bluefin have been tracked making journeys across the Atlantic.</span><a class="k-src" href="https://www.scientificamerican.com/article/tagging-reveals-details-o" target="_blank" rel="noopener">Source: Science (Block et al.), via Scientific American</a></figcaption></figure>
-<figure aria-hidden="true"><img src="images/animal-rabbit.jpg" alt="" style="object-position:50% 32%;" loading="lazy"><figcaption>Rabbit<span>Leaps and twists in mid-air, called a binky, when it feels safe, happy and full of life.</span><a class="k-src" href="https://www.torontohumanesociety.com/why-do-rabbits-binky/" target="_blank" rel="noopener" tabindex="-1">Source: Toronto Humane Society</a></figcaption></figure>
-<figure aria-hidden="true"><img src="images/animal-beagle.jpg" alt="" loading="lazy"><figcaption>Beagle<span>Dogs tear up when they're reunited with the person they love. Tear volume rose after reuniting with their owner, but not after meeting a familiar person who wasn't.</span><a class="k-src" href="https://pubmed.ncbi.nlm.nih.gov/35998592/" target="_blank" rel="noopener" tabindex="-1">Source: Current Biology, 2022 (Azabu University)</a></figcaption></figure>
-<figure aria-hidden="true"><img src="images/animal-rat.jpg" alt="" style="object-position:50% 35%;" loading="lazy"><figcaption>Rat<span>Can learn to play hide and seek with a person, swapping between hiding and seeking, and squeals with joy when it finds them.</span><a class="k-src" href="https://neurocure.de/118/rats-play-hide-and-seek.html" target="_blank" rel="noopener" tabindex="-1">Source: Science, 2019 (Reinhold et al.)</a></figcaption></figure>
-<figure aria-hidden="true"><img src="images/animal-piglet.jpg" alt="" style="object-position:40% center;" loading="lazy"><figcaption>Pig<span>With space, straw and toys, a pig walks up to something new hopefully. A pig in a bare pen holds back.</span><a class="k-src" href="https://www.sciencedaily.com/releases/2010/07/100727201515.htm" target="_blank" rel="noopener" tabindex="-1">Source: Newcastle University, 2010</a></figcaption></figure>
-<figure aria-hidden="true"><img src="images/animal-lamb.jpg" alt="" loading="lazy"><figcaption>Lamb<span>Never forgets a face. Sheep can remember 50 other sheep faces for more than two years.</span><a class="k-src" href="https://www.nature.com/articles/35102669" target="_blank" rel="noopener" tabindex="-1">Source: Nature, 2001 (Kendrick et al.)</a></figcaption></figure>
-<figure aria-hidden="true"><img src="images/animal-cow.jpg" alt="" loading="lazy"><figcaption>Cow<span>Has favourite friends in the herd. Researchers found cows pick preferred companions, and the bonds are strongest in young cows.</span><a class="k-src" href="https://pure.northampton.ac.uk/en/studentTheses/85b46e67-8f98-48de-b9c0-5824c5a068ee" target="_blank" rel="noopener" tabindex="-1">Source: University of Northampton, doctoral thesis, 2013</a></figcaption></figure>
-<figure aria-hidden="true"><img src="images/animal-chick.jpg" alt="" style="object-position:50% 55%;" loading="lazy"><figcaption>Chick<span>When her chicks are upset, a mother hen's heart beats faster and she calls to them more.</span><a class="k-src" href="https://www.bristol.ac.uk/news/2011/7525.html" target="_blank" rel="noopener" tabindex="-1">Source: Proc. Royal Society B, 2011 (Edgar et al.)</a></figcaption></figure>
-<figure aria-hidden="true"><img src="images/animal-tuna.jpg" alt="" style="object-position:50% 55%;" loading="lazy"><figcaption>Tuna<span>Swims right across entire oceans. Tagged Atlantic bluefin have been tracked making journeys across the Atlantic.</span><a class="k-src" href="https://www.scientificamerican.com/article/tagging-reveals-details-o" target="_blank" rel="noopener" tabindex="-1">Source: Science (Block et al.), via Scientific American</a></figcaption></figure>
+<figure aria-hidden="true"><img loading="lazy" src="images/animal-rabbit.jpg" alt="" style="object-position:50% 32%;"><figcaption>Rabbit<span>Leaps and twists in mid-air, called a binky, when it feels safe, happy and full of life.</span><a class="k-src" href="https://www.torontohumanesociety.com/why-do-rabbits-binky/" target="_blank" rel="noopener">Source: Toronto Humane Society</a></figcaption></figure>
+<figure class="k-myth" aria-hidden="true"><div class="k-myth-card"><em>myth</em><p>"Cruelty-free" means a product was never tested on animals, full stop.</p></div><figcaption>The reality<span>Usually it just means the finished product wasn’t tested by that brand. The individual ingredients, or the wider parent company, can still be tested elsewhere, especially if the brand also sells in mainland China, where animal testing on cosmetics can be legally required. That’s why a certification (Leaping Bunny, PETA, Cruelty Free International) matters more than the words on the label.</span></figcaption></figure>
+<figure aria-hidden="true"><img loading="lazy" src="images/animal-beagle.jpg" alt=""><figcaption>Beagle<span>Dogs tear up when they're reunited with the person they love. Tear volume rose after reuniting with their owner, but not after meeting a familiar person who wasn't.</span><a class="k-src" href="https://pubmed.ncbi.nlm.nih.gov/35998592/" target="_blank" rel="noopener">Source: Current Biology, 2022 (Azabu University)</a></figcaption></figure>
+<figure class="k-myth" aria-hidden="true"><div class="k-myth-card"><em>myth</em><p>Vegan and cruelty-free are basically the same thing.</p></div><figcaption>The reality<span>They’re answering two different questions. Vegan means no animal-derived ingredients, cruelty-free means not tested on animals. A product can be vegan and still tested on animals, or cruelty-free and still contain things like beeswax, lanolin or carmine. Checking one tells you nothing about the other.</span></figcaption></figure>
+<figure aria-hidden="true"><img loading="lazy" src="images/animal-rat.jpg" alt="" style="object-position:50% 35%;"><figcaption>Rat<span>Can learn to play hide and seek with a person, swapping between hiding and seeking, and squeals with joy when it finds them.</span><a class="k-src" href="https://neurocure.de/118/rats-play-hide-and-seek.html" target="_blank" rel="noopener">Source: Science, 2019 (Reinhold et al.)</a></figcaption></figure>
+<figure class="k-myth" aria-hidden="true"><div class="k-myth-card"><em>myth</em><p>Leather is just a by-product of the meat industry, so it doesn’t really add to the harm.</p></div><figcaption>The reality<span>For cattle it’s more accurately a co-product: the hide is sold alongside the meat and adds to what the animal is worth, which supports the overall economics of slaughter. For some animals, like exotic reptiles or certain cattle raised specifically for premium hides, leather is the primary product and meat is the secondary one.</span></figcaption></figure>
+<figure aria-hidden="true"><img loading="lazy" src="images/animal-piglet.jpg" alt="" style="object-position:40% center;"><figcaption>Pig<span>With space, straw and toys, a pig walks up to something new hopefully. A pig in a bare pen holds back.</span><a class="k-src" href="https://www.sciencedaily.com/releases/2010/07/100727201515.htm" target="_blank" rel="noopener">Source: Newcastle University, 2010</a></figcaption></figure>
+<figure class="k-myth" aria-hidden="true"><div class="k-myth-card"><em>myth</em><p>"Natural" or "organic" on the label means it’s cruelty-free.</p></div><figcaption>The reality<span>Natural and organic describe where the ingredients came from, not whether the finished product or its ingredients were tested on animals, or whether the company sells somewhere that requires it. They’re unrelated claims. The only reliable way to know is a genuine third-party certification.</span></figcaption></figure>
+<figure aria-hidden="true"><img loading="lazy" src="images/animal-lamb.jpg" alt=""><figcaption>Lamb<span>Never forgets a face. Sheep can remember 50 other sheep faces for more than two years.</span><a class="k-src" href="https://www.nature.com/articles/35102669" target="_blank" rel="noopener">Source: Nature, 2001 (Kendrick et al.)</a></figcaption></figure>
+<figure class="k-myth" aria-hidden="true"><div class="k-myth-card"><em>myth</em><p>If it’s legal to sell here, it can’t have been tested on animals.</p></div><figcaption>The reality<span>The UK and EU ban animal testing on finished cosmetics and most ingredients sold here. But a brand that also sells in a country with its own testing requirements can still commission tests on the same formula for that market, and the UK/EU ban doesn’t stop that happening elsewhere.</span></figcaption></figure>
+<figure aria-hidden="true"><img loading="lazy" src="images/animal-cow.jpg" alt=""><figcaption>Cow<span>Has favourite friends in the herd. Researchers found cows pick preferred companions, and the bonds are strongest in young cows.</span><a class="k-src" href="https://pure.northampton.ac.uk/en/studentTheses/85b46e67-8f98-48de-b9c0-5824c5a068ee" target="_blank" rel="noopener">Source: University of Northampton, doctoral thesis, 2013</a></figcaption></figure>
+<figure class="k-myth" aria-hidden="true"><div class="k-myth-card"><em>myth</em><p>Unless I go fully vegan and cruelty-free overnight, it doesn’t really make a difference.</p></div><figcaption>The reality<span>Every swap is a real, cumulative reduction, not an all-or-nothing switch. Cutting meat a few days a week or swapping a couple of bathroom products both add up over a year, in ways you can actually see for yourself on the impact calculator. Perfection was never the bar.</span></figcaption></figure>
+<figure aria-hidden="true"><img loading="lazy" src="images/animal-chick.jpg" alt="" style="object-position:50% 55%;"><figcaption>Chick<span>When her chicks are upset, a mother hen's heart beats faster and she calls to them more.</span><a class="k-src" href="https://www.bristol.ac.uk/news/2011/7525.html" target="_blank" rel="noopener">Source: Proc. Royal Society B, 2011 (Edgar et al.)</a></figcaption></figure>
+<figure aria-hidden="true"><img loading="lazy" src="images/animal-tuna.jpg" alt="" style="object-position:50% 55%;"><figcaption>Tuna<span>Swims right across entire oceans. Tagged Atlantic bluefin have been tracked making journeys across the Atlantic.</span><a class="k-src" href="https://www.scientificamerican.com/article/tagging-reveals-details-o" target="_blank" rel="noopener">Source: Science (Block et al.), via Scientific American</a></figcaption></figure>
 </div>
 <button type="button" class="k-strip-btn next" aria-label="Next animal">&#8250;</button>
 </div>
 
-<div class="k-duo solo">
-<a href="impact.html" class="k-impact ahk-reveal">
-<div class="k-impact-num" id="impactTeaserNum">7</div>
-<div>
-<p>animals a year not killed for you, from three plant-based days a week.</p>
-<b>Work out yours &rarr;</b>
-</div>
-</a>
-</div>
 
 
-<div class="myth-section">
-<div class="myth-section-inner ahk-reveal">
-<h2 class="myth-heading">myth versus reality</h2>
-<div class="myth-grid" id="mythGrid"></div>
-</div>
 </div>
 
 <div class="k-duo solo">
@@ -446,7 +510,8 @@
 <div>
 <span class="k-letter-kick">a note from me</span>
 <h3>Hi, I'm Ash.</h3>
-<p>I've looked up every brand on here, who owns it, what's certified, and what it means for you. I believe that everyone deserves to know what's behind the products they're buying. And you deserve to know the truth behind these brands because nobody wants to pay for animal abuse.</p>
+<p>I've looked up every brand on here, who owns it and what's certified, because nobody wants to pay for animal abuse.</p>
+<a class="k-letter-more" href="about.html">More about me &rarr;</a>
 <span class="ahk-hand">your annoying vegan friend x</span>
 </div>
 </div>
@@ -484,5 +549,47 @@ fetch('data/stats.json').then(function(r){return r.json();}).then(function(n){
 }).catch(function(){});
 </script>
 <!--ahk-suggest-home--><style>.ahk-sg{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:60;background:#FFFDFB;border:1.5px solid #E5CFC4;border-radius:14px;box-shadow:0 10px 28px rgba(42,22,48,.14);max-height:60vh;overflow-y:auto;text-align:left}.ahk-sg[hidden]{display:none}.ahk-sg a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;color:#2A1630;text-decoration:none;border-bottom:1px solid #F1E3DB;font-size:15px}.ahk-sg a:last-child{border-bottom:0}.ahk-sg a.on,.ahk-sg a:hover{background:#FBEDE4}.ahk-sg b{font-weight:700}.ahk-sg .t{font-size:12px;color:#6A535D;white-space:nowrap}.ahk-sg .t.bad{color:#9C3A3A}</style><script src="js/suggest.js?v=1"></script><script>AHKSuggest('homeSearch')</script>
+<script>
+(function(){
+/* explore row dots */
+var row = document.getElementById('exploreRow'), dotsEl = document.getElementById('exploreDots');
+if(row && dotsEl){
+  var cards = row.querySelectorAll('.k-exc'), dots = [];
+  for(var i = 0; i < cards.length; i++){ var d = document.createElement('i'); if(!i) d.className = 'on'; dotsEl.appendChild(d); dots.push(d); }
+  var raf = 0;
+  row.addEventListener('scroll', function(){
+    if(raf) return;
+    raf = requestAnimationFrame(function(){
+      raf = 0;
+      var best = 0, bestD = Infinity, left = row.scrollLeft + 22;
+      for(var k = 0; k < cards.length; k++){ var dd = Math.abs(cards[k].offsetLeft - left); if(dd < bestD){ bestD = dd; best = k; } }
+      if(row.scrollLeft + row.clientWidth >= row.scrollWidth - 4) best = cards.length - 1;
+      dots.forEach(function(x, n){ x.classList.toggle('on', n === best); });
+    });
+  }, { passive:true });
+}
+/* the search comes back when you scroll up, and goes when you scroll down */
+var bar = document.getElementById('kStick'), hero = document.querySelector('.k-sbox');
+if(!bar || !hero || document.documentElement.classList.contains('ahk-app')) return;
+var input = document.getElementById('stickSearch'), lastY = window.scrollY, shown = false, ticking = false;
+function set(on){
+  if(on === shown) return; shown = on;
+  bar.classList.toggle('on', on);
+  bar.setAttribute('aria-hidden', on ? 'false' : 'true');
+  input.tabIndex = on ? 0 : -1;
+  if(!on && document.activeElement === input) input.blur();
+}
+function check(){
+  ticking = false;
+  var y = window.scrollY, dy = y - lastY;
+  var past = hero.getBoundingClientRect().bottom < 0;
+  if(!past) set(false);
+  else if(dy < -8) set(true);
+  else if(dy > 8 && document.activeElement !== input) set(false);
+  if(Math.abs(dy) > 8 || !past) lastY = y;
+}
+window.addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(check); } }, { passive:true });
+})();
+</script>
 </body>
 </html>
