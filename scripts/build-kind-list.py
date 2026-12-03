@@ -30,6 +30,8 @@ def row(b):
     sub = ''
     if b['tier'] == 'check' and b.get('vegan') == 'partial':
         sub = '<small class="vgs">some vegan products</small>'
+    elif b.get('vegan') == 'no':
+        sub = '<small>not vegan</small>'
     return {'t': b['tier'], 'n': b['name'], 's': sub}
 
 def letter(name):
