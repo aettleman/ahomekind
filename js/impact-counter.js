@@ -1,7 +1,7 @@
 // Live-estimate counter: "roughly how many land animals are being
 // slaughtered for meat worldwide, right now, while you have this page
-// open." The rate is fixed and real, not fabricated -- 83 billion land
-// animals slaughtered for meat globally in 2022 per the UN Food and
+// open." The rate is fixed and real, not fabricated -- 87.9 billion land
+// animals slaughtered for meat globally in 2024 per the UN Food and
 // Agriculture Organization (via Our World in Data), divided evenly
 // across a year. It excludes sea life, hunting, and deaths in the egg
 // and dairy industries (male chicks culled, spent dairy cows, etc.) --
@@ -22,7 +22,7 @@
 // view -- it isn't a permanent, sitewide dismissal, since the whole
 // point is tied to "since you opened this page."
 (function(){
-var RATE_PER_SECOND = 83000000000 / (365.25 * 24 * 3600); // ~2,630/sec
+var RATE_PER_SECOND = 87896724892 / (365.25 * 24 * 3600); // ~2,785/sec
 var SOURCE_URL = 'https://ourworldindata.org/data-insights/billions-of-chickens-ducks-and-pigs-are-slaughtered-for-meat-every-year';
 var shown = false;
 var timer = null;

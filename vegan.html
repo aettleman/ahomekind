@@ -469,11 +469,11 @@ main.vg { padding:0; display:block; }
 <section class="num dark" id="numbers">
 <div class="wrap">
 <span class="kick">one year</span>
-<div class="big" aria-hidden="true"><b>83</b><span>billion</span></div>
-<div class="ticker" id="bigNum">83,000,000,000</div>
-<h2>land animals slaughtered for meat in 2022.</h2>
+<div class="big" aria-hidden="true"><b>88</b><span>billion</span></div>
+<div class="ticker" id="bigNum">87,896,724,892</div>
+<h2>land animals slaughtered for meat in 2024.</h2>
 <p class="s">That&rsquo;s more than ten for every person alive.</p>
-<a class="rc" style="color:var(--apricot-l)" href="https://ourworldindata.org/data-insights/billions-of-chickens-ducks-and-pigs-are-slaughtered-for-meat-every-year" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><b>Receipt:</b> Our World in Data</a>
+<a class="rc" style="color:var(--apricot-l)" href="https://ourworldindata.org/grapher/land-animals-slaughtered-for-meat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><b>Receipt:</b> Our World in Data</a>
 <div class="cta">
 <button class="vbtn vbtn-a" id="openDots" type="button">Scroll to see it <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
 </div>
@@ -646,7 +646,7 @@ main.vg { padding:0; display:block; }
 </div>
 
 <!-- scroll to see it -->
-<div class="dotsv" id="dotsv" role="dialog" aria-modal="true" aria-label="83 billion animals, one dot for every 100,000">
+<div class="dotsv" id="dotsv" role="dialog" aria-modal="true" aria-label="Nearly 88 billion animals, one dot for every 100,000">
 <canvas id="dotc"></canvas>
 <div class="sc" id="dotsc"><div id="dotsp"></div><div class="dv-end" id="dvEnd"><h3>That was one year.</h3><p>And it starts again on the first of January.</p><button class="vbtn vbtn-a" type="button" id="dotsDone">Back to the page</button></div></div>
 <div class="dv-top">
@@ -678,7 +678,9 @@ var SRC = {
   cosm:'https://en.wikipedia.org/wiki/Testing_cosmetics_on_animals',
   cfi:'https://www.crueltyfreeinternational.org/about-animals-in-laboratories/what-is-animal-testing',
   wap:'https://www.worldanimalprotection.org.uk/latest/news/bred-to-entertain-report/',
-  nyc:'https://www.aspca.org/news/historic-win-new-york-city-passes-law-end-horse-drawn-carriages'
+  nyc:'https://www.aspca.org/news/historic-win-new-york-city-passes-law-end-horse-drawn-carriages',
+  hw:'https://www.humaneworld.org/en/issue/cosmetics-animal-testing-FAQ',
+  lady:'https://www.cbsnews.com/newyork/news/hells-kitchen-horse-collapse'
 };
 
 /* ---- the three example receipts ---- */
@@ -694,9 +696,10 @@ var RECEIPTS = {
   beauty: { head:'Your beauty bag', sub:'From a brand that tests where required by law', paid:'&pound;30.49',
     foot:'Prices are examples. These are standard animal tests.<br>Which ones are done depends on the product and the country.',
     lines:[
-      ['Mascara', '&pound;11.99', [['+ a rabbit, product dripped in her eyes', SRC.draize]]],
-      ['Foundation', '&pound;14.50', [['+ a guinea pig, product rubbed on shaved skin', SRC.cosm]]],
-      ['Shampoo', '&pound;4.00', [['+ rats, force-fed it to find a lethal dose', SRC.cfi]]]
+      ['Mascara', '&pound;11.99', [['+ a restrained rabbit, product dripped in her eyes', SRC.hw]]],
+      ['Foundation', '&pound;14.50', [['+ a guinea pig, product rubbed into shaved skin', SRC.cosm]]],
+      ['Shampoo', '&pound;4.00', [['+ rats, force-fed it until half of them die', SRC.cosm]]],
+      ['Free gift with purchase', '&pound;0.00', [['+ no pain relief for any of them', SRC.hw], ['+ all killed when the tests are over', SRC.hw]]]
     ] },
   holiday: { head:'Your holiday', sub:'Hope you had fun. They didn&rsquo;t get a say.', paid:'&pound;152.00',
     foot:'Prices are examples. Everything else is real.<br>Tap any line for its receipt.',
@@ -704,7 +707,7 @@ var RECEIPTS = {
       ['Elephant ride', '&pound;40.00', [['+ often taken from her mother as a calf', SRC.wap]]],
       ['Aquarium ticket', '&pound;24.00', [['+ an ocean, swapped for a tank', '']]],
       ['Zoo day ticket', '&pound;28.00', [['+ a lifetime in an enclosure', '']]],
-      ['Horse and carriage ride', '&pound;60.00', [['+ banned in New York from 2028', SRC.nyc]]]
+      ['Horse and carriage ride', '&pound;60.00', [['+ city traffic, and some collapse in the street', SRC.lady]]]
     ] }
 };
 function receiptHTML(r){
@@ -883,7 +886,7 @@ if (/[?&]print/.test(location.search)) printBtn.click();
 
 /* ---- reveals and one-off animations as things come into view ---- */
 var big = $('bigNum');
-function countUp(){ var t0 = performance.now(), D = 2400; (function step(t){ var k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 4); big.textContent = fmt(83e9 * e); if (k < 1) requestAnimationFrame(step); })(t0); }
+function countUp(){ var t0 = performance.now(), D = 2400; (function step(t){ var k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 4); big.textContent = fmt(87896724892 * e); if (k < 1) requestAnimationFrame(step); })(t0); }
 function shrink(){ var el = $('haNum'), t0 = performance.now() + 300, D = 1800; (function step(t){ var k = Math.max(0, Math.min(1, (t - t0) / D)), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; el.textContent = (4.1 - 3.1 * e).toFixed(1) + ' billion'; if (k < 1) requestAnimationFrame(step); else el.textContent = '1 billion'; })(performance.now()); }
 var targets = document.querySelectorAll('.vg .rv, .vg .num, .vg .facts, .vg .planet');
 var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -895,7 +898,7 @@ else {
 }
 
 /* ---- scroll to see it ---- */
-var TOTAL = 830000, PER = 1e5, GAP = 5, R = 1.25, PADX = 20, TOPPAD = 150;
+var TOTAL = 878967, PER = 1e5, GAP = 5, R = 1.25, PADX = 20, TOPPAD = 150;
 var ov = $('dotsv'), sc = $('dotsc'), sp = $('dotsp'), cv = $('dotc'), ctx = cv.getContext('2d'), cols = 70, rows = 0, dpr = 1, lastTen = 0;
 var countEl = $('dvCount'), subEl = $('dvSub'), endEl = $('dvEnd');
 function buzz(){ try { var H = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.Haptics; if (H) H.impact({ style:'LIGHT' }); else if (navigator.vibrate) navigator.vibrate(8); } catch(e){} }
@@ -908,7 +911,7 @@ function draw(){
   for (var r = first; r < last; r++){ var y = TOPPAD + r * GAP - y0, n = Math.min(cols, TOTAL - r * cols); for (var c = 0; c < n; c++){ ctx.beginPath(); ctx.arc(ox + c * GAP, y, R, 0, 6.2832); ctx.fill(); } }
   var passed = Math.min(TOTAL, Math.max(0, Math.floor((y0 + innerHeight * 0.55 - TOPPAD) / GAP)) * cols);
   countEl.textContent = fmt(passed * PER);
-  if (passed > 0) subEl.textContent = passed >= TOTAL ? 'All 83 billion. That was one year.' : stillToGo(passed);
+  if (passed > 0) subEl.textContent = passed >= TOTAL ? 'All of them. That was one year.' : stillToGo(passed);
   var ten = Math.floor(passed * PER / 1e10); if (ten > lastTen){ lastTen = ten; buzz(); }
 }
 var raf = 0; sc.addEventListener('scroll', function(){ if (!raf) raf = requestAnimationFrame(function(){ raf = 0; draw(); }); }, { passive:true });

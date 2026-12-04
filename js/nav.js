@@ -533,15 +533,15 @@ document.body.appendChild(bn);
 
 // Ambient impact counter, in-flow, just above the footer on every page
 // except impact.html (which already has the full, dismissible version).
-// Same rate/source as js/impact-counter.js: 83 billion land animals
-// slaughtered for meat globally in 2022 (UN FAO via Our World in Data),
+// Same rate/source as js/impact-counter.js: 87.9 billion land animals
+// slaughtered for meat globally in 2024 (UN FAO via Our World in Data, updated Nov 2026),
 // spread evenly across the year. This one never overlays the page and
 // is never dismissed -- it's meant to be a quiet, constant fact of the
 // site's footer, not an interruption.
 document.addEventListener('DOMContentLoaded', function(){
 var path = window.location.pathname;
 if (/impact\.html$/.test(path)) return; // already has the full counter
-var RATE_PER_SECOND = 83000000000 / (365.25 * 24 * 3600);
+var RATE_PER_SECOND = 87896724892 / (365.25 * 24 * 3600);
 
 // Ash decided (18 September) that the homepage should go back to the
 // same quiet, footer-only, never-dismissed version every other page
