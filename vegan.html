@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Are You Paying For It? Vegan, Explained - a home kind</title>
+<title>What Are You Paying For? Vegan, Explained - a home kind</title>
 <meta name="description" content="The receipt they don’t print: what eggs, milk, bacon, makeup and days out really cost animals. Sourced numbers, no graphic content.">
-<meta property="og:title" content="Are you paying for it?">
+<meta property="og:title" content="What are you paying for?">
 <meta property="og:description" content="The receipt they don’t print: what eggs, milk, bacon, makeup and days out really cost animals. Sourced numbers, no graphic content.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ahomekind.com/vegan">
@@ -407,6 +407,7 @@ main.vg { padding:0; display:block; }
 }
 @media (max-width:380px) { .vg .rtabs button { padding:8px 11px; font-size:12.5px; } .vg .hero h1 { font-size:40px; } }
 .vg .note h2 { line-height:1.1; }
+.vg .askin { margin:22px 0 26px; }
 
 </style>
 </head>
@@ -587,7 +588,8 @@ main.vg { padding:0; display:block; }
 <div class="wrap">
 <span class="kick rv">questions</span>
 <h2 class="rv rv-d1">The ones your uncle asks at Christmas.</h2>
-<p class="lede rv rv-d2">Short answers, each with its receipt.</p>
+<p class="lede rv rv-d2">Short answers, each with its receipt. Ask your own, or tap one below.</p>
+<div class="askin rv rv-d2" data-ask data-ask-light></div>
 <div class="acc rv rv-d2">
 <details><summary>Where do you get your protein?</summary><div class="a"><p>Beans, lentils, chickpeas, tofu, nuts and seeds. The NHS&rsquo;s advice for vegans is simply to eat some beans, pulses and other proteins. The cow got hers from plants too.</p><a class="rc" href="https://www.nhs.uk/live-well/eat-well/how-to-eat-a-balanced-diet/the-vegan-diet/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><b>Receipt:</b> NHS</a></div></details>
 <details><summary>Where do you get your nutrients?</summary><div class="a"><p>From planning, same as anyone. The NHS says that with good planning you can get all the nutrients your body needs, and that a B12 supplement may be needed. Plenty of people skip the planning bit on any diet.</p><a class="rc" href="https://www.nhs.uk/live-well/eat-well/how-to-eat-a-balanced-diet/the-vegan-diet/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><b>Receipt:</b> NHS</a></div></details>
@@ -621,10 +623,10 @@ main.vg { padding:0; display:block; }
 <div class="sgrid">
 <a class="sg a rv" href="/learn.html#panel-vegan"><b>Food swaps</b><span>Going vegan, gently &rarr;</span></a>
 <a class="sg b rv rv-d1" href="/ingredient-check.html?camera=1"><b>Check the ingredients</b><span>Snap a label &rarr;</span></a>
-<a class="sg c rv rv-d2" href="/impact.html"><b>Your impact</b><span>Work out your number &rarr;</span></a>
+<a class="sg c rv rv-d2" href="/impact.html"><b>How many am I paying for?</b><span>Every animal, drawn &rarr;</span></a>
 <a class="sg d rv rv-d3" href="/take-action.html"><b>Take action</b><span>Free petitions and letters &rarr;</span></a>
 </div>
-<div class="ask rv"><p>the only question on this page</p><h2>Are you <em>paying for it?</em></h2></div>
+<div class="ask rv"><p>the only question on this page</p><h2>What are you <em>paying for?</em></h2></div>
 <div class="share rv"><p class="who">Know someone who<br><span class="roll"><span>buys local eggs?</span><span>says they love animals?</span><span>thinks milk doesn&rsquo;t hurt anyone?</span><span>still goes to the zoo?</span><span>puts honey in their tea?</span><span>buys local eggs?</span></span></p><button class="vbtn vbtn-a" type="button" id="shareLink">Send them the receipt</button><p class="share-msg" id="shareLinkMsg"></p></div>
 </div>
 </section>
@@ -659,6 +661,7 @@ main.vg { padding:0; display:block; }
 
 <footer class="site-footer">a home kind. &middot; est. 2026 &middot; <a href="about.html">about</a> &middot; <a href="how-i-decide.html">how I decide</a> &middot; <a href="parent-companies.html">parent companies</a> &middot; <a href="how-this-site-is-funded.html">how this site is funded</a> &middot; <a href="take-action.html">take action</a> &middot; <a href="privacy.html">privacy</a> &middot; <a href="https://ko-fi.com/ahomekind" target="_blank" rel="noopener">support a home kind</a> &middot; <a href="https://instagram.com/ahomekind" target="_blank" rel="noopener" aria-label="a home kind on Instagram" class="footer-ig"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="vertical-align:-3px;"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg></a></footer>
 <script src="js/site.js?v=11"></script>
+<script src="js/ask.js"></script>
 <script>
 (function(){
 var STILL = /[?&]still/.test(location.search);
@@ -783,8 +786,8 @@ var ITEMS = [
    p:'Nobody&rsquo;s taking your choices away. This page is just here so you make them knowing what they pay for.', src:null },
  { id:'one', say:'One person can&rsquo;t change anything', line:'&ldquo;Just one person&rdquo;', extra:'+ more than you&rsquo;d think',
    h:'Your swaps add up, every single year.',
-   p:'Three plant-based days a week works out at about seven animals a year not killed for you, on the impact calculator. Work out your own number.',
-   src:[['a home kind impact calculator','/impact.html']] }
+   p:'On the UK average, three plant-based days a week is about eight animals a year you&rsquo;re not paying for. Work out your own number.',
+   src:[['How many am I paying for?','/impact.html']] }
 ];
 var ck = $('ck'), printBtn = $('printBtn'), hint = $('yrHint');
 var CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
@@ -812,7 +815,7 @@ function render(it, on){
 function picked(){ return ITEMS.filter(function(it){ return ck.querySelector('input[value="' + it.id + '"]').checked; }); }
 function today(){ return new Date().toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' }); }
 printBtn.addEventListener('click', function(){
-  var r = { head:'Your receipt', sub:'Printed ' + today(), paid:'whatever it cost', foot:'Are you still paying for it?<br>ahomekind.com/vegan',
+  var r = { head:'Your receipt', sub:'Printed ' + today(), paid:'whatever it cost', foot:'What are you still paying for?<br>ahomekind.com/vegan',
     lines: picked().map(function(it){ return [it.line, '&pound;?', [[it.extra, '']]]; }) };
   $('mineWrap').classList.add('on');
   printInto($('mine'), r);
@@ -854,7 +857,7 @@ function drawReceipt(r){
   y += 30; x.textAlign = 'left'; x.fillStyle = '#2A1630'; x.font = '800 30px ' + sans; x.fillText('YOU PAID', PX + 50, y); x.textAlign = 'right'; x.fillText(plain(r.paid).toUpperCase(), PX + PW - 50, y);
   y += 50; x.textAlign = 'left'; x.fillStyle = '#C2613A'; x.fillText('THEY PAID', PX + 50, y);
   x.save(); x.translate(PX + PW - 110, y - 10); x.rotate(-8 * Math.PI / 180); x.strokeStyle = '#C2613A'; x.lineWidth = 4; x.strokeRect(-72, -26, 144, 46); x.textAlign = 'center'; x.fillText('MORE', 0, 10); x.restore();
-  y += 66; x.textAlign = 'center'; x.fillStyle = '#7A6670'; x.font = '600 22px ' + sans; x.fillText('Are you still paying for it?', W / 2, y); x.fillText('ahomekind.com/vegan', W / 2, y + 30);
+  y += 66; x.textAlign = 'center'; x.fillStyle = '#7A6670'; x.font = '600 22px ' + sans; x.fillText('What are you still paying for?', W / 2, y); x.fillText('ahomekind.com/vegan', W / 2, y + 30);
   x.restore();
   return c;
 }
@@ -864,7 +867,7 @@ function shareImage(canvas, name, msgEl){
     if (!blob) return;
     var file = null; try { file = new File([blob], name, { type:'image/png' }); } catch(e){}
     var can = file && navigator.share && (IN_APP || !navigator.canShare || navigator.canShare({ files:[file] }));
-    if (can){ navigator.share({ files:[file], title:'My receipt', text:'Are you still paying for it? ahomekind.com/vegan' }).catch(function(e){ if (!e || e.name !== 'AbortError'){ download(blob, name); if (msgEl) msgEl.textContent = 'Saved as an image.'; } }); }
+    if (can){ navigator.share({ files:[file], title:'My receipt', text:'What are you still paying for? ahomekind.com/vegan' }).catch(function(e){ if (!e || e.name !== 'AbortError'){ download(blob, name); if (msgEl) msgEl.textContent = 'Saved as an image.'; } }); }
     else { download(blob, name); if (msgEl) msgEl.textContent = 'Saved as an image, ready to post.'; }
   }, 'image/png');
 }
@@ -873,7 +876,7 @@ $('shareMine').addEventListener('click', function(){
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function(){ shareImage(drawReceipt(r), 'my-receipt-a-home-kind.png', $('shareMsg')); });
 });
 $('shareLink').addEventListener('click', function(){
-  var data = { title:'The receipt they don’t print', text:'Are you paying for it?', url:'https://ahomekind.com/vegan' };
+  var data = { title:'The receipt they don’t print', text:'What are you paying for?', url:'https://ahomekind.com/vegan' };
   if (navigator.share) navigator.share(data).catch(function(){});
   else if (navigator.clipboard){ navigator.clipboard.writeText(data.url).then(function(){ $('shareLinkMsg').textContent = 'Link copied. Send it to them.'; }); }
 });

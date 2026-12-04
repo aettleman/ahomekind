@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>What Difference Does It Actually Make? - a home kind</title>
-<meta name="description" content="An honest calculator for the impact of eating fewer animal products, using conservative UK figures.">
-<meta property="og:title" content="What's your impact?">
-<meta property="og:description" content="An honest calculator for the impact of eating fewer animal products, using conservative UK figures.">
+<title>How Many Am I Paying For? - a home kind</title>
+<meta name="description" content="Tap a few words and see every animal you have paid for so far, drawn one by one, with eggs, milk and fish. UK figures, sourced.">
+<meta property="og:title" content="How many am I paying for?">
+<meta property="og:description" content="Tap a few words and see every animal you have paid for so far, drawn one by one, with eggs, milk and fish. UK figures, sourced.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ahomekind.com/impact.html">
 <meta property="og:image" content="https://ahomekind.com/images/share-impact.jpg?v=2">
-<meta property="og:image:alt" content="What's your impact?">
+<meta property="og:image:alt" content="How many am I paying for?">
 <meta property="og:site_name" content="a home kind">
 <meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/app.css?v=9">
 <link rel="manifest" href="manifest.json?v=2">
-<meta name="theme-color" content="#3A1F3D">
+<meta name="theme-color" content="#2A1630">
 <link rel="icon" href="favicon.ico?v=2" sizes="any"><link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32-v2.png">
 <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16-v2.png">
@@ -24,47 +24,113 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="A Home Kind">
+<link rel="canonical" href="https://ahomekind.com/impact">
 <style>
-.method-acc { margin-bottom:14px; border:0.5px solid #E5CFC4; border-radius:12px; padding:14px 18px; background:#fff; }
-.method-acc summary { cursor:pointer; font-size:13.5px; font-weight:600; color:#3A1F3D; }
-.method-acc summary:hover { color:#3A1F3D; }
-.method-acc p { font-size:13.5px; line-height:1.75; color:#5A4550; margin:12px 0 0; }
-.slider-row { margin-bottom:26px; }
-.slider-row label { display:block; font-size:13px; color:#5A4550; margin-bottom:10px; letter-spacing:0.3px; }
-input[type=range] { width:100%; accent-color:#3A1F3D; height:28px; }
-.slider-val { font-family:'Gloock',serif; font-size:26px; color:#3A1F3D; }
-/* On cream, as the mockup has it. This block used to be a solid forest
-   slab, which is a lot of dark green to meet halfway down a page that's
-   otherwise light -- and it left the animal marooned on a colour it was
-   never shot against. Green now carries the figures rather than the
-   background. */
-.results { background:transparent; padding:8px 0 4px; margin:22px 0 26px; text-align:center; }
-.big-num { font-family:'Gloock',serif; font-size:62px; color:var(--ahk-heading); line-height:1.05; }
-.big-lbl { color:var(--ahk-text); font-size:14px; letter-spacing:0.3px; margin-bottom:26px; }
-.sub-num { font-family:'Gloock',serif; font-size:30px; color:var(--ahk-green); }
-.sub-lbl { color:var(--ahk-text-muted); font-size:12.5px; letter-spacing:0.3px; margin-bottom:18px; }
-.big-num.warn-num { color:#A85523; }
-.sub-num.good-num { color:var(--ahk-green); }
+/* How many am I paying for? (impact page, Dec 2026). Dark, like the vegan section. */
+.hm { --night:#1F0F24; --plum:#2A1630; --plum2:#3A1F3D; --plum3:#4A2A4E; --apr:#E8804C; --aprL:#F6C6A8; --aprD:#C2613A; --paper:#FBF4EF; --soft:#D9C3CF; --mute:#B9A3B0; --line:rgba(251,244,239,.12);
+  display:block; background:var(--plum); color:var(--soft); font:400 16px/1.55 'Hanken Grotesk', system-ui, sans-serif; padding:0; overflow:hidden; }
+.hm * { box-sizing:border-box; }
+.hm h1, .hm h2, .hm h3 { font-family:'Gloock', Georgia, serif; font-weight:400; color:var(--paper); margin:0; letter-spacing:-.01em; text-wrap:balance; }
+.hm :where(p) { margin:0; }
+.hm a { color:inherit; }
+.hm-wrap { max-width:720px; margin:0 auto; padding:0 22px; }
+.hm-kick { display:inline-flex; align-items:center; gap:8px; font:700 11px 'Hanken Grotesk', sans-serif; letter-spacing:.18em; text-transform:uppercase; color:var(--mute); }
+.hm-kick::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--apr); box-shadow:0 0 0 3px rgba(232,128,76,.25); }
+.hm section { padding:54px 0; }
+.hm section + section { border-top:1px solid var(--line); }
 
-input[type=range]:disabled { opacity:0.45; }
-.preset-btn:disabled { opacity:0.5; cursor:default; }
+/* top: the sentence */
+.hm-top { background:radial-gradient(120% 70% at 85% 0%, #43264A 0%, var(--plum) 55%, var(--night) 100%); padding:44px 0 50px !important; }
+.hm-top h1 { font-size:44px; line-height:1.04; margin-top:14px; }
+.hm-top h1 em { font-style:normal; color:var(--apr); }
+.hm-sub { margin-top:20px; color:var(--soft); max-width:38ch; }
+.hm-sent { margin-top:30px; display:grid; gap:14px; font:400 25px/1.45 'Gloock', Georgia, serif; color:var(--paper); }
+.hm-sent p { text-wrap:pretty; }
+.hm-pick { position:relative; display:inline-flex; align-items:center; gap:6px; color:var(--apr); border-bottom:2px dashed rgba(232,128,76,.55); padding:0 2px; cursor:pointer; white-space:nowrap; }
+.hm-pick::after { content:""; width:8px; height:8px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:translateY(-3px) rotate(45deg); margin-left:2px; }
+.hm-pick select { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; font-size:16px; -webkit-appearance:none; appearance:none; }
+.hm-pick:focus-within { outline:2px solid var(--aprL); outline-offset:3px; border-radius:4px; }
+.hm-togs { display:inline; }
+.hm-tog { display:inline-block; font:inherit; color:var(--paper); background:transparent; border:0; border-bottom:2px dashed rgba(251,244,239,.35); padding:0 2px; margin:0 1px; cursor:pointer; line-height:1.2; -webkit-tap-highlight-color:transparent; transition:color .2s, border-color .2s; }
+.hm-tog[aria-pressed="true"] { color:var(--apr); border-bottom-color:rgba(232,128,76,.55); }
+.hm-tog[aria-pressed="false"] { color:var(--mute); text-decoration:line-through; text-decoration-thickness:2px; }
+.hm-tog:disabled { opacity:.45; cursor:default; }
+.hm-tog:focus-visible { outline:2px solid var(--aprL); outline-offset:3px; border-radius:4px; }
+.hm-hint { margin-top:16px; font-size:13.5px; color:var(--mute); }
 
-/* Preset picker -- a quick "how do you eat now" starting point so the
-   calculator gives someone a real number in one tap, before they ever
-   touch a slider. Picking a preset just sets the sliders to sensible
-   values; the sliders underneath still work exactly as before for
-   anyone who wants to fine-tune. */
-.preset-row { display:flex; gap:8px; flex-wrap:wrap; margin:22px 0 6px; }
-.preset-btn { flex:1; min-width:120px; background:var(--ahk-card); border:0.5px solid var(--ahk-border); border-radius:10px; padding:12px 10px; font-family:'Hanken Grotesk',sans-serif; font-size:12px; letter-spacing:0.3px; color:var(--ahk-heading); cursor:pointer; text-align:center; }
-.preset-btn:hover { background:#F1E0D7; }
-.preset-btn.active { background:#3A1F3D; border-color:#3A1F3D; color:#FBF4EF; font-weight:600; }
-.preset-note { text-align:center; font-size:11.5px; color:#6A535D; margin-bottom:6px; }
+/* result */
+.hm-res { background:var(--night); }
+.hm-big { display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; }
+.hm-big b { font:400 88px/0.95 'Gloock', Georgia, serif; color:var(--apr); font-variant-numeric:tabular-nums; }
+.hm-big span { font:500 18px 'Hanken Grotesk', sans-serif; color:var(--aprL); }
+.hm-res-sub { margin-top:10px; color:var(--soft); max-width:44ch; }
+.hm-flock { margin-top:26px; border-radius:20px; background:rgba(251,244,239,.03); border:1px solid var(--line); padding:14px; }
+.hm-flock canvas { display:block; width:100%; height:auto; }
+.hm-legend { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; padding:0; list-style:none; }
+.hm-legend li { font:600 13.5px 'Hanken Grotesk', sans-serif; color:var(--paper); background:rgba(251,244,239,.07); border-radius:99px; padding:7px 12px; font-variant-numeric:tabular-nums; }
+.hm-legend li span { color:var(--mute); font-weight:500; margin-left:4px; }
+.hm-notes { margin-top:18px; display:grid; gap:10px; }
+.hm-note { font-size:14.5px; color:var(--soft); padding-left:14px; border-left:2px solid var(--aprD); }
+.hm-note b { color:var(--paper); font-weight:600; }
+.hm-fish { margin-top:22px; border-radius:20px; padding:20px; background:linear-gradient(160deg, rgba(246,198,168,.12), rgba(246,198,168,.03)); border:1px solid rgba(246,198,168,.18); }
+.hm-fish h3 { font-size:24px; }
+.hm-fish .hm-fish-n { font:400 40px/1.05 'Gloock', Georgia, serif; color:var(--aprL); margin-top:8px; }
+.hm-fish p { margin-top:8px; font-size:14.5px; }
+.hm-next { margin-top:26px; display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.hm-card { border-radius:20px; padding:18px; background:var(--plum2); }
+.hm-card small { display:block; font:700 11px 'Hanken Grotesk', sans-serif; letter-spacing:.14em; text-transform:uppercase; color:var(--mute); }
+.hm-card b { display:block; font:400 40px/1.05 'Gloock', Georgia, serif; color:var(--apr); margin-top:8px; font-variant-numeric:tabular-nums; }
+.hm-card p { font-size:14px; margin-top:6px; }
+.hm-card.zero b { color:#A9C4A3; }
+.hm-card.wide { grid-column:1 / -1; }
 
-/* Shareable result card -- lets someone screenshot their own number
-   rather than just reading it, the same "make it yours" instinct behind
-   the Kind Swaps freebie unlock elsewhere on the site. */
-.share-result-btn { display:block; width:100%; max-width:300px; margin:18px auto 0; background:transparent; color:#3A1F3D; border:1.5px solid #3A1F3D; border-radius:30px; padding:12px 20px; font-family:'Hanken Grotesk',sans-serif; font-weight:600; font-size:11px; letter-spacing:1.5px; text-transform:uppercase; cursor:pointer; }
-.share-result-btn:hover { background:rgba(58,31,61,0.1); }
+/* follow the money */
+.hm-money h2, .hm-keep h2, .hm-method h2 { font-size:34px; line-height:1.08; margin-top:12px; }
+.hm-chain { list-style:none; margin:28px 0 0; padding:0; position:relative; }
+.hm-chain::before { content:""; position:absolute; left:11px; top:12px; bottom:12px; width:2px; background:linear-gradient(var(--apr), rgba(232,128,76,.15)); }
+.hm-chain li { position:relative; padding:0 0 22px 40px; }
+.hm-chain li::before { content:""; position:absolute; left:4px; top:6px; width:16px; height:16px; border-radius:50%; background:var(--plum); border:2px solid var(--apr); }
+.hm-chain li:first-child::before { background:var(--apr); }
+.hm-chain b { display:block; color:var(--paper); font:600 16px 'Hanken Grotesk', sans-serif; }
+.hm-chain span { display:block; font-size:14.5px; margin-top:3px; }
+.hm-chain a { color:var(--aprL); }
+.hm-punch { margin-top:12px; font:400 30px/1.15 'Gloock', Georgia, serif; color:var(--paper); }
+.hm-punch em { font-style:normal; color:var(--apr); }
+.hm-beauty { margin-top:26px; border-radius:20px; padding:18px; background:rgba(251,244,239,.05); border:1px solid var(--line); font-size:14.5px; }
+.hm-beauty b { color:var(--paper); }
+.hm-beauty a { color:var(--aprL); }
+
+/* receipt */
+.hm-keep-grid { display:grid; gap:22px; margin-top:24px; align-items:start; }
+.hm-rc { width:100%; max-width:380px; margin:0 auto; display:block; border-radius:6px; box-shadow:0 30px 60px -24px rgba(0,0,0,.65); }
+.hm-btns { display:flex; flex-direction:column; gap:10px; align-items:stretch; max-width:380px; margin:0 auto; width:100%; }
+.hm-btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; border:0; cursor:pointer; text-decoration:none; border-radius:99px; padding:16px 24px; font:700 16px 'Hanken Grotesk', sans-serif; -webkit-tap-highlight-color:transparent; }
+.hm-btn svg { width:18px; height:18px; }
+.hm-btn-a { background:var(--apr); color:var(--plum); box-shadow:0 14px 30px -12px rgba(232,128,76,.75); }
+.hm-btn-g { background:transparent; color:var(--paper); border:1.5px solid rgba(251,244,239,.35); }
+.hm-btn:focus-visible { outline:2px solid var(--aprL); outline-offset:3px; }
+.hm-msg { min-height:1.2em; font-size:13.5px; color:var(--soft); text-align:center; }
+
+/* method */
+.hm-method { background:var(--night); }
+.hm-acc { margin-top:12px; border:1px solid var(--line); border-radius:14px; padding:14px 18px; background:rgba(251,244,239,.04); }
+.hm-acc summary { cursor:pointer; font:600 15px 'Hanken Grotesk', sans-serif; color:var(--paper); list-style:none; display:flex; justify-content:space-between; gap:12px; }
+.hm-acc summary::-webkit-details-marker { display:none; }
+.hm-acc summary::after { content:"+"; color:var(--apr); font-weight:700; }
+.hm-acc[open] summary::after { content:"\2212"; }
+.hm-acc p { font-size:14.5px; line-height:1.7; margin-top:10px; }
+.hm-acc a { color:var(--aprL); }
+.hm-askline { margin-top:30px; display:flex; gap:12px; flex-wrap:wrap; }
+
+@media (min-width:900px) {
+  .hm-top h1 { font-size:64px; }
+  .hm-sent { font-size:32px; }
+  .hm-big b { font-size:120px; }
+  .hm-keep-grid { grid-template-columns:1fr 1fr; }
+  .hm-btns { margin:40px 0 0; }
+}
+@media (max-width:380px) { .hm-top h1 { font-size:38px; } .hm-sent { font-size:22px; } .hm-big b { font-size:72px; } .hm-next { grid-template-columns:1fr; } }
+@media (prefers-reduced-motion:reduce) { .hm * { transition:none !important; } }
 </style>
 </head>
 <body>
@@ -85,161 +151,297 @@ input[type=range]:disabled { opacity:0.45; }
 </div>
 </header>
 
-<main class="page-shell k-page" id="main">
-<div class="k-split">
-<div class="k-split-l">
-<div class="k-ph"><p class="k-kick">your impact</p><h1 class="k-h1">A number that actually holds up.</h1></div>
-<p class="k-iq">How many days a week do you eat plant-based?</p>
-<div class="k-dseg" id="daySeg" role="radiogroup" aria-label="Plant-based days a week"></div>
-<div class="k-sentence">
-<p id="impactSentence">Three days a week means about <b>7</b> animals a year are not killed for you.</p>
-<div class="k-hearts" id="hearts" aria-hidden="true"></div>
-<small>Out of roughly 17 per person, per year, in the UK.</small>
+<main class="hm" id="main">
+<section class="hm-top">
+<div class="hm-wrap">
+<span class="hm-kick">your impact</span>
+<h1>How many am I <em>paying for?</em></h1>
+<p class="hm-sub">Tap the orange words to make it yours. UK averages from official data, nothing made up, nothing saved.</p>
+<div class="hm-sent" id="hmSent">
+<p>I&rsquo;m <label class="hm-pick"><span id="hmAgeL">30</span><select id="hmAge" aria-label="Your age"></select></label>.</p>
+<p>I eat plant-based <label class="hm-pick"><span id="hmDaysL">0 days</span><select id="hmDays" aria-label="Plant-based days a week"></select></label> a week.</p>
+<p id="hmRestP">The rest of the time I have <span class="hm-togs"><button type="button" class="hm-tog" data-k="meat" aria-pressed="true">meat</button>, <button type="button" class="hm-tog" data-k="eggs" aria-pressed="true">eggs</button>, <button type="button" class="hm-tog" data-k="dairy" aria-pressed="true">dairy</button> and <button type="button" class="hm-tog" data-k="fish" aria-pressed="true">fish</button></span>.</p>
+<p>I&rsquo;ve eaten like this since <label class="hm-pick"><span id="hmSinceL">I was born</span><select id="hmSince" aria-label="Since what age"></select></label>.</p>
+</div>
+<p class="hm-hint">Tap a food to cross it out. Before the age you pick, it counts a typical UK diet.</p>
+</div>
+</section>
+
+<section class="hm-res" aria-labelledby="hmResH">
+<div class="hm-wrap">
+<span class="hm-kick" id="hmResH">so far</span>
+<div class="hm-big" aria-live="polite"><b id="hmTotal">0</b><span id="hmTotalL">land animals so far</span></div>
+<p class="hm-res-sub" id="hmResSub">Every single one is below.</p>
+<div class="hm-flock"><canvas id="hmFlock" role="img" aria-label="Every animal, drawn one by one"></canvas></div>
+<ul class="hm-legend" id="hmLegend"></ul>
+<div class="hm-notes" id="hmNotes"></div>
+<div class="hm-fish" id="hmFish" hidden>
+<h3>Plus the fish.</h3>
+<div class="hm-fish-n" id="hmFishN"></div>
+<p id="hmFishP"></p>
+</div>
+<div class="hm-next" id="hmNext"></div>
+</div>
+</section>
+
+<section class="hm-money" aria-labelledby="hmMoneyH">
+<div class="hm-wrap">
+<span class="hm-kick">follow the money</span>
+<h2 id="hmMoneyH">Nobody hands cash to the person doing it. The money still gets there.</h2>
+<ol class="hm-chain">
+<li><b>You</b><span>Pay at the till. The only part anyone sees.</span></li>
+<li><b>The shop</b><span>Pays a supplier to keep the shelves full of what sells.</span></li>
+<li><b>The supplier</b><span>Pays a slaughterhouse, and the slaughterhouse pays someone to do the killing. In England and Wales, 90% of pigs are stunned with CO2 gas. <a href="https://assets.publishing.service.gov.uk/media/67c5cf0e750837d7604dbdbf/25-02-14_Slaughter_Sector_Survey_2024__REVISED_.pdf" target="_blank" rel="noopener">FSA</a></span></li>
+<li><b>The farm</b><span>Sells animals young. Most meat chickens in the UK are slaughtered at about five weeks old. <a href="https://www.rspca.org.uk/adviceandwelfare/farm/meatchickens" target="_blank" rel="noopener">RSPCA</a></span></li>
+<li><b>The hatchery and the dairy</b><span>For eggs, the male chicks are killed at the hatchery: 40 to 45 million a year in Great Britain. <a href="https://assets.publishing.service.gov.uk/media/65eae6e062ff48ff7487b270/AWC_Opinion_on_chick_culling_alternatives.pdf" target="_blank" rel="noopener">AWC</a> For milk, calves are normally taken from their mothers within 24 hours. <a href="https://www.bsas.org.uk/news/the-issue-of-dairy-cow-calf-separation" target="_blank" rel="noopener">BSAS</a></span></li>
+</ol>
+<p class="hm-punch">You&rsquo;re not in the room. <em>Your money is.</em></p>
+<p class="hm-res-sub" style="margin-top:10px">Stop paying, and your money is out of the chain. That part is direct, whatever the supply chain does next.</p>
+<div class="hm-beauty"><b>Beauty works the same way.</b> Your money goes to the brand, then to whoever owns it. If the brand sells where animal tests are required by law, part of what you paid covers the lab. <a href="/brand-check.html">Check a brand &rarr;</a></div>
+</div>
+</section>
+
+<section class="hm-keep" aria-labelledby="hmKeepH">
+<div class="hm-wrap">
+<span class="hm-kick">something to keep</span>
+<h2 id="hmKeepH">Your receipt.</h2>
+<div class="hm-keep-grid">
+<canvas id="hmRc" class="hm-rc" width="1080" height="1350" role="img" aria-label="Your receipt"></canvas>
+<div class="hm-btns">
+<button type="button" class="hm-btn hm-btn-a" id="hmShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11M8 7.5l4-4 4 4"/><path d="M6 11.5H5v8.5h14v-8.5h-1"/></svg>Share my receipt</button>
+<button type="button" class="hm-btn hm-btn-g" id="hmLink">Send someone the calculator</button>
+<p class="hm-msg" id="hmMsg" role="status" aria-live="polite"></p>
+<p class="hm-res-sub" style="text-align:center;margin:4px auto 0">Made on your phone. Nothing about you is sent anywhere.</p>
 </div>
 </div>
-<div class="k-split-r">
-<div class="k-two" id="twoStats">
-<div><b id="carbonStat">31%</b>less carbon from your food</div>
-<div><b id="fiveStat">37</b>animals not killed for you, over five years</div>
 </div>
-<p class="k-two-zero-note" id="twoZeroNote" hidden>That's zero because nothing's chosen yet - pick at least one day above and watch both change.</p>
-<p class="k-fn" style="margin-top:8px;">"Carbon" here means the greenhouse gases released growing, transporting and producing your food - the gases that heat up the planet. Less carbon means less of that, from what's on your plate.</p>
-<div class="k-shc">
-<canvas id="shareCanvas" width="1080" height="1920" class="k-shc-card" aria-label="Your share card"></canvas>
-<div>
-<b class="k-shc-t">Your share card</b>
-<p>Made with your own number, ready for stories or a group chat.</p>
-<button type="button" class="k-btn-p" id="shareCardBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11M8 7.5l4-4 4 4"/><path d="M6 11.5H5v8.5h14v-8.5h-1"/></svg>Share</button>
-<p id="shareMsg" class="k-shc-msg" role="status" aria-live="polite"></p>
+</section>
+
+<section class="hm-method" aria-labelledby="hmMethodH">
+<div class="hm-wrap">
+<span class="hm-kick">where the numbers come from</span>
+<h2 id="hmMethodH">Built to hold up when someone argues.</h2>
+<p class="hm-res-sub" style="margin-top:12px">You&rsquo;ll see &ldquo;365 animals a year&rdquo; all over the internet. It doesn&rsquo;t hold up, so it isn&rsquo;t used here.</p>
+<details class="hm-acc"><summary>The land animals</summary><p>In 2024, 1.22 billion land animals were slaughtered for meat in the UK. Divided by the UK population at mid-2024 (69.3 million), that&rsquo;s about 17.7 per person, every year: 17 chickens, plus roughly one sheep, pig, duck or turkey every five to eight years, and one cow every 24 years. <a href="https://ourworldindata.org/grapher/animals-slaughtered-for-meat" target="_blank" rel="noopener">UN FAO via Our World in Data</a> &middot; <a href="https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/annualmidyearpopulationestimates/mid2024" target="_blank" rel="noopener">ONS</a></p></details>
+<details class="hm-acc"><summary>Eggs and milk</summary><p>Male chicks from egg-laying breeds are killed at the hatchery: 40 to 45 million a year in Great Britain, which is about 0.6 per person, every year. Dairy cows and calves killed for meat are already inside the cattle number. On top of that, 60,745 male dairy calves were killed in Great Britain in 2025 before they were eight months old. <a href="https://assets.publishing.service.gov.uk/media/65eae6e062ff48ff7487b270/AWC_Opinion_on_chick_culling_alternatives.pdf" target="_blank" rel="noopener">Animal Welfare Committee</a> &middot; <a href="https://www.animalaid.org.uk/news/male-calf-slaughter/" target="_blank" rel="noopener">Animal Aid</a> &middot; <a href="https://www.bsas.org.uk/news/the-issue-of-dairy-cow-calf-separation" target="_blank" rel="noopener">BSAS</a></p></details>
+<details class="hm-acc"><summary>The fish</summary><p>Nobody can honestly count the fish behind one portion, so this is the world&rsquo;s catch shared out. An estimated 1.1 to 2.2 trillion wild fish were caught every year, on average, from 2000 to 2019, plus about 124 billion farmed fish killed in 2019. Shared between 8 billion people, the wild catch alone is roughly 140 to 275 fish each, every year. About half of the wild catch is fed to farmed animals. <a href="https://fishcount.org.uk/fish-count-estimates-2" target="_blank" rel="noopener">fishcount</a> &middot; <a href="https://ciwf.org.uk/media/press-releases-statements/2024/02/new-fishcount-study-sheds-light-on-the-staggering-numbers-of-wild-fishes-caught-annually" target="_blank" rel="noopener">CIWF</a> &middot; <a href="https://www.un.org/en/dayof8billion" target="_blank" rel="noopener">UN</a></p></details>
+<details class="hm-acc"><summary>It&rsquo;s an average, not your exact count</summary><p>It assumes your plant-based days replace a typical UK diet, and that before the age you pick, you ate like the UK average. Yours might be heavier or lighter on meat, so treat it as a rough shape rather than a precise count.</p></details>
+<details class="hm-acc"><summary>The honest bit about supply and demand</summary><p>Strictly, one person not buying a chicken doesn&rsquo;t mean one fewer chicken is farmed. Supermarkets order on forecasts, and there&rsquo;s slack in the system. Economists who have looked at this reckon the effect is real but less than one-to-one, somewhere around 0.3 to 0.7 of an animal per animal not bought. That discount isn&rsquo;t applied here, because nobody knows the exact multiplier. Your effect is real. It&rsquo;s also indirect, and slower than you&rsquo;d like. What is direct is this: you stop paying for it.</p></details>
+<div class="hm-askline"><a class="hm-btn hm-btn-g" href="/ask.html">Got a question? Ask it &rarr;</a><a class="hm-btn hm-btn-g" href="/vegan.html">What are you paying for? &rarr;</a></div>
 </div>
-</div>
-<p class="k-fn">Built on 1.20 billion animals slaughtered in the UK in 2023, about 17.4 per person. The popular "365 a year" figure doesn't hold up, so it isn't used. How it's worked out is below.</p>
-</div>
-</div>
-<section class="k-method">
-<p class="section-label">where these numbers come from</p>
-
-<p>You will see "going vegan saves 365 animals a year" all over the internet. I have not used it - I would rather give you a number that holds up when someone challenges it. Here's exactly how these numbers are built, tap any of these for the sourcing.</p>
-
-<details class="method-acc">
-<summary>the land-animal number &rarr;</summary>
-<p>1.20 billion animals were slaughtered in the UK in 2023, which works out at roughly 17.4 per person per year. That is the figure I have scaled here. It is almost entirely chickens, because chickens are small and people eat a lot of them.</p>
-</details>
-
-<details class="method-acc">
-<summary>the carbon and land figures &rarr;</summary>
-<p>From Poore and Nemecek's 2018 study in <em>Science</em>, still the largest analysis of its kind: a fully plant-based diet cuts food-related emissions by around 73% and the farmland needed to feed you by around 76%. I have scaled those proportionally to the days you picked.</p>
-</details>
-
-<details class="method-acc">
-<summary>why fish aren't counted &rarr;</summary>
-<p>Not because they do not matter, but because nobody can honestly tell you how many individual fish are behind a portion. Estimates range from dozens to hundreds. Adding a made-up number would make everything else here less trustworthy. The real figure is higher than what you see above.</p>
-</details>
-
-<details class="method-acc">
-<summary>this is an average, not a receipt &rarr;</summary>
-<p>It assumes your plant-based days replace a typical UK diet. Yours might be heavier or lighter on meat, so treat it as a rough shape rather than a precise count.</p>
-</details>
-
-<details class="method-acc">
-<summary>the honest bit about supply and demand &rarr;</summary>
-<p>Strictly, one person not buying a chicken does not mean one fewer chicken is farmed. Supermarkets order on forecasts, and there is slack in the system. Economists who have looked at this reckon the effect is real but less than one-to-one, somewhere in the region of 0.3 to 0.7 of an animal per animal not bought. I have not applied that discount above, because nobody knows the exact multiplier and the range is wide - but you should know it exists. Your effect is real. It is also indirect, and slower than you would like. What is direct is this: you stop paying for it. Whatever the supply chain does next, your money is no longer in it.</p>
-</details>
-
-<p style="margin-top:30px;"><a href="brand-check.html" class="btn">check a brand</a></p>
-
-<p class="section-label">why going vegan matters</p>
-
-<p>Everything above is about food specifically. If the numbers made you curious rather than defensive, the honest next step isn't a lecture, it's a starting point: <a href="https://www.peta.org/lifestyle/food/free-vegan-starter-kit/" target="_blank" rel="noopener">PETA's free vegan starter kit</a> has recipes, meal plans and tips to make the first weeks easier. Or read a little more on the <a href="learn.html">Learn page</a> first.</p>
-
-<p>And if food isn't where you want to start at all, that's fine too - <a href="brand-check.html">brand check</a> and the <a href="shop.html">shop</a> cover the cosmetics and household side, no kitchen changes required.</p>
 </section>
 </main>
-
-
-<script>
-(function(){
-var PER_YEAR = 17.4, CARBON = 73;
-var WORDS = ['Zero','One','Two','Three','Four','Five','Six','Seven'];
-var days = 3;
-try { var saved = parseInt(localStorage.getItem('ahk-impact-days'), 10); if (saved >= 0 && saved <= 7) days = saved; } catch(e) {}
-var seg = document.getElementById('daySeg');
-for (var d = 0; d <= 7; d++) {
-  var b = document.createElement('button'); b.type = 'button'; b.textContent = d; b.setAttribute('role','radio'); b.dataset.d = d;
-  b.addEventListener('click', function(){ days = parseInt(this.dataset.d, 10); try { localStorage.setItem('ahk-impact-days', days); } catch(e) {} update(); });
-  seg.appendChild(b);
-}
-var HEART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20Z"/></svg>';
-var HEARTF = HEART.replace('fill="none"','fill="currentColor"');
-function r1(n){ return n < 10 ? Math.round(n * 10) / 10 : Math.round(n); }
-var cowImg = new Image(); cowImg.src = 'images/impact-animal.jpg'; cowImg.onload = function(){ draw(); };
-function update(){
-  seg.querySelectorAll('button').forEach(function(b){ var on = +b.dataset.d === days; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); });
-  var saved = PER_YEAR * days / 7, n = Math.round(saved);
-  var sent = document.getElementById('impactSentence');
-  if (days === 0) sent.innerHTML = 'Zero days a week for now. Even <b>one</b> would mean about 2 animals a year not killed for you.';
-  else if (days === 7) sent.innerHTML = 'Every day plant-based means about <b>' + n + '</b> animals a year are not killed for you.';
-  else sent.innerHTML = WORDS[days] + ' day' + (days === 1 ? '' : 's') + ' a week means about <b>' + n + '</b> animals a year are not killed for you.';
-  var filled = Math.round(saved), h = '';
-  for (var i = 0; i < 17; i++) h += '<span class="' + (i < filled ? 'on' : '') + '">' + (i < filled ? HEARTF : HEART) + '</span>';
-  document.getElementById('hearts').innerHTML = h;
-  document.getElementById('carbonStat').textContent = Math.round(CARBON * days / 7) + '%';
-  document.getElementById('fiveStat').textContent = Math.round(saved * 5);
-  var isZero = days === 0;
-  document.getElementById('twoStats').classList.toggle('is-zero', isZero);
-  document.getElementById('twoZeroNote').hidden = !isZero;
-  draw();
-}
-function wrap(ctx, text, x, y, maxW, lh){
-  var words = text.split(' '), line = '', lines = [];
-  words.forEach(function(w){ var t = line ? line + ' ' + w : w; if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; });
-  if (line) lines.push(line);
-  lines.forEach(function(l, i){ ctx.fillText(l, x, y + i * lh); });
-  return lines.length;
-}
-function draw(){
-  var c = document.getElementById('shareCanvas'), ctx = c.getContext('2d'), W = 1080, H = 1920;
-  ctx.fillStyle = '#3A1F3D'; ctx.fillRect(0, 0, W, H);
-  var ax = 140, ay = 170, aw = 800, ah = 900, r = aw / 2;
-  ctx.save(); ctx.beginPath(); ctx.moveTo(ax, ay + ah); ctx.lineTo(ax, ay + r); ctx.arc(ax + r, ay + r, r, Math.PI, 0); ctx.lineTo(ax + aw, ay + ah - 40);
-  ctx.quadraticCurveTo(ax + aw, ay + ah, ax + aw - 40, ay + ah); ctx.lineTo(ax + 40, ay + ah); ctx.quadraticCurveTo(ax, ay + ah, ax, ay + ah - 40); ctx.closePath(); ctx.clip();
-  ctx.fillStyle = '#EFDDD3'; ctx.fillRect(ax, ay, aw, ah);
-  if (cowImg.complete && cowImg.naturalWidth) {
-    var s = Math.max(aw / cowImg.naturalWidth, ah / cowImg.naturalHeight), iw = cowImg.naturalWidth * s, ih = cowImg.naturalHeight * s;
-    ctx.drawImage(cowImg, ax + (aw - iw) / 2, ay + (ah - ih) * 0.35, iw, ih);
-  }
-  ctx.restore();
-  var n = Math.round(PER_YEAR * days / 7);
-  ctx.fillStyle = '#F6C6A8'; ctx.font = '400 300px Gloock, Georgia, serif'; ctx.textBaseline = 'alphabetic';
-  ctx.fillText(String(n), ax, 1400);
-  ctx.fillStyle = '#FBF4EF'; ctx.font = '500 52px "Hanken Grotesk", sans-serif';
-  wrap(ctx, 'animals a year not killed for me, from ' + days + ' plant-based day' + (days === 1 ? '' : 's') + ' a week', ax, 1500, 800, 68);
-  ctx.font = '400 56px Gloock, Georgia, serif'; ctx.fillStyle = '#FBF4EF';
-  ctx.fillText('a home kind', ax, 1790); var wmw = ctx.measureText('a home kind').width;
-  ctx.fillStyle = '#E8804C'; ctx.fillText('.', ax + wmw, 1790);
-  ctx.fillStyle = 'rgba(251,244,239,0.6)'; ctx.font = '500 34px "Hanken Grotesk", sans-serif'; ctx.fillText('ahomekind.com/impact', ax, 1850);
-}
-document.getElementById('shareCardBtn').addEventListener('click', function(){
-  var c = document.getElementById('shareCanvas'), msg = document.getElementById('shareMsg');
-  var text = 'Eating plant-based ' + days + ' day' + (days === 1 ? '' : 's') + ' a week means about ' + Math.round(PER_YEAR * days / 7) + ' animals a year not killed for me. Work out yours:';
-  c.toBlob(function(blob){
-    var file = blob ? new File([blob], 'my-impact-a-home-kind.png', { type: 'image/png' }) : null;
-    if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
-      navigator.share({ files: [file], text: text + ' ' + location.origin + '/impact.html' }).catch(function(){});
-    } else if (blob) {
-      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'my-impact-a-home-kind.png'; document.body.appendChild(a); a.click(); a.remove();
-      msg.textContent = 'Saved as an image, ready to post.';
-    }
-  }, 'image/png');
-});
-(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(update);
-update();
-})();
-</script>
 
 <footer class="site-footer">a home kind. &middot; est. 2026 &middot; <a href="about.html">about</a> &middot; <a href="how-i-decide.html">how I decide</a> &middot; <a href="parent-companies.html">parent companies</a> &middot; <a href="how-this-site-is-funded.html">how this site is funded</a> &middot; <a href="take-action.html">take action</a> &middot; <a href="privacy.html">privacy</a> &middot; <a href="https://ko-fi.com/ahomekind" target="_blank" rel="noopener">support a home kind</a> &middot; <a href="https://instagram.com/ahomekind" target="_blank" rel="noopener" aria-label="a home kind on Instagram" class="footer-ig"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="vertical-align:-3px;"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg></a></footer>
 <script src="js/site.js?v=11"></script>
 <script src="js/impact-counter.js"></script>
 <script>if (window.ahkShowImpactCounter) ahkShowImpactCounter();</script>
+<script src="js/animal-sprites.js"></script>
+<script>
+(function(){
+/* UK 2024: UN FAO via Our World in Data, divided by the ONS mid-2024 population (69,256,300).
+   Male chicks: 40 to 45 million a year in GB (Animal Welfare Committee, 2023), about 0.6 per person.
+   Fish: 1.1 to 2.2 trillion wild fish a year (fishcount, 2000 to 2019 average) shared between 8 billion people. */
+var POP = 69256300;
+var SP = [
+  { k:'chicken', one:'chicken', many:'Chickens', r:1178200000 / POP, meat:1 },
+  { k:'sheep',   one:'sheep',   many:'Sheep',    r:12871000 / POP,   meat:1 },
+  { k:'pig',     one:'pig',     many:'Pigs',     r:10540000 / POP,   meat:1 },
+  { k:'duck',    one:'duck',    many:'Ducks',    r:10157000 / POP,   meat:1 },
+  { k:'turkey',  one:'turkey',  many:'Turkeys',  r:8800000 / POP,    meat:1 },
+  { k:'cow',     one:'cow',     many:'Cows',     r:2852000 / POP,    meat:1 },
+  { k:'chick',   one:'male chick', many:'Male chicks (eggs)', r:.6, meat:0 }
+];
+var FISH = [1.1e12 / 8e9, 2.2e12 / 8e9];
+var S = { age:30, days:0, since:0, meat:true, eggs:true, dairy:true, fish:true };
+try { var sv = JSON.parse(localStorage.getItem('ahk-hm') || 'null'); if (sv) for (var k in S) if (k in sv) S[k] = sv[k]; } catch(e) {}
+try { if (!localStorage.getItem('ahk-hm')) { var d0 = parseInt(localStorage.getItem('ahk-impact-days'), 10); if (d0 >= 0 && d0 <= 7) S.days = d0; } } catch(e) {}
+var qa = /[?&]age=(\d{1,3})/.exec(location.search); if (qa) S.age = Math.max(1, Math.min(100, +qa[1]));
+
+function $(id){ return document.getElementById(id); }
+function fmt(n){ return Math.round(n).toLocaleString('en-GB'); }
+function rough(n){ return n >= 1000 ? fmt(Math.round(n / 100) * 100) : n >= 100 ? fmt(Math.round(n / 10) * 10) : fmt(n); }
+var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* pickers */
+var ageSel = $('hmAge'), daySel = $('hmDays'), sinceSel = $('hmSince');
+for (var a = 1; a <= 100; a++) ageSel.add(new Option(a, a));
+for (var d = 0; d <= 7; d++) daySel.add(new Option(d === 1 ? '1 day' : d + ' days', d));
+function fillSince(){
+  sinceSel.innerHTML = ''; sinceSel.add(new Option('I was born', 0));
+  for (var s = 1; s < S.age; s++) sinceSel.add(new Option('I was ' + s, s));
+  if (S.since >= S.age) S.since = 0;
+  sinceSel.value = S.since;
+}
+ageSel.addEventListener('change', function(){ S.age = +this.value; fillSince(); update(); });
+daySel.addEventListener('change', function(){ S.days = +this.value; update(); });
+sinceSel.addEventListener('change', function(){ S.since = +this.value; update(); });
+document.querySelectorAll('.hm-tog').forEach(function(b){
+  b.addEventListener('click', function(){ var k = this.dataset.k; S[k] = !S[k]; update(); });
+});
+
+/* the maths */
+function calc(){
+  var f = (7 - S.days) / 7, past = S.since, now = S.age - S.since, left = Math.max(0, 80 - S.age);
+  var out = { so:{}, next:{}, per:{}, total:0, nextTotal:0, perYear:0 };
+  SP.forEach(function(s){
+    var on = s.meat ? S.meat : S.eggs;
+    var perNow = s.r * f * (on ? 1 : 0);
+    out.so[s.k] = Math.round(s.r * past + perNow * now);
+    out.next[s.k] = perNow * left;
+    out.per[s.k] = perNow;
+    out.total += out.so[s.k]; out.nextTotal += perNow * left; out.perYear += perNow;
+  });
+  var fishYears = past + now * f * (S.fish ? 1 : 0);
+  out.fishSo = [FISH[0] * fishYears, FISH[1] * fishYears];
+  out.fishNext = [FISH[0] * left * f * (S.fish ? 1 : 0), FISH[1] * left * f * (S.fish ? 1 : 0)];
+  out.dairySo = past > 0 || (S.dairy && f > 0);
+  out.eatsNow = f > 0 && (S.meat || S.eggs || S.dairy || S.fish);
+  out.left = left;
+  return out;
+}
+
+/* every single animal */
+var cv = $('hmFlock'), cx = cv.getContext('2d'), SPRC = {}, anim = 0;
+function spriteFor(k, px){
+  var key = k + px; if (SPRC[key]) return SPRC[key];
+  var c = document.createElement('canvas'), sc = px / 100 * (SIZE[k] || 1);
+  c.width = Math.ceil(110 * sc); c.height = Math.ceil(92 * sc);
+  var g = c.getContext('2d'); g.translate(c.width, 0); g.scale(-sc, sc); g.fillStyle = '#E8804C'; g.strokeStyle = '#E8804C'; SPR[k](g);
+  return (SPRC[key] = c);
+}
+function flock(R){
+  var items = [];
+  SP.forEach(function(s){ var n = R.so[s.k]; for (var i = 0; i < n; i++) items.push({ k:s.k, p:(i + .5) / n + (s.k === 'chicken' ? 0 : .0001) }); });
+  items.sort(function(p, q){ return p.p - q.p; });
+  var dpr = Math.min(2, window.devicePixelRatio || 1), W = Math.max(260, cv.parentNode.clientWidth - 28), n = items.length;
+  var maxH = Math.min(640, Math.max(260, window.innerHeight * .62));
+  var cell = n ? Math.floor(Math.sqrt(W * maxH / n)) : 24; cell = Math.max(7, Math.min(30, cell));
+  var cols = Math.max(1, Math.floor(W / cell)), rows = Math.max(1, Math.ceil(n / cols)), H = n ? rows * cell : 80;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.height = H + 'px';
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  var x0 = (W - cols * cell) / 2, px = Math.round(cell * .92 * dpr);
+  cancelAnimationFrame(anim);
+  if (!n){ cx.clearRect(0, 0, W, H); cx.fillStyle = '#A9C4A3'; cx.font = "400 22px Gloock, Georgia, serif"; cx.textAlign = 'center'; cx.fillText('Nobody, so far.', W / 2, 48); return; }
+  var t0 = performance.now(), dur = reduce ? 0 : Math.min(1400, 300 + n * 1.2), drawn = 0;
+  cx.clearRect(0, 0, W, H);
+  function step(now){
+    var upto = dur ? Math.max(drawn, Math.min(n, Math.ceil(n * Math.min(1, Math.max(0, now - t0) / dur)))) : n;
+    for (var i = drawn; i < upto; i++){
+      var it = items[i], c = i % cols, r = Math.floor(i / cols), sp = spriteFor(it.k, px);
+      var w = sp.width / dpr, h = sp.height / dpr;
+      cx.drawImage(sp, x0 + c * cell + (cell - w) / 2, r * cell + cell - h, w, h);
+    }
+    drawn = upto;
+    if (drawn < n) anim = requestAnimationFrame(step);
+  }
+  anim = requestAnimationFrame(step);
+}
+
+/* the receipt */
+var rc = $('hmRc'), rx = rc.getContext('2d');
+function today(){ var d = new Date(); return d.getDate() + ' ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()] + ' ' + d.getFullYear(); }
+function receipt(R){
+  var W = 1080, H = 1350, sans = "'Hanken Grotesk', system-ui, sans-serif", serif = "Gloock, Georgia, serif";
+  rx.setTransform(1, 0, 0, 1, 0, 0);
+  var g = rx.createRadialGradient(W * .8, 0, 40, W * .5, H * .6, H); g.addColorStop(0, '#43264A'); g.addColorStop(.55, '#2A1630'); g.addColorStop(1, '#1F0F24');
+  rx.fillStyle = g; rx.fillRect(0, 0, W, H);
+  var PW = 760, PX = (W - PW) / 2, PY = 90, lines = [];
+  SP.forEach(function(s){ if (R.so[s.k] > 0) lines.push([R.so[s.k] === 1 ? s.one.charAt(0).toUpperCase() + s.one.slice(1) : s.many, fmt(R.so[s.k])]); });
+  var extra = [];
+  if (R.dairySo) extra.push('Milk: + her calf, usually taken within a day');
+  var fishLine = R.fishSo[1] >= 1 ? ['Fish (world share)', rough(R.fishSo[0]) + ' to ' + rough(R.fishSo[1])] : null;
+  var PH = 330 + lines.length * 58 + extra.length * 50 + (fishLine ? 58 : 0) + 250;
+  rx.save(); rx.translate(W / 2, PY + PH / 2); rx.rotate(-1.4 * Math.PI / 180); rx.translate(-W / 2, -(PY + PH / 2));
+  rx.shadowColor = 'rgba(0,0,0,.5)'; rx.shadowBlur = 60; rx.shadowOffsetY = 26; rx.fillStyle = '#FFFDF9';
+  rx.beginPath(); rx.moveTo(PX, PY); rx.lineTo(PX + PW, PY); rx.lineTo(PX + PW, PY + PH);
+  for (var zx = PX + PW; zx > PX; zx -= 26){ rx.lineTo(zx - 13, PY + PH - 14); rx.lineTo(Math.max(PX, zx - 26), PY + PH); }
+  rx.closePath(); rx.fill(); rx.shadowColor = 'transparent';
+  var L = PX + 54, Rr = PX + PW - 54, y = PY + 88;
+  function dash(yy){ rx.save(); rx.strokeStyle = '#CDBBC3'; rx.lineWidth = 2.5; rx.setLineDash([10, 9]); rx.beginPath(); rx.moveTo(L, yy); rx.lineTo(Rr, yy); rx.stroke(); rx.restore(); }
+  rx.fillStyle = '#2A1630'; rx.textAlign = 'center'; rx.font = '700 36px ' + sans; rx.fillText('YOUR RECEIPT', W / 2, y);
+  y += 44; rx.fillStyle = '#7A6670'; rx.font = '500 26px ' + sans; rx.fillText('Age ' + S.age + ', so far. Printed ' + today() + '.', W / 2, y);
+  y += 40; dash(y); y += 62;
+  lines.forEach(function(l){ rx.textAlign = 'left'; rx.fillStyle = '#2A1630'; rx.font = '600 33px ' + sans; rx.fillText(l[0], L, y); rx.textAlign = 'right'; rx.fillText(l[1], Rr, y); y += 58; });
+  if (!lines.length){ rx.textAlign = 'center'; rx.fillStyle = '#3E5E3A'; rx.font = '600 33px ' + sans; rx.fillText('Nobody, so far.', W / 2, y); y += 58; }
+  if (fishLine){ rx.textAlign = 'left'; rx.fillStyle = '#2A1630'; rx.font = '600 33px ' + sans; rx.fillText(fishLine[0], L, y); rx.textAlign = 'right'; rx.fillText(fishLine[1], Rr, y); y += 58; }
+  extra.forEach(function(e){ rx.textAlign = 'left'; rx.fillStyle = '#C2613A'; rx.font = '600 27px ' + sans; rx.fillText(e, L, y - 6); y += 50; });
+  y += 2; dash(y - 20); y += 46;
+  rx.textAlign = 'left'; rx.fillStyle = '#2A1630'; rx.font = '700 38px ' + sans; rx.fillText('YOU PAID', L, y); rx.textAlign = 'right'; rx.font = '700 30px ' + sans; rx.fillText('WHATEVER IT COST', Rr, y);
+  y += 70; rx.textAlign = 'left'; rx.fillStyle = '#C2613A'; rx.font = '700 38px ' + sans; rx.fillText('THEY PAID', L, y);
+  rx.save(); rx.translate(Rr - 96, y - 12); rx.rotate(-8 * Math.PI / 180); rx.strokeStyle = '#C2613A'; rx.lineWidth = 5; rx.beginPath(); rx.roundRect(-94, -36, 188, 66, 9); rx.stroke();
+  rx.fillStyle = '#C2613A'; rx.font = '700 42px ' + sans; rx.textAlign = 'center'; rx.fillText('MORE', 0, 14); rx.restore();
+  y += 62; rx.textAlign = 'center'; rx.fillStyle = '#7A6670'; rx.font = '500 25px ' + sans;
+  rx.fillText(R.eatsNow && R.left > 0 ? 'By 80, if nothing changes: about ' + fmt(R.nextTotal) + ' more. Or none.' : 'From here: none.', W / 2, y);
+  rx.restore();
+  rx.textAlign = 'left'; rx.fillStyle = '#FBF4EF'; rx.font = '400 46px ' + serif; rx.fillText('What are you paying for?', 90, H - 92);
+  rx.fillStyle = 'rgba(251,244,239,.65)'; rx.font = '600 28px ' + sans; rx.fillText('ahomekind.com/impact', 90, H - 46);
+  rx.textAlign = 'right'; rx.fillStyle = '#FBF4EF'; rx.font = '400 40px ' + serif; var mw = rx.measureText('.').width;
+  rx.fillText('a home kind', W - 90 - mw, H - 46); rx.fillStyle = '#E8804C'; rx.fillText('.', W - 90, H - 46);
+}
+
+/* the page */
+function update(){
+  try { localStorage.setItem('ahk-hm', JSON.stringify(S)); localStorage.setItem('ahk-impact-days', S.days); } catch(e) {}
+  ageSel.value = S.age; $('hmAgeL').textContent = S.age;
+  daySel.value = S.days; $('hmDaysL').textContent = S.days === 1 ? '1 day' : S.days + ' days';
+  if (sinceSel.options.length !== S.age) fillSince();
+  sinceSel.value = S.since; $('hmSinceL').textContent = S.since ? 'I was ' + S.since : 'I was born';
+  var full = S.days === 7;
+  document.querySelectorAll('.hm-tog').forEach(function(b){ var on = !full && S[b.dataset.k]; b.setAttribute('aria-pressed', String(on)); b.disabled = full; });
+  $('hmRestP').style.opacity = full ? .5 : 1;
+
+  var R = calc();
+  $('hmTotal').textContent = fmt(R.total);
+  $('hmTotalL').textContent = R.total === 1 ? 'animal so far' : 'land animals so far';
+  $('hmResSub').textContent = R.total ? 'Every single one is below, drawn one by one.' : 'Not one, from the age you picked. Before that, it counts a typical UK diet.';
+  $('hmLegend').innerHTML = SP.filter(function(s){ return R.so[s.k] > 0; }).map(function(s){ return '<li>' + fmt(R.so[s.k]) + '<span>' + (R.so[s.k] === 1 ? s.one : s.many.toLowerCase()) + '</span></li>'; }).join('');
+  var notes = [];
+  if (R.so.chick > 0) notes.push('<b>The male chicks are from the eggs.</b> Hatcheries only want the girls, so their brothers are killed within a day or two of hatching.');
+  if (R.dairySo) notes.push('<b>The milk isn&rsquo;t counted as a number.</b> The cows and calves killed for meat are already in the cow count, and calves are usually taken from their mothers within a day.');
+  $('hmNotes').innerHTML = notes.map(function(n){ return '<p class="hm-note">' + n + '</p>'; }).join('');
+  var fishOn = R.fishSo[1] >= 1;
+  $('hmFish').hidden = false;
+  if (fishOn){
+    $('hmFishN').textContent = 'Roughly ' + rough(R.fishSo[0]) + ' to ' + rough(R.fishSo[1]);
+    $('hmFishP').innerHTML = 'Nobody can count the fish behind a portion, so this is your share of the world&rsquo;s catch: an estimated 1.1 to 2.2 trillion wild fish a year, shared between 8 billion people. About half of them are fed to farmed animals.';
+  } else {
+    $('hmFishN').textContent = 'None on your plate.';
+    $('hmFishP').innerHTML = 'Worth knowing: about half of the 1.1 to 2.2 trillion wild fish caught every year are fed to farmed animals.';
+  }
+  var nx = '';
+  if (R.eatsNow && R.perYear > 0.05){
+    if (R.left > 0) nx += '<div class="hm-card"><small>By 80, if nothing changes</small><b>' + fmt(R.nextTotal) + '</b><p>more animals' + (S.fish && R.fishNext[1] >= 1 ? ', plus roughly ' + rough(R.fishNext[0]) + ' to ' + rough(R.fishNext[1]) + ' fish' : '') + '.</p></div>';
+    else nx += '<div class="hm-card"><small>Every year from here</small><b>' + fmt(R.perYear) + '</b><p>animals, if nothing changes.</p></div>';
+    nx += '<div class="hm-card zero"><small>Plant-based from today</small><b>None</b><p>That&rsquo;s the whole difference.</p></div>';
+  } else {
+    nx += '<div class="hm-card zero wide"><small>From here</small><b>None</b><p>You&rsquo;ve stopped paying for it. ' + (R.total ? 'The number above stops growing today.' : '') + '</p></div>';
+  }
+  $('hmNext').innerHTML = nx;
+  flock(R);
+  receipt(R);
+}
+
+/* sharing */
+$('hmShare').addEventListener('click', function(){
+  var msg = $('hmMsg'), R = calc();
+  var text = 'About ' + fmt(R.total) + ' animals so far, on my receipt. How many are you paying for?';
+  rc.toBlob(function(blob){
+    var file = blob ? new File([blob], 'my-receipt-a-home-kind.png', { type:'image/png' }) : null;
+    if (file && navigator.canShare && navigator.canShare({ files:[file] })) navigator.share({ files:[file], text:text + ' ' + location.origin + '/impact' }).catch(function(){});
+    else if (blob){ var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'my-receipt-a-home-kind.png'; document.body.appendChild(a); a.click(); a.remove(); msg.textContent = 'Saved as an image, ready to post.'; }
+  }, 'image/png');
+});
+$('hmLink').addEventListener('click', function(){
+  var url = location.origin + '/impact', msg = $('hmMsg'), text = 'How many animals are you paying for? Tap a few words and it draws every single one.';
+  if (navigator.share) navigator.share({ title:'How many am I paying for?', text:text, url:url }).catch(function(){});
+  else if (navigator.clipboard) navigator.clipboard.writeText(text + ' ' + url).then(function(){ msg.textContent = 'Link copied.'; });
+});
+var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ flock(calc()); }, 200); });
+fillSince();
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(update);
+update();
+})();
+</script>
 </body>
 </html>
