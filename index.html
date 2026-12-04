@@ -295,6 +295,12 @@ a.k-exc:active { transform:scale(.98); }
 .k-exc-game p { color:#D9C3CF; }
 .k-exc-game .k-exc-go { margin-top:0; padding-top:12px; }
 .k-exc-game img { display:block; width:100%; height:auto; margin-top:auto; padding-top:8px; }
+.k-exc-vg { background:#1F0F24; color:#FBF4EF; }
+.k-exc-vg .k-exc-kick, .k-exc-vg .k-exc-go { color:#F6C6A8; }
+.k-exc-vgn { display:flex; align-items:baseline; gap:8px; margin-top:12px; color:#E8804C; }
+.k-exc-vgn b { font:400 104px/0.85 'Gloock',serif; letter-spacing:-0.04em; }
+.k-exc-vgn span { font:400 34px/1 'Gloock',serif; color:#F6C6A8; }
+.k-exc-vg p { color:#D9C3CF; }
 .k-exc-imp { background:#DCE6D6; color:#2F4A2C; }
 .k-exc-num { font:400 120px/0.9 'Gloock',serif; color:#3E5E3A; margin-top:6px; }
 .k-exc-imp p { color:#3E5E3A; font-size:15px; }
@@ -341,7 +347,7 @@ a.k-exc:active { transform:scale(.98); }
 <nav class="main-nav">
 <a href="/brand-check.html">Check</a>
 <a href="/learn.html">Learn</a>
-<a href="/impact.html">Impact</a>
+<a href="/vegan.html">Vegan</a>
 <a href="/shop.html">Shop</a>
 <a href="/take-action.html">Take action</a>
 <a href="/scan.html" class="nav-scan-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M10 8v8M13.5 8v8M17 8v8"/></svg>Scan a product</a>
@@ -423,6 +429,12 @@ a.k-exc:active { transform:scale(.98); }
 <main id="main" class="k-ex-wrap ahk-reveal">
 <div class="k-ex-head"><span class="kick-dot">explore</span><span class="k-ex-hint k-mob" aria-hidden="true">swipe</span></div>
 <div class="k-ex" id="exploreRow" role="region" aria-label="Explore, scroll sideways for more" tabindex="0">
+<a class="k-exc k-exc-vg" href="/vegan.html">
+<span class="k-exc-kick">vegan</span>
+<div class="k-exc-vgn" aria-hidden="true"><b>83</b><span>billion</span></div>
+<p>land animals slaughtered for meat in 2022. Scroll to see it.</p>
+<b class="k-exc-go">Are you paying for it? &rarr;</b>
+</a>
 <article class="k-exc k-exc-kl" aria-labelledby="klTitle">
 <div class="k-exc-arch" aria-hidden="true"><b>788</b><span>brands</span></div>
 <span class="k-exc-kick">free download &middot; updated monthly</span>
@@ -449,11 +461,6 @@ a.k-exc:active { transform:scale(.98); }
 <p>Build a home for rescued animals in Kind Acres. Every animal fact is real.</p>
 <b class="k-exc-go">Play now &rarr;</b>
 <img src="images/games-trio.webp" width="360" height="200" alt="Cartoon Peggy the pig, Callie the cow, Rubie the rabbit and Rosie the rat" loading="lazy">
-</a>
-<a class="k-exc k-exc-imp" href="impact.html">
-<div class="k-exc-num" id="impactTeaserNum">7</div>
-<p>animals a year not killed for you, from three plant-based days a week.</p>
-<b class="k-exc-go">Work out yours &rarr;</b>
 </a>
 </div>
 <div class="k-ex-dots k-mob" id="exploreDots" aria-hidden="true"></div>
@@ -518,7 +525,7 @@ a.k-exc:active { transform:scale(.98); }
 </div>
 
 <footer class="site-footer">a home kind. &middot; est. 2026 &middot; <a href="about.html">about</a> &middot; <a href="how-i-decide.html">how I decide</a> &middot; <a href="parent-companies.html">parent companies</a> &middot; <a href="how-this-site-is-funded.html">how this site is funded</a> &middot; <a href="take-action.html">take action</a> &middot; <a href="privacy.html">privacy</a> &middot; <a href="https://ko-fi.com/ahomekind" target="_blank" rel="noopener">support a home kind</a> &middot; <a href="https://instagram.com/ahomekind" target="_blank" rel="noopener" aria-label="a home kind on Instagram" class="footer-ig"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="vertical-align:-3px;"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg></a></footer>
-<script src="js/site.js?v=9"></script>
+<script src="js/site.js?v=11"></script>
 
 <script>
 (function(){

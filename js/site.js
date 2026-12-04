@@ -27,7 +27,7 @@ var isHome = path === '/' || /\/index\.html$/.test(path) || path === '/ahomekind
 if(isHome) return;
 // The five tab pages are top-level destinations (the bottom nav and header
 // already get you anywhere), so the mockup has no back link on them.
-if(/\/(brand-check|learn|impact|shop|scan|quiz)(\.html)?$/.test(path) || /^\/brands\//.test(path)) return;
+if(/\/(brand-check|learn|impact|vegan|shop|scan|quiz)(\.html)?$/.test(path) || /^\/brands\//.test(path)) return;
 
 var PAGE_LABELS = {
 'index.html': 'home',
@@ -39,6 +39,7 @@ var PAGE_LABELS = {
 'learn.html': 'learn',
 'take-action.html': 'take action',
 'impact.html': 'your impact',
+'vegan.html': 'vegan',
 'about.html': 'about'
 };
 
@@ -528,7 +529,7 @@ bn.innerHTML =
 bnItem('/scan.html', bnIcons.scan, 'Scan', 'scan') +
 bnItem('/brand-check.html', bnIcons.check, 'Check', 'check') +
 bnItem('/learn.html', bnIcons.learn, 'Learn', 'learn') +
-bnItem('/impact.html', bnIcons.impact, 'Impact', 'impact') +
+bnItem('/vegan.html', bnIcons.impact, 'Vegan', 'vegan') +
 bnItem('/shop.html', bnIcons.shop, 'Shop', 'shop');
 document.body.appendChild(bn);
 
@@ -552,7 +553,7 @@ var RATE_PER_SECOND = 83000000000 / (365.25 * 24 * 3600);
 // busy up there. So this no longer branches on the page: every page,
 // homepage included, gets the plain footer counter.
 var labelHtml =
-  'land animals killed for meat worldwide, since this page loaded &middot; <a href="/impact.html">see the full picture</a>';
+  'land animals killed for meat worldwide, since this page loaded &middot; <a href="/vegan.html#numbers">see the full picture</a>';
 var footer = document.querySelector('footer.site-footer');
 if (!footer) return;
 var wrap = document.createElement('div');
