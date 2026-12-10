@@ -22,14 +22,19 @@ def page(fname, title, kick, h1, body, desc):
     open(fname, "w", encoding="utf-8").write(h)
 H2 = '<h2 style="margin:28px 0 6px">%s</h2>'
 decide = (H2 % "Four answers" + "<p>Every brand gets one of four answers.</p>"
- "<p><strong>Certified.</strong> Leaping Bunny or PETA lists the brand as cruelty-free. I link to their listing so you can check it yourself.</p>"
- "<p><strong>Not certified.</strong> I couldn't find a Leaping Bunny / Cruelty Free International or PETA certification. This doesn't mean the brand tests on animals, as many haven't applied. Where the brand says it's cruelty-free, I link to what it says.</p>"
+ "<p><strong>Certified.</strong> Leaping Bunny or PETA lists the brand as cruelty-free, or its products carry The Vegan Society's Vegan Trademark. I link to the proof so you can check it yourself.</p>"
+ "<p><strong>Not certified.</strong> I couldn't find a Leaping Bunny / Cruelty Free International, PETA or Vegan Society certification. This doesn't mean the brand tests on animals, as many haven't applied. Where the brand says it's cruelty-free, I link to what it says.</p>"
  "<p><strong>Tests on animals.</strong> The brand, or the company behind it, tests on animals or sells where the law requires it. Every one of these has a source.</p>"
  "<p><strong>Vegan</strong> is checked separately, because a brand can be cruelty-free without being vegan.</p>"
  + H2 % "Ethical rating" + "<p>The ethical rating comes from Good On You. It covers how a brand treats people, the planet and animals overall, so it isn't about animal testing. It's their rating, not mine, and each one links to their page.</p>"
  + H2 % "Parent companies" + "<p>A brand can be cruelty-free while the company that owns it isn't. Each parent company has its own page.</p><p><strong>Independent</strong> only appears where the brand says it is independently or family owned. <strong>Unknown</strong> means I couldn't find a parent company yet, so the brand may well be independent. I add owners once I've checked them.</p>"
- + H2 % "Sources" + "<p>Every brand page lists where I checked, which is the Leaping Bunny / Cruelty Free International and PETA lists. Where a brand has its own certification page or statement, I link to that too.</p>"
+ + H2 % "Sources" + "<p>Every brand page lists where I checked, which is the Leaping Bunny / Cruelty Free International and PETA lists, and The Vegan Society's register for brands it certifies. Where a brand has its own certification page or statement, I link to that too.</p>"
  + H2 % "Leaping Bunny and Cruelty Free International" + "<p>I treat these as one certification, because a certified brand can be listed on either website. Cruelty Free International is based in the UK and certifies brands headquartered outside the US and Canada. In the US and Canada, Leaping Bunny is run through CCIC, a coalition of animal protection groups. In March 2026 Cruelty Free International renamed its approval programme and gave it a new logo, and it says the approval criteria are unchanged. So you may see either logo on a pack.</p>"
+ + H2 % "The Vegan Society" + "<p>The Vegan Society's Vegan Trademark (the sunflower logo) means a product is vegan <strong>and</strong> hasn't been tested on animals by the company, on its behalf, or by any company it controls, including tests a government requires anywhere in the world. You can read this on <a href=\"https://www.vegansociety.com/trademark/what-vegan-trademark\" target=\"_blank\" rel=\"noopener\">The Vegan Society's own page</a>.</p>"
+ "<p>So I count it as a cruelty-free certification, with three differences worth knowing:</p><ul>"
+ "<li><strong>It certifies products, not whole companies.</strong> Only the products a brand registers carry it. Where a brand has registered its whole range, I count the brand as certified. Where only some products carry it, check for the logo on the pack.</li>"
+ "<li><strong>It doesn't look at the parent company.</strong> A product can carry it while the company that owns the brand tests other products on animals, so I still check owners separately.</li>"
+ "<li><strong>The Vegan Society checks the paperwork itself.</strong> Brands send it ingredient and supplier declarations and renew every one or two years. Leaping Bunny also audits brands, so it's the strictest of the three.</li></ul>"
  + H2 % "Mistakes" + "<p>I check certifier lists, brand websites and public databases, and I check as much as I can by hand. Brands change, so each page shows when I last checked it. If you spot a mistake, email hello@ahomekind.com and I'll fix it.</p>")
 funded = ("<p>A Home Kind is just me. No brand pays to be listed or to be rated better, and I don't take brand sponsorship. There are no adverts on the site.</p>"
  + H2 % "Where any income comes from" + "<p>Some links are Amazon affiliate links, which earn me a small commission if you buy, at no extra cost to you. They're marked &quot;paid link&quot; and never change what a brand is shown as.</p>"
@@ -236,6 +241,24 @@ PARENT_POLICY = {
 }
 }
 ASH_NOTES = {"Regent LP": "Regent is an investment company, not a manufacturer, so it has no overall animal testing status. Avon is certified cruelty-free by Leaping Bunny / Cruelty Free International. What matters is each brand's own policy.", "Unilever": "It says some governments still require animal testing, but never states plainly whether Unilever's own products are tested. Their 'Safety Without Animal Testing' page sent me to a general sustainability page with nothing on animals. That reads as vague to me, so have a read and decide for yourself."}
+def _pk(x):
+    x = unicodedata.normalize("NFKD", x or "").encode("ascii", "ignore").decode().lower().replace("&", "and")
+    return re.sub(r"[^a-z0-9]", "", re.sub(r"^the\s+", "", x.strip()))
+_REC = {_pk(b["name"]): b for b in brands}
+OWNERS_CHECKED = "10 December 2026"
+def owner_group(kids):
+    """certified(-vegan) = the owner itself is on Leaping Bunny / Cruelty Free International or PETA's cruelty-free list
+    (The Vegan Society certifies products, not companies, so it can't make an owner certified);
+    notcf = the owner, or a brand it owns, tests on animals or sells where testing is required (any brand of theirs marked
+    "tests" or "owner isn't");  allcf = every brand I list from it is cruelty-free (the owner itself not certified);
+    notcert = the owner isn't certified and none of its brands I list are, with no evidence of testing either way."""
+    nm = max({b["parentCompany"] for b in kids}, key=len)
+    r = _REC.get(_pk(nm)); certs = (r or {}).get("certs") or {}
+    if r and r.get("tier") in ("good", "check") and (certs.get("lb") or certs.get("peta")):
+        return "certified-vegan" if r.get("tier") == "good" else "certified"
+    if any(b.get("parentTestsOnAnimals") for b in kids) or (r and r.get("tier") in ("bad", "warn")) or any(b.get("tier") in ("warn", "bad") for b in kids): return "notcf"
+    if all(b.get("tier") in ("good", "check") for b in kids): return "allcf"
+    return "notcert"
 made = 0
 groups = {}
 for b in brands:
@@ -243,18 +266,22 @@ for b in brands:
 for ps, kids in groups.items():
     name = max({b["parentCompany"] for b in kids}, key=len)
     flags = [b.get("parentTestsOnAnimals") for b in kids if "parentTestsOnAnimals" in b]
+    _g = owner_group(kids)
     if True in flags: st = "This company tests on animals, or sells where animal testing is required."
+    elif _g == "notcf": st = "This company isn't cruelty-free: it, or a brand it owns, tests on animals or sells where animal testing is required."
     elif False in flags: st = "This company doesn't test on animals."
-    else: st = "I haven't confirmed this company's animal testing policy yet."
+    elif _g in ("certified", "certified-vegan"): st = "This company is certified cruelty-free itself."
+    elif _g == "notcert": st = "This company isn't on Leaping Bunny / Cruelty Free International or PETA's cruelty-free list (I checked PETA's list on %s). That doesn't mean it tests on animals. It just hasn't been certified." % OWNERS_CHECKED
+    else: st = "I haven't confirmed this company's own animal testing policy yet, but every brand I list from it is cruelty-free."
     pol = PARENT_POLICY.get(name) or next((PARENT_POLICY[k] for k in PARENT_POLICY if slugify(k) == ps), None)
     polhtml = ""
-    if pol and True not in flags and False not in flags: st = "Their own published statement is below."
+    if pol and True not in flags and False not in flags and _g not in ("notcf", "certified", "certified-vegan"): st = "Their own published statement is below."
     if pol:
         polhtml = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap"><div class="pc-pol"><h2>What their own policy says</h2><p>%s</p><p><a href="%s" target="_blank" rel="noopener">Read the company\'s own page</a></p>' % (E(pol["summary"].replace("The document says Unilever does not test on animals", "Unilever says it doesn't test on animals")), E(pol["url"]))
         nt = ASH_NOTES.get(name) or next((ASH_NOTES[k] for k in ASH_NOTES if slugify(k) == ps), None)
         if nt: polhtml += '<p class="ahk-hand pc-note" style="font-family:Caveat,cursive;font-size:23px;line-height:1.3;margin:14px 0 0">%s</p>' % E(nt)
         polhtml += "</div>"
-    elif True not in flags and False not in flags: polhtml = "<p>I couldn't find a published animal testing policy from this company.</p>"
+    elif True not in flags and False not in flags and _g not in ("certified", "certified-vegan"): polhtml = "<p>I couldn't find a published animal testing policy from this company.</p>"
     if not pol:
         nt = ASH_NOTES.get(name) or next((ASH_NOTES[k] for k in ASH_NOTES if slugify(k) == ps), None)
         if nt: polhtml = '<p>%s</p>' % E(nt)
@@ -271,17 +298,29 @@ PCL_CSS = ('<style>.ahk-info{max-width:1040px!important}main.wrap,main.page-shel
  '.pcl-d{width:10px;height:10px;border-radius:50%;display:inline-block}.d-bad{background:#9C3A3A}.d-warn{background:#D98B2B}.d-good{background:#4C7A3A}.d-un{background:#A8979D}.pcl-none{display:none;color:#6A535D}</style>')
 def pcl_card(ps, kids):
     nm = max({b["parentCompany"] for b in kids}, key=len)
+    grp = owner_group(kids)
     c = {"bad": 0, "warn": 0, "good": 0, "un": 0}
     for b in kids:
         k = b.get("tier"); c["good" if k in ("good", "check") else "bad" if k == "bad" else "warn" if k == "warn" else "un"] += 1
     dots = "".join('<span title="%s"><i class="pcl-d d-%s"></i>%d</span>' % (lab, k, c[k]) for k, lab in (("bad", "tests on animals"), ("warn", "cruelty-free itself, owner isn't"), ("good", "cruelty-free"), ("un", "not certified")) if c[k])
-    return '<a class="pcl-card" href="/parent-%s" data-name="%s"><span class="pcl-name">%s</span><span class="pcl-count">%d brand%s</span><span class="pcl-dots">%s</span></a>' % (ps, E(nm.lower()), E(nm), len(kids), "" if len(kids) == 1 else "s", dots)
+    badge = {"certified-vegan": "Owner certified cruelty-free and vegan", "certified": "Owner certified cruelty-free", "allcf": "Every brand here is cruelty-free", "notcf": "Owner isn't cruelty-free", "notcert": "Owner not certified"}.get(grp, "")
+    return '<a class="pcl-card" href="/parent-%s" data-name="%s" data-group="%s"><span class="pcl-name">%s</span>%s<span class="pcl-count">%d brand%s</span><span class="pcl-dots">%s</span></a>' % (ps, E(nm.lower()), grp, E(nm), ('<span class="pcl-badge b-%s">%s</span>' % (grp, badge)) if badge else "", len(kids), "" if len(kids) == 1 else "s", dots)
 idx = "".join(pcl_card(ps, kids) for ps, kids in sorted(groups.items()))
-PCL_JS = ('<script>(function(){var i=document.getElementById("pcFind"),c=document.querySelectorAll(".pcl-card"),n=document.getElementById("pcNone");if(!i)return;'
- 'i.addEventListener("input",function(){var q=i.value.trim().toLowerCase(),s=0;c.forEach(function(a){var m=!q||a.dataset.name.indexOf(q)!==-1;a.style.display=m?"":"none";if(m)s++;});n.style.display=s?"none":"block";});})();</script>')
+_GC = {}
+for _k in groups.values(): _g = owner_group(_k); _GC[_g] = _GC.get(_g, 0) + 1
+_GC["certified"] = _GC.get("certified", 0) + _GC.get("certified-vegan", 0)
+PCL_CHIPS = '<div class="pcl-chips" role="group" aria-label="Filter companies">' + "".join(
+    '<button type="button" class="pcl-chip%s" data-f="%s">%s <b>%d</b></button>' % (" on" if f == "all" else "", f, lab, n)
+    for f, lab, n in (("all", "All companies", len(groups)), ("certified", "Owner certified cruelty-free", _GC.get("certified", 0)),
+                      ("allcf", "Every brand cruelty-free", _GC.get("allcf", 0)), ("notcf", "Owner isn't cruelty-free", _GC.get("notcf", 0)), ("notcert", "Owner not certified", _GC.get("notcert", 0)))) + '</div>'
+PCL_CSS = PCL_CSS.replace("</style>", ".pcl-chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}.pcl-chip{font:600 13.5px/1 inherit;padding:10px 14px;border-radius:999px;border:1.5px solid #E5CFC4;background:#FBF4EF;color:#2A1630;cursor:pointer}.pcl-chip b{font-weight:700;opacity:.6;margin-left:4px}.pcl-chip.on{background:#2A1630;border-color:#2A1630;color:#FBF4EF}.pcl-chip:focus-visible{outline:3px solid #E8804C;outline-offset:2px}.pcl-badge{display:inline-block;font-size:11.5px;font-weight:700;line-height:1.3;padding:4px 8px;border-radius:8px;align-self:flex-start}.b-certified,.b-certified-vegan{background:#DCE6D6;color:#2F5A2A}.b-allcf{background:#EEF3E9;color:#4C7A3A}.b-notcf{background:#F5D3D6;color:#8A2F3D}.b-notcert{background:#EFDDD3;color:#6A535D}</style>")
+PCL_JS = ('<script>(function(){var i=document.getElementById("pcFind"),c=document.querySelectorAll(".pcl-card"),n=document.getElementById("pcNone"),f="all";if(!i)return;'
+ 'function run(){var q=i.value.trim().toLowerCase(),s=0;c.forEach(function(a){var g=a.dataset.group,fm=f==="all"||g===f||(f==="certified"&&g==="certified-vegan");var m=fm&&(!q||a.dataset.name.indexOf(q)!==-1);a.style.display=m?"":"none";if(m)s++;});n.style.display=s?"none":"block";}'
+ 'i.addEventListener("input",run);document.querySelectorAll(".pcl-chip").forEach(function(b){b.addEventListener("click",function(){f=b.dataset.f;document.querySelectorAll(".pcl-chip").forEach(function(x){x.classList.toggle("on",x===b);});run();});});'
+ 'var m=location.hash.match(/^#(certified|allcf|notcf|notcert|tests)$/);if(m){var b=document.querySelector(\'.pcl-chip[data-f="\'+(m[1]==="tests"?"notcf":m[1])+\'"]\');if(b)b.click();}})();</script>')
 page("parent-companies.html", "Parent companies - a home kind", "who owns who", "Parent companies",
      PCL_CSS + "<p>A brand can be cruelty-free while the company that owns it isn't. Tap a company to see its animal testing policy and the brands I list from it.</p>"
-     '<input id="pcFind" class="pcl-find" type="search" placeholder="Find a company" aria-label="Find a company">'
+     '<input id="pcFind" class="pcl-find" type="search" placeholder="Find a company" aria-label="Find a company">' + PCL_CHIPS +
      '<p class="pcl-key"><span><i class="pcl-d d-bad"></i>tests on animals</span><span><i class="pcl-d d-warn"></i>cruelty-free itself, owner isn\'t</span><span><i class="pcl-d d-good"></i>cruelty-free</span><span><i class="pcl-d d-un"></i>not certified</span></p>'
      '<div class="pcl-grid">%s</div><p id="pcNone" class="pcl-none">No company matches that.</p>%s' % (idx, PCL_JS),
      "Every parent company on a home kind and its animal testing policy.")

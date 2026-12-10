@@ -115,7 +115,15 @@ function regionSentence(brand) { return brand.region ? ' Regions on its listing:
 function testAnswer(brand) {
   if (brand.answer) return escapeHtml(brand.answer);
   const n = escapeHtml(brand.name), p = brand.parentCompany ? escapeHtml(brand.parentCompany) : null;
-  if (brand.tier === 'good' || brand.tier === 'check') return 'No. ' + n + ' is listed as cruelty-free by Leaping Bunny / Cruelty Free International or PETA.' + regionSentence(brand) + ' The sources are below.';
+  if (brand.tier === 'good' || brand.tier === 'check') {
+    const c = brand.certs || {}, by = [];
+    if (c.lb) by.push('Leaping Bunny / Cruelty Free International');
+    if (c.peta) by.push('PETA');
+    let s = by.length ? n + ' is listed as cruelty-free by ' + by.join(' and ') + '.' : '';
+    if (c.vs) s += (s ? ' ' : '') + (brand.vegan === 'full' ? 'Its products are' : 'The products it has registered are') + ' certified by The Vegan Society, whose <a href="https://www.vegansociety.com/trademark/what-vegan-trademark" target="_blank" rel="noopener">Vegan Trademark</a> means they\'re vegan and not tested on animals by the company or on its behalf.';
+    if (!s) s = n + ' is listed as cruelty-free by Leaping Bunny / Cruelty Free International or PETA.';
+    return 'No. ' + s + regionSentence(brand) + ' The sources are below.';
+  }
   if (brand.tier === 'warn') return 'Not itself, but its owner does. ' + n + ' is listed as cruelty-free, but ' + (p || 'the company that owns it') + ' tests on animals or sells where the law requires it.' + regionSentence(brand);
   if (brand.tier === 'bad') return 'Yes, or it sells where animal testing is required. ' + (p ? n + ' is owned by ' + p + '. ' : '') + 'The sources are below. <a href="/companies-that-test-on-animals">See every company that tests on animals</a>.';
   if (brand.claim) return n + ' says it doesn\'t test on animals, but it isn\'t certified, so nobody independent has checked. What it says is below.';
@@ -153,7 +161,7 @@ function certLine(brand) {
   else if (brand.tier !== 'unverified') {
     if (c.lb) out.push('Leaping Bunny');
     if (c.peta) out.push('PETA');
-    if (brand.vegan === 'full' && brand.veganBasis === 'certified' && /vegan society/i.test(brand.veganCert || '')) out.push('Vegan Society');
+    if (c.vs) out.push('Vegan Society');
   }
   let line = out.length ? (out.length === 1 && brand.tier !== 'bad' ? out[0] + ' certified' : out.join(' &middot; ')) : TIER_SHORT[brand.tier] || '';
   if (!brand.parentCompany && brand.tier !== 'bad' && brand.tier !== 'unverified') line += ' &middot; ' + (ownerWord(brand) === 'Independent' ? 'Independent' : brand.uncheckedOn ? 'owner not checked yet' : 'owner unknown');
@@ -301,7 +309,7 @@ function renderBrandPage(brand) {
   if (parentTestFlag) lines.push(parentTestFlag);
   lines.push('</div>');
   lines.push('<section class="k-qa"><h2 style="font-size:1.1rem;margin:22px 0 6px">Does ' + escapeHtml(brand.name) + ' test on animals?</h2><p style="margin:0 0 6px">' + testAnswer(brand) + '</p></section>');
-  if (brand.claim) lines.push(claimBox(brand));
+  if (brand.claim && brand.tier === 'unverified') lines.push(claimBox(brand));
   lines.push(veganButNotCrueltyFreeWarning);
   lines.push('<dl class="k-facts"><div><dt>Vegan</dt><dd>' + veganLine + '</dd></div><div><dt>Owner</dt><dd>' + (brand.parentCompany ? escapeHtml(brand.parentCompany) : ownerWord(brand)) + '</dd></div>' + (brand.price ? '<div><dt>Price</dt><dd>' + escapeHtml(brand.price) + '</dd></div>' : '') + '</dl>');
   lines.push('</div><div class="k-bp-r">');
@@ -326,6 +334,8 @@ function renderBrandPage(brand) {
 
   return lines.join('\n');
 }
+
+
 
 
 

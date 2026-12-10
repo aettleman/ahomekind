@@ -79,7 +79,21 @@
       '</div>' +
       (p.note ? '<p class="ahk-sw-d">' + esc(p.note) + '</p>' : '') +
       (where ? '<p class="ahk-sw-where">' + where + '</p>' : '') +
+      buyHTML(p) +
     '</li>';
+  }
+
+  /* Optional shop buttons on a swap. Add to a pick in data/swaps.json:
+       "buy": [{ "shop": "Superdrug", "url": "https://...", "paid": true }]
+     "paid": true marks an affiliate link, which is labelled "paid link" on the page as the
+     funding page promises. Only https links are shown. Nothing shows until a link is added. */
+  function buyHTML(p) {
+    var list = (p.buy || []).filter(function (b) { return b && b.url && /^https:\/\//.test(b.url) && b.active !== false; });
+    if (!list.length) return '';
+    return '<p class="ahk-sw-buy">' + list.map(function (b) {
+      return '<a href="' + esc(b.url) + '" target="_blank" rel="' + (b.paid ? 'sponsored nofollow noopener' : 'noopener') + '">' +
+        'Buy at ' + esc(b.shop || 'the shop') + ' &rarr;</a>' + (b.paid ? ' <span class="ahk-paid">paid link</span>' : '');
+    }).join(' &middot; ') + '</p>';
   }
 
   function noneHTML(type) {

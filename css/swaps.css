@@ -58,3 +58,7 @@
   font: 600 14px 'Hanken Grotesk', sans-serif; }
 .ahk-tellin:focus-visible { outline: 2px solid var(--ahk-gold); outline-offset: 1px; }
 .ahk-tell[disabled] { opacity: .7; cursor: default; }
+/* "Buy at" shop links on a swap (only shown when a link is added in data/swaps.json) */
+.ahk-sw-buy { margin: 8px 0 0; font: 700 13px 'Hanken Grotesk', sans-serif; }
+.ahk-sw-buy a { color: var(--ahk-clay-deep); text-decoration: underline; text-underline-offset: 3px; }
+.ahk-paid { font: 600 10.5px 'Hanken Grotesk', sans-serif; letter-spacing: .04em; text-transform: uppercase; opacity: .7; }

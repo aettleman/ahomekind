@@ -1,397 +1,753 @@
 [
-  {
-    "terms": [
-      "carmine",
-      "cochineal",
-      "carminic acid",
-      "natural red 4",
-      "ci 75470",
-      "e120",
-      "e 120"
-    ],
-    "name": "Carmine (Cochineal)",
-    "type": "animal",
-    "note": "A red dye made by crushing cochineal beetles. Not vegan."
-  },
-  {
-    "terms": [
-      "lanolin",
-      "wool wax",
-      "wool grease",
-      "wool fat",
-      "adeps lanae",
-      "lanolin alcohol"
-    ],
-    "name": "Lanolin",
-    "type": "animal",
-    "note": "Grease extracted from sheep's wool. Not vegan."
-  },
-  {
-    "terms": [
-      "gelatin",
-      "gelatine",
-      "gelatina"
-    ],
-    "name": "Gelatin",
-    "type": "animal",
-    "note": "Made by boiling the skin, bones and connective tissue of cattle or pigs. Not vegan."
-  },
-  {
-    "terms": [
-      "collagen",
-      "hydrolyzed collagen",
-      "hydrolysed collagen"
-    ],
-    "name": "Collagen",
-    "type": "animal",
-    "note": "A protein taken from animal skin, bones, tendons or connective tissue - usually cattle, pigs or fish. Not vegan."
-  },
-  {
-    "terms": [
-      "keratin",
-      "hydrolyzed keratin",
-      "hydrolysed keratin"
-    ],
-    "name": "Keratin",
-    "type": "animal",
-    "note": "A protein taken from animal hair, horns, feathers or hooves. Not vegan."
-  },
-  {
-    "terms": [
-      "elastin",
-      "hydrolyzed elastin"
-    ],
-    "name": "Elastin",
-    "type": "animal",
-    "note": "A protein taken from the neck ligaments and aortas of cattle. Not vegan."
-  },
-  {
-    "terms": [
-      "shellac",
-      "cera lacca",
-      "e904",
-      "ci 91100"
-    ],
-    "name": "Shellac",
-    "type": "animal",
-    "note": "A resin secreted by the female lac beetle. Not vegan."
-  },
-  {
-    "terms": [
-      "beeswax",
-      "cera alba",
-      "cera flava",
-      "bees wax"
-    ],
-    "name": "Beeswax",
-    "type": "animal",
-    "note": "Wax secreted by honeybees to build their honeycomb. Not vegan."
-  },
-  {
-    "terms": [
-      "honey",
-      "mel "
-    ],
-    "name": "Honey",
-    "type": "animal",
-    "note": "Made by bees from flower nectar. Not vegan."
-  },
-  {
-    "terms": [
-      "royal jelly"
-    ],
-    "name": "Royal Jelly",
-    "type": "animal",
-    "note": "A secretion produced by worker honeybees to feed larvae and the queen. Not vegan."
-  },
-  {
-    "terms": [
-      "propolis"
-    ],
-    "name": "Propolis",
-    "type": "animal",
-    "note": "A resin-like substance bees make from plant sap and their own secretions. Not vegan."
-  },
-  {
-    "terms": [
-      "tallow",
-      "beef tallow",
-      "sodium tallowate",
-      "tallowate",
-      "tallow acid",
-      "tallow glycerides"
-    ],
-    "name": "Tallow",
-    "type": "animal",
-    "note": "Rendered fat from cattle or sheep. Not vegan."
-  },
-  {
-    "terms": [
-      "lard",
-      "sodium lardate"
-    ],
-    "name": "Lard",
-    "type": "animal",
-    "note": "Rendered fat from pigs. Not vegan."
-  },
-  {
-    "terms": [
-      "casein",
-      "caseinate",
-      "sodium caseinate",
-      "potassium caseinate",
-      "milk protein"
-    ],
-    "name": "Casein",
-    "type": "animal",
-    "note": "A protein extracted from cow's milk. Not vegan."
-  },
-  {
-    "terms": [
-      "whey",
-      "whey protein",
-      "lactoserum"
-    ],
-    "name": "Whey",
-    "type": "animal",
-    "note": "A by-product of cow's milk left over from cheesemaking. Not vegan."
-  },
-  {
-    "terms": [
-      "lactose"
-    ],
-    "name": "Lactose",
-    "type": "animal",
-    "note": "Milk sugar, extracted from cow's milk. Not vegan."
-  },
-  {
-    "terms": [
-      "albumin",
-      "albumen",
-      "ovalbumin"
-    ],
-    "name": "Albumin",
-    "type": "animal",
-    "note": "A protein from egg white (occasionally blood plasma). Not vegan."
-  },
-  {
-    "terms": [
-      "egg",
-      "egg white",
-      "egg yolk"
-    ],
-    "name": "Egg",
-    "type": "animal",
-    "note": "Made from chicken eggs. Not vegan."
-  },
-  {
-    "terms": [
-      "milk",
-      "goat milk",
-      "sheep milk"
-    ],
-    "name": "Milk",
-    "type": "animal",
-    "note": "From cows, goats or sheep. Not vegan."
-  },
-  {
-    "terms": [
-      "guanine",
-      "pearl essence",
-      "ci 75170"
-    ],
-    "name": "Guanine (Pearl Essence)",
-    "type": "animal",
-    "note": "A shimmer additive scraped from fish scales. Not vegan."
-  },
-  {
-    "terms": [
-      "ambergris",
-      "ambrein"
-    ],
-    "name": "Ambergris",
-    "type": "animal",
-    "note": "A waxy substance from sperm whale intestines, used in perfume. Not vegan."
-  },
-  {
-    "terms": [
-      "musk",
-      "musk oil"
-    ],
-    "name": "Musk",
-    "type": "animal",
-    "note": "Traditionally taken from the scent glands of musk deer. Modern fragrance almost always uses synthetic substitutes, but check if unspecified. Not vegan."
-  },
-  {
-    "terms": [
-      "civet",
-      "civet oil"
-    ],
-    "name": "Civet",
-    "type": "animal",
-    "note": "Taken from the scent glands of civet cats. Not vegan."
-  },
-  {
-    "terms": [
-      "silk",
-      "silk powder",
-      "sericin",
-      "silk protein",
-      "silk amino acids",
-      "hydrolyzed silk"
-    ],
-    "name": "Silk",
-    "type": "animal",
-    "note": "Made from the cocoons of silkworms. Not vegan."
-  },
-  {
-    "terms": [
-      "chitosan",
-      "chitin"
-    ],
-    "name": "Chitosan",
-    "type": "animal",
-    "note": "Usually made from shellfish shells - crab, shrimp or lobster. Not vegan."
-  },
-  {
-    "terms": [
-      "spermaceti",
-      "cetyl palmitate"
-    ],
-    "name": "Spermaceti",
-    "type": "animal",
-    "note": "Waxy oil found in the head cavities of sperm whales. Now largely banned/replaced, but still worth flagging if the label uses the old name. Not vegan."
-  },
-  {
-    "terms": [
-      "squalene"
-    ],
-    "name": "Squalene",
-    "type": "ambiguous",
-    "note": "Traditionally extracted from shark liver oil. (\"Squalane\"/\"phytosqualane\" - with an a - are usually plant-derived instead.) Check the brand's vegan claim."
-  },
-  {
-    "terms": [
-      "glycerin",
-      "glycerine",
-      "glycerol"
-    ],
-    "name": "Glycerin",
-    "type": "ambiguous",
-    "note": "Usually made from plant oils today, but can also be rendered from animal fat - the label alone can't tell you which. Check the brand's vegan claim."
-  },
-  {
-    "terms": [
-      "stearic acid",
-      "sodium stearate",
-      "magnesium stearate",
-      "zinc stearate"
-    ],
-    "name": "Stearic Acid",
-    "type": "ambiguous",
-    "note": "Usually made from palm or soy oil today, but historically and sometimes still rendered from cattle or pig fat. Check the brand's vegan claim."
-  },
-  {
-    "terms": [
-      "cetyl alcohol",
-      "cetearyl alcohol",
-      "stearyl alcohol"
-    ],
-    "name": "Cetyl/Stearyl Alcohol",
-    "type": "ambiguous",
-    "note": "Usually made from plant oils (coconut/palm) today, but can be made from animal fats. Check the brand's vegan claim."
-  },
-  {
-    "terms": [
-      "lecithin"
-    ],
-    "name": "Lecithin",
-    "type": "ambiguous",
-    "note": "Usually from soy or sunflower today, but can also come from egg yolk. Check the brand's vegan claim if it doesn't say \"soy lecithin\" or \"sunflower lecithin\"."
-  },
-  {
-    "terms": [
-      "vitamin d3",
-      "cholecalciferol"
-    ],
-    "name": "Vitamin D3",
-    "type": "ambiguous",
-    "note": "Usually made from lanolin (sheep's wool grease) or fish oil. (\"Vitamin D2\"/ergocalciferol is plant-derived instead.) Check the brand's vegan claim."
-  },
-  {
-    "terms": [
-      "retinol",
-      "retinyl palmitate"
-    ],
-    "name": "Retinol",
-    "type": "ambiguous",
-    "note": "Can be synthesised or sourced from animal liver/fish oil. Check the brand's vegan claim."
-  },
-  {
-    "terms": [
-      "oleic acid",
-      "sodium oleate"
-    ],
-    "name": "Oleic Acid",
-    "type": "ambiguous",
-    "note": "Usually from plant oils today, but can be rendered from animal fat. Check the brand's vegan claim."
-  },
-  {
-    "terms": [
-      "allantoin"
-    ],
-    "name": "Allantoin",
-    "type": "ambiguous",
-    "note": "Usually synthesised or from comfrey plants today, but can be extracted from cattle urine. Check the brand's vegan claim."
-  },
-  {
-    "terms": [
-      "hyaluronic acid",
-      "sodium hyaluronate"
-    ],
-    "name": "Hyaluronic Acid",
-    "type": "ambiguous",
-    "note": "Modern versions are usually fermented (vegan), but older/cheaper versions can be extracted from rooster combs or animal connective tissue. Check the brand's vegan claim."
-  },
-  {
-    "terms": [
-      "meat and animal derivatives",
-      "animal derivatives",
-      "derivatives of animal origin",
-      "animal origin",
-      "meat and animal by products",
-      "animal by products",
-      "meat derivatives",
-      "meat and bone meal",
-      "bone meal",
-      "meat meal",
-      "animal fat",
-      "animal fats",
-      "animal protein",
-      "animal digest",
-      "animal oils",
-      "meat",
-      "chicken",
-      "beef",
-      "pork",
-      "lamb",
-      "turkey",
-      "duck",
-      "poultry",
-      "bacon",
-      "ham",
-      "fish",
-      "fish oil",
-      "fish meal",
-      "cod liver oil",
-      "tuna",
-      "salmon",
-      "anchovy",
-      "anchovies"
-    ],
-    "name": "Meat, fish or animal derivatives",
-    "type": "animal",
-    "strict": true,
-    "note": "made from the bodies of animals."
-  }
+ {
+  "terms": [
+   "carmine",
+   "cochineal",
+   "carminic acid",
+   "natural red 4",
+   "ci 75470",
+   "e120",
+   "e 120"
+  ],
+  "name": "Carmine (Cochineal)",
+  "type": "animal",
+  "note": "A red dye made by crushing cochineal beetles. Not vegan."
+ },
+ {
+  "terms": [
+   "lanolin",
+   "wool wax",
+   "wool grease",
+   "wool fat",
+   "adeps lanae",
+   "lanolin alcohol",
+   "e913"
+  ],
+  "name": "Lanolin",
+  "type": "animal",
+  "note": "Grease extracted from sheep's wool. Not vegan."
+ },
+ {
+  "terms": [
+   "gelatin",
+   "gelatine",
+   "gelatina"
+  ],
+  "name": "Gelatin",
+  "type": "animal",
+  "note": "Made by boiling the skin, bones and connective tissue of cattle or pigs. Not vegan."
+ },
+ {
+  "terms": [
+   "collagen",
+   "hydrolyzed collagen",
+   "hydrolysed collagen"
+  ],
+  "name": "Collagen",
+  "type": "animal",
+  "note": "A protein taken from animal skin, bones, tendons or connective tissue - usually cattle, pigs or fish. Not vegan.",
+  "not": []
+ },
+ {
+  "terms": [
+   "keratin",
+   "hydrolyzed keratin",
+   "hydrolysed keratin"
+  ],
+  "name": "Keratin",
+  "type": "animal",
+  "note": "A protein taken from animal hair, horns, feathers or hooves. Not vegan."
+ },
+ {
+  "terms": [
+   "elastin",
+   "hydrolyzed elastin"
+  ],
+  "name": "Elastin",
+  "type": "animal",
+  "note": "A protein taken from the neck ligaments and aortas of cattle. Not vegan."
+ },
+ {
+  "terms": [
+   "shellac",
+   "cera lacca",
+   "e904",
+   "confectioners glaze",
+   "confectioner's glaze"
+  ],
+  "name": "Shellac",
+  "type": "animal",
+  "note": "A resin secreted by the female lac beetle. Not vegan."
+ },
+ {
+  "terms": [
+   "beeswax",
+   "cera alba",
+   "cera flava",
+   "bees wax",
+   "e901"
+  ],
+  "name": "Beeswax",
+  "type": "animal",
+  "note": "Wax secreted by honeybees to build their honeycomb. Not vegan."
+ },
+ {
+  "terms": [
+   "honey",
+   "mel"
+  ],
+  "name": "Honey",
+  "type": "animal",
+  "note": "Made by bees from flower nectar. Not vegan.",
+  "not": [
+   "honey locust",
+   "honeydew melon",
+   "honeycomb pattern",
+   "honey colour",
+   "honey color",
+   "honey shade",
+   "honey blonde",
+   "honey tone"
+  ]
+ },
+ {
+  "terms": [
+   "royal jelly"
+  ],
+  "name": "Royal Jelly",
+  "type": "animal",
+  "note": "A secretion produced by worker honeybees to feed larvae and the queen. Not vegan."
+ },
+ {
+  "terms": [
+   "propolis"
+  ],
+  "name": "Propolis",
+  "type": "animal",
+  "note": "A resin-like substance bees make from plant sap and their own secretions. Not vegan."
+ },
+ {
+  "terms": [
+   "tallow",
+   "beef tallow",
+   "sodium tallowate",
+   "tallowate",
+   "tallow acid",
+   "tallow glycerides",
+   "suet"
+  ],
+  "name": "Tallow",
+  "type": "animal",
+  "note": "Rendered fat from cattle or sheep. Not vegan."
+ },
+ {
+  "terms": [
+   "lard",
+   "sodium lardate"
+  ],
+  "name": "Lard",
+  "type": "animal",
+  "note": "Rendered fat from pigs. Not vegan."
+ },
+ {
+  "terms": [
+   "casein",
+   "caseinate",
+   "sodium caseinate",
+   "potassium caseinate",
+   "milk protein"
+  ],
+  "name": "Casein",
+  "type": "animal",
+  "note": "A protein extracted from cow's milk. Not vegan."
+ },
+ {
+  "terms": [
+   "whey",
+   "whey protein",
+   "lactoserum"
+  ],
+  "name": "Whey",
+  "type": "animal",
+  "note": "A by-product of cow's milk left over from cheesemaking. Not vegan."
+ },
+ {
+  "terms": [
+   "lactose"
+  ],
+  "name": "Lactose",
+  "type": "animal",
+  "note": "Milk sugar, extracted from cow's milk. Not vegan."
+ },
+ {
+  "terms": [
+   "albumin",
+   "albumen",
+   "ovalbumin"
+  ],
+  "name": "Albumin",
+  "type": "animal",
+  "note": "A protein from egg white (occasionally blood plasma). Not vegan."
+ },
+ {
+  "terms": [
+   "egg",
+   "eggs",
+   "egg white",
+   "egg yolk",
+   "whole egg",
+   "egg powder",
+   "dried egg",
+   "egg albumen"
+  ],
+  "name": "Egg",
+  "type": "animal",
+  "note": "Made from chicken eggs. Not vegan.",
+  "not": [
+   "duck egg blue",
+   "egg shaped",
+   "eggshell white",
+   "egg shell white"
+  ]
+ },
+ {
+  "terms": [
+   "milk",
+   "goat milk",
+   "sheep milk",
+   "milk powder",
+   "skimmed milk",
+   "skimmed milk powder",
+   "whole milk",
+   "milk solids",
+   "milkfat",
+   "milk fat",
+   "buttermilk",
+   "dried milk",
+   "condensed milk",
+   "evaporated milk"
+  ],
+  "name": "Milk",
+  "type": "animal",
+  "note": "From cows, goats or sheep. Not vegan.",
+  "not": [
+   "cleansing milk",
+   "body milk",
+   "face milk",
+   "toning milk",
+   "tonic milk",
+   "hair milk",
+   "sun milk",
+   "after sun milk",
+   "makeup remover milk",
+   "make up remover milk",
+   "milk thistle",
+   "milkweed",
+   "milk vetch",
+   "silybum marianum",
+   "milk chocolate colour"
+  ]
+ },
+ {
+  "terms": [
+   "guanine",
+   "pearl essence",
+   "ci 75170"
+  ],
+  "name": "Guanine (Pearl Essence)",
+  "type": "animal",
+  "note": "A shimmer additive scraped from fish scales. Not vegan."
+ },
+ {
+  "terms": [
+   "ambergris",
+   "ambrein"
+  ],
+  "name": "Ambergris",
+  "type": "animal",
+  "note": "A waxy substance from sperm whale intestines, used in perfume. Not vegan."
+ },
+ {
+  "terms": [
+   "musk",
+   "musk oil"
+  ],
+  "name": "Musk",
+  "type": "ambiguous",
+  "note": "Most musk in products today is made in a lab, but real musk comes from a gland of the musk deer. Check the brand's vegan claim.",
+  "not": [
+   "musk rose",
+   "muskmelon",
+   "musk mallow",
+   "rosa moschata"
+  ]
+ },
+ {
+  "terms": [
+   "civet",
+   "civet oil"
+  ],
+  "name": "Civet",
+  "type": "animal",
+  "note": "Taken from the scent glands of civet cats. Not vegan."
+ },
+ {
+  "terms": [
+   "silk",
+   "silk powder",
+   "sericin",
+   "silk protein",
+   "silk amino acids",
+   "hydrolyzed silk"
+  ],
+  "name": "Silk",
+  "type": "animal",
+  "note": "Made from the cocoons of silkworms. Not vegan.",
+  "not": [
+   "silk tree",
+   "silky"
+  ]
+ },
+ {
+  "terms": [
+   "chitosan",
+   "chitin"
+  ],
+  "name": "Chitosan",
+  "type": "animal",
+  "note": "Usually made from shellfish shells - crab, shrimp or lobster. Not vegan."
+ },
+ {
+  "terms": [
+   "spermaceti"
+  ],
+  "name": "Spermaceti",
+  "type": "animal",
+  "note": "Waxy oil found in the head cavities of sperm whales. Now largely banned/replaced, but still worth flagging if the label uses the old name. Not vegan."
+ },
+ {
+  "terms": [
+   "squalene"
+  ],
+  "name": "Squalene",
+  "type": "ambiguous",
+  "note": "Traditionally extracted from shark liver oil. (\"Squalane\"/\"phytosqualane\" - with an a - are usually plant-derived instead.) Check the brand's vegan claim."
+ },
+ {
+  "terms": [
+   "glycerin",
+   "glycerine",
+   "glycerol",
+   "e422"
+  ],
+  "name": "Glycerin",
+  "type": "ambiguous",
+  "note": "Usually made from plant oils today, but can also be rendered from animal fat - the label alone can't tell you which. Check the brand's vegan claim."
+ },
+ {
+  "terms": [
+   "stearic acid",
+   "sodium stearate",
+   "magnesium stearate",
+   "zinc stearate",
+   "e570"
+  ],
+  "name": "Stearic Acid",
+  "type": "ambiguous",
+  "note": "Usually made from palm or soy oil today, but historically and sometimes still rendered from cattle or pig fat. Check the brand's vegan claim."
+ },
+ {
+  "terms": [
+   "cetyl alcohol",
+   "cetearyl alcohol",
+   "stearyl alcohol"
+  ],
+  "name": "Cetyl/Stearyl Alcohol",
+  "type": "ambiguous",
+  "note": "Usually made from plant oils (coconut/palm) today, but can be made from animal fats. Check the brand's vegan claim."
+ },
+ {
+  "terms": [
+   "lecithin",
+   "lecithins",
+   "e322"
+  ],
+  "name": "Lecithin",
+  "type": "ambiguous",
+  "note": "Usually from soy or sunflower today, but can also come from egg yolk. Check the brand's vegan claim if it doesn't say \"soy lecithin\" or \"sunflower lecithin\"."
+ },
+ {
+  "terms": [
+   "vitamin d3",
+   "cholecalciferol"
+  ],
+  "name": "Vitamin D3",
+  "type": "ambiguous",
+  "note": "Usually made from lanolin (sheep's wool grease) or fish oil. (\"Vitamin D2\"/ergocalciferol is plant-derived instead.) Check the brand's vegan claim."
+ },
+ {
+  "terms": [
+   "retinol",
+   "retinyl palmitate"
+  ],
+  "name": "Retinol",
+  "type": "ambiguous",
+  "note": "Can be synthesised or sourced from animal liver/fish oil. Check the brand's vegan claim."
+ },
+ {
+  "terms": [
+   "oleic acid",
+   "sodium oleate"
+  ],
+  "name": "Oleic Acid",
+  "type": "ambiguous",
+  "note": "Usually from plant oils today, but can be rendered from animal fat. Check the brand's vegan claim."
+ },
+ {
+  "terms": [
+   "allantoin"
+  ],
+  "name": "Allantoin",
+  "type": "ambiguous",
+  "note": "Usually synthesised or from comfrey plants today, but can be extracted from cattle urine. Check the brand's vegan claim."
+ },
+ {
+  "terms": [
+   "hyaluronic acid",
+   "sodium hyaluronate"
+  ],
+  "name": "Hyaluronic Acid",
+  "type": "ambiguous",
+  "note": "Modern versions are usually fermented (vegan), but older/cheaper versions can be extracted from rooster combs or animal connective tissue. Check the brand's vegan claim."
+ },
+ {
+  "terms": [
+   "meat and animal derivatives",
+   "animal derivatives",
+   "derivatives of animal origin",
+   "animal origin",
+   "meat and animal by products",
+   "animal by products",
+   "meat derivatives",
+   "meat and bone meal",
+   "bone meal",
+   "meat meal",
+   "animal fat",
+   "animal fats",
+   "animal protein",
+   "animal digest",
+   "animal oils",
+   "meat",
+   "chicken",
+   "beef",
+   "pork",
+   "lamb",
+   "turkey",
+   "duck",
+   "poultry",
+   "bacon",
+   "ham",
+   "fish",
+   "fish oil",
+   "fish meal",
+   "cod liver oil",
+   "tuna",
+   "salmon",
+   "anchovy",
+   "anchovies"
+  ],
+  "name": "Meat, fish or animal derivatives",
+  "type": "animal",
+  "strict": true,
+  "note": "made from the bodies of animals.",
+  "not": [
+   "made in turkey",
+   "produced in turkey",
+   "product of turkey",
+   "produce of turkey",
+   "manufactured in turkey",
+   "country of origin turkey",
+   "origin turkey",
+   "lambs lettuce",
+   "lamb s lettuce",
+   "beef tomato",
+   "beef tomatoes",
+   "beefsteak tomato",
+   "salmon pink",
+   "salmon colour",
+   "salmon color",
+   "duck egg blue",
+   "chicken of the woods"
+  ]
+ },
+ {
+  "name": "Butter",
+  "type": "animal",
+  "terms": [
+   "butter",
+   "butterfat",
+   "butter fat",
+   "butter oil",
+   "ghee",
+   "clarified butter",
+   "butter milk"
+  ],
+  "note": "Made from cow's milk cream. Not vegan.",
+  "not": [
+   "butter beans",
+   "butter bean",
+   "butternut",
+   "peanut butter",
+   "nut butter",
+   "body butter",
+   "lip butter",
+   "hair butter",
+   "butterfly",
+   "buttercup",
+   "butterbur"
+  ]
+ },
+ {
+  "name": "Cream (dairy)",
+  "type": "animal",
+  "terms": [
+   "cream milk",
+   "fresh cream",
+   "dairy cream",
+   "single cream",
+   "double cream",
+   "whipping cream",
+   "sour cream",
+   "soured cream",
+   "clotted cream",
+   "cream powder",
+   "creme fraiche",
+   "cream cheese"
+  ],
+  "note": "Made from cow's milk. Not vegan."
+ },
+ {
+  "name": "Cheese",
+  "type": "animal",
+  "terms": [
+   "cheese",
+   "cheddar",
+   "mozzarella",
+   "parmesan",
+   "parmigiano",
+   "grana padano",
+   "cheese powder"
+  ],
+  "note": "Made from milk, often with animal rennet. Not vegan.",
+  "not": [
+   "cheesecloth"
+  ]
+ },
+ {
+  "name": "Yoghurt",
+  "type": "animal",
+  "terms": [
+   "yoghurt",
+   "yogurt",
+   "yoghurt powder",
+   "yogurt powder"
+  ],
+  "note": "Made from milk. Not vegan unless it says soya, coconut, oat or another plant base."
+ },
+ {
+  "name": "Rennet",
+  "type": "animal",
+  "terms": [
+   "rennet",
+   "animal rennet",
+   "rennin"
+  ],
+  "note": "Taken from the stomach lining of young calves, used to make cheese. Not vegan.",
+  "not": [
+   "vegetarian rennet",
+   "microbial rennet"
+  ]
+ },
+ {
+  "name": "Isinglass",
+  "type": "animal",
+  "terms": [
+   "isinglass"
+  ],
+  "note": "Made from fish swim bladders, used to clear some beers and wines. Not vegan."
+ },
+ {
+  "name": "Edible bone phosphate (E542)",
+  "type": "animal",
+  "terms": [
+   "e542",
+   "bone phosphate",
+   "edible bone phosphate"
+  ],
+  "note": "Made from animal bones. Not vegan."
+ },
+ {
+  "name": "Lactitol (E966)",
+  "type": "animal",
+  "terms": [
+   "e966",
+   "lactitol"
+  ],
+  "note": "A sweetener made from lactose, which comes from milk. Not vegan."
+ },
+ {
+  "name": "Lysozyme (E1105)",
+  "type": "animal",
+  "terms": [
+   "e1105",
+   "lysozyme"
+  ],
+  "note": "Usually taken from egg whites. Not vegan."
+ },
+ {
+  "name": "Mono- and diglycerides (E471)",
+  "type": "ambiguous",
+  "terms": [
+   "e471",
+   "mono and diglycerides",
+   "mono and di glycerides",
+   "monoglycerides",
+   "diglycerides",
+   "mono and diglycerides of fatty acids"
+  ],
+  "note": "Fats that can come from plants or animals. The label rarely says which, so check the brand's vegan claim."
+ },
+ {
+  "name": "L-cysteine (E920)",
+  "type": "ambiguous",
+  "terms": [
+   "e920",
+   "l cysteine",
+   "cysteine"
+  ],
+  "note": "Can be made from feathers or hair, or made synthetically. Check the brand's vegan claim."
+ },
+ {
+  "name": "Inosinates (E631, E635)",
+  "type": "ambiguous",
+  "terms": [
+   "e631",
+   "e635",
+   "disodium inosinate",
+   "disodium 5 ribonucleotides"
+  ],
+  "note": "Flavour enhancers that can come from meat or fish, or be fermented from plants. Check the brand's vegan claim."
+ },
+ {
+  "name": "Omega-3 (unless from algae)",
+  "type": "ambiguous",
+  "terms": [
+   "omega 3",
+   "omega 3 fatty acids",
+   "dha"
+  ],
+  "note": "Often from fish oil, but vegan omega-3 is made from algae. Check whether it says algae or algal oil."
+ },
+ {
+  "name": "Natural flavourings",
+  "type": "ambiguous",
+  "terms": [
+   "natural flavouring",
+   "natural flavourings",
+   "natural flavour",
+   "natural flavor",
+   "natural flavors"
+  ],
+  "note": "Usually plant-based in the UK, but can occasionally come from animals. Check the brand's vegan claim if it matters to you."
+ },
+ {
+  "name": "Heparin",
+  "type": "animal",
+  "terms": [
+   "heparin",
+   "heparin sodium",
+   "enoxaparin",
+   "dalteparin",
+   "tinzaparin"
+  ],
+  "note": "A blood-thinning medicine made from pig intestines. Not vegan. Never stop it without talking to your doctor: there are a few non-animal options for some people."
+ },
+ {
+  "name": "Pancreatin (pig pancreas)",
+  "type": "animal",
+  "terms": [
+   "pancreatin",
+   "pancrelipase"
+  ],
+  "note": "Digestive enzymes taken from pig pancreas (for example in Creon). Not vegan. Talk to your doctor before changing it."
+ },
+ {
+  "name": "Conjugated oestrogens",
+  "type": "animal",
+  "terms": [
+   "conjugated oestrogens",
+   "conjugated estrogens",
+   "premarin"
+  ],
+  "note": "Hormones made from pregnant horses' urine (Premarin). Not vegan. Your GP can talk you through plant-based or synthetic alternatives."
+ },
+ {
+  "name": "Chondroitin",
+  "type": "animal",
+  "terms": [
+   "chondroitin",
+   "chondroitin sulfate",
+   "chondroitin sulphate"
+  ],
+  "note": "Usually taken from cow, pig or shark cartilage, often in joint supplements. Not vegan."
+ },
+ {
+  "name": "Glucosamine",
+  "type": "ambiguous",
+  "terms": [
+   "glucosamine",
+   "glucosamine sulfate",
+   "glucosamine sulphate",
+   "glucosamine hydrochloride"
+  ],
+  "note": "Usually made from shellfish shells, but some is made from corn. Check for a vegan claim."
+ },
+ {
+  "name": "Ox bile",
+  "type": "animal",
+  "terms": [
+   "ox bile",
+   "bile extract",
+   "ox bile extract"
+  ],
+  "note": "Bile from cattle, used in some digestive supplements. Not vegan."
+ },
+ {
+  "name": "Pepsin",
+  "type": "animal",
+  "terms": [
+   "pepsin"
+  ],
+  "note": "A digestive enzyme usually taken from pigs' stomachs. Not vegan."
+ },
+ {
+  "name": "From cows, pigs, sheep or horses",
+  "type": "animal",
+  "terms": [
+   "bovine",
+   "porcine",
+   "ovine",
+   "equine"
+  ],
+  "note": "These words mean the ingredient comes from cows (bovine), pigs (porcine), sheep (ovine) or horses (equine). Not vegan."
+ },
+ {
+  "name": "Colostrum",
+  "type": "animal",
+  "terms": [
+   "colostrum",
+   "bovine colostrum"
+  ],
+  "note": "The first milk a cow makes after giving birth, used in some supplements. Not vegan."
+ }
 ]

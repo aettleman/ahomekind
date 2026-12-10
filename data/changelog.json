@@ -1,5 +1,173 @@
 [
   {
+    "date": "2026-11-30",
+    "type": "note-update",
+    "slug": "burts-bees",
+    "name": "Burt's Bees",
+    "summary": "Burt's Bees’s listing was updated: “Certified cruelty-free by Leaping Bunny / Cruelty Free International. Listed by PETA as not testing on animals. Leaping Bunny notes that it…”"
+  },
+  {
+    "date": "2026-11-30",
+    "type": "note-update",
+    "slug": "dermalogica",
+    "name": "Dermalogica",
+    "summary": "Dermalogica’s listing was updated: “Leaping Bunny and PETA certified cruelty-free, but owned by Unilever, which isn't cruelty-free. Almost all products are vegan (Dermalogica…”"
+  },
+  {
+    "date": "2026-11-30",
+    "type": "note-update",
+    "slug": "devacurl",
+    "name": "DevaCurl",
+    "summary": "DevaCurl’s listing was updated: “Certified cruelty-free by Leaping Bunny and PETA, but owned by Henkel, which says animal testing is still sometimes required by law. Leapin…”"
+  },
+  {
+    "date": "2026-11-30",
+    "type": "note-update",
+    "slug": "drunk-elephant",
+    "name": "Drunk Elephant",
+    "summary": "Drunk Elephant’s listing was updated: “Leaping Bunny certified itself, but owned by Shiseido, which isn't cruelty-free. Leaping Bunny notes that its parent company isn't certifie…”"
+  },
+  {
+    "date": "2026-11-30",
+    "type": "note-update",
+    "slug": "ecover",
+    "name": "Ecover",
+    "summary": "Ecover’s listing was updated: “Leaping Bunny certified itself, but owned by SC Johnson, which isn't cruelty-free. Ecover says its products contain no animal by-products,…”"
+  },
+  {
+    "date": "2026-11-30",
+    "type": "note-update",
+    "slug": "jr-watkins",
+    "name": "J.R. Watkins",
+    "summary": "J.R. Watkins’s listing was updated: “Certified cruelty-free by Leaping Bunny / Cruelty Free International. Listed by PETA as not testing on animals. Leaping Bunny notes that it…”"
+  },
+  {
+    "date": "2026-11-30",
+    "type": "note-update",
+    "slug": "lime-crime",
+    "name": "Lime Crime",
+    "summary": "Lime Crime’s listing was updated: “PETA lists Lime Crime as cruelty-free and vegan, which means its whole range is free of animal-derived ingredients. Certified cruelty-free…”"
+  },
+  {
+    "date": "2026-11-30",
+    "type": "note-update",
+    "slug": "method",
+    "name": "Method",
+    "summary": "Method’s listing was updated: “Leaping Bunny and PETA certified cruelty-free (PETA lists it as vegan too), owned by SC Johnson. Leaping Bunny notes that its parent compan…”"
+  },
+  {
+    "date": "2026-11-30",
+    "type": "note-update",
+    "slug": "mrs-meyers-clean-day",
+    "name": "Mrs. Meyers Clean Day",
+    "summary": "Mrs. Meyers Clean Day’s listing was updated: “Certified cruelty-free by Leaping Bunny / Cruelty Free International. Listed by PETA as not testing on animals. Leaping Bunny notes that it…”"
+  },
+  {
+    "date": "2026-11-30",
+    "type": "note-update",
+    "slug": "paulas-choice",
+    "name": "Paula's Choice",
+    "summary": "Paula's Choice’s listing was updated: “Leaping Bunny and PETA certified cruelty-free, but owned by Unilever, which isn't cruelty-free. Paula's Choice says not all of its products…”"
+  },
+  {
+    "date": "2026-11-30",
+    "type": "note-update",
+    "slug": "seventh-generation",
+    "name": "Seventh Generation",
+    "summary": "Seventh Generation’s listing was updated: “PETA lists Seventh Generation as cruelty-free and vegan, which means its whole range is free of animal-derived ingredients. Seventh Generat…”"
+  },
+  {
+    "date": "2026-11-30",
+    "type": "note-update",
+    "slug": "sun-bum",
+    "name": "Sun Bum",
+    "summary": "Sun Bum’s listing was updated: “Certified cruelty-free by Leaping Bunny / Cruelty Free International. Listed by PETA as not testing on animals. Leaping Bunny notes that it…”"
+  },
+  {
+    "date": "2026-11-30",
+    "type": "note-update",
+    "slug": "sunday-riley-modern-skincare",
+    "name": "Sunday Riley Modern Skincare",
+    "summary": "Sunday Riley Modern Skincare’s listing was updated: “Certified cruelty-free by Leaping Bunny. Listed by PETA as not testing on animals.”"
+  },
+  {
+    "date": "2026-11-30",
+    "type": "note-update",
+    "slug": "youth-to-the-people",
+    "name": "Youth To The People",
+    "summary": "Youth To The People’s listing was updated: “Certified cruelty-free by Leaping Bunny / Cruelty Free International. PETA lists Youth To The People as cruelty-free and vegan, which means…”"
+  },
+  {
+    "date": "2026-11-30",
+    "type": "note-update",
+    "slug": "morrocco-method",
+    "name": "Morrocco Method",
+    "summary": "Morrocco Method’s listing was updated: “Certified cruelty-free by Leaping Bunny, and PETA lists Morrocco Method as cruelty-free. Morrocco Method says its products are vegan, but h…”"
+  },
+  {
+    "date": "2026-11-30",
+    "type": "note-update",
+    "slug": "babo-botanicals",
+    "name": "Babo Botanicals",
+    "summary": "Babo Botanicals’s listing was updated: “Certified cruelty-free by Leaping Bunny / Cruelty Free International. PETA lists Babo Botanicals as cruelty-free, but not as vegan. It says…”"
+  },
+  {
+    "date": "2026-11-30",
+    "type": "note-update",
+    "slug": "w3ll-people",
+    "name": "W3LL People",
+    "summary": "W3LL People’s listing was updated: “Certified cruelty-free by Leaping Bunny (listed as Well People). PETA lists W3LL People as cruelty-free, but not as a vegan company. I coul…”"
+  },
+  {
+    "date": "2026-11-30",
+    "type": "tier-change",
+    "slug": "burts-bees",
+    "name": "Burt's Bees",
+    "summary": "Burt's Bees moved from worth a closer look to cruelty-free itself, parent company isn’t."
+  },
+  {
+    "date": "2026-11-30",
+    "type": "note-update",
+    "slug": "jr-watkins",
+    "name": "J.R. Watkins",
+    "summary": "J.R. Watkins’s listing was updated: “Certified cruelty-free by Leaping Bunny / Cruelty Free International. Listed by PETA as not testing on animals. Swander Pace Capital, an in…”"
+  },
+  {
+    "date": "2026-11-30",
+    "type": "note-update",
+    "slug": "lime-crime",
+    "name": "Lime Crime",
+    "summary": "Lime Crime’s listing was updated: “PETA lists Lime Crime as cruelty-free and vegan, which means its whole range is free of animal-derived ingredients. Certified cruelty-free…”"
+  },
+  {
+    "date": "2026-11-30",
+    "type": "tier-change",
+    "slug": "mrs-meyers-clean-day",
+    "name": "Mrs. Meyers Clean Day",
+    "summary": "Mrs. Meyers Clean Day moved from worth a closer look to cruelty-free itself, parent company isn’t."
+  },
+  {
+    "date": "2026-11-30",
+    "type": "tier-change",
+    "slug": "sun-bum",
+    "name": "Sun Bum",
+    "summary": "Sun Bum moved from worth a closer look to cruelty-free itself, parent company isn’t."
+  },
+  {
+    "date": "2026-11-30",
+    "type": "note-update",
+    "slug": "babo-botanicals",
+    "name": "Babo Botanicals",
+    "summary": "Babo Botanicals’s listing was updated: “Certified cruelty-free by Leaping Bunny / Cruelty Free International. PETA lists Babo Botanicals as cruelty-free, but not as vegan. It says…”"
+  },
+  {
+    "date": "2026-11-30",
+    "type": "added",
+    "slug": "willow-and-watch",
+    "name": "Willow & Watch",
+    "summary": "Willow & Watch was added (worth a closer look)."
+  },
+  {
     "date": "2026-10-26",
     "type": "note-update",
     "slug": "alba-botanica",
@@ -1230,173 +1398,5 @@
     "slug": "jiyu",
     "name": "JIYU",
     "summary": "JIYU was added (not certified)."
-  },
-  {
-    "date": "2026-10-26",
-    "type": "added",
-    "slug": "spigen-beauty",
-    "name": "Spigen Beauty",
-    "summary": "Spigen Beauty was added (worth a closer look)."
-  },
-  {
-    "date": "2026-10-26",
-    "type": "added",
-    "slug": "lotus-botanicals",
-    "name": "Lotus Botanicals",
-    "summary": "Lotus Botanicals was added (not certified)."
-  },
-  {
-    "date": "2026-10-26",
-    "type": "added",
-    "slug": "la-bruket",
-    "name": "L:A BRUKET",
-    "summary": "L:A BRUKET was added (not certified)."
-  },
-  {
-    "date": "2026-10-26",
-    "type": "added",
-    "slug": "dr-g",
-    "name": "Dr.G",
-    "summary": "Dr.G was added (tested on animals)."
-  },
-  {
-    "date": "2026-10-26",
-    "type": "added",
-    "slug": "tone-by-amp",
-    "name": "TONE by AMP",
-    "summary": "TONE by AMP was added (not certified)."
-  },
-  {
-    "date": "2026-10-26",
-    "type": "added",
-    "slug": "too-cool-for-school",
-    "name": "Too Cool For School",
-    "summary": "Too Cool For School was added (tested on animals)."
-  },
-  {
-    "date": "2026-10-26",
-    "type": "added",
-    "slug": "is-clinical",
-    "name": "iS Clinical",
-    "summary": "iS Clinical was added (not certified)."
-  },
-  {
-    "date": "2026-10-26",
-    "type": "added",
-    "slug": "skinmedica",
-    "name": "SkinMedica",
-    "summary": "SkinMedica was added (not certified)."
-  },
-  {
-    "date": "2026-10-26",
-    "type": "added",
-    "slug": "u-beauty",
-    "name": "U Beauty",
-    "summary": "U Beauty was added (worth a closer look)."
-  },
-  {
-    "date": "2026-10-26",
-    "type": "added",
-    "slug": "abib",
-    "name": "Abib",
-    "summary": "Abib was added (not certified)."
-  },
-  {
-    "date": "2026-10-26",
-    "type": "added",
-    "slug": "blistex",
-    "name": "Blistex",
-    "summary": "Blistex was added (tested on animals)."
-  },
-  {
-    "date": "2026-10-26",
-    "type": "added",
-    "slug": "hermes",
-    "name": "Hermès Beauty",
-    "summary": "Hermès Beauty was added (not certified)."
-  },
-  {
-    "date": "2026-10-26",
-    "type": "added",
-    "slug": "sisley-paris",
-    "name": "Sisley Paris",
-    "summary": "Sisley Paris was added (not certified)."
-  },
-  {
-    "date": "2026-10-26",
-    "type": "added",
-    "slug": "koh-gen-do",
-    "name": "Koh Gen Do",
-    "summary": "Koh Gen Do was added (not certified)."
-  },
-  {
-    "date": "2026-10-26",
-    "type": "added",
-    "slug": "clio",
-    "name": "CLIO",
-    "summary": "CLIO was added (tested on animals)."
-  },
-  {
-    "date": "2026-10-26",
-    "type": "added",
-    "slug": "heimish",
-    "name": "heimish",
-    "summary": "heimish was added (not certified)."
-  },
-  {
-    "date": "2026-10-26",
-    "type": "added",
-    "slug": "diptyque",
-    "name": "Diptyque",
-    "summary": "Diptyque was added (tested on animals)."
-  },
-  {
-    "date": "2026-10-26",
-    "type": "added",
-    "slug": "colorescience",
-    "name": "Colorescience",
-    "summary": "Colorescience was added (not certified)."
-  },
-  {
-    "date": "2026-10-26",
-    "type": "added",
-    "slug": "hydropeptide",
-    "name": "HydroPeptide",
-    "summary": "HydroPeptide was added (not certified)."
-  },
-  {
-    "date": "2026-10-26",
-    "type": "added",
-    "slug": "revive",
-    "name": "RéVive",
-    "summary": "RéVive was added (not certified)."
-  },
-  {
-    "date": "2026-10-26",
-    "type": "added",
-    "slug": "judydoll",
-    "name": "Judydoll",
-    "summary": "Judydoll was added (tested on animals)."
-  },
-  {
-    "date": "2026-10-26",
-    "type": "added",
-    "slug": "skinfood",
-    "name": "SKINFOOD",
-    "summary": "SKINFOOD was added (not certified)."
-  },
-  {
-    "date": "2026-10-26",
-    "type": "added",
-    "slug": "nature-republic",
-    "name": "Nature Republic",
-    "summary": "Nature Republic was added (tested on animals)."
-  },
-  {
-    "date": "2026-10-26",
-    "type": "added",
-    "slug": "pca-skin",
-    "name": "PCA Skin",
-    "summary": "PCA Skin was added (tested on animals)."
   }
 ]

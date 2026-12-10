@@ -20,7 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/app.css?v=9">
 <link rel="stylesheet" href="css/brand-logo.css?v=1">
-<link rel="stylesheet" href="css/swaps.css?v=1">
+<link rel="stylesheet" href="css/swaps.css?v=2">
 <link rel="manifest" href="manifest.json?v=2">
 <meta name="theme-color" content="#3A1F3D">
 <link rel="icon" href="favicon.ico?v=2" sizes="any"><link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
@@ -738,7 +738,8 @@ body.scan-v2.scan-result-page .sv-answers { display:none !important; }
      every other page this timing doesn't matter, so nav.js stays at
      the bottom there as usual. -->
 <script src="js/site.js?v=11"></script>
-<script src="https://unpkg.com/@zxing/library@latest/umd/index.min.js"></script>
+<script src="js/ingredient-match.js?v=1"></script>
+<script src="js/vendor/zxing-0.23.0.min.js"></script>
 <script>
 var BRANDS = [
 {match:["e.l.f","elf cosmetics"], name:"e.l.f. Cosmetics", tier:"good", note:"Independently owned, PETA and Vegan Society certified."},
@@ -906,27 +907,56 @@ var t = String(s || "").normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLower
 t = t.replace(/\b[a-z]+\b/g, function(word){ return NUMBER_WORDS[word] || word; });
 return t.replace(/[^a-z0-9]/g, '');
 }
-function findBrand(text){
-var t = normalizeSearch(text);
-if(!t) return null;
+/* Words, not letters: "bicarbonate" must not find Bic, "self tan" must not find e.l.f.,
+   "pacific" must not find Cif. Text and terms become " word word " and must match whole words. */
+function wordsOf(s){
+var t = String(s || "").normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ');
+t = t.replace(/\b[a-z]+\b/g, function(word){ return NUMBER_WORDS[word] || word; });
+return " " + t.replace(/\s+/g, ' ').trim() + " ";
+}
+/* Brand names that are also everyday words. They only count when they come from the product's
+   brand field, never when they turn up in the product's name ("Wild Berry Shower Gel" is not Wild). */
+var COMMON_WORD_BRANDS = ["always","sure","wild","method","simple","comfort","finish","flash","surf","glade","pledge","fairy","venus","collection",
+"essence","attitude","glaze","dame","axe","fussy","technic","sleek","boots","vanish","ariel","daz","bic","cif","habi","suki","mua"];
+function findBrand(text, fromName){
+var w = wordsOf(text);
+if(w.length < 3) return null;
+if(fromName) w = " " + w.trim().split(" ").slice(0, 4).join(" ") + " ";   // a brand leads a product name
 for(var i=0;i<BRANDS.length;i++){
 for(var j=0;j<BRANDS[i].match.length;j++){
-if(t.indexOf(normalizeSearch(BRANDS[i].match[j])) !== -1) return BRANDS[i];
+var m = wordsOf(BRANDS[i].match[j]);
+if(m.length < 3) continue;
+if(fromName && COMMON_WORD_BRANDS.indexOf(m.trim()) !== -1) continue;
+if(fromName ? w.indexOf(m) === 0 : w.indexOf(m) !== -1) return BRANDS[i];
 }
 }
-return findInFullList(text);
+return findInFullList(text, fromName);
+}
+/* The hand-written list above is only there for sub-brand names (Elvive is L'Oreal). Its verdicts
+   are replaced by the main brand list as soon as that loads, so the scanner and the brand search
+   can never disagree about the same brand. */
+function bKey(n){ return kNorm(String(n || "").replace(/\(.*?\)/g, "").replace(/^the\s+/i, "")); }
+function syncBrands(){
+var byName = {};
+/* exact names first, then names without their bracketed note; the first brand to claim a key keeps it */
+AHK_ALL.forEach(function(b){ var k = kNorm(String(b.name || "").replace(/^the\s+/i, "")); if(!byName[k]) byName[k] = b; });
+AHK_ALL.forEach(function(b){ [b.name].concat(b.aliases || []).forEach(function(a){ var k = bKey(a); if(!byName[k]) byName[k] = b; }); });
+BRANDS.forEach(function(e){
+var full = byName[kNorm(String(e.name).replace(/^the\s+/i, ""))] || byName[bKey(e.name)];
+if(full){ e.tier = full.tier; e.note = full.note; e.slug = full.slug; e.name = full.name; e.vegan = full.vegan; }
+});
 }
 // The short hand-written list above only covers a few dozen brands. Anything
 // else falls back to the full brand list (the same data the brand search
 // uses), so a brand that shows up on brand-check never comes back "not on my
 // list" here. Exact name wins; otherwise a whole-word match of a longer name.
-function findInFullList(text){
+function findInFullList(text, fromName){
 if(!AHK_ALL || !AHK_ALL.length) return null;
 var raw = String(text || "");
 var parts = raw.split(/[,;\/|]/).map(normalizeSearch).filter(Boolean);
 var whole = normalizeSearch(raw);
 var i, n;
-var cands = parts.length ? parts : [whole];
+var cands = fromName ? [] : (parts.length ? parts : [whole]);
 for(var p=0;p<cands.length;p++){
 for(i=0;i<AHK_ALL.length;i++){
 n = normalizeSearch(AHK_ALL[i].name);
@@ -938,6 +968,7 @@ var best = null, bestLen = 0;
 for(i=0;i<AHK_ALL.length;i++){
 var nm = " " + String(AHK_ALL[i].name || "").normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim() + " ";
 var L = nm.trim().length;
+if(fromName && (L < 4 || COMMON_WORD_BRANDS.indexOf(nm.trim()) !== -1 || words.indexOf(nm) !== 0)) continue;
 if(L > bestLen && ((L >= 4 && words.indexOf(nm) !== -1) || (L >= 2 && words.indexOf(nm) === 0))){ best = AHK_ALL[i]; bestLen = L; }
 }
 return best;
@@ -1069,7 +1100,7 @@ doShare({ title: "A Home Kind", text: "A Home Kind - scan a product, know it's c
 // loaded once in the background so the result can show the ownership
 // chain and link through to the brand's own page, as in the mockup.
 var AHK_ALL = [];
-var AHK_ALL_READY = fetch("data/brands.json").then(function(r){ return r.json(); }).then(function(d){ AHK_ALL = d || []; }).catch(function(){});
+var AHK_ALL_READY = fetch("data/brands-lite.json").then(function(r){ if(!r.ok) throw 0; return r.json(); }).catch(function(){ return fetch("data/brands.json").then(function(r){ return r.json(); }); }).then(function(d){ AHK_ALL = (d && d.brands) || d || []; syncBrands(); }).catch(function(){});
 function kNorm(t){ return String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
 var K_ICONS = {
   good: '<path d="M6 18c-1-7 3-12 13-13 .5 9-4 14-11 13.5"/><path d="M6 18c2-3 5-6 8-7.5"/>',
@@ -1088,11 +1119,16 @@ var K_HEAD = { good: "Cruelty-free and vegan.", check: "Cruelty-free. Vegan stat
 var K_WASH = { good: "#DCE6D6", check: "#DCE6D6", warn: "#FBE3D3", bad: "#F5D3D6", unverified: "#EFDDD3" };
 var AHK_LOGOS = [];
 var AHK_LOGOS_READY = fetch("data/brand-logos.json").then(function(r){ return r.json(); }).then(function(a){ AHK_LOGOS = a; }).catch(function(){});
+function fullRecord(brand){
+  if (!brand) return null;
+  var i, nb = bKey(brand.name);
+  if (brand.slug) for (i = 0; i < AHK_ALL.length; i++) if (AHK_ALL[i].slug === brand.slug) return AHK_ALL[i];
+  for (i = 0; i < AHK_ALL.length; i++) if (bKey(AHK_ALL[i].name) === nb) return AHK_ALL[i];
+  return null;
+}
 function verdictHTML(brand){
   var tier = brand.tier === "unknown" ? "unverified" : (K_ICONS[brand.tier] ? brand.tier : "unverified");
-  var full = null, nb = kNorm(brand.name);
-  for (var i = 0; i < AHK_ALL.length; i++) { if (kNorm(AHK_ALL[i].name) === nb) { full = AHK_ALL[i]; break; } }
-  if (!full) for (var j = 0; j < AHK_ALL.length; j++) { var an = kNorm(AHK_ALL[j].name); if (an && (nb.indexOf(an) === 0 || an.indexOf(nb) === 0)) { full = AHK_ALL[j]; break; } }
+  var full = fullRecord(brand), nb = kNorm(brand.name);
   var cat = full && full.category && full.category[0] || "";
   var shape = cat === "skincare" ? "jar" : cat === "makeup-beauty" ? "tube" : cat === "body-shower" ? "pump" : (cat === "household-cleaning" || cat === "laundry") ? "spray" : cat === "dental" ? "tube" : "bottle";
   var cols = ["#6E9B5B","#F2C94C","#F6C9B8","#D9B98A","#8FB3D9","#E8A57A","#B9A3D0","#9DBB98","#7C9A78","#C9546A"];
@@ -1246,11 +1282,14 @@ var out = "";
 window.AHK_LAST_CODE = code; window.AHK_LAST_NAME = (product && (product.product_name || product.generic_name)) || "";
 var name = (product && (product.product_name || product.generic_name)) || "";
 var brandText = (product && product.brands) || "";
-var brand = knownBrand || findBrand(brandText) || findBrand(name);
+/* a hand-linked barcode still takes its verdict from the main brand list */
+if(knownBrand){ var kf = fullRecord(knownBrand); if(kf) knownBrand = { name: kf.name, tier: kf.tier, note: kf.note, slug: kf.slug }; }
+var brand = knownBrand || findBrand(brandText) || (brandText ? null : findBrand(name, true));
 var identified = !!(name || brandText);
 window.AHK_BRAND_TIER = brand ? brand.tier : "";
 // "Known vegan": the brand is listed as fully vegan, or the product itself carries a vegan label/certification.
-window.AHK_KNOWN_VEGAN = (brand && brand.tier === "good") || !!(product && /en:vegan\b|vegan-society|v-label-vegan/i.test((product.labels_tags || []).join(" ")));
+var fullRec = brand ? fullRecord(brand) : null;
+window.AHK_KNOWN_VEGAN = (fullRec && fullRec.vegan === "full") || !!(product && /en:vegan\b|vegan-society|v-label-vegan/i.test((product.labels_tags || []).join(" ")));
 
 // What was scanned, before the verdict on it.
 var head = "";
@@ -1260,8 +1299,10 @@ if(name) head += "<h3>" + name + "</h3>";
 if(brandText) head += "<p style=\"margin-bottom:12px;\">" + brandText + "</p>";
 var chips = "";
 var an = (product.ingredients_analysis_tags || []).join(" ");
-if(an.indexOf("non-vegan") !== -1) chips += "<span class=\"chip no\">not vegan: contains animal ingredients</span>";
-else if(product.ingredients_text) chips += "<span id=\"veganChip\" data-off=\"" + (an.indexOf("en:vegan") !== -1 ? "vegan" : "") + "\"></span>";
+/* English ingredients first (a UK pack can have a French list on file too) */
+var ingText = product.ingredients_text_en || product.ingredients_text || "";
+if(ingText) chips += "<span id=\"veganChip\" data-off=\"" + (an.indexOf("non-vegan") !== -1 ? "non-vegan" : an.indexOf("en:vegan") !== -1 ? "vegan" : "") + "\"></span>";
+else if(an.indexOf("non-vegan") !== -1) chips += "<span class=\"chip no\">not vegan: contains animal ingredients</span>";
 var labels = (product.labels_tags || []).join(" ");
 LABEL_MAP.forEach(function(L){
 for(var k=0;k<L.keys.length;k++){
@@ -1269,7 +1310,7 @@ if(labels.indexOf(L.keys[k]) !== -1){ chips += "<span class=\"chip yes\">" + L.l
 }
 });
 head += chips ? ("<div style=\"margin-bottom:10px;\">" + chips + "</div>") : "";
-if(product.ingredients_text) head += "<div id=\"ingredientWatch\"></div>";
+if(ingText) head += "<div id=\"ingredientWatch\"></div>";
 else if(window.AHK_KNOWN_VEGAN) head += "<p class=\"rcard-note\" style=\"margin-top:10px;\">No ingredients list on file for this one, but this one is known to be vegan. <a href=\"ingredient-check.html?vegan=1&camera=1\">Photograph the label</a> if you want me to read it.</p>";
 else head += "<p class=\"rcard-note\" style=\"margin-top:10px;\">No ingredients list on file for this one, so I can't tell you whether this product is vegan. <a href=\"ingredient-check.html?camera=1\">Photograph the label</a> and I'll read it directly.</p>";
 head += "</div>";
@@ -1289,7 +1330,7 @@ if (window.ahkShowKofiFloat) window.ahkShowKofiFloat();
 // wrongly read as a total dead end even though we do have a result.
 out += "<div class=\"rcard v-unknown\">";
 out += "<div class=\"rcard-top\"><div class=\"rcard-badge\" aria-hidden=\"true\">?</div><div><div class=\"rcard-name\">not on my list yet</div><div class=\"rcard-headline\">let's try another way</div></div></div>";
-out += "<p class=\"rcard-note\">The public barcode database doesn't have every product - own-brand and retailer ranges especially. That doesn't mean the brand itself isn't covered. Got the packet in your hand? You can also <a href=\"ingredient-check.html?camera=1\">photograph the ingredients list</a> instead and I'll read it directly, no barcode needed.</p>";
+out += "<p class=\"rcard-note\">The public barcode database doesn't have every product - own-brand and retailer ranges especially. That doesn't mean the brand itself isn't covered. Got the packet in your hand? You can also <a href=\"ingredient-check.html?camera=1\">photograph the ingredients list</a> instead and I'll read it directly, no barcode needed. Medicines and supplements aren't in the barcode database: photograph the &ldquo;other ingredients&rdquo; list on the box or leaflet instead. Never stop or swap a prescribed medicine without talking to your GP or pharmacist first.</p>";
 out += brandSearchWidget();
 out += "</div>";
 }
@@ -1300,7 +1341,9 @@ if(!brand && identified){
 // before it.
 out += "<div class=\"card\">";
 out += "<p class=\"section-label\" style=\"margin-top:0;\">cruelty-free status</p>";
-out += "<p style=\"font-size:13.5px; color:#5A4550; margin-bottom:14px;\">I don't have this brand in my cruelty-free list yet, so I can't give a verdict on it. You can also <a href=\"ingredient-check.html?camera=1\">photograph the ingredients list</a> to check what's actually in it.</p>";
+if(product && product.product_type === "petfood") out += "<p style=\"font-size:13.5px; color:#5A4550; margin-bottom:14px;\">This looks like pet food. Some pet food companies still test on animals in labs, and I'm building a pet food list to show which ones. For now, you can search the company below.</p>";
+else if(product && product.product_type === "food") out += "<p style=\"font-size:13.5px; color:#5A4550; margin-bottom:14px;\">This looks like food or drink. My cruelty-free list covers beauty, personal care and household brands, so for food the vegan check above is the part to go by. If the ingredients look wrong, <a href=\"ingredient-check.html?camera=1\">photograph the label</a> and I'll read it directly.</p>";
+else out += "<p style=\"font-size:13.5px; color:#5A4550; margin-bottom:14px;\">I don't have this brand in my cruelty-free list yet, so I can't give a verdict on it. You can also <a href=\"ingredient-check.html?camera=1\">photograph the ingredients list</a> to check what's actually in it.</p>";
 out += brandSearchWidget();
 out += "</div>";
 }
@@ -1320,7 +1363,7 @@ if(!brand) wireBrandLookup();
 wireReportWidget();
 if(!brand && identified) wireSendBarcode();
 wireScanAgain();
-if(product && product.ingredients_text) renderIngredientWatch(product.ingredients_text, "ingredientWatch");
+if(product && (product.ingredients_text_en || product.ingredients_text)) renderIngredientWatch(product.ingredients_text_en || product.ingredients_text, "ingredientWatch");
 }
 
 // Checks a product's actual ingredients list (as text, straight from Open
@@ -1330,29 +1373,13 @@ if(product && product.ingredients_text) renderIngredientWatch(product.ingredient
 // certified cruelty-free brand can still have one product with, say,
 // carmine or lanolin in it, and that's worth surfacing on its own.
 var INGREDIENTS_PROMISE = fetch("data/ingredients.json").then(function(r){ return r.json(); }).catch(function(){ return []; });
-// "coconut milk", "almond milk" and so on are plant-based, so they must not
-// trigger the dairy "milk" warning.
-var PLANT_WORDS = ["coconut","almond","oat","soy","soya","rice","cashew","hazelnut","pea","hemp","flax","macadamia"];
-function hasIngredientTerm(text, term){
-var from = 0, idx;
-while((idx = text.indexOf(term, from)) !== -1){
-if(term === "milk"){
-var before = text.slice(0, idx).replace(/[^a-z]+$/, "").split(/[^a-z]+/).pop();
-if(PLANT_WORDS.indexOf(before) !== -1){ from = idx + term.length; continue; }
-}
-return true;
-}
-return false;
-}
+/* Matching lives in js/ingredient-match.js, shared with the photo checker: whole words only,
+   plant versions (coconut milk, soya lecithin) skipped, and "may contain milk" style allergy
+   warnings kept out of the verdict. */
+var LAST_WATCH = null;
 function findIngredientMatches(text, glossary){
-var t = (text || "").toLowerCase();
-var found = [];
-glossary.forEach(function(entry){
-for(var i=0;i<entry.terms.length;i++){
-if(hasIngredientTerm(t, entry.terms[i])){ found.push(entry); return; }
-}
-});
-return found;
+LAST_WATCH = window.AHKIngredients ? AHKIngredients.analyse(text, glossary) : { found: [], precautions: [], warned: [] };
+return LAST_WATCH.found;
 }
 function renderIngredientWatch(ingredientsText, targetId){
 INGREDIENTS_PROMISE.then(function(glossary){
@@ -1370,12 +1397,16 @@ if(animal.length) vc.outerHTML = "<span class=\"chip no\">not vegan: contains " 
 else if(ambiguous.length && brandVegan) vc.outerHTML = "<span class=\"chip yes\">vegan</span>";
 else if(ambiguous.length) vc.outerHTML = "<span class=\"chip\">may not be vegan: check " + ambiguous.map(function(m){ return m.name.toLowerCase(); }).join(", ") + "</span>";
 else if(vc.getAttribute("data-off") === "vegan") vc.outerHTML = "<span class=\"chip yes\">vegan ingredients</span>";
+/* the product database says non-vegan but nothing animal shows in the list itself: say so honestly instead of a flat "not vegan" */
+else if(vc.getAttribute("data-off") === "non-vegan") vc.outerHTML = "<span class=\"chip\">may not be vegan: the product database flags it, but I can't see an animal ingredient in the list. Check the label.</span>";
 else vc.remove();
 }
 var shown = brandVegan ? animal : animal.concat(ambiguous);
-if(!shown.length) return;
+var warn = LAST_WATCH && LAST_WATCH.warned && LAST_WATCH.warned.length ? LAST_WATCH.warned : [];
+if(!shown.length && !warn.length) return;
 var html = "<div class=\"ingredient-watch\">";
 html += "<p class=\"iw-title\">ingredient watch</p>";
+if(warn.length) html += "<div class=\"iw-row iw-note-row\"><span class=\"iw-name\">Allergy warning only</span><span class=\"iw-note\">The label says it may contain " + warn.map(function(m){ return m.name.toLowerCase(); }).join(", ") + ". That is about shared factories, not an ingredient, so it doesn't make it non-vegan. Follow it if you have an allergy.</span></div>";
 shown.forEach(function(m){
 html += "<div class=\"iw-row iw-" + m.type + "\"><span class=\"iw-name\">" + m.name + "</span><span class=\"iw-note\">" + m.note + "</span></div>";
 });
@@ -1399,7 +1430,8 @@ code = (code || "").replace(/[^0-9]/g,"");
 if(code.length < 6){ setStatus("That does not look like a barcode."); return; }
 setStatus("looking it up…", true);
 el("results").innerHTML = "";
-LOCAL_BARCODES_PROMISE.then(function(localBarcodes){
+Promise.all([LOCAL_BARCODES_PROMISE, AHK_ALL_READY]).then(function(ready){
+var localBarcodes = ready[0];
 var local = localBarcodes && localBarcodes[code];
 if(!local){ try { local = (JSON.parse(localStorage.getItem("ahk-linked-barcodes") || "{}"))[code]; } catch(x){} }
 if(local){
@@ -1407,7 +1439,10 @@ setStatus("");
 render({ product_name: local.product || "", brands: local.brand || "" }, code, { name: local.brand, tier: local.tier, note: local.note });
 return;
 }
-fetch("https://world.openfoodfacts.org/api/v2/product/" + code + ".json?product_type=all")
+/* give up after 12 seconds instead of spinning forever on a bad connection */
+var ctl = window.AbortController ? new AbortController() : null;
+if(ctl) setTimeout(function(){ ctl.abort(); }, 12000);
+fetch("https://world.openfoodfacts.org/api/v2/product/" + code + ".json?product_type=all", ctl ? { signal: ctl.signal } : {})
 .then(function(r){ return r.json(); })
 .then(function(d){ setStatus(""); render(d && d.status === 1 ? d.product : null, code); })
 .catch(function(){
@@ -1840,7 +1875,7 @@ show();
 }
 })();
 </script>
-<script src="js/swaps.js?v=1"></script>
+<script src="js/swaps.js?v=2"></script>
 <script src="js/swap.js?v=1"></script>
 <script>
 /* The installed app should open on the home page. iOS often saves the page

@@ -144,7 +144,7 @@
     ],
     "region": "Europe",
     "veganConfidence": "low",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "Cruelty Free International: 7th Heaven (formerly Montagne Jeunesse) in its Approved Brands directory (Leaping Bunny)",
@@ -336,7 +336,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists ACURE)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2137",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -344,6 +344,13 @@
       {
         "label": "PETA: lists Acure as cruelty-free (listed as \"Acure (Better Planet Brands)\")",
         "url": "https://crueltyfree.peta.org/company/acure-better-planet-brands/",
+        "kind": [
+          "cf"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists ACURE)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2137",
         "kind": [
           "cf"
         ]
@@ -372,7 +379,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Acuvue as a company that tests on animals (listed as \"Acuvue (Johnson & Johnson)\")",
@@ -520,7 +527,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Aim as a company that tests on animals (listed as \"Aim (Church & Dwight)\")",
@@ -597,7 +604,7 @@
         ]
       }
     ],
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "certs": {
       "lb": false,
       "peta": false
@@ -668,9 +675,9 @@
       "haircare"
     ],
     "veganConfidence": "low",
-    "dateChecked": "2026-10-26",
+    "dateChecked": "2026-12-10",
     "region": "Europe",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "Alberto Balsam: About (says it is part of Unilever, under Elida Beauty)",
@@ -741,7 +748,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Algenist as a company that tests on animals",
@@ -1016,7 +1023,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Ambi as a company that tests on animals (listed as \"Ambi (Johnson & Johnson)\")",
@@ -1220,7 +1227,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Andalou Naturals)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2070",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -1228,6 +1235,13 @@
       {
         "label": "PETA: lists Andalou Naturals as cruelty-free",
         "url": "https://crueltyfree.peta.org/company/andalou-naturals/",
+        "kind": [
+          "cf"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists Andalou Naturals)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2070",
         "kind": [
           "cf"
         ]
@@ -1359,7 +1373,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Acqua di Parma as a company that tests on animals (listed as \"Aqua di Parma\")",
@@ -1508,7 +1522,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Aramis as a company that tests on animals (listed as \"Aramis (Estee Lauder)\")",
@@ -1592,7 +1606,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Arctic Fox Hair Color)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1497",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -1889,7 +1903,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Arrid as a company that tests on animals (listed as \"Arrid (Church & Dwight)\")",
@@ -2033,7 +2047,8 @@
     "veganCert": "Vegan Society",
     "certs": {
       "lb": true,
-      "peta": true
+      "peta": true,
+      "vs": true
     }
   },
   {
@@ -2053,7 +2068,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Atelier Cologne as a company that tests on animals",
@@ -2206,7 +2221,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Aunt Fannie's)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1689",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -2217,6 +2232,13 @@
         "kind": [
           "cf",
           "vegan"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists Aunt Fannie's)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1689",
+        "kind": [
+          "cf"
         ]
       }
     ],
@@ -2461,7 +2483,7 @@
         ]
       }
     ],
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "certs": {
       "lb": false,
       "peta": false
@@ -2524,7 +2546,7 @@
       }
     ],
     "veganBasis": "brand",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "answer": "In the regions on its listing, no: Avon International is certified cruelty-free. In the US and Canada, Avon is a separate company that isn't certified, and its US site says it sells in China, where animal testing is required for some cosmetic categories. The sources are below.",
     "certs": {
       "lb": true,
@@ -2724,7 +2746,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Bain de Soleil as a company that tests on animals",
@@ -2795,7 +2817,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Balenciaga as a company that tests on animals",
@@ -2906,7 +2928,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Band-Aid as a company that tests on animals (listed as \"Band-Aid (Johnson & Johnson)\")",
@@ -3118,7 +3140,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Bausch + Lomb as a company that tests on animals (listed as \"Bausch + Lomb (Valeant Pharmaceuticals)\")",
@@ -3322,7 +3344,7 @@
       },
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Beauty Without Cruelty)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2228",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -3333,6 +3355,13 @@
         "kind": [
           "cf",
           "vegan"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists Beauty Without Cruelty)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2228",
+        "kind": [
+          "cf"
         ]
       }
     ],
@@ -3425,7 +3454,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Beekman 1802)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1655",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -3433,6 +3462,13 @@
       {
         "label": "PETA: lists Beekman 1802 as cruelty-free",
         "url": "https://crueltyfree.peta.org/company/beekman-1802/",
+        "kind": [
+          "cf"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists Beekman 1802)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1655",
         "kind": [
           "cf"
         ]
@@ -3460,7 +3496,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Beiersdorf as a company that tests on animals",
@@ -3656,7 +3692,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists BENGAY as a company that tests on animals (listed as \"BENGAY (Johnson & Johnson)\")",
@@ -3703,7 +3739,7 @@
     ],
     "veganConfidence": "low",
     "region": "Africa & The Middle East, Asia, Australia & New Zealand, Europe, South & Central America, USA & Canada",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Bic as a company that tests on animals (listed as \"Bic Corporation\")",
@@ -3803,10 +3839,11 @@
     ],
     "veganBasis": "certified",
     "veganCert": "Vegan Society",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "certs": {
       "lb": true,
-      "peta": false
+      "peta": false,
+      "vs": true
     }
   },
   {
@@ -4027,7 +4064,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Biossance)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=397",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -4038,6 +4075,13 @@
         "kind": [
           "cf",
           "vegan"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists Biossance)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=397",
+        "kind": [
+          "cf"
         ]
       }
     ],
@@ -4065,7 +4109,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Biotene as a company that tests on animals (listed as \"Biotene (GlaxoSmithKline)\")",
@@ -4263,9 +4307,9 @@
       "household-cleaning"
     ],
     "veganConfidence": "low",
-    "dateChecked": "2026-10-26",
+    "dateChecked": "2026-12-10",
     "region": "Europe",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "Henkel: animal testing, detergents and cleaning products",
@@ -4311,7 +4355,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Blue Buffalo as a company that tests on animals",
@@ -4762,7 +4806,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Bounce as a company that tests on animals (listed as \"Bounce (Procter & Gamble)\")",
@@ -4839,7 +4883,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Bounty as a company that tests on animals (listed as \"Bounty (Procter & Gamble)\")",
@@ -5012,7 +5056,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Braun as a company that tests on animals (listed as \"Braun (Procter & Gamble)\")",
@@ -5090,7 +5134,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Breathe Right as a company that tests on animals (listed as \"Breathe Right (GlaxoSmithKline)\")",
@@ -5224,7 +5268,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Burberry as a company that tests on animals",
@@ -5259,7 +5303,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Burt's Bees)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2251",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -5267,6 +5311,13 @@
       {
         "label": "PETA: lists Burt's Bees as cruelty-free (listed as \"Burt's Bees (Clorox)\")",
         "url": "https://crueltyfree.peta.org/company/burts-bees-clorox/",
+        "kind": [
+          "cf"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists Burt's Bees)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2251",
         "kind": [
           "cf"
         ]
@@ -5365,7 +5416,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists BVLGARI parfums as a company that tests on animals",
@@ -5510,7 +5561,7 @@
       "lb": false,
       "peta": true
     },
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "veganBasis": "certified",
     "veganCert": "PETA"
   },
@@ -5572,7 +5623,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Cacharel as a company that tests on animals (listed as \"Cacharel (L’Oreal)\")",
@@ -5610,7 +5661,7 @@
     ],
     "region": "",
     "veganConfidence": "low",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Calgon bath & body as cruelty-free (listed as \"Calgon\")",
@@ -5650,7 +5701,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Calgon Water Softener as a company that tests on animals (listed as \"Calgon Water Softener (Reckitt Benckiser)\")",
@@ -5716,7 +5767,8 @@
     "veganCert": "Vegan Society",
     "certs": {
       "lb": true,
-      "peta": false
+      "peta": false,
+      "vs": true
     }
   },
   {
@@ -5736,7 +5788,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Calvin Klein Cosmetics as a company that tests on animals",
@@ -5807,10 +5859,10 @@
   {
     "slug": "carex",
     "name": "Carex",
-    "tier": "unverified",
-    "note": "Carex has no listing of its own with PETA or Leaping Bunny / Cruelty Free International, so its cruelty-free status isn't verified. Its owner, PZ Cussons, says it is against all forms of animal testing, and PETA lists PZ Cussons as cruelty-free, but that listing doesn't name Carex. Owned by PZ Cussons.",
+    "tier": "good",
+    "note": "Certified vegan by The Vegan Society, whose Vegan Trademark also means not tested on animals by the company or on its behalf. Carex is also covered by PETA's cruelty-free listing for its owner, PZ Cussons, which says all its UK personal care products are accredited by the Vegan Society. Outside the UK, look for the Vegan Society logo on the pack.",
     "parentCompany": "PZ Cussons",
-    "vegan": "unknown",
+    "vegan": "full",
     "evidence": "",
     "products": [],
     "alternatives": [],
@@ -5819,9 +5871,17 @@
     "category": [
       "body-shower"
     ],
-    "veganConfidence": "low",
+    "veganConfidence": "high",
     "region": "Europe",
     "sources": [
+      {
+        "label": "The Vegan Society: what the Vegan Trademark means (vegan, and not tested on animals by the company or on its behalf)",
+        "url": "https://www.vegansociety.com/trademark/what-vegan-trademark",
+        "kind": [
+          "cf",
+          "vegan"
+        ]
+      },
       {
         "label": "PZ Cussons (owner): its Code of Ethical Conduct on animal testing (\"We are against all forms of animal testing in the development or marketing of our products.\")",
         "url": "https://www.pzcussons.com/wp-content/uploads/2021/04/Code-of-Ethical-Conduct-V12-English.pdf",
@@ -5846,10 +5906,13 @@
     ],
     "certs": {
       "lb": false,
-      "peta": false
+      "peta": false,
+      "vs": true
     },
-    "lastVerified": "2026-10-26",
-    "claim": "Its owner, PZ Cussons, says: \"We are against all forms of animal testing in the development or marketing of our products. We do not test ingredients on animals.\""
+    "lastVerified": "2026-12-10",
+    "claim": "Its owner, PZ Cussons, says: \"We are against all forms of animal testing in the development or marketing of our products. We do not test ingredients on animals.\"",
+    "veganBasis": "certified",
+    "veganCert": "Vegan Society"
   },
   {
     "slug": "carmex",
@@ -5975,7 +6038,7 @@
     "veganConfidence": "medium",
     "region": "Europe, USA & Canada",
     "claim": "Catrice says it's cruelty-free.",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Catrice as cruelty-free",
@@ -6184,7 +6247,7 @@
       "lb": false,
       "peta": false
     },
-    "lastVerified": "2026-10-26"
+    "lastVerified": "2026-12-10"
   },
   {
     "slug": "chapstick",
@@ -6221,8 +6284,8 @@
   {
     "slug": "charles-worthington",
     "name": "Charles Worthington",
-    "tier": "unverified",
-    "note": "Charles Worthington's own site names PZ Cussons International as its owner. PZ Cussons says it is against all forms of animal testing, and PETA lists PZ Cussons as cruelty-free, but that listing doesn't name Charles Worthington, and the brand isn't certified by Leaping Bunny / Cruelty Free International in its own name, so this is the owner's word only. Its site calls some of its products vegan-friendly (brand's word).",
+    "tier": "check",
+    "note": "Charles Worthington is covered by PETA's cruelty-free listing for its owner, PZ Cussons. PZ Cussons says all its personal care and beauty brands are certified as free from animal testing, and that all its UK personal care products are accredited by the Vegan Society; outside the UK, vegan may vary.",
     "parentCompany": "PZ Cussons",
     "vegan": "partial",
     "evidence": "",
@@ -6237,6 +6300,14 @@
     "dateChecked": "2026-09-02",
     "region": "Europe",
     "sources": [
+      {
+        "label": "PZ Cussons: its sustainability page (\"all personal care and beauty brands are certified as free from animal testing\"; \"In the UK, all our personal care products are accredited by the Vegan Society\")",
+        "url": "https://www.pzcussons.com/sustainability/social/",
+        "kind": [
+          "cf",
+          "vegan"
+        ]
+      },
       {
         "label": "PZ Cussons (owner): its Code of Ethical Conduct on animal testing (\"We are against all forms of animal testing in the development or marketing of our products.\")",
         "url": "https://www.pzcussons.com/wp-content/uploads/2021/04/Code-of-Ethical-Conduct-V12-English.pdf",
@@ -6269,9 +6340,9 @@
     ],
     "certs": {
       "lb": false,
-      "peta": false
+      "peta": true
     },
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "claim": "Its owner, PZ Cussons, says: \"We are against all forms of animal testing in the development or marketing of our products. We do not test ingredients on animals.\"",
     "veganBasis": "brand"
   },
@@ -6577,7 +6648,7 @@
         ]
       }
     ],
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "certs": {
       "lb": false,
       "peta": false
@@ -6701,7 +6772,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Clarins as a company that tests on animals (listed as \"Clarins of Paris\")",
@@ -7393,7 +7464,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Coppertone as a company that tests on animals",
@@ -8032,7 +8103,7 @@
     ],
     "veganConfidence": "medium",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "Cruelty Free International: Daise in its Approved Brands directory (Leaping Bunny)",
@@ -8050,8 +8121,8 @@
   {
     "slug": "dame",
     "name": "DAME",
-    "tier": "unverified",
-    "note": "DAME is a period-care company. Its tampons, pads and period pants are certified by the Vegan Society, whose Vegan Trademark rules out animal testing, and DAME says \"we haven't forced any animal to try out our new period pants\". It isn't on Leaping Bunny / Cruelty Free International or PETA's cruelty-free list, so its cruelty-free status rests on the brand's word and the Vegan Trademark standard.",
+    "tier": "good",
+    "note": "DAME makes period care. Its tampons, pads and period pants are certified by The Vegan Society, whose Vegan Trademark means they're vegan and haven't been tested on animals by DAME or on its behalf. DAME also says \"we haven't forced any animal to try out our new period pants\". It isn't on Leaping Bunny / Cruelty Free International or PETA's list.",
     "parentCompany": null,
     "vegan": "full",
     "evidence": "",
@@ -8066,6 +8137,21 @@
     "veganConfidence": "high",
     "region": "Europe",
     "sources": [
+      {
+        "label": "The Vegan Society: what the Vegan Trademark means (vegan, and not tested on animals by the company or on its behalf)",
+        "url": "https://www.vegansociety.com/trademark/what-vegan-trademark",
+        "kind": [
+          "cf",
+          "vegan"
+        ]
+      },
+      {
+        "label": "The Vegan Society: its blog on vegan period care, naming DAME's products as Vegan Trademark certified",
+        "url": "https://www.vegansociety.com/news/blogs/TM2024/vegan-period-care",
+        "kind": [
+          "vegan"
+        ]
+      },
       {
         "label": "DAME: its own blog on its Vegan Society certification (\"we haven't forced any animal to try out our new period pants\")",
         "url": "https://wearedame.co/blogs/the-pioneer/we-ve-made-it-official-with-the-vegan-society",
@@ -8084,11 +8170,12 @@
     ],
     "certs": {
       "lb": false,
-      "peta": false
+      "peta": false,
+      "vs": true
     },
-    "lastVerified": "2026-10-26",
-    "claim": "Its own site says: \"we haven't forced any animal to try out our new period pants\"",
-    "veganBasis": "certified"
+    "lastVerified": "2026-12-10",
+    "veganBasis": "certified",
+    "veganCert": "Vegan Society"
   },
   {
     "slug": "davidoff",
@@ -8186,7 +8273,7 @@
       "lb": false,
       "peta": false
     },
-    "lastVerified": "2026-10-26"
+    "lastVerified": "2026-12-10"
   },
   {
     "slug": "dentalux",
@@ -8348,7 +8435,7 @@
     "slug": "dermalogica",
     "name": "Dermalogica",
     "tier": "warn",
-    "note": "Leaping Bunny and PETA certified cruelty-free, but owned by Unilever, which isn't cruelty-free. Almost all products are vegan (Dermalogica says Skin Perfect Primer contains pearl). Leaping Bunny notes that its parent company isn't certified.",
+    "note": "Leaping Bunny and PETA certified cruelty-free, but owned by Unilever, which isn't cruelty-free. Almost all products are vegan (Dermalogica says Skin Perfect Primer contains pearl).",
     "parentCompany": "Unilever",
     "vegan": "partial",
     "evidence": "",
@@ -8364,7 +8451,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Dermalogica)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2299",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -8419,7 +8506,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Desert Essence)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1242",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -8427,6 +8514,13 @@
       {
         "label": "PETA: lists Desert Essence as cruelty-free",
         "url": "https://crueltyfree.peta.org/company/desert-essence/",
+        "kind": [
+          "cf"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists Desert Essence)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1242",
         "kind": [
           "cf"
         ]
@@ -8503,7 +8597,7 @@
     "slug": "devacurl",
     "name": "DevaCurl",
     "tier": "warn",
-    "note": "Certified cruelty-free by Leaping Bunny and PETA, but owned by Henkel, which says animal testing is still sometimes required by law. Leaping Bunny notes that its parent company isn't certified.",
+    "note": "Certified cruelty-free by Leaping Bunny and PETA, but owned by Henkel, which says animal testing is still sometimes required by law.",
     "parentCompany": "Henkel",
     "vegan": "unknown",
     "evidence": "",
@@ -8519,7 +8613,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists DevaCurl)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1678",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -9019,7 +9113,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Dr. Bronner's)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2282",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -9027,6 +9121,13 @@
       {
         "label": "PETA: lists Dr Bronner's as cruelty-free (listed as \"Dr. Bronner's Magic Soaps\")",
         "url": "https://crueltyfree.peta.org/company/dr-bronners-magic-soaps/",
+        "kind": [
+          "cf"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists Dr. Bronner's)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2282",
         "kind": [
           "cf"
         ]
@@ -9131,7 +9232,7 @@
       "lb": false,
       "peta": true
     },
-    "lastVerified": "2026-10-26"
+    "lastVerified": "2026-12-10"
   },
   {
     "slug": "dr-pawpaw",
@@ -9383,7 +9484,7 @@
     "slug": "drunk-elephant",
     "name": "Drunk Elephant",
     "tier": "warn",
-    "note": "Leaping Bunny certified itself, but owned by Shiseido, which isn't cruelty-free. Leaping Bunny notes that its parent company isn't certified.",
+    "note": "Leaping Bunny certified itself, but owned by Shiseido, which isn't cruelty-free.",
     "parentCompany": "Shiseido",
     "vegan": "partial",
     "evidence": "",
@@ -9400,7 +9501,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Drunk Elephant)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1776",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -9580,7 +9681,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists e.l.f. Cosmetics, Inc.)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1018",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -9601,7 +9702,7 @@
         ]
       }
     ],
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "certs": {
       "lb": true,
       "peta": true
@@ -9629,7 +9730,7 @@
     "region": "Europe",
     "parentTestsOnAnimals": true,
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "Karo Healthcare: annual summary and sustainability statement 2025 (animal welfare, p.55)",
@@ -9831,7 +9932,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Eco-Dent International)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2237",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -9839,6 +9940,13 @@
       {
         "label": "PETA: lists Eco-DenT International as cruelty-free",
         "url": "https://crueltyfree.peta.org/company/eco-dent-international/",
+        "kind": [
+          "cf"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists Eco-Dent International)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2237",
         "kind": [
           "cf"
         ]
@@ -9919,7 +10027,7 @@
     "slug": "ecover",
     "name": "Ecover",
     "tier": "warn",
-    "note": "Leaping Bunny certified itself, but owned by SC Johnson, which isn't cruelty-free. Ecover says its products contain no animal by-products, but they aren't vegan certified. Leaping Bunny notes that its parent company isn't certified.",
+    "note": "Leaping Bunny certified itself, but owned by SC Johnson, which isn't cruelty-free. Ecover says its products contain no animal by-products, but they aren't vegan certified.",
     "parentCompany": "SC Johnson",
     "vegan": "full",
     "evidence": "",
@@ -9937,7 +10045,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Ecover)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2291",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -10325,7 +10433,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists EOS)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1445",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -10333,6 +10441,13 @@
       {
         "label": "PETA: lists eos as cruelty-free (listed as \"EOS Products\")",
         "url": "https://crueltyfree.peta.org/company/eos-products/",
+        "kind": [
+          "cf"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists EOS)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1445",
         "kind": [
           "cf"
         ]
@@ -10491,7 +10606,7 @@
     "veganConfidence": "medium",
     "region": "Europe, USA & Canada",
     "claim": "essence says it's cruelty-free, including in mainland China.",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists essence as cruelty-free",
@@ -13340,7 +13455,7 @@
     "slug": "good-one",
     "name": "Good One",
     "tier": "check",
-    "note": "Good One is an own-brand range from The Warehouse in New Zealand. Cruelty Free International lists it as approved.",
+    "note": "Good One is a body and hair care range from The Warehouse in New Zealand. The Warehouse says the range is approved under Cruelty Free International's Leaping Bunny Programme. I couldn't find anything saying it's vegan.",
     "parentCompany": null,
     "vegan": "unknown",
     "evidence": "",
@@ -13348,12 +13463,21 @@
     "alternatives": [],
     "links": [],
     "category": [
-      "skincare"
+      "body-shower",
+      "haircare"
     ],
     "region": "Australia & New Zealand",
     "veganConfidence": "low",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
+      {
+        "label": "The Warehouse Group: Good One launch (May 2024: \"approved under the Cruelty Free International Leaping Bunny Programme\")",
+        "url": "https://www.thewarehousegroup.co.nz/news-updates/the-warehouse-launches-health-and-body-range-good-one-1",
+        "kind": [
+          "cf",
+          "owner"
+        ]
+      },
       {
         "label": "Cruelty Free International: Good One in its Approved Brands directory (Leaping Bunny)",
         "url": "https://www.crueltyfreeinternational.org/approved-brands/listing/the-warehouse/",
@@ -14364,7 +14488,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Herbivore Botanicals)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1969",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -14375,6 +14499,13 @@
         "kind": [
           "cf",
           "vegan"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists Herbivore Botanicals)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1969",
+        "kind": [
+          "cf"
         ]
       }
     ],
@@ -14432,7 +14563,7 @@
     ],
     "region": "Australia & New Zealand, Europe",
     "veganConfidence": "low",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "Cruelty Free International: Hiip in its Approved Brands directory (Leaping Bunny)",
@@ -14564,7 +14695,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Honeybee Gardens)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2219",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -14575,6 +14706,13 @@
         "kind": [
           "cf",
           "vegan"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists Honeybee Gardens)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2219",
+        "kind": [
+          "cf"
         ]
       }
     ],
@@ -14775,7 +14913,7 @@
       "lb": false,
       "peta": true
     },
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "veganBasis": "certified",
     "veganCert": "PETA"
   },
@@ -15032,7 +15170,7 @@
       "lb": false,
       "peta": true
     },
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "claim": "Its owner, PZ Cussons, says: \"We are against all forms of animal testing in the development or marketing of our products. We do not test ingredients on animals.\"",
     "veganBasis": "certified"
   },
@@ -15508,7 +15646,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists J.R. Watkins)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2106",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -15516,6 +15654,13 @@
       {
         "label": "PETA: lists J.R. Watkins as cruelty-free (listed as \"J.R. Watkins (Watkins Incorporated)\")",
         "url": "https://crueltyfree.peta.org/company/jr-watkins-watkins-incorporated/",
+        "kind": [
+          "cf"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists J.R. Watkins)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2106",
         "kind": [
           "cf"
         ]
@@ -15851,7 +15996,7 @@
     ],
     "region": "Europe",
     "veganConfidence": "low",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "Cruelty Free International: John Lewis & Partners in its Approved Brands directory (Leaping Bunny)",
@@ -16009,7 +16154,7 @@
         ]
       }
     ],
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "certs": {
       "lb": false,
       "peta": false
@@ -16113,7 +16258,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Juice Beauty)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2286",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -16121,6 +16266,13 @@
       {
         "label": "PETA: lists Juice Beauty as cruelty-free (listed as \"Juice Beauty, Inc.\")",
         "url": "https://crueltyfree.peta.org/company/juice-beauty-inc/",
+        "kind": [
+          "cf"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists Juice Beauty)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2286",
         "kind": [
           "cf"
         ]
@@ -16152,7 +16304,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Julep Beauty)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=433",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -16160,6 +16312,13 @@
       {
         "label": "PETA: lists Julep Beauty as cruelty-free",
         "url": "https://crueltyfree.peta.org/company/julep-beauty/",
+        "kind": [
+          "cf"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists Julep Beauty)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=433",
         "kind": [
           "cf"
         ]
@@ -16796,7 +16955,7 @@
     "slug": "kingfisher",
     "name": "Kingfisher",
     "tier": "unverified",
-    "note": "This is Kingfisher toothpaste. I couldn't yet confirm its cruelty-free or vegan claims from its own site, and I couldn't find it in Leaping Bunny / Cruelty Free International's directory or on PETA's cruelty-free list, so its cruelty-free status isn't verified.",
+    "note": "This is Kingfisher toothpaste. It isn't certified cruelty-free (it isn't on Leaping Bunny / Cruelty Free International or PETA's list) and it isn't certified vegan.",
     "parentCompany": null,
     "vegan": "unknown",
     "evidence": "",
@@ -16809,9 +16968,18 @@
     ],
     "veganConfidence": "low",
     "region": "Europe",
-    "sources": [],
+    "sources": [
+      {
+        "label": "Kingfisher: its own About page",
+        "url": "https://www.kingfishertoothpaste.co.uk/about.html",
+        "kind": [
+          "cf",
+          "vegan"
+        ]
+      }
+    ],
     "veganBasis": null,
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "certs": {
       "lb": false,
       "peta": false
@@ -18256,7 +18424,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Lime Crime)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2109",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -18267,6 +18435,13 @@
         "kind": [
           "cf",
           "vegan"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists Lime Crime)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2109",
+        "kind": [
+          "cf"
         ]
       },
       {
@@ -18420,7 +18595,7 @@
         ]
       }
     ],
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "certs": {
       "lb": false,
       "peta": false
@@ -18491,10 +18666,11 @@
     ],
     "veganBasis": "certified",
     "veganCert": "Vegan Society",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "certs": {
       "lb": true,
-      "peta": false
+      "peta": false,
+      "vs": true
     }
   },
   {
@@ -19260,7 +19436,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists LYS Beauty)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1222",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -19271,6 +19447,13 @@
         "kind": [
           "cf",
           "vegan"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists LYS Beauty)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1222",
+        "kind": [
+          "cf"
         ]
       }
     ],
@@ -19983,7 +20166,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "claim": "",
     "sources": [
       {
@@ -20677,7 +20860,7 @@
     "slug": "method",
     "name": "Method",
     "tier": "warn",
-    "note": "Leaping Bunny and PETA certified cruelty-free (PETA lists it as vegan too), owned by SC Johnson. Leaping Bunny notes that its parent company isn't certified.",
+    "note": "Leaping Bunny and PETA certified cruelty-free (PETA lists it as vegan too), owned by SC Johnson.",
     "parentCompany": "SC Johnson",
     "vegan": "full",
     "evidence": "",
@@ -20693,7 +20876,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Method)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2292",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -20899,7 +21082,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists MILANI)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2101",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -20907,6 +21090,13 @@
       {
         "label": "PETA: lists Milani as cruelty-free (listed as \"Milani Cosmetics\")",
         "url": "https://crueltyfree.peta.org/company/milani-cosmetics/",
+        "kind": [
+          "cf"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists MILANI)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2101",
         "kind": [
           "cf"
         ]
@@ -20987,10 +21177,11 @@
     ],
     "veganBasis": "certified",
     "veganCert": "Vegan Society",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "certs": {
       "lb": true,
-      "peta": false
+      "peta": false,
+      "vs": true
     }
   },
   {
@@ -21093,7 +21284,7 @@
       "lb": false,
       "peta": false
     },
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "aliases": [
       "Mitchum Deodorant"
     ]
@@ -21664,7 +21855,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Mrs. Meyer's Clean Day)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2209",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -21672,6 +21863,13 @@
       {
         "label": "PETA: lists Mrs. Meyers Clean Day as cruelty-free (listed as \"Mrs. Meyers Clean Day (The Caldrea Company)\")",
         "url": "https://crueltyfree.peta.org/company/mrs-meyers-clean-day-the-caldrea-company/",
+        "kind": [
+          "cf"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists Mrs. Meyer's Clean Day)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2209",
         "kind": [
           "cf"
         ]
@@ -22070,7 +22268,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Nars as a company that tests on animals (listed as \"Nars Cosmetics\")",
@@ -22115,7 +22313,7 @@
     "region": "Europe",
     "veganBasis": "certified",
     "veganCert": "Vegetarian Society",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Natracare as cruelty-free and vegan",
@@ -22446,11 +22644,11 @@
     ],
     "region": "",
     "veganConfidence": "low",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists NATURIUM)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=338",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -22461,6 +22659,13 @@
         "kind": [
           "cf",
           "vegan"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists NATURIUM)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=338",
+        "kind": [
+          "cf"
         ]
       },
       {
@@ -22613,7 +22818,7 @@
         ]
       }
     ],
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "certs": {
       "lb": false,
       "peta": false
@@ -23686,7 +23891,7 @@
         ]
       }
     ],
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "certs": {
       "lb": false,
       "peta": false
@@ -24189,8 +24394,8 @@
   {
     "slug": "original-source",
     "name": "Original Source",
-    "tier": "unverified",
-    "note": "Original Source's own site says it doesn't test on animals, that it's PETA-approved, and that every product has carried the Vegan Society logo since 2003. It's part of PZ Cussons, which PETA lists as cruelty-free, but that listing doesn't name Original Source, and I couldn't find it on Leaping Bunny / Cruelty Free International, so its cruelty-free status isn't verified.",
+    "tier": "good",
+    "note": "Certified cruelty-free and vegan. Original Source is PETA-approved through its owner PZ Cussons, which PETA lists as cruelty-free, and every product has carried the Vegan Society logo since 2003.",
     "parentCompany": "PZ Cussons",
     "vegan": "full",
     "evidence": "",
@@ -24230,10 +24435,11 @@
     ],
     "veganBasis": "certified",
     "veganCert": "Vegan Society",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "certs": {
       "lb": false,
-      "peta": false
+      "peta": true,
+      "vs": true
     },
     "claim": "Its own site says: \"We don't test on animals.\""
   },
@@ -24254,7 +24460,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Origins as a company that tests on animals (listed as \"Origins (Estee Lauder)\")",
@@ -24303,7 +24509,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists OSEA)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2287",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -24314,6 +24520,13 @@
         "kind": [
           "cf",
           "vegan"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists OSEA)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2287",
+        "kind": [
+          "cf"
         ]
       },
       {
@@ -24412,7 +24625,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Oust as a company that tests on animals (listed as \"Oust (SC Johnson)\")",
@@ -24959,7 +25172,7 @@
     "slug": "paulas-choice",
     "name": "Paula's Choice",
     "tier": "warn",
-    "note": "Leaping Bunny and PETA certified cruelty-free, but owned by Unilever, which isn't cruelty-free. Paula's Choice says not all of its products are vegan. Leaping Bunny notes that its parent company isn't certified.",
+    "note": "Leaping Bunny and PETA certified cruelty-free, but owned by Unilever, which isn't cruelty-free. Paula's Choice says not all of its products are vegan.",
     "parentCompany": "Unilever",
     "vegan": "partial",
     "evidence": "",
@@ -25331,10 +25544,11 @@
     ],
     "veganBasis": "certified",
     "veganCert": "Vegan Society",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "certs": {
       "lb": true,
-      "peta": true
+      "peta": true,
+      "vs": true
     }
   },
   {
@@ -25618,7 +25832,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists pipette)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=164",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -25629,6 +25843,13 @@
         "kind": [
           "cf",
           "vegan"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists pipette)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=164",
+        "kind": [
+          "cf"
         ]
       }
     ],
@@ -25677,7 +25898,7 @@
       "lb": false,
       "peta": false
     },
-    "lastVerified": "2026-10-26"
+    "lastVerified": "2026-12-10"
   },
   {
     "slug": "planted-skincare",
@@ -25961,7 +26182,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Prai Beauty LLC)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1981",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -25969,6 +26190,13 @@
       {
         "label": "PETA: lists PRAI Beauty as cruelty-free",
         "url": "https://crueltyfree.peta.org/company/prai-beauty/",
+        "kind": [
+          "cf"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists Prai Beauty LLC)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1981",
         "kind": [
           "cf"
         ]
@@ -26643,7 +26871,7 @@
     "slug": "pz-cussons",
     "name": "PZ Cussons",
     "tier": "check",
-    "note": "Listed by PETA as not testing on animals.",
+    "note": "PETA lists PZ Cussons as cruelty-free: neither its ingredients nor its finished products are tested on animals. Its brands include Original Source, Carex, Imperial Leather and Charles Worthington. In the UK, all its personal care products are accredited by the Vegan Society.",
     "parentCompany": null,
     "vegan": "unknown",
     "evidence": "",
@@ -26655,8 +26883,16 @@
     ],
     "region": "",
     "veganConfidence": "low",
-    "lastVerified": "2026-09-09",
+    "lastVerified": "2026-12-10",
     "sources": [
+      {
+        "label": "PZ Cussons: its sustainability page (\"all personal care and beauty brands are certified as free from animal testing\"; \"In the UK, all our personal care products are accredited by the Vegan Society\")",
+        "url": "https://www.pzcussons.com/sustainability/social/",
+        "kind": [
+          "cf",
+          "vegan"
+        ]
+      },
       {
         "label": "PETA: lists PZ Cussons as cruelty-free",
         "url": "https://crueltyfree.peta.org/company/pz-cussions/",
@@ -26807,7 +27043,7 @@
         ]
       }
     ],
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "certs": {
       "lb": false,
       "peta": false
@@ -26897,7 +27133,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Rare Beauty)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1342",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -26911,6 +27147,13 @@
         ]
       },
       {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists Rare Beauty)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1342",
+        "kind": [
+          "cf"
+        ]
+      },
+      {
         "label": "Rare Beauty: its own page on being vegan (\"Vegan & Cruelty Free Makeup\")",
         "url": "https://www.rarebeauty.com",
         "kind": [
@@ -26919,7 +27162,7 @@
         ]
       }
     ],
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "certs": {
       "lb": true,
       "peta": true
@@ -27226,7 +27469,7 @@
       "lb": false,
       "peta": false
     },
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "claim": "Its own site says: \"We do not test any of our products on animals. Our products are also not tested on animals on our behalf by any third-party.\""
   },
   {
@@ -27403,7 +27646,7 @@
     ],
     "region": "",
     "veganConfidence": "low",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Rhode Skin as cruelty-free and vegan",
@@ -28288,10 +28531,11 @@
     ],
     "veganBasis": "certified",
     "veganCert": "Vegan Society",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "certs": {
       "lb": true,
-      "peta": false
+      "peta": false,
+      "vs": true
     }
   },
   {
@@ -28439,7 +28683,7 @@
       "lb": false,
       "peta": false
     },
-    "lastVerified": "2026-10-26"
+    "lastVerified": "2026-12-10"
   },
   {
     "slug": "sansin",
@@ -29340,7 +29584,7 @@
     "slug": "seventh-generation",
     "name": "Seventh Generation",
     "tier": "warn",
-    "note": "PETA lists Seventh Generation as cruelty-free and vegan, which means its whole range is free of animal-derived ingredients. Seventh Generation says it's a Leaping Bunny member and its products contain no animal ingredients, though they aren't vegan certified. Owned by Unilever, which isn't cruelty-free. Leaping Bunny notes that its parent company isn't certified.",
+    "note": "PETA lists Seventh Generation as cruelty-free and vegan, which means its whole range is free of animal-derived ingredients. Seventh Generation says it's a Leaping Bunny member and its products contain no animal ingredients, though they aren't vegan certified. Owned by Unilever, which isn't cruelty-free.",
     "parentCompany": "Unilever",
     "vegan": "full",
     "evidence": "",
@@ -30314,9 +30558,9 @@
   {
     "slug": "soap-glory",
     "name": "Soap & Glory",
-    "tier": "warn",
-    "note": "Certified cruelty-free by Cruelty Free International (Leaping Bunny). Part of The Boots Group, a private standalone company since Sycamore Partners bought its previous owner, Walgreens Boots Alliance, in August 2025. I couldn't find The Boots Group itself certified cruelty-free. Vegan status varies by product.",
-    "parentCompany": "The Boots Group",
+    "tier": "check",
+    "note": "Certified cruelty-free by Cruelty Free International (Leaping Bunny). Part of The Boots Group, a private standalone company since Sycamore Partners bought its previous owner, Walgreens Boots Alliance, in August 2025. The Boots Group itself isn't certified cruelty-free, but I haven't found evidence that it tests on animals. Vegan status varies by product.",
+    "parentCompany": "The Boots Group (Sycamore Partners)",
     "vegan": "partial",
     "evidence": "",
     "products": [],
@@ -30348,7 +30592,7 @@
       "lb": true,
       "peta": false
     },
-    "lastVerified": "2026-10-26"
+    "lastVerified": "2026-12-10"
   },
   {
     "slug": "soap-valley",
@@ -30800,7 +31044,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Sparitual)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2224",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -30808,6 +31052,13 @@
       {
         "label": "PETA: lists SpaRitual as cruelty-free",
         "url": "https://crueltyfree.peta.org/company/sparitual/",
+        "kind": [
+          "cf"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists Sparitual)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2224",
         "kind": [
           "cf"
         ]
@@ -31369,7 +31620,7 @@
       "lb": false,
       "peta": false
     },
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "claim": "Its own site says it \"has and will always be cruelty free (Leaping Bunny Certified)\"."
   },
   {
@@ -31424,7 +31675,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Sun Bum)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1307",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -31437,10 +31688,10 @@
         ]
       },
       {
-        "label": "Drug Store News: SC Johnson acquires Sun Bum (2019)",
-        "url": "https://drugstorenews.com/beauty/sc-johnson-acquires-sun-bum",
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists Sun Bum)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1307",
         "kind": [
-          "owner"
+          "cf"
         ]
       },
       {
@@ -31509,13 +31760,6 @@
     "lastVerified": "2026-11-30",
     "sources": [
       {
-        "label": "Leaping Bunny: lists Sunday Riley (trading as Sunday Riley Modern Skincare) as certified",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1509",
-        "kind": [
-          "cf"
-        ]
-      },
-      {
         "label": "PETA: lists Sunday Riley Modern Skincare as cruelty-free",
         "url": "https://crueltyfree.peta.org/company/sunday-riley-modern-skincare/",
         "kind": [
@@ -31524,7 +31768,7 @@
       }
     ],
     "certs": {
-      "lb": true,
+      "lb": false,
       "peta": true
     }
   },
@@ -31755,7 +31999,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Supergoop!)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1815",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -31763,6 +32007,13 @@
       {
         "label": "PETA: lists Supergoop! as cruelty-free",
         "url": "https://crueltyfree.peta.org/company/supergoop/",
+        "kind": [
+          "cf"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists Supergoop!)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1815",
         "kind": [
           "cf"
         ]
@@ -32468,7 +32719,7 @@
       "lb": false,
       "peta": true
     },
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "veganBasis": "certified",
     "veganCert": "PETA"
   },
@@ -32817,7 +33068,8 @@
     "veganCert": "Vegan Society",
     "certs": {
       "lb": true,
-      "peta": true
+      "peta": true,
+      "vs": true
     }
   },
   {
@@ -32872,37 +33124,6 @@
       {
         "label": "Cruelty Free International: The Gel Crew in its Approved Brands directory (Leaping Bunny)",
         "url": "https://www.crueltyfreeinternational.org/approved-brands/listing/the-gel-crew/",
-        "kind": [
-          "cf"
-        ]
-      }
-    ],
-    "certs": {
-      "lb": true,
-      "peta": false
-    }
-  },
-  {
-    "slug": "the-good-one",
-    "name": "The Good One",
-    "tier": "check",
-    "note": "Cruelty Free International approved brand. Cruelty-free approved by Cruelty Free International.",
-    "parentCompany": null,
-    "vegan": "unknown",
-    "evidence": "",
-    "products": [],
-    "alternatives": [],
-    "links": [],
-    "category": [
-      "skincare"
-    ],
-    "region": "",
-    "veganConfidence": "low",
-    "lastVerified": "2026-09-09",
-    "sources": [
-      {
-        "label": "Cruelty Free International: The Good One in its Approved Brands directory (Leaping Bunny)",
-        "url": "https://www.crueltyfreeinternational.org/approved-brands/listing/the-good-one/",
         "kind": [
           "cf"
         ]
@@ -33254,10 +33475,11 @@
     ],
     "veganBasis": "certified",
     "veganCert": "Vegan Society",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "certs": {
       "lb": true,
-      "peta": false
+      "peta": false,
+      "vs": true
     }
   },
   {
@@ -33438,7 +33660,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Thrive Causemetics®)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1752",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -33449,6 +33671,13 @@
         "kind": [
           "cf",
           "vegan"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists Thrive Causemetics®)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1752",
+        "kind": [
+          "cf"
         ]
       }
     ],
@@ -34369,7 +34598,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists True Botanicals)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1743",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -34380,6 +34609,13 @@
         "kind": [
           "cf",
           "vegan"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists True Botanicals)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1743",
+        "kind": [
+          "cf"
         ]
       }
     ],
@@ -35319,7 +35555,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: Victoria's Secret isn't on its cruelty-free list (its page says it may not be cruelty-free)",
@@ -35827,7 +36063,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Wella as a company that tests on animals (listed as \"Wella (Coty)\")",
@@ -35964,7 +36200,8 @@
     "veganCert": "Vegan Society",
     "certs": {
       "lb": true,
-      "peta": false
+      "peta": false,
+      "vs": true
     }
   },
   {
@@ -36220,7 +36457,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Woolite as a company that tests on animals (listed as \"Woolite (Reckitt Benckiser)\")",
@@ -36410,7 +36647,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Youngblood Mineral Cosmetics)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=87",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -36418,6 +36655,13 @@
       {
         "label": "PETA: lists Youngblood Mineral Cosmetics as cruelty-free",
         "url": "https://crueltyfree.peta.org/company/youngblood-mineral-cosmetics/",
+        "kind": [
+          "cf"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists Youngblood Mineral Cosmetics)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=87",
         "kind": [
           "cf"
         ]
@@ -36432,7 +36676,7 @@
     "slug": "youth-to-the-people",
     "name": "Youth To The People",
     "tier": "warn",
-    "note": "Certified cruelty-free by Leaping Bunny / Cruelty Free International. PETA lists Youth To The People as cruelty-free and vegan, which means its whole range is free of animal-derived ingredients. Owned by L'Oréal, which announced the purchase in December 2021, and which PETA lists as a company that tests on animals. Leaping Bunny notes that its parent company isn't certified.",
+    "note": "Certified cruelty-free by Leaping Bunny / Cruelty Free International. PETA lists Youth To The People as cruelty-free and vegan, which means its whole range is free of animal-derived ingredients. Owned by L'Oréal, which announced the purchase in December 2021, and which PETA lists as a company that tests on animals.",
     "parentCompany": "L'Oréal",
     "vegan": "full",
     "evidence": "",
@@ -36448,7 +36692,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Youth To The People, Inc.)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1182",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -36527,7 +36771,7 @@
     "name": "Zia Natural Skincare",
     "tier": "check",
     "note": "Listed by PETA as not testing on animals.",
-    "parentCompany": "Hain Celestial",
+    "parentCompany": "The Hain Celestial Group",
     "vegan": "unknown",
     "evidence": "",
     "products": [],
@@ -37026,6 +37270,13 @@
     "claim": "",
     "lastVerified": "2026-10-09",
     "sources": [
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists Ariana Grande Fragrances)",
+        "url": "https://www.leapingbunny.org/shopping-guide",
+        "kind": [
+          "cf"
+        ]
+      },
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Ariana Grande Fragrances)",
         "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1101",
@@ -37809,8 +38060,15 @@
     "veganConfidence": "high",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists cocokind)",
+        "url": "https://www.leapingbunny.org/shopping-guide",
+        "kind": [
+          "cf"
+        ]
+      },
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists cocokind)",
         "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=992",
@@ -37989,8 +38247,15 @@
     "veganConfidence": "medium",
     "region": "",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists Well People)",
+        "url": "https://www.leapingbunny.org/shopping-guide",
+        "kind": [
+          "cf"
+        ]
+      },
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Well People)",
         "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1525",
@@ -38038,7 +38303,7 @@
     "veganConfidence": "high",
     "region": "",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Formula 10.0.6 as cruelty-free",
@@ -38153,8 +38418,15 @@
     "veganConfidence": "high",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists Rael)",
+        "url": "https://www.leapingbunny.org/shopping-guide",
+        "kind": [
+          "cf"
+        ]
+      },
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Rael)",
         "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=521",
@@ -38325,11 +38597,11 @@
     "veganConfidence": "medium",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Starface World Incorporated)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1534",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -38340,6 +38612,13 @@
         "kind": [
           "cf",
           "vegan"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists Starface World Incorporated)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1534",
+        "kind": [
+          "cf"
         ]
       },
       {
@@ -38575,8 +38854,15 @@
     "veganConfidence": "medium",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists Vacation®)",
+        "url": "https://www.leapingbunny.org/shopping-guide",
+        "kind": [
+          "cf"
+        ]
+      },
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Vacation®)",
         "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1169",
@@ -38654,7 +38940,7 @@
     "veganConfidence": "low",
     "region": "",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "Costco (owner): its Kirkland Signature Shampoo page (\"Animal cruelty free\", one product only)",
@@ -38752,7 +39038,7 @@
     "veganConfidence": "low",
     "region": "",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "Target (owner): its answer on the up&up \"cruelty-free\" label (says it is a self-declared claim)",
@@ -38901,8 +39187,15 @@
     "veganConfidence": "medium",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists ECOS)",
+        "url": "https://www.leapingbunny.org/shopping-guide",
+        "kind": [
+          "cf"
+        ]
+      },
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists ECOS)",
         "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2270",
@@ -38958,7 +39251,7 @@
     "veganConfidence": "medium",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "Cruelty Free International: Molly's Suds in its Approved Brands directory (Leaping Bunny)",
@@ -39007,11 +39300,11 @@
     "veganConfidence": "medium",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists AspenClean)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2258",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -39022,6 +39315,13 @@
         "kind": [
           "cf",
           "vegan"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists AspenClean)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2258",
+        "kind": [
+          "cf"
         ]
       },
       {
@@ -39065,8 +39365,15 @@
     "veganConfidence": "medium",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists ORLY)",
+        "url": "https://www.leapingbunny.org/shopping-guide",
+        "kind": [
+          "cf"
+        ]
+      },
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists ORLY)",
         "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2225",
@@ -39113,8 +39420,15 @@
     "veganConfidence": "high",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists Dropps)",
+        "url": "https://www.leapingbunny.org/shopping-guide",
+        "kind": [
+          "cf"
+        ]
+      },
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Dropps)",
         "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2140",
@@ -39167,8 +39481,15 @@
     "veganConfidence": "medium",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists Cleancult)",
+        "url": "https://www.leapingbunny.org/shopping-guide",
+        "kind": [
+          "cf"
+        ]
+      },
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Cleancult)",
         "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1677",
@@ -39208,8 +39529,15 @@
     "veganConfidence": "medium",
     "region": "",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists Lovery)",
+        "url": "https://www.leapingbunny.org/shopping-guide",
+        "kind": [
+          "cf"
+        ]
+      },
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Lovery)",
         "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=582",
@@ -39360,7 +39688,7 @@
     "veganConfidence": "low",
     "region": "Europe",
     "claim": "Suave Male Grooming says it never tests on animals or uses ingredients tested on animals.",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "Suave Male Grooming (UK): its own statement on animal testing (\"We never test on animals or use ingredients tested on animals;\")",
@@ -39394,7 +39722,7 @@
     "veganConfidence": "low",
     "region": "Asia",
     "claim": "Purito says its products are vegan and cruelty-free, and that its suppliers don't test on animals.",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "Purito: its own statement on animal testing (\"All of our products are vegan and cruelty-free, our ingredient suppliers do not conducts tests on animals either.\")",
@@ -39793,7 +40121,7 @@
     "veganConfidence": "medium",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Biokleen as cruelty-free and vegan",
@@ -39850,7 +40178,7 @@
     "veganConfidence": "medium",
     "region": "Europe",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Sonett as cruelty-free",
@@ -39877,7 +40205,8 @@
     "veganCert": "Vegan Society",
     "certs": {
       "lb": false,
-      "peta": true
+      "peta": true,
+      "vs": true
     }
   },
   {
@@ -39897,7 +40226,7 @@
     "veganConfidence": "low",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "Procter & Gamble: its animal testing position (published on its Downy page)",
@@ -39937,7 +40266,7 @@
     "veganConfidence": "low",
     "region": "",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: Eucerin isn't on its cruelty-free list (its page says it may not be cruelty-free)",
@@ -39990,7 +40319,7 @@
     "veganConfidence": "low",
     "region": "",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: Essie isn't on its cruelty-free list (its page says it may not be cruelty-free)",
@@ -40043,7 +40372,7 @@
     "veganConfidence": "low",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "Henkel: its position on test methods",
@@ -40278,7 +40607,7 @@
     "veganConfidence": "low",
     "region": "",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "LORD: Shark razors",
@@ -40317,7 +40646,7 @@
     "veganConfidence": "low",
     "region": "",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "LORD: Racer razors",
@@ -40356,7 +40685,7 @@
     "veganConfidence": "low",
     "region": "Asia",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "Dorco USA: about",
@@ -40395,7 +40724,7 @@
     "veganConfidence": "low",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "Beiersdorf: research for alternatives to animal testing",
@@ -40435,7 +40764,7 @@
     "veganConfidence": "low",
     "region": "Asia",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: Laneige isn't on its cruelty-free list (its page says it may not be cruelty-free)",
@@ -40483,7 +40812,7 @@
     "veganConfidence": "low",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "SheaMoisture: its FAQ (animal testing statement)",
@@ -40522,7 +40851,7 @@
     "veganConfidence": "low",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "Dawn: is Dawn cruelty-free?",
@@ -40561,7 +40890,7 @@
     "veganConfidence": "low",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "Reckitt: its animal testing policy",
@@ -40657,7 +40986,7 @@
     "veganConfidence": "low",
     "region": "Asia",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Innisfree as cruelty-free",
@@ -40704,11 +41033,11 @@
     "veganConfidence": "low",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists One with Nature)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2091",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -40719,6 +41048,13 @@
         "kind": [
           "cf",
           "vegan"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists One with Nature)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2091",
+        "kind": [
+          "cf"
         ]
       }
     ],
@@ -40746,11 +41082,11 @@
     "veganConfidence": "low",
     "region": "",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Makeup By Mario)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1279",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -40758,6 +41094,13 @@
       {
         "label": "PETA: lists Makeup by Mario as cruelty-free",
         "url": "https://crueltyfree.peta.org/company/makeup-by-mario/",
+        "kind": [
+          "cf"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists Makeup By Mario)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1279",
         "kind": [
           "cf"
         ]
@@ -40786,7 +41129,7 @@
     "veganConfidence": "low",
     "region": "",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Kimchi Chic Beauty as cruelty-free",
@@ -40820,7 +41163,7 @@
     "veganConfidence": "low",
     "region": "",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Artnaturals as cruelty-free",
@@ -40852,7 +41195,7 @@
     "veganConfidence": "low",
     "region": "Asia",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists SKIN1004 as cruelty-free (listed as \"SKIN1004 (Craver Corporation)\")",
@@ -40886,7 +41229,7 @@
     "veganConfidence": "low",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Raw Sugar as cruelty-free (listed as \"Raw Sugar (Bolero Home Décor)\")",
@@ -40926,11 +41269,11 @@
     "veganConfidence": "low",
     "region": "",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Summer Fridays)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1812",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -40938,6 +41281,13 @@
       {
         "label": "PETA: Summer Fridays isn't on its cruelty-free list (its page says it may not be cruelty-free)",
         "url": "https://crueltyfree.peta.org/company/summer-fridays/",
+        "kind": [
+          "cf"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists Summer Fridays)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1812",
         "kind": [
           "cf"
         ]
@@ -40981,7 +41331,7 @@
     "veganConfidence": "low",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Olivella as cruelty-free and vegan (listed as \"Olivella (Umbria Olii International USA)\")",
@@ -41023,7 +41373,7 @@
     "veganConfidence": "low",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "PETA: lists Dashing Diva as cruelty-free and vegan",
@@ -41229,8 +41579,15 @@
     "veganConfidence": "low",
     "region": "",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists HAUS LABS BY LADY GAGA)",
+        "url": "https://www.leapingbunny.org/shopping-guide",
+        "kind": [
+          "cf"
+        ]
+      },
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists HAUS LABS BY LADY GAGA)",
         "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=967",
@@ -41251,6 +41608,13 @@
         "kind": [
           "cf",
           "vegan"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Haus Labs brand page",
+        "url": "https://www.leapingbunny.org/brand/haus-labs-lady-gaga",
+        "kind": [
+          "cf"
         ]
       }
     ],
@@ -41462,7 +41826,7 @@
     "veganConfidence": "low",
     "region": "Asia",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
         "label": "Holika Holika: its website (Enprani Co., Ltd.)",
@@ -41890,8 +42254,15 @@
     "veganConfidence": "medium",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists China Glaze)",
+        "url": "https://www.leapingbunny.org/shopping-guide",
+        "kind": [
+          "cf"
+        ]
+      },
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists China Glaze)",
         "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1572",
@@ -41929,8 +42300,15 @@
     "veganConfidence": "medium",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists GLAMNETIC)",
+        "url": "https://www.leapingbunny.org/shopping-guide",
+        "kind": [
+          "cf"
+        ]
+      },
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists GLAMNETIC)",
         "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=224",
@@ -41976,8 +42354,15 @@
     "veganConfidence": "medium",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "sources": [
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists California Naturals)",
+        "url": "https://www.leapingbunny.org/shopping-guide",
+        "kind": [
+          "cf"
+        ]
+      },
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists California Naturals)",
         "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=273",
@@ -42010,7 +42395,7 @@
     "name": "JĀSÖN",
     "tier": "unverified",
     "note": "JĀSÖN says it's cruelty-free, that it doesn't test its products or ingredients on animals or ask others to, and that its ingredient suppliers must meet the same no-testing criteria, but it isn't currently Leaping Bunny certified. It used to be, but isn't any more, even though its FAQ still mentions the Leaping Bunny logo on its labels. It isn't listed by PETA. Vegan varies by product, as it describes its ingredients as vegetarian. Owned by Hain Celestial, which lists its Personal Care business as held for sale (September 2026).",
-    "parentCompany": "Hain Celestial Group",
+    "parentCompany": "The Hain Celestial Group",
     "vegan": "partial",
     "evidence": "",
     "products": [],
@@ -42144,7 +42529,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Bliss)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=430",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -42152,6 +42537,13 @@
       {
         "label": "PETA: lists Bliss as cruelty-free",
         "url": "https://crueltyfree.peta.org/company/bliss/",
+        "kind": [
+          "cf"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists Bliss)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=430",
         "kind": [
           "cf"
         ]
@@ -42191,7 +42583,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists amika)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=203",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -42199,6 +42591,13 @@
       {
         "label": "PETA: lists Amika as cruelty-free",
         "url": "https://crueltyfree.peta.org/company/amika/",
+        "kind": [
+          "cf"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists amika)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=203",
         "kind": [
           "cf"
         ]
@@ -42503,7 +42902,7 @@
     "alternatives": [],
     "links": [],
     "region": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "certs": {
       "lb": true,
       "peta": true
@@ -42642,7 +43041,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Dose of Colors)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2037",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -42653,6 +43052,13 @@
         "kind": [
           "cf",
           "vegan"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists Dose of Colors)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2037",
+        "kind": [
+          "cf"
         ]
       },
       {
@@ -42670,7 +43076,7 @@
     "links": [],
     "region": "",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "certs": {
       "lb": true,
       "peta": true
@@ -42776,7 +43182,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Alleyoop)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1777",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -43147,7 +43553,8 @@
     "price": "£",
     "certs": {
       "lb": false,
-      "peta": true
+      "peta": true,
+      "vs": true
     }
   },
   {
@@ -43622,7 +44029,7 @@
     "links": [],
     "region": "",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "certs": {
       "lb": false,
       "peta": true
@@ -43677,7 +44084,8 @@
     "price": "££",
     "certs": {
       "lb": false,
-      "peta": true
+      "peta": true,
+      "vs": true
     }
   },
   {
@@ -43850,7 +44258,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Ceremonia)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1354",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -43861,6 +44269,13 @@
         "kind": [
           "cf",
           "vegan"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists Ceremonia)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1354",
+        "kind": [
+          "cf"
         ]
       },
       {
@@ -44231,7 +44646,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Bodyography)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=161",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -44239,6 +44654,13 @@
       {
         "label": "PETA: lists Bodyography as cruelty-free (listed as \"Bodyography (Robanda International)\")",
         "url": "https://crueltyfree.peta.org/company/bodyography-robanda-international/",
+        "kind": [
+          "cf"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists Bodyography)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=161",
         "kind": [
           "cf"
         ]
@@ -44363,7 +44785,7 @@
     "links": [],
     "region": "",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "certs": {
       "lb": false,
       "peta": true
@@ -44405,7 +44827,7 @@
     "links": [],
     "region": "",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "price": "££",
     "certs": {
       "lb": false,
@@ -44597,7 +45019,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Good Dye Young)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2509",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -44608,6 +45030,13 @@
         "kind": [
           "cf",
           "vegan"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists Good Dye Young)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2509",
+        "kind": [
+          "cf"
         ]
       },
       {
@@ -44648,7 +45077,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists oVertone Color LLC)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=694",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -44659,6 +45088,13 @@
         "kind": [
           "cf",
           "vegan"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists oVertone Color LLC)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=694",
+        "kind": [
+          "cf"
         ]
       },
       {
@@ -44803,13 +45239,6 @@
     ],
     "sources": [
       {
-        "label": "Leaping Bunny: lists Morrocco Method (listed as \"Morrocco Method Int'l\") as certified",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2165",
-        "kind": [
-          "cf"
-        ]
-      },
-      {
         "label": "PETA: lists Morrocco Method as cruelty-free",
         "url": "https://crueltyfree.peta.org/company/morrocco-method/",
         "kind": [
@@ -44833,7 +45262,7 @@
     "claim": "",
     "lastVerified": "2026-11-30",
     "certs": {
-      "lb": true,
+      "lb": false,
       "peta": true
     }
   },
@@ -44851,7 +45280,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists eSalon)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1233",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -44859,6 +45288,13 @@
       {
         "label": "PETA: lists eSalon as cruelty-free",
         "url": "https://crueltyfree.peta.org/company/esalon/",
+        "kind": [
+          "cf"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists eSalon)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1233",
         "kind": [
           "cf"
         ]
@@ -45077,7 +45513,8 @@
     "price": "££",
     "certs": {
       "lb": false,
-      "peta": true
+      "peta": true,
+      "vs": true
     }
   },
   {
@@ -45095,7 +45532,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists NCLA Beauty)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1801",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -45106,6 +45543,13 @@
         "kind": [
           "cf",
           "vegan"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists NCLA Beauty)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1801",
+        "kind": [
+          "cf"
         ]
       },
       {
@@ -45372,7 +45816,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Sky Organics)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=793",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -45380,6 +45824,13 @@
       {
         "label": "PETA: lists Sky Organics as cruelty-free",
         "url": "https://crueltyfree.peta.org/company/sky-organics/",
+        "kind": [
+          "cf"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists Sky Organics)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=793",
         "kind": [
           "cf"
         ]
@@ -45434,7 +45885,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Earth Mama Organics)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1283",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -45442,6 +45893,13 @@
       {
         "label": "PETA: lists Earth Mama Angel Baby as cruelty-free",
         "url": "https://crueltyfree.peta.org/company/earth-mama-angel-baby/",
+        "kind": [
+          "cf"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists Earth Mama Organics)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1283",
         "kind": [
           "cf"
         ]
@@ -45467,7 +45925,7 @@
     "links": [],
     "region": "",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "certs": {
       "lb": true,
       "peta": true
@@ -45538,7 +45996,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Babo Botanicals)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1719",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -45546,6 +46004,13 @@
       {
         "label": "PETA: lists Babo Botanicals as cruelty-free",
         "url": "https://crueltyfree.peta.org/company/babo-botanicals/",
+        "kind": [
+          "cf"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists Babo Botanicals)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1719",
         "kind": [
           "cf"
         ]
@@ -45622,7 +46087,7 @@
     "links": [],
     "region": "",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "certs": {
       "lb": false,
       "peta": true
@@ -45694,7 +46159,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists EO Products)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2309",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -45702,6 +46167,13 @@
       {
         "label": "PETA: lists EO Products as cruelty-free",
         "url": "https://crueltyfree.peta.org/company/eo-products/",
+        "kind": [
+          "cf"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists EO Products)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2309",
         "kind": [
           "cf"
         ]
@@ -45744,7 +46216,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Giovanni)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2263",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -45752,6 +46224,13 @@
       {
         "label": "PETA: lists Giovanni Cosmetics as cruelty-free",
         "url": "https://crueltyfree.peta.org/company/giovanni-cosmetics/",
+        "kind": [
+          "cf"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists Giovanni)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2263",
         "kind": [
           "cf"
         ]
@@ -45931,7 +46410,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Peace Out Skincare)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1205",
+        "url": "https://www.leapingbunny.org/shopping-guide",
         "kind": [
           "cf"
         ]
@@ -45939,6 +46418,13 @@
       {
         "label": "PETA: lists Peace Out Skincare as cruelty-free",
         "url": "https://crueltyfree.peta.org/company/peace-out-skincare/",
+        "kind": [
+          "cf"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists Peace Out Skincare)",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1205",
         "kind": [
           "cf"
         ]
@@ -46493,13 +46979,6 @@
     ],
     "sources": [
       {
-        "label": "Leaping Bunny: lists W3LL People (listed as \"Well People\") as certified",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1525",
-        "kind": [
-          "cf"
-        ]
-      },
-      {
         "label": "PETA: lists W3LL People as cruelty-free",
         "url": "https://crueltyfree.peta.org/company/w3ll-people/",
         "kind": [
@@ -46523,7 +47002,7 @@
     "claim": "",
     "lastVerified": "2026-11-30",
     "certs": {
-      "lb": true,
+      "lb": false,
       "peta": true
     }
   },
@@ -46575,7 +47054,7 @@
     "links": [],
     "region": "",
     "claim": "",
-    "lastVerified": "2026-10-26",
+    "lastVerified": "2026-12-10",
     "certs": {
       "lb": false,
       "peta": true
@@ -46602,6 +47081,13 @@
     "claim": "",
     "lastVerified": "2026-10-16",
     "sources": [
+      {
+        "label": "Leaping Bunny: Compassionate Shopping Guide (lists Humble Brands)",
+        "url": "https://www.leapingbunny.org/shopping-guide",
+        "kind": [
+          "cf"
+        ]
+      },
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Humble Brands)",
         "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1993",
@@ -46672,7 +47158,8 @@
     "uncheckedOn": "16 October 2026",
     "certs": {
       "lb": false,
-      "peta": true
+      "peta": true,
+      "vs": true
     }
   },
   {
@@ -46970,7 +47457,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: Truly Beauty brand page (its company, Truly Lifestyle Brand, is in the Compassionate Shopping Guide)",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1225",
+        "url": "https://www.leapingbunny.org/brand/truly-beauty",
         "kind": [
           "cf"
         ]
@@ -49147,7 +49634,7 @@
     "sources": [
       {
         "label": "Leaping Bunny: U Beauty in its brand directory (listed as \"The Ubeauty.com, LLC\")",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=1373",
+        "url": "https://www.leapingbunny.org/brand/ubeautycom-llc",
         "kind": [
           "cf"
         ]
@@ -51904,7 +52391,7 @@
   {
     "slug": "willow-and-watch",
     "name": "Willow & Watch",
-    "tier": "check",
+    "tier": "unverified",
     "parentCompany": null,
     "evidence": "",
     "products": [],
@@ -51917,13 +52404,34 @@
     "vegan": "no",
     "veganConfidence": "medium",
     "note": "Leaping Bunny certified, so not tested on animals. Leaping Bunny describes Willow & Watch as small-batch tallow body care, made by hand in College Station, Texas. Tallow is rendered animal fat, usually beef fat, so its products are not vegan. This part is my own opinion, not part of the certification. Leaping Bunny certifies that a brand doesn't test on animals, and Willow & Watch meets that. But tallow is fat from animals, so animals are still harmed to make these products. They just aren't tested on. If that matters to you too, look for brands marked cruelty-free and vegan.",
+    "sources": [],
+    "certs": {
+      "lb": false,
+      "peta": false
+    },
+    "lastVerified": "2026-11-30"
+  },
+  {
+    "slug": "rosie-hill-organics",
+    "name": "Rosie Hill Organics",
+    "tier": "check",
+    "note": "Newly certified by Leaping Bunny (listed under \"New Companies\" in Leaping Bunny's August 2026 newsletter). I haven't checked its owner or whether it's vegan yet.",
+    "parentCompany": null,
+    "vegan": "unknown",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "category": [],
+    "region": "",
+    "veganConfidence": "low",
+    "lastVerified": "2026-12-10",
     "sources": [
       {
-        "label": "Leaping Bunny: Willow & Watch, \"small-batch tallow body care\"",
-        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2528",
+        "label": "Leaping Bunny: August 2026 newsletter, \"New Companies\"",
+        "url": "https://www.leapingbunny.org/node/351873",
         "kind": [
-          "cf",
-          "vegan"
+          "cf"
         ]
       }
     ],
@@ -51931,6 +52439,8 @@
       "lb": true,
       "peta": false
     },
-    "lastVerified": "2026-11-30"
+    "veganCert": null,
+    "price": null,
+    "claim": null
   }
 ]

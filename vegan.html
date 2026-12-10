@@ -409,6 +409,15 @@ main.vg { padding:0; display:block; }
 .vg .note h2 { line-height:1.1; }
 .vg .askin { margin:22px 0 26px; }
 
+
+/* sharing (10 Dec): the dots, and each section on its own */
+.vg .vbtn-sh {background:transparent; color:inherit; box-shadow:inset 0 0 0 1.5px currentColor; margin-left:10px; }
+.vg .vbtn svg, .vg .sec-sh svg {width:18px; height:18px; flex:none; }
+.vg .sh-msg {font:600 13px var(--sans); margin:10px 0 0; min-height:1em; opacity:.85; }
+.vg .sec-sh {display:inline-flex; align-items:center; gap:6px; margin-left:12px; padding:5px 11px; border:0; border-radius:99px; cursor:pointer; background:rgba(127,127,127,.14); color:inherit; font:700 11px var(--sans); letter-spacing:.12em; text-transform:uppercase; vertical-align:middle; }
+.vg .sec-sh svg {width:14px; height:14px; }
+.vg .sec-sh:focus-visible, .vg .vbtn-sh:focus-visible {outline:2px solid var(--apricot); outline-offset:2px; }
+@media (max-width:420px){ .vg .vbtn-sh {margin:12px 0 0; } }
 </style>
 </head>
 <body>
@@ -477,6 +486,7 @@ main.vg { padding:0; display:block; }
 <a class="rc" style="color:var(--apricot-l)" href="https://ourworldindata.org/grapher/land-animals-slaughtered-for-meat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><b>Receipt:</b> Our World in Data</a>
 <div class="cta">
 <button class="vbtn vbtn-a" id="openDots" type="button">Scroll to see it <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+<button class="vbtn vbtn-sh" id="shareDots" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>Share this</button><p class="sh-msg" id="shareDotsMsg" aria-live="polite"></p>
 </div>
 <p class="fish">And that&rsquo;s without fish. <b>Another 1.1 to 2.2 trillion</b> are caught from the wild every year. Nobody counts them one by one, so it&rsquo;s a range.</p>
 <a class="rc" style="color:var(--apricot-l)" href="https://faunalytics.org/wild-fishes-are-caught-by-the-trillions-every-year/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><b>Receipt:</b> Mood &amp; Brooke, 2024</a>
@@ -501,7 +511,7 @@ main.vg { padding:0; display:block; }
 
 <!-- 5. hard to believe -->
 <section class="facts dark" id="facts">
-<div class="wrap"><span class="kick">hard to believe, still true</span><h2>Numbers that sound made up.</h2></div>
+<div class="wrap"><span class="kick">hard to believe, still true</span><button class="sec-sh" type="button" data-sh="facts" aria-label="Share this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg><span>share</span></button><h2>Numbers that sound made up.</h2></div>
 <div class="track">
 <article class="fc hot"><div class="n">59%</div><p>of all the mammals on Earth, by weight, are <b>farmed animals and pets.</b> Wild mammals are 5%.</p><a class="rc" href="https://ourworldindata.org/wild-mammals-birds-biomass" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Our World in Data</a></article>
 <article class="fc"><div class="n">24<small> hours</small></div><p>On dairy farms, calves are normally taken from their mothers <b>within 24 hours of being born.</b> Left together, they&rsquo;d stay close for about 8 months.</p><a class="rc" href="https://www.bsas.org.uk/news/the-issue-of-dairy-cow-calf-separation" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>British Society of Animal Science</a></article>
@@ -519,7 +529,7 @@ main.vg { padding:0; display:block; }
 <!-- 6. health -->
 <section class="health" id="health">
 <div class="wrap">
-<span class="kick rv">your health</span>
+<span class="kick rv">your health</span><button class="sec-sh" type="button" data-sh="health" aria-label="Share this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg><span>share</span></button>
 <h2 class="rv rv-d1">No scare tactics.</h2>
 <p class="lede rv rv-d2">Just what dietitians, the NHS and the World Health Organization actually say.</p>
 <div class="hgrid">
@@ -534,7 +544,7 @@ main.vg { padding:0; display:block; }
 <section class="planet" id="planet">
 <div class="wrap two">
 <div>
-<span class="kick">the planet</span>
+<span class="kick">the planet</span><button class="sec-sh" type="button" data-sh="planet" aria-label="Share this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg><span>share</span></button>
 <h2>It&rsquo;s not just the animals who&rsquo;d notice.</h2>
 <div class="p75">75%</div>
 <p>less farmland would be needed if the world ate plant-based.</p>
@@ -555,7 +565,7 @@ main.vg { padding:0; display:block; }
 <!-- 8. beyond food -->
 <section class="beyond" id="beyond">
 <div class="wrap">
-<span class="kick rv">beyond your plate</span>
+<span class="kick rv">beyond your plate</span><button class="sec-sh" type="button" data-sh="beyond" aria-label="Share this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg><span>share</span></button>
 <h2 class="rv rv-d1">It&rsquo;s not just dinner.</h2>
 <div class="bgrid">
 <div class="bt rv"><span class="ic" style="background:#E9DDF0;color:#5A3460"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3l4 3 4-3 5 4-3 4-2-1v11H8V10l-2 1-3-4z"/></svg></span><h3>Clothes</h3><p>Leather, wool, silk, down. Secondhand is your call: I skip secondhand leather because I don&rsquo;t want to make it look normal.</p><a href="/learn.html#panel-vegan">Kinder clothes &rarr;</a></div>
@@ -586,7 +596,7 @@ main.vg { padding:0; display:block; }
 <!-- 10. questions -->
 <section class="faq" id="faq">
 <div class="wrap">
-<span class="kick rv">questions</span>
+<span class="kick rv">questions</span><button class="sec-sh" type="button" data-sh="faq" aria-label="Share this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg><span>share</span></button>
 <h2 class="rv rv-d1">The ones your uncle asks at Christmas.</h2>
 <p class="lede rv rv-d2">Short answers, each with its receipt. Ask your own, or tap one below.</p>
 <div class="askin rv rv-d2" data-ask data-ask-light></div>
@@ -650,7 +660,8 @@ main.vg { padding:0; display:block; }
 <!-- scroll to see it -->
 <div class="dotsv" id="dotsv" role="dialog" aria-modal="true" aria-label="Nearly 88 billion animals, one dot for every 100,000">
 <canvas id="dotc"></canvas>
-<div class="sc" id="dotsc"><div id="dotsp"></div><div class="dv-end" id="dvEnd"><h3>That was one year.</h3><p>And it starts again on the first of January.</p><button class="vbtn vbtn-a" type="button" id="dotsDone">Back to the page</button></div></div>
+<div class="sc" id="dotsc"><div id="dotsp"></div><div class="dv-end" id="dvEnd"><h3>That was one year.</h3><p>And it starts again on the first of January.</p><button class="vbtn vbtn-a" type="button" id="dotsShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>Send this to someone</button><p class="sh-msg" id="dotsShareMsg" aria-live="polite"></p>
+<button class="vbtn vbtn-a" type="button" id="dotsDone">Back to the page</button></div></div>
 <div class="dv-top">
 <div class="dv-row"><span class="dv-key"><i></i>1 dot = 100,000 animals</span><button class="dv-x" id="closeDots" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="dv-count" id="dvCount">0</div>
@@ -922,6 +933,30 @@ addEventListener('resize', function(){ if (ov.classList.contains('on')) layout()
 function openDots(y){ ov.classList.add('on'); document.documentElement.style.overflow = 'hidden'; lastTen = 0; layout(); sc.scrollTop = y || 0; draw(); $('closeDots').focus({ preventScroll:true }); }
 function closeDots(){ ov.classList.remove('on'); document.documentElement.style.overflow = ''; $('openDots').focus({ preventScroll:true }); }
 window.vgOpenDots = openDots;
+/* ---- sharing (10 Dec) ---- */
+var SHARE = {
+  dots: { title:'88 billion animals in one year', text:'One dot for every 100,000 land animals killed for meat in a single year. Scroll through them.', hash:'dots' },
+  facts: { title:'Numbers that sound made up', text:'Hard to believe, still true.', hash:'facts' },
+  health: { title:'No scare tactics', text:'What dietitians, the NHS and the World Health Organization actually say about eating vegan.', hash:'health' },
+  planet: { title:'It’s not just the animals who’d notice', text:'What would change if the world ate plant-based.', hash:'planet' },
+  beyond: { title:'It’s not just dinner', text:'Where else animals end up in everyday life.', hash:'beyond' },
+  faq: { title:'The ones your uncle asks at Christmas', text:'Straight answers to the usual questions about going vegan.', hash:'faq' }
+};
+function vgShare(key, msgEl){
+  var d = SHARE[key], url = 'https://ahomekind.com/vegan#' + d.hash, data = { title:d.title, text:d.text, url:url };
+  function copied(){ if (msgEl) msgEl.textContent = 'Link copied. Send it to someone.'; }
+  if (navigator.share) { navigator.share(data).catch(function(){}); return; }
+  if (navigator.clipboard) navigator.clipboard.writeText(d.text + ' ' + url).then(copied).catch(function(){ if (msgEl) msgEl.textContent = url; });
+  else if (msgEl) msgEl.textContent = url;
+}
+$('shareDots').addEventListener('click', function(){ vgShare('dots', $('shareDotsMsg')); });
+$('dotsShare').addEventListener('click', function(){ vgShare('dots', $('dotsShareMsg')); });
+document.querySelectorAll('.sec-sh').forEach(function(b){ b.addEventListener('click', function(){
+  var msg = b.parentNode.querySelector('.sh-msg'); if (!msg){ msg = document.createElement('p'); msg.className = 'sh-msg'; msg.setAttribute('aria-live', 'polite'); b.parentNode.appendChild(msg); }
+  vgShare(b.getAttribute('data-sh'), msg); }); });
+/* a shared link to the dots opens them straight away */
+if (location.hash === '#dots') setTimeout(function(){ var n = $('numbers'); if (n) n.scrollIntoView(); openDots(0); }, 400);
+
 $('openDots').addEventListener('click', function(){ openDots(0); });
 $('closeDots').addEventListener('click', closeDots);
 $('dotsDone').addEventListener('click', closeDots);

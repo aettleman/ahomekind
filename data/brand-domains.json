@@ -7403,18 +7403,6 @@
     "tier": "check",
     "verified": false
   },
-  "the-good-one": {
-    "alternates": [
-      "thegoodone.co.uk",
-      "goodone.com",
-      "goodone.co.uk"
-    ],
-    "confidence": "high",
-    "domain": "thegoodone.com",
-    "name": "The Good One",
-    "tier": "check",
-    "verified": false
-  },
   "the-handmade-soap-company": {
     "alternates": [
       "thehandmadesoapcompany.co.uk",

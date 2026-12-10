@@ -64,3 +64,13 @@
 # 3 Dec 2026: Kind Clues retired, Kind Acres is the one game now
 /games/kind-clues /games/kind-acres 301
 /games/kind-clues.html /games/kind-acres 301
+
+# 10 Dec 2026: The Good One removed; parent company names merged
+/brands/the-good-one/ /brand-check.html 301
+/brands/the-good-one /brand-check.html 301
+/parent-hain-celestial /parent-the-hain-celestial-group 301
+/parent-hain-celestial.html /parent-the-hain-celestial-group 301
+/parent-hain-celestial-group /parent-the-hain-celestial-group 301
+/parent-hain-celestial-group.html /parent-the-hain-celestial-group 301
+/parent-the-boots-group /parent-the-boots-group-sycamore-partners 301
+/parent-the-boots-group.html /parent-the-boots-group-sycamore-partners 301

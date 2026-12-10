@@ -106,3 +106,15 @@ jobs:
               sys.exit(1)
           print("Site is healthy.")
           PY
+
+  scanner-tests:
+    # Runs the ingredient checker against real label wording (Oreo "may contain milk", caramel,
+    # coconut milk, soya lecithin and 40+ more). Needs no internet, so it can't be blocked.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Ingredient checker tests
+        run: node scripts/test-ingredient-match.js

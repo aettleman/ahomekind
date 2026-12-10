@@ -194,7 +194,7 @@
 
 <p style="margin-top:30px; font-size:12.5px; color:#6A535D; line-height:1.9;">For the clearest read: stand close enough that two or three product names fill the box, hold the phone level and straight-on rather than at an angle, and check the label isn't sitting in a shadow. It only finds brands already on my <a href="brand-check.html">brand check</a> list. Nothing leaves your phone, the reading happens in your browser.</p>
 </main>
-<script src="https://unpkg.com/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="https://unpkg.com/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
 <script src="js/swap.js?v=1"></script>
 <script>
 var BRANDS = [
@@ -293,16 +293,26 @@ var BRANDS = [
 
 function el(id){ return document.getElementById(id); }
 function setStatus(t){ el("status").textContent = t; }
+/* Whole words only ("specific" is not Cif, "matte finish" is not Finish), and the verdict always
+   comes from the main brand list once it loads, so this page never disagrees with the brand search. */
+function sWords(t){ return " " + String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim() + " "; }
 function findBrand(text){
 if(!text) return null;
-var t = text.toLowerCase();
+var w = sWords(text);
 for(var i=0;i<BRANDS.length;i++){
 for(var j=0;j<BRANDS[i].terms.length;j++){
-if(t.indexOf(BRANDS[i].terms[j]) !== -1) return BRANDS[i];
+if(w.indexOf(sWords(BRANDS[i].terms[j])) !== -1) return BRANDS[i];
 }
 }
 return null;
 }
+function sKey(n){ return String(n || "").replace(/\(.*?\)/g, "").replace(/^the\s+/i, "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
+fetch("data/brands-lite.json").then(function(r){ if(!r.ok) throw 0; return r.json(); }).catch(function(){ return fetch("data/brands.json").then(function(r){ return r.json(); }); }).then(function(all){
+var by = {};
+(all || []).forEach(function(b){ var k = sKey(b.name); if(!by[k] && !/\(/.test(b.name)) by[k] = b; });
+(all || []).forEach(function(b){ var k = sKey(b.name); if(!by[k]) by[k] = b; });
+BRANDS.forEach(function(e){ var f = by[sKey(e.name)]; if(f){ e.tier = f.tier; e.note = f.note; e.name = f.name; e.slug = f.slug; } });
+}).catch(function(){});
 var imgData = null;
 
 // Live camera guidance: while the viewfinder is open, sample the frame
@@ -648,12 +658,11 @@ function normalizeOCR(t){
 return (t || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim();
 }
 function termMatches(term, text, compact){
-var t = term.toLowerCase();
-if(text.indexOf(t) !== -1) return true;
+var t = normalizeOCR(term);
+if((" " + text + " ").indexOf(" " + t + " ") !== -1) return true;
+/* words the camera ran together ("headshoulders"): multi-word names only, long enough to be safe */
 var compactTerm = t.replace(/[^a-z0-9]/g, "");
-if(compactTerm.length >= 4 && compact.indexOf(compactTerm) !== -1) return true;
-var words = t.split(" ").filter(function(w){ return w.length >= 4; });
-if(words.length >= 2 && words.every(function(w){ return text.indexOf(w) !== -1; })) return true;
+if(t.indexOf(" ") !== -1 && compactTerm.length >= 8 && text.split(" ").some(function(tok){ return tok.indexOf(compactTerm) !== -1; })) return true;
 return false;
 }
 

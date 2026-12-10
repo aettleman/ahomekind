@@ -65,6 +65,10 @@
 .verdict.bad::before { content:"\2715"; background:#C9546A; }
 .verdict.warn::before { content:"!"; background:#D9703C; }
 .verdict.bad, .verdict.warn, .verdict.good { border:0; }
+.verdict.note { background:#EFE3F1; }
+.icx-works { font-size:13.5px; line-height:1.5; color:#6A535D; margin:14px 2px 4px; }
+.icx-med { font-size:13.5px; line-height:1.5; color:#3A1F3D; background:#EFE3F1; border-radius:12px; padding:10px 13px; margin:10px 0 6px; }
+.verdict.note::before { content:"i"; background:#6E4E78; font-family:Georgia, serif; font-style:italic; }
 .verdict-title { font-size:22px; line-height:1.2; margin:2px 0 6px; }
 .verdict-body { font-size:14.5px; margin-bottom:0; }
 .verdict { margin-bottom:12px; }
@@ -187,6 +191,8 @@
 </button>
 
 <div class="icx-type">
+<p class="icx-works">Works on food, drink, make-up, skincare, cleaning products, pet food, supplements and medicine boxes or leaflets (use the &ldquo;other ingredients&rdquo; list).</p>
+<p class="icx-med" role="note"><b>Taking medicine?</b> Never stop or swap a prescribed medicine because of anything on this site. Always talk to your GP or pharmacist first: your health comes first.</p>
 <label class="icx-type-h" for="icText">Or type them in</label>
 <textarea id="icText" rows="3" placeholder="Paste or type the ingredients, e.g. aqua, glycerin, beeswax" autocomplete="off" autocapitalize="none" spellcheck="false"></textarea>
 <div class="icx-type-row"><button type="button" class="icx-check" id="icCheck">Check</button></div>
@@ -230,7 +236,8 @@
 
 <footer class="site-footer">a home kind. &middot; est. 2026 &middot; <a href="about.html">about</a> &middot; <a href="how-i-decide.html">how I decide</a> &middot; <a href="parent-companies.html">parent companies</a> &middot; <a href="how-this-site-is-funded.html">how this site is funded</a> &middot; <a href="take-action.html">take action</a> &middot; <a href="privacy.html">privacy</a> &middot; <a href="https://ko-fi.com/ahomekind" target="_blank" rel="noopener">support a home kind</a> &middot; <a href="https://instagram.com/ahomekind" target="_blank" rel="noopener" aria-label="a home kind on Instagram" class="footer-ig"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="vertical-align:-3px;"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg></a></footer>
 <script src="./js/site.js?v=11"></script>
-<script src="https://unpkg.com/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="./js/ingredient-match.js?v=1"></script>
+<script src="https://unpkg.com/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
 <script>
 (function(){
 function el(id){ return document.getElementById(id); }
@@ -416,16 +423,11 @@ return true;
 return false;
 }
 
+var LAST = null;
 function findIngredients(rawText){
-var text = normalizeOCR(rawText);
-var compact = text.replace(/\s+/g, "");
-var found = [];
-DICT.forEach(function(entry){
-for(var i = 0; i < entry.terms.length; i++){
-if(entry.strict ? strictMatches(entry.terms[i], text) : termMatches(entry.terms[i], text, compact)){ found.push(entry); return; }
-}
-});
-return found;
+/* the shared matcher (js/ingredient-match.js) also used by the barcode scanner */
+LAST = window.AHKIngredients ? AHKIngredients.analyse(rawText, DICT) : { found: [], precautions: [], warned: [] };
+return LAST.found;
 }
 
 var BRAND_VEGAN = /[?&]vegan=1/.test(location.search);
@@ -464,6 +466,13 @@ try { if(window.posthog) posthog.capture('scan_completed', { scanner: typed ? 'i
 var html = "";
 if(img) html += "<div class=\"icx-rhead\"><img src=\"" + img + "\" alt=\"\"><div><p>From your photo</p><button type=\"button\" class=\"icx-again\" id=\"icAgain\">Take another photo</button></div></div>";
 html += renderVerdict(found, certifiedVegan, typed);
+if(/\b(tablets?|capsules?|caplets?|excipients?|film[- ]coated|active (?:ingredients?|substances?)|each (?:tablet|capsule|caplet|softgel|dose) contains|per (?:tablet|capsule|caplet|dose)|pharmacists?|dosage|softgels?|lozenges?|oral (?:solution|suspension|drops)|pessar(?:y|ies)|suppositor(?:y|ies)|magnesium stearate|microcrystalline cellulose|croscarmellose|crospovidone|povidone|hypromellose|sodium starch glycolate)\b/i.test(rawText || "")){
+html += "<div class=\"verdict note\"><p class=\"verdict-title\">This looks like a medicine or supplement</p><p class=\"verdict-body\">Never stop or swap a prescribed medicine without talking to your GP or pharmacist first. If something here isn't vegan, ask them whether there's a version without it: many tablets have one. Almost every medicine sold today was tested on animals during development, because regulators required it. The UK is now moving away from that, but no medicine can be called cruelty-free yet. <a href=\"https://www.gov.uk/government/publications/replacing-animals-in-science-strategy/replacing-animals-in-science-a-strategy-to-support-the-development-validation-and-uptake-of-alternative-methods\" target=\"_blank\" rel=\"noopener\">The UK's plan to replace animal testing</a></p></div>";
+}
+if(LAST && LAST.precautions && LAST.precautions.length){
+var said = LAST.precautions.map(function(p){ return "\u201c" + escapeHtml(p.replace(/\s+/g, " ").replace(/[.\s]+$/, "")) + "\u201d"; }).join(" and ");
+html += "<div class=\"verdict note\"><p class=\"verdict-title\">About the allergy warning</p><p class=\"verdict-body\">The label says " + said + ". That is an allergy warning, not an ingredient: it means the product is made somewhere that also handles " + (LAST.warned.length ? escapeHtml(LAST.warned.map(function(f){ return f.name.toLowerCase(); }).join(", ")) : "other things") + ", so tiny traces can't be ruled out. It does not make a product non-vegan, and The Vegan Society allows this warning on products it certifies. If you have an allergy, follow the warning.</p></div>";
+}
 if(found.length){
 html += "<div class=\"ing-list\">";
 found.forEach(function(f){

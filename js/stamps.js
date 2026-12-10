@@ -8,11 +8,13 @@
     vegsays: { short: "V", img: null, title: "Says it's vegan", who: null,
              means: "The brand says all of its products are vegan, but no vegan certification (such as the Vegan Society) has been found. Check the label if you need to be sure.", url: null },
     unk:   { short: "?",    img: null, title: "Not certified", who: null,
-             means: "No Leaping Bunny or PETA certification found for this brand. That does not mean it tests on animals, as some brands simply have not applied.", url: null },
+             means: "No Leaping Bunny, PETA or Vegan Society certification found for this brand. That does not mean it tests on animals, as some brands simply have not applied.", url: null },
     ncf:   { short: "X",     img: null, title: "Tests on animals", who: null,
              means: "This brand, or the company behind it, tests on animals or sells where animal testing is required by law. The source is on the brand page.", url: null },
     vegcert: { short: "V", img: null, title: "Certified vegan", who: null,
              means: "A vegan certifier, such as the Vegan Society or V-Label, has certified this brand's products. The certifier is named on the brand page and the proof is linked in Sources.", url: null },
+    vs:    { short: "VS",    img: null, title: "The Vegan Society", who: "The Vegan Society (Vegan Trademark)",
+             means: "Certified by The Vegan Society: vegan, and not tested on animals by the company, on its behalf or by any company it controls, including tests required by law anywhere. It certifies products rather than whole companies, and it doesn't look at the parent company.", url: "https://www.vegansociety.com/trademark/what-vegan-trademark" },
     lb:    { short: "LB",    img: null, title: "Leaping Bunny", who: "Cruelty Free International (CCIC in the US and Canada)",
              means: "Certified by Leaping Bunny: no animal testing of ingredients or finished products, anywhere in the world, backed by supplier checks and regular audits.", url: "https://www.leapingbunny.org" },
     peta:  { short: "PETA",  img: null, title: "PETA cruelty-free", who: "PETA (Beauty Without Bunnies)",
@@ -55,7 +57,7 @@
       '<span class="ahk-eth-c"><b>' + g.score + '</b><i>/100</i></span><span class="ahk-eth-l">ethical</span></button>';
   }
   function row(o, compact) {
-    var h = ["unk", "ncf", "vegan", "vegcert", "vegsays", "lb", "peta"].filter(function (k) { return o[k]; }).map(stamp).join("");
+    var h = ["unk", "ncf", "vegan", "vegcert", "vegsays", "lb", "peta", "vs"].filter(function (k) { return o[k]; }).map(stamp).join("");
     if (compact) return '<div class="ahk-stamps ahk-stamps-c">' + h + ratingC(o.goy) + gsgC(o.gsg) + "</div>";
     return '<div class="ahk-stamps">' + h + rating(o.goy) + gsg(o.gsg) + "</div>";
   }

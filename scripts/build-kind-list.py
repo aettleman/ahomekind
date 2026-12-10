@@ -169,7 +169,7 @@ h2{font-family:'Gloock',serif;font-weight:400;color:var(--ink);font-size:6.4cqw;
 <div><i class="st st-warn">{{ALERT}}</i><p><b>Owner isn&rsquo;t</b><span>The brand is cruelty-free, but its parent company tests. Listed near the back so you can decide.</span></p></div>
 <div><i class="st st-unverified">{{QM}}</i><p><b>Not certified</b><span>Says it&rsquo;s cruelty-free, or there&rsquo;s no evidence either way, but no independent scheme has checked it. Listed at the back.</span></p></div>
 </div>
-<div class="note"><b>Certified means</b> checked by Leaping Bunny / Cruelty Free International or PETA. <b>Not in here:</b> brands that test on animals, or sell where it&rsquo;s legally required. Look any brand up, or scan a barcode, at ahomekind.com.</div>
+<div class="note"><b>Certified means</b> checked by Leaping Bunny / Cruelty Free International, PETA or The Vegan Society. <b>Not in here:</b> brands that test on animals, or sell where it&rsquo;s legally required. Look any brand up, or scan a barcode, at ahomekind.com.</div>
 <p class="toch">Contents</p>
 <ul class="toc" id="toc"></ul>
 </div></section>
@@ -243,7 +243,7 @@ DATA.sections.forEach(function(sec){
 });
 var own = {id:'owner', title:"When the owner isn’t", cols:2, head:'<p class="kick">worth knowing</p><h2>When the owner isn’t.</h2><p class="lede">These ' + DATA.owner.length + ' brands are cruelty-free themselves, but the company that owns them tests on animals. Buying them is still better than buying a tested brand. Where your money ends up is your call.</p>'};
 paginate(own, DATA.owner, 'when the owner isn’t');
-var nc = {id:'notcert', title:'Not certified', cols:2, head:'<p class="kick">buy at your own risk</p><h2>Not certified.</h2><p class="lede">These ' + DATA.notcert.length + ' brands aren’t certified by Leaping Bunny / Cruelty Free International or PETA. Some say they’re cruelty-free; for others there’s no evidence either way. Until one of those schemes checks them, a home kind can’t call them cruelty-free.</p>'};
+var nc = {id:'notcert', title:'Not certified', cols:2, head:'<p class="kick">buy at your own risk</p><h2>Not certified.</h2><p class="lede">These ' + DATA.notcert.length + ' brands aren’t certified by Leaping Bunny / Cruelty Free International, PETA or The Vegan Society. Some say they’re cruelty-free; for others there’s no evidence either way. Until one of those schemes checks them, a home kind can’t call them cruelty-free.</p>'};
 paginate(nc, DATA.notcert, 'not certified');
 
 // page numbers + contents

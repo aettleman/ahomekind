@@ -260,6 +260,7 @@ no category (only shows under 'other'): Billie Eilish Fragrances
 no category (only shows under 'other'): Ariana Grande Fragrances
 no category (only shows under 'other'): Stella McCartney fragrances
 no category (only shows under 'other'): Ted Baker Beauty and Fragrance
+tests on animals with no source: Nécessaire
 vegan full but tier check: One with Nature
 vegan full but tier check: Dashing Diva
 vegan full but tier check: Dose of Colors
@@ -268,7 +269,6 @@ vegan full but tier check: SOSU by Suzanne Jackson
 vegan full but tier check: Beauty Bakerie Cosmetics
 vegan full but tier check: Morrocco Method
 vegan full but tier check: Truly Beauty
-tests on animals with no source: Too Cool For School
 tests on animals with no source: Blistex
 tests on animals with no source: CLIO
 tests on animals with no source: Diptyque
