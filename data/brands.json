@@ -6174,8 +6174,8 @@
     "lastVerified": "2026-12-10",
     "sources": [
       {
-        "label": "PETA: lists Coty as a company that tests on animals (\"Coty Inc. does test on animals.\")",
-        "url": "https://crueltyfree.peta.org/company/coty-inc/",
+        "label": "Cruelty Free International: Cenoura & Bronze in its Approved Brands directory (Leaping Bunny)",
+        "url": "https://www.crueltyfreeinternational.org/approved-brands/listing/coty-cenoura-bronze/",
         "kind": [
           "cf"
         ]
@@ -6188,8 +6188,8 @@
         ]
       },
       {
-        "label": "Cruelty Free International: Cenoura & Bronze in its Approved Brands directory (Leaping Bunny)",
-        "url": "https://www.crueltyfreeinternational.org/approved-brands/listing/coty-cenoura-bronze/",
+        "label": "Coty: its own animal testing policy",
+        "url": "https://www.coty.com/faq",
         "kind": [
           "cf"
         ]
@@ -30551,8 +30551,8 @@
       "peta": true
     },
     "veganBasis": "certified",
-    "veganCert": "PETA",
-    "lastVerified": "2026-12-10"
+    "lastVerified": "2026-12-10",
+    "veganCert": "PETA"
   },
   {
     "slug": "soak-sunday",

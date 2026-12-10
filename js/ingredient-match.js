@@ -76,8 +76,43 @@ function strip(text, starts, out){
   });
   return text;
 }
+/* Photos: the reader often drops a letter or glues words in small print, e.g. "MAY CONTANMILK".
+   Only the "may contain <allergen>" wording is repaired, nothing else is guessed. */
+var ALLERGENS = ["milk", "egg", "eggs", "nuts", "nut", "peanuts", "peanut", "soya", "soy", "sesame", "mustard", "celery", "wheat",
+  "gluten", "lupin", "fish", "crustaceans", "molluscs", "sulphites", "barley", "oats", "almonds", "hazelnuts", "cereals"];
+function lev(a, b){
+  var m = a.length, n = b.length, d = [], i, j;
+  for(i = 0; i <= m; i++){ d[i] = [i]; }
+  for(j = 1; j <= n; j++){ d[0][j] = j; }
+  for(i = 1; i <= m; i++) for(j = 1; j <= n; j++)
+    d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+  return d[m][n];
+}
+function repairOCR(raw){
+  return String(raw || "").replace(/\bmay\s*(also\s*)?([a-z01]{4,24})/gi, function(whole, also, w){
+    var lw = w.toLowerCase().replace(/1/g, "i").replace(/0/g, "o");
+    for(var cut = 5; cut <= Math.min(9, lw.length); cut++){
+      var head = lw.slice(0, cut), tail = lw.slice(cut).replace(/rn/g, "m");
+      if(lev(head, "contain") > 2 && lev(head, "contains") > 2) continue;
+      if(!tail) return "may " + (also ? "also " : "") + "contain";
+      for(var k = 0; k < ALLERGENS.length; k++){
+        var a = ALLERGENS[k];
+        if(lev(tail, a) <= (a.length > 4 ? 1 : 0)) return "may " + (also ? "also " : "") + "contain " + a;
+      }
+    }
+    return whole;
+  }).replace(/\b(may\s+(?:also\s+)?contains?\s+(?:traces?\s+of\s+)?)([a-z01]{3,12})\b/gi, function(whole, lead, w){
+    var lw = w.toLowerCase().replace(/1/g, "l").replace(/0/g, "o").replace(/rn/g, "m");
+    if(ALLERGENS.indexOf(lw) !== -1) return whole;
+    for(var k = 0; k < ALLERGENS.length; k++){
+      var a = ALLERGENS[k];
+      if(a.length > 3 && lev(lw, a) <= 1 && lw[0] === a[0]) return lead + a;
+    }
+    return whole;
+  });
+}
 function pullWarnings(raw){
-  var text = String(raw || "").replace(/\r/g, "")
+  var text = repairOCR(String(raw || "")).replace(/\r/g, "")
     .replace(/(\w)[-­]\n(\w)/g, "$1$2")      // words split over a line end by a hyphen
     .replace(/\n+/g, " ");
   var precautions = [], freeFrom = [];
@@ -163,7 +198,7 @@ function analyse(raw, dict){
   return { found: found, precautions: w.precautions, freeFrom: w.freeFrom, warned: warned, cleaned: w.text };
 }
 
-var api = { analyse: analyse, pullWarnings: pullWarnings, norm: norm };
+var api = { analyse: analyse, pullWarnings: pullWarnings, norm: norm, repairOCR: repairOCR };
 if(typeof module !== "undefined" && module.exports) module.exports = api;
 root.AHKIngredients = api;
 })(typeof window !== "undefined" ? window : this);

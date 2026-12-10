@@ -110,7 +110,14 @@
 .icx-type-h { display:block; font:800 11px 'Hanken Grotesk', sans-serif; letter-spacing:.2em; text-transform:uppercase; color:#C2613A; margin:2px 0 8px; }
 .icx-type textarea { display:block; width:100%; min-height:72px; resize:none; border:0; background:transparent; padding:0; margin:0; font:400 17px/1.45 'Hanken Grotesk', sans-serif; color:#2A1630; outline:none; box-shadow:none; }
 .icx-type textarea::placeholder { color:#9A8590; }
-.icx-type-row { display:flex; justify-content:flex-end; margin-top:6px; }
+.icx-type-row { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:6px; }
+.icx-say { display:inline-flex; align-items:center; gap:7px; border:1.5px solid #E5CFC4; border-radius:999px; padding:9px 15px; background:transparent; color:#3A1F3D; cursor:pointer; font:700 14.5px 'Hanken Grotesk', sans-serif; }
+.icx-say.on { background:#C2613A; border-color:#C2613A; color:#FBF4EF; }
+.icx-say.on svg { animation:icxPulse 1.2s ease-in-out infinite; }
+@keyframes icxPulse { 50% { opacity:.35; } }
+@media (prefers-reduced-motion: reduce) { .icx-say.on svg { animation:none; } }
+.icx-say:focus-visible { outline:3px solid #E8804C; outline-offset:3px; }
+.icx-fix { margin:10px 0 2px; border:1.5px solid #E5CFC4; border-radius:999px; padding:8px 14px; background:#FBF4EF; color:#3A1F3D; cursor:pointer; font:700 14px 'Hanken Grotesk', sans-serif; }
 .icx-check { border:0; border-radius:999px; padding:11px 22px; background:#3A1F3D; color:#FBF4EF; cursor:pointer; font:700 15px 'Hanken Grotesk', sans-serif !important; letter-spacing:0 !important; text-transform:none !important; }
 .icx-photo { display:flex; align-items:center; justify-content:center; gap:8px; width:max-content; margin:16px auto 0; padding:6px 10px; font:600 14.5px 'Hanken Grotesk', sans-serif; color:#5A4550; cursor:pointer; text-decoration:underline; text-decoration-color:#D9C3B7; text-underline-offset:4px; }
 .icx-photo svg { flex:none; }
@@ -193,11 +200,12 @@
 <div class="icx-type">
 <p class="icx-works">Works on food, drink, make-up, skincare, cleaning products, pet food, supplements and medicine boxes or leaflets (use the &ldquo;other ingredients&rdquo; list).</p>
 <p class="icx-med" role="note"><b>Taking medicine?</b> Never stop or swap a prescribed medicine because of anything on this site. Always talk to your GP or pharmacist first: your health comes first.</p>
-<label class="icx-type-h" for="icText">Or type them in</label>
-<textarea id="icText" rows="3" placeholder="Paste or type the ingredients, e.g. aqua, glycerin, beeswax" autocomplete="off" autocapitalize="none" spellcheck="false"></textarea>
-<div class="icx-type-row"><button type="button" class="icx-check" id="icCheck">Check</button></div>
+<label class="icx-type-h" for="icText">Or type or say them</label>
+<textarea id="icText" rows="3" placeholder="Type, paste or say the ingredients, e.g. aqua, glycerin, beeswax" autocomplete="off" autocapitalize="none" spellcheck="false"></textarea>
+<div class="icx-type-row"><button type="button" class="icx-say" id="icSay" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span id="icSayLabel">Say them</span></button><button type="button" class="icx-check" id="icCheck">Check</button></div>
 </div>
 <label class="icx-photo" for="file"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5.2-5.2a1.5 1.5 0 0 0-2.1 0L5 19.5"/></svg>Or choose a photo</label>
+<a class="icx-photo" href="/scan.html"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M10 8v8M13.5 8v8M17 8v8"/></svg>Or scan the barcode (checks the brand too)</a>
 <input type="file" id="file" accept="image/*" hidden>
 <div id="status" class="icx-status" aria-live="polite"></div>
 
@@ -490,8 +498,13 @@ if(mentions.length){
 html += "<div class=\"verdict warn\" style=\"margin-top:14px;\"><p class=\"verdict-title\">Also printed on the pack</p><p class=\"verdict-body\">I could read " + mentions.map(escapeHtml).join(", ") + " in the photo. That is what the packaging says, not something I have checked, because a brand can print any words or symbol it likes. To check the logos themselves, look for the Leaping Bunny or Vegan Society symbol on the pack and search the brand on this site.</p></div>";
 }
 var openAttr = found.some(function(f){ return f.type === "animal"; }) ? " open" : "";
-if(!typed) html += "<details class=\"ing-raw\"" + openAttr + "><summary>what I actually read from the photo</summary><pre>" + escapeHtml(rawText || "(nothing readable)") + "</pre></details>";
+if(!typed) html += "<details class=\"ing-raw\"" + openAttr + "><summary>what I actually read from the photo</summary><pre>" + escapeHtml(rawText || "(nothing readable)") + "</pre><button type=\"button\" class=\"icx-fix\" id=\"icFix\">Fix the text and check again</button></details>";
 el("results").innerHTML = html;
+if(el("icFix")) el("icFix").addEventListener("click", function(){
+var ta = el("icText"); ta.value = rawText || ""; ta.focus();
+try { ta.scrollIntoView({ block: "center" }); } catch(e){}
+setStatus("Fix anything I misread, then tap Check.");
+});
 if(el("icAgain")) el("icAgain").addEventListener("click", openCam);
 }
 
@@ -668,6 +681,53 @@ if(!t){ el("icText").focus(); return; }
 el("icText").blur(); setStatus("");
 showResult(t, null, "typed");
 });
+
+// ----- said out loud -----
+// Uses the browser's own speech-to-text (Safari: Apple, Chrome: Google). Nothing is recorded or kept by this
+// site: the words just land in the box. Where that isn't available (including inside the app), the
+// keyboard's own microphone does the same job.
+(function(){
+var btn = el("icSay"), ta = el("icText"), lab = el("icSayLabel");
+if(!btn || !ta) return;
+var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+var inApp = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+var rec = null, on = false;
+function tidy(s){
+return s.replace(/\s*\b(?:comma|next)\b\s*/gi, ", ").replace(/\s*\b(?:full stop|period)\b\s*/gi, ". ")
+.replace(/\s*,\s*(?:,\s*)+/g, ", ").replace(/^\s*,\s*/, "").replace(/\s+/g, " ").trim();
+}
+function stopUI(){
+on = false; btn.classList.remove("on"); btn.setAttribute("aria-pressed", "false"); lab.textContent = "Say them";
+if(ta.value.trim()) setStatus("Check what I heard, fix anything that's wrong, then tap Check.");
+}
+btn.addEventListener("click", function(){
+if(!SR || inApp){
+ta.focus();
+try { ta.scrollIntoView({ block: "center" }); } catch(e){}
+setStatus("Tap the microphone on your keyboard and read the ingredients out, saying \u201ccomma\u201d between them. Then tap Check.");
+return;
+}
+if(on){ try { rec.stop(); } catch(e){} return; }
+var base = ta.value.trim(), finals = [];
+rec = new SR(); rec.lang = "en-GB"; rec.continuous = true; rec.interimResults = true;
+rec.onresult = function(e){
+var interim = "";
+for(var i = e.resultIndex; i < e.results.length; i++){
+var said = e.results[i][0].transcript.trim();
+if(e.results[i].isFinal){ if(said) finals.push(said); } else interim += " " + said;
+}
+ta.value = tidy([base].concat(finals).concat(interim.trim() ? [interim] : []).filter(Boolean).join(", "));
+};
+rec.onerror = function(e){
+if(e.error === "not-allowed" || e.error === "service-not-allowed") setStatus("Your browser didn't allow the microphone. You can tap the microphone on your keyboard instead.");
+else if(e.error === "no-speech") setStatus("I didn't hear anything. Tap Say them and try again.");
+};
+rec.onend = stopUI;
+try { rec.start(); } catch(e){ stopUI(); return; }
+on = true; btn.classList.add("on"); btn.setAttribute("aria-pressed", "true"); lab.textContent = "Stop";
+setStatus("Listening. Read the ingredients out, saying \u201ccomma\u201d between them, then tap Stop.");
+});
+})();
 
 // From the scan page's "Check the ingredients", the camera opens straight away.
 if(/[?&]camera=1/.test(location.search)){

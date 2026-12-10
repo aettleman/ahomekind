@@ -220,7 +220,6 @@ vegan full but tier check: Skin Formulas
 tests on animals with no source: Skin ID
 tests on animals with no source: SkinVitals
 vegan full but tier check: skyn ICELAND
-vegan full but tier check: Smol
 tests on animals with no source: Soft Scrub
 tests on animals with no source: SoftSheen
 vegan full but tier check: Sol de Janeiro
@@ -274,3 +273,7 @@ tests on animals with no source: Diptyque
 tests on animals with no source: Judydoll
 tests on animals with no source: Nature Republic
 no category (only shows under 'other'): Rosie Hill Organics
+no category (only shows under 'other'): Aleph Beauty
+no category (only shows under 'other'): Roverhair
+no category (only shows under 'other'): Belcorp
+no category (only shows under 'other'): Flor y Amor
