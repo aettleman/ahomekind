@@ -4904,6 +4904,9 @@ def _s105():
     if b:
         b.update(tier="good", vegan="full", veganBasis="certified", veganCert="Vegan Society", veganConfidence="high", lastVerified=day,
                  note="Certified vegan by The Vegan Society, whose Vegan Trademark also means not tested on animals by the company or on its behalf. Carex is also covered by PETA's cruelty-free listing for its owner, PZ Cussons, which says all its UK personal care products are accredited by the Vegan Society. Outside the UK, look for the Vegan Society logo on the pack.")
+        b["certs"] = dict(b.get("certs") or {}, peta=True)
+        src(b, "PZ Cussons: its sustainability page (\"all personal care and beauty brands are certified as free from animal testing\"; \"In the UK, all our personal care products are accredited by the Vegan Society\")", "https://www.pzcussons.com/sustainability/social/", ["cf", "vegan"])
+        src(b, "PETA: lists PZ Cussons as cruelty-free (\"Yes, PZ Cussons is cruelty-free\"), covering its beauty, hair, skin and personal care brands", "https://crueltyfree.peta.org/company/pz-cussions/", ["cf"])
         src(b, VS_SRC, VS, ["cf", "vegan"]); done.append("Carex")
     b = by_.get("dame")
     if b:
@@ -5014,6 +5017,148 @@ def _s105():
         ("brands aren’t certified by Leaping Bunny / Cruelty Free International or PETA.", "brands aren’t certified by Leaping Bunny / Cruelty Free International, PETA or The Vegan Society.", "aren’t certified by Leaping Bunny / Cruelty Free International, PETA or The Vegan Society.")])
     print("Section 105 applied: The Vegan Society counts as a certifier (%d brands carry it); %s; %d files updated" % (vs_n, ", ".join(done) or "brand changes already in", n))
 _s105()
+
+
+# 106. New-brand check of 10 Dec (Ash: "just do all of them, the more the merrier"): 50 brands newly on PETA's
+#      cruelty-free list and 6 on Cruelty Free International (Leaping Bunny) that weren't on the site, each read on
+#      the certifier's own page. Smol is Leaping Bunny certified too (Ash checked: same brand, same logo).
+#      Cenoura & Bronze is owned by Coty (Coty's own brand page). 18 new free-to-use logos from the logo re-run.
+def _s106():
+    import json as _j, os as _o, re as _r, shutil as _sh, unicodedata as _u
+    P_ = "data/brands.json"; raw_ = _j.load(open(P_)); B_ = raw_["brands"] if isinstance(raw_, dict) else raw_
+    by_ = {b["slug"]: b for b in B_}; day = "2026-12-10"; out = []
+    def nk(s): return _r.sub(r"[^a-z0-9]", "", _u.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower().replace("&", "and"))
+    names = {nk(b["name"]) for b in B_}
+    def slug(s):
+        s = _u.normalize("NFKD", s).encode("ascii", "ignore").decode().lower().replace("&", " and ")
+        return _r.sub(r"[^a-z0-9]+", "-", _r.sub(r"['’.]", "", s)).strip("-")
+    def src(b, label, url, kind):
+        b.setdefault("sources", [])
+        if not any(s.get("url") == url for s in b["sources"]): b["sources"].insert(0, {"label": label, "url": url, "kind": kind})
+    b = by_.get("smol")
+    if b:
+        b.update(tier="good", certs=dict(b.get("certs") or {}, lb=True), lastVerified=day,
+                 note="Certified cruelty-free by Leaping Bunny / Cruelty Free International and PETA. PETA lists Smol as cruelty-free and vegan, which means its whole range is free of animal-derived ingredients.")
+        src(b, "Cruelty Free International: Smol in its Approved Brands directory (listed as Smol Products, same brand and logo)", "https://www.crueltyfreeinternational.org/approved-brands/listing/smol-products/", ["cf"])
+        out.append("Smol")
+    b = by_.get("cenoura-and-bronze")
+    if b and b.get("parentCompany") != "Coty":
+        b.update(tier="warn", parentCompany="Coty", lastVerified=day,
+                 note="A Brazilian sun care and body care brand. Leaping Bunny / Cruelty Free International approved itself, but owned by Coty, which sells where some governments still require animal testing.")
+        src(b, "Coty: Cenoura & Bronze on its own brands page", "https://coty.com/our-brands/consumer-brands/cenoura-e-bronze", ["owner"])
+        src(b, "PETA: lists Coty as a company that tests on animals (\"Coty Inc. does test on animals.\")", "https://crueltyfree.peta.org/company/coty-inc/", ["cf"])
+        out.append("Cenoura & Bronze")
+    # name, parent, what PETA says it makes, categories, PETA page
+    PETA_NEW = [
+        ("Yves Rocher", None, "beauty, skin care, hair care and fragrance", ["skincare", "body-shower", "haircare"], "yves-rocher-2"),
+        ("Froya Organics", "Froya Organics LLC", "beauty, hair care and skin care", ["skincare", "haircare"], "froya-organics-llc"),
+        ("Boka", None, "oral care and personal care", ["dental"], "boka"),
+        ("Xwhite", None, "oral care and personal care", ["dental"], "xwhite"),
+        ("Lil Luv Dog", None, "pet care and grooming", ["pet-care"], "lil-luv-dog"),
+        ("MAISON D'VUE", "MDV Group, LLC", "beauty and hair care", ["haircare"], "maison-dvue-mdv-group-llc"),
+        ("Desaix", None, "make-up and skin care", ["makeup-beauty", "skincare"], "desaix"),
+        ("Tossi", "Beauty Company Inc", "beauty and hair care", ["haircare"], "tossi-beauty-company-inc"),
+        ("TOME", "Dermata Therapeutics, Inc.", "beauty and skin care", ["skincare"], "tome-dermata-therapeutics-inc"),
+        ("Soil Bestie", None, "beauty and skin care", ["skincare"], "soil-bestie"),
+        ("Swede Lips", "SWEDE LIPS LLC", "make-up and beauty", ["makeup-beauty"], "swede-lips-llc"),
+        ("Norse Organics", "Norse Organics LLC", "beauty and skin care", ["skincare"], "norse-organics-llc"),
+        ("Wondrous Company", "Wondrous Company LLC", "make-up and beauty", ["makeup-beauty"], "wondrous-company-llc"),
+        ("Post Goodbye", None, "make-up and beauty", ["makeup-beauty"], "post-goodbye"),
+        ("True Colour Beauty", None, "baby, beauty, hair, make-up and skin care", ["makeup-beauty", "skincare", "haircare"], "true-colour-beauty"),
+        ("JEJU GLOW", "MUNEOM Inc.", "beauty and skin care", ["skincare"], "jeju-glow-muneom-inc"),
+        ("KKONGLASH", None, "beauty, make-up and nail care", ["makeup-beauty"], "kkonglash"),
+        ("La Jolie Muse", None, "home fragrance and household care", ["household-cleaning"], "la-jolie-muse"),
+        ("RINAZA", None, "beauty, make-up and skin care", ["makeup-beauty", "skincare"], "rinaza"),
+        ("Luxury Hotel Signature", None, "home fragrance and household care", ["household-cleaning"], "luxury-hotel-signature"),
+        ("un:fltrd", "Glauve Gallery Pvt Ltd", "beauty and make-up", ["makeup-beauty"], "unfltrd-glauve-gallery-pvt-ltd"),
+        ("Joonya", None, "beauty, hair care, personal care and skin care", ["skincare", "haircare", "body-shower"], "joonya"),
+        ("Burnt Toast", "Trent Limited", "beauty, fragrance, make-up, skin and sun care", ["makeup-beauty", "skincare"], "burnt-toast-trent-limited"),
+        ("NUON Beauty", "Trent Limited", "bath, body, make-up, skin and sun care", ["makeup-beauty", "skincare", "body-shower"], "nuon-trent-limited"),
+        ("Sieme", "Trent Limited", "beauty, hair care and skin care", ["skincare", "haircare"], "sieme-trent-limited"),
+        ("Studiowest", "Trent Limited", "bath, body, make-up and skin care", ["makeup-beauty", "skincare", "body-shower"], "studiowest-trent-limited"),
+        ("Y&F", "Trent Limited", "beauty, hair, nail and skin care", ["makeup-beauty", "skincare", "haircare"], "yf-trent-limited"),
+        ("Zudio Beauty", "Trent Limited", "beauty, make-up and skin care", ["makeup-beauty", "skincare"], "zudio-trent-limited"),
+        ("Stratum Elements", None, "beauty, make-up and skin care", ["makeup-beauty", "skincare"], "stratum-elements"),
+        ("Gypsy Time Beauty", None, "beauty, make-up and skin care", ["makeup-beauty", "skincare"], "gypsy-time-beauty"),
+        ("Intrinsic Wildlife Beauty", "Intrinsic Wildlife Beauty Inc.", "beauty and make-up", ["makeup-beauty"], "intrinsic-wildlife-beauty-inc"),
+        ("Slow Down Soap Co.", None, "beauty, hair care and skin care", ["body-shower", "haircare", "skincare"], "slow-down-soap-co"),
+        ("NUKO", "NUKO INC", "beauty, make-up and skin care", ["makeup-beauty", "skincare"], "nuko-inc"),
+        ("Barrett Fragrances", None, "fragrance", ["fragrance"], "barrett-fragrances"),
+        ("Give A Sht", "Fitiki", "animal care and supplies", ["pet-care"], "give-a-sht-fitiki"),
+        ("Vanity Group", None, "beauty, personal care and skin care", ["skincare", "body-shower"], "vanity-group"),
+        ("Twice Twice", "Twice Twice LLC", "oral care and personal care", ["dental"], "twice-twice-llc"),
+        ("Natural Dentist", "Natural Dentist LLC", "oral care and personal care", ["dental"], "natural-dentist-llc"),
+        ("NEVA KOZMETIK", "Okay Kozmetik", "beauty, hair care and hair colour", ["haircare"], "okay-kozmetik"),
+        ("Purely Equines", None, "animal care, beauty, home fragrance and sun care", ["pet-care"], "purely-equines"),
+        ("Get Grime", None, "beauty, deodorant, hair, skin and sun care", ["body-shower", "skincare", "haircare"], "get-grime"),
+        ("GRIMErx", None, "beauty, deodorant, hair, skin and sun care", ["body-shower", "skincare", "haircare"], "grimerx"),
+        ("Aleph Beauty", None, None, [], "aleph-beauty"),
+        ("Woof & Willow", None, "animal care", ["pet-care"], "woof-willow"),
+        ("Upea Cosmetics", "Upea Cosmetics LLC", "beauty and make-up", ["makeup-beauty"], "upea-cosmetics-llc"),
+        ("All Over You", "Aidexa Wellness Private Limited", "beauty, deodorant, personal care, skin and sun care", ["body-shower", "skincare"], "all-over-you-aidexa-wellness-private-limited"),
+        ("SAVVY", None, "beauty and nail care", ["makeup-beauty"], "savvy"),
+        ("YENİ MAGAZACILIK", None, "baby, beauty, fragrance, household, laundry and skin care", ["household-cleaning", "laundry", "skincare"], "yeni-magazacilik"),
+        ("Dr. Doug's Miracle Balms", None, "beauty, make-up, skin and personal care", ["skincare"], "dr-dougs-miracle-balms"),
+        ("Roverhair", None, None, [], "roverhair"),
+    ]
+    # name, what its Cruelty Free International listing says, categories, regions on the listing, listing address
+    CFI_NEW = [
+        ("Nanolab", "household cleaning and laundry products", ["household-cleaning", "laundry"], "Europe", "nanolab"),
+        ("the dermal script", "facial skin care", ["skincare"], "Asia, USA & Canada", "the-dermal-script"),
+        ("Bao-Med", "vegan, plant-based hair care", ["haircare"], "Asia, Australia & New Zealand, Europe, USA & Canada", "bao-med"),
+        ("Perfect Potion", "natural aromatherapy and skin care", ["skincare"], "Asia, Australia & New Zealand, USA & Canada", "perfect-potion"),
+        ("Belcorp", None, [], "", "belcorp"),
+        ("Flor y Amor", None, [], "", "flor-y-amor"),
+    ]
+    base = {"vegan": "unknown", "veganConfidence": "low", "evidence": "", "products": [], "alternatives": [], "links": [], "lastVerified": day}
+    added = 0
+    def upsert(rec):
+        # Section 92 re-checks every brand's proof against its own October snapshot and would mark these "not certified"
+        # again on each run, so the certification, note and source are put back every time (nothing else is touched).
+        nonlocal added
+        cur = by_.get(rec["slug"])
+        if cur is None:
+            if nk(rec["name"]) in names: return
+            B_.append(rec); by_[rec["slug"]] = rec; names.add(nk(rec["name"])); added += 1; return
+        if nk(cur.get("name")) != nk(rec["name"]): return
+        cur.update(tier=rec["tier"] if cur.get("tier") in ("unverified", "check", None) else cur["tier"], certs=dict(cur.get("certs") or {}, **rec["certs"]), note=rec["note"])
+        for x in rec["sources"]: src(cur, x["label"], x["url"], x["kind"])
+    for nm, parent, what, cats, page in PETA_NEW:
+        url = "https://crueltyfree.peta.org/company/%s/" % page
+        note = "PETA lists %s as cruelty-free%s." % (nm, (", under %s" % parent) if parent and nk(parent) != nk(nm) and not nk(parent).startswith(nk(nm)) else "")
+        note += (" PETA says it makes %s." % what) if what else ""
+        note += " I haven't checked whether it's vegan yet."
+        rec = dict(base, slug=slug(nm), name=nm, tier="check", note=note, category=cats, region="", certs={"lb": False, "peta": True},
+                   parentCompany=parent if parent and nk(parent) != nk(nm) and not nk(parent).startswith(nk(nm)) else None,
+                   sources=[{"label": "PETA: lists %s as cruelty-free (\"%s is Cruelty-Free\")" % (nm, nm), "url": url, "kind": ["cf"]}])
+        upsert(rec)
+    for nm, what, cats, region, page in CFI_NEW:
+        url = "https://www.crueltyfreeinternational.org/approved-brands/listing/%s/" % page
+        note = "Certified cruelty-free by Cruelty Free International (Leaping Bunny)."
+        note += (" Its listing describes it as %s." % what) if what else ""
+        note += " I haven't checked its owner or whether it's vegan yet."
+        rec = dict(base, slug=slug(nm), name=nm, tier="check", note=note, category=cats, region=region, certs={"lb": True, "peta": False}, parentCompany=None,
+                   sources=[{"label": "Cruelty Free International: %s in its Approved Brands directory" % nm, "url": url, "kind": ["cf"]}])
+        upsert(rec)
+    _j.dump(raw_, open(P_, "w"), indent=2, ensure_ascii=False); open(P_, "a").write("\n")
+    _j.dump([[x["name"], x["slug"], x.get("tier", "")] for x in B_ if x.get("slug")], open("data/search-own.json", "w"), ensure_ascii=False, separators=(",", ":"))
+    # logos: free-to-use (public domain or CC0) logos found by find-brand-logos.py on 10 Dec, checked by eye.
+    # "Off" (a video game's logo) and "Rare Beauty" (a blurry screenshot) were left out.
+    LOGOS = ["ahava", "asda", "beauty-pie", "cecred", "cle-de-peau-beaute", "deborah-lippmann", "eucerin", "fao-schwarz", "foreo", "garnier",
+             "johnson-and-johnson", "kiko-milano", "kirkland-signature", "kleenex", "playtex", "preparation-h", "tesco", "zegna"]
+    LJ = "data/brand-logos.json"; have = _j.load(open(LJ)) if _o.path.exists(LJ) else []; lg = 0
+    for s in LOGOS:
+        a, z = "scripts/logo-candidates/%s.png" % s, "images/brand-logos/%s.png" % s
+        if s in by_ and _o.path.exists(a) and not _o.path.exists(z): _sh.copyfile(a, z)
+        if s in by_ and _o.path.exists(z) and s not in have: have.append(s); lg += 1
+    if "nyx-professional-makeup" in have and "nyx" in by_:   # the NYX page was merged into "nyx" in October
+        if _o.path.exists("images/brand-logos/nyx-professional-makeup.png") and not _o.path.exists("images/brand-logos/nyx.png"):
+            _sh.copyfile("images/brand-logos/nyx-professional-makeup.png", "images/brand-logos/nyx.png")
+        if _o.path.exists("images/brand-logos/nyx.png"):
+            have = [x for x in have if x != "nyx-professional-makeup"] + ([] if "nyx" in have else ["nyx"]); lg += 1
+    open(LJ, "w").write(_j.dumps(sorted(set(have))) + "\n")
+    print("Section 106 applied: %d new certified brands added; %s; %d logos added" % (added, ", ".join(out) or "Smol and Cenoura & Bronze already done", lg))
+_s106()
 
 
 # 104. The scanners' slim brand file, rebuilt from brands.json on every run so it never goes stale.

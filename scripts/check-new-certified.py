@@ -57,6 +57,31 @@ for f in ("data/brands.json", "data/peta-import.json", "data/search-extra.json",
     walk(json.load(open(p)))
 print("Brands already on the site:", len(known))
 
+# brands Ash has taken off the site on purpose: never report them again
+SKIP = {"the-good-one"}
+
+# A looser match, only used to sort the report: names that differ by a word like "skincare", "LLC" or a "-2"
+# at the end are listed separately as "probably already on the site", to be checked by hand (never merged).
+LOOSE_WORDS = r"\b(llc|inc|ltd|limited|co|company|pvt|private|group|uk|the|and|skincare|cosmetics|products|beauty|london)\b"
+def loose(s):
+    s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower().replace("&", " and ").replace("-", " ")
+    s = re.sub(r"\s\d$", "", s.strip())
+    return re.sub(r"[^a-z0-9]", "", re.sub(LOOSE_WORDS, " ", s))
+site_names = {}
+for f in ("data/brands.json",):
+    p = os.path.join(ROOT, f)
+    if os.path.exists(p):
+        raw = json.load(open(p)); rows = raw["brands"] if isinstance(raw, dict) else raw
+        for b in rows:
+            for nm in [b.get("name", "")] + (b.get("aliases") or []):
+                if loose(nm): site_names.setdefault(loose(nm), b.get("name", ""))
+
+def peta_heading(u):
+    """PETA's own verdict line, e.g. "Yves Rocher is Cruelty-Free" or "Tide (Procter & Gamble) may not be cruelty-free"."""
+    h = get(u); time.sleep(0.4)
+    m = re.search(r"<h1[^>]*>(.*?)</h1>", h, re.S)
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", m.group(1))).strip() if m else "(couldn't read the page)"
+
 report = []
 
 # PETA: company pages
@@ -69,8 +94,11 @@ for sm in sub_sitemaps(idx):
         m = re.search(r"/company/([^/]+)/?$", u)
         if m: peta.append((m.group(1), u, mod))
 print("  PETA company pages:", len(peta))
-new_peta = [(s, u, m) for s, u, m in peta if norm(s) not in known and (not m or m >= SINCE)]
-changed_peta = [(s, u, m) for s, u, m in peta if norm(s) in known and m and m >= SINCE]
+new_peta = [(s, u, m) for s, u, m in peta if s not in SKIP and norm(s) not in known and (not m or m >= SINCE)]
+changed_peta = [(s, u, m) for s, u, m in peta if s not in SKIP and norm(s) in known and m and m >= SINCE]
+print("Reading %d PETA pages for their verdicts..." % (len(new_peta) + len(changed_peta)))
+HEAD = {u: peta_heading(u) for s, u, m in new_peta + changed_peta}
+def cf(u): return HEAD.get(u, "").lower().endswith("is cruelty-free") or "is cruelty-free" in HEAD.get(u, "").lower()
 
 # Cruelty Free International (Leaping Bunny): approved brand listings
 print("Reading Cruelty Free International's sitemap...")
@@ -87,18 +115,25 @@ for sm in maps:
             m = re.search(r"/approved-brands/listing/([^/?#]+)/?$", u)
             if m: cfi.append((m.group(1), u, mod))
 print("  Cruelty Free International listings:", len(cfi))
-new_cfi = [(s, u, m) for s, u, m in cfi if norm(s) not in known]
+new_cfi = [(s, u, m) for s, u, m in cfi if s not in SKIP and norm(s) not in known]
 
-def block(title, rows):
+def block(title, rows, extra=None):
     report.append("\n%s (%d)\n%s" % (title, len(rows), "-" * len(title)))
     for s, u, m in sorted(rows, key=lambda r: r[2] or "", reverse=True):
-        report.append("%s  %s  %s" % (m or "no date", s.replace("-", " "), u))
+        report.append("%s  %s  %s%s" % (m or "no date", s.replace("-", " "), u, ("  -> " + extra(s, u)) if extra else ""))
 
-report.append("New-brand check, %s. Pages changed on or after %s." % (time.strftime("%d %b %Y"), SINCE))
-block("On PETA's list but not on a home kind", new_peta)
-block("Already on a home kind, but PETA changed the page (re-check these)", changed_peta)
-block("On Cruelty Free International (Leaping Bunny) but not on a home kind", new_cfi)
+def maybe(rows): return [r for r in rows if loose(r[0]) in site_names]
+def fresh(rows): return [r for r in rows if loose(r[0]) not in site_names]
+peta_cf = [r for r in new_peta if cf(r[1])]
+peta_not = [r for r in new_peta if not cf(r[1])]
+report.append("New-brand check, %s. PETA pages changed on or after %s." % (time.strftime("%d %b %Y"), SINCE))
+block("NEW on PETA's cruelty-free list, not on a home kind", fresh(peta_cf), lambda s, u: HEAD[u])
+block("On PETA's cruelty-free list, probably already on the site under a slightly different name (check it's the same company)", maybe(peta_cf), lambda s, u: "site has: " + site_names[loose(s)])
+block("PETA pages changed for brands already on a home kind (check the verdict still matches)", changed_peta, lambda s, u: HEAD[u])
+block("PETA pages that are NOT cruelty-free listings (no action needed)", peta_not, lambda s, u: HEAD[u])
+block("NEW on Cruelty Free International (Leaping Bunny), not on a home kind", fresh(new_cfi))
+block("On Cruelty Free International, probably already on the site under a slightly different name (check it's the same company)", maybe(new_cfi), lambda s, u: "site has: " + site_names[loose(s)])
 report.append("\nNames come from web addresses, so spelling can be rough. Nothing is added until it's checked.")
 open(OUT, "w").write("\n".join(report) + "\n")
 print("\nDone. Report:", OUT)
-print("  %d new on PETA, %d changed on PETA, %d new on Cruelty Free International" % (len(new_peta), len(changed_peta), len(new_cfi)))
+print("  %d new on PETA's cruelty-free list, %d PETA pages changed, %d new on Cruelty Free International" % (len(fresh(peta_cf)), len(changed_peta), len(fresh(new_cfi))))

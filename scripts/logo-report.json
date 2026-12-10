@@ -1,14 +1,14 @@
 {
  "counts": {
-  "saved": 81,
-  "needs_credit": 13,
-  "no_match": 586,
-  "ambiguous": 28,
-  "no_logo": 156,
-  "not_brand": 210,
+  "saved": 98,
+  "needs_credit": 14,
+  "no_match": 819,
+  "ambiguous": 29,
+  "no_logo": 195,
+  "not_brand": 268,
   "error": 0
  },
- "total": 1074,
+ "total": 1423,
  "results": [
   {
    "status": "no_match",
@@ -238,9 +238,11 @@
    "name": "Anna Sui"
   },
   {
-   "status": "no_match",
+   "status": "no_logo",
+   "wikidata": "Q2056628",
+   "description": "Italian luxury fragrance and cosmetics company",
    "slug": "aqua-di-parma",
-   "name": "Aqua di Parma"
+   "name": "Acqua di Parma"
   },
   {
    "status": "no_match",
@@ -417,9 +419,9 @@
    "file": "scripts/logo-candidates/aveeno.png"
   },
   {
-   "status": "not_brand",
+   "status": "no_match",
    "slug": "avon",
-   "name": "Avon"
+   "name": "Avon (outside North America)"
   },
   {
    "status": "no_match",
@@ -623,11 +625,6 @@
    "status": "not_brand",
    "slug": "bic",
    "name": "Bic"
-  },
-  {
-   "status": "no_match",
-   "slug": "bic-corporation",
-   "name": "Bic Corporation"
   },
   {
    "status": "no_match",
@@ -943,11 +940,9 @@
    "name": "Cacharel"
   },
   {
-   "status": "no_logo",
-   "wikidata": "Q857445",
-   "description": "American brand of bath and beauty products",
+   "status": "no_match",
    "slug": "calgon",
-   "name": "Calgon"
+   "name": "Calgon bath & body"
   },
   {
    "status": "no_match",
@@ -1134,11 +1129,6 @@
    ],
    "slug": "clarins",
    "name": "Clarins"
-  },
-  {
-   "status": "no_match",
-   "slug": "clarins-of-paris",
-   "name": "Clarins of Paris"
   },
   {
    "status": "no_logo",
@@ -1417,11 +1407,9 @@
    "name": "DAME"
   },
   {
-   "status": "ambiguous",
-   "wikidata": [
-    "Q501422",
-    "Q135659654"
-   ],
+   "status": "no_logo",
+   "wikidata": "Q135659654",
+   "description": "Cigar Brand of Oettiger Davidoff Group",
    "slug": "davidoff",
    "name": "Davidoff"
   },
@@ -1825,11 +1813,6 @@
   },
   {
    "status": "no_match",
-   "slug": "eos-products",
-   "name": "EOS Products"
-  },
-  {
-   "status": "no_match",
    "slug": "epiderma",
    "name": "Epiderma"
   },
@@ -1861,7 +1844,7 @@
   {
    "status": "no_logo",
    "wikidata": "Q141314252",
-   "description": "Founding brand of the Est\u00e9e Lauder Companies",
+   "description": "founding brand of the Est\u00e9e Lauder Companies",
    "slug": "estee-lauder",
    "name": "Estee Lauder"
   },
@@ -1876,7 +1859,7 @@
    "name": "Ethique"
   },
   {
-   "status": "not_brand",
+   "status": "no_match",
    "slug": "eudora",
    "name": "Eudora"
   },
@@ -2196,9 +2179,18 @@
    "name": "Garden of Life"
   },
   {
-   "status": "not_brand",
+   "wikidata": "Q599755",
+   "description": "mass market cosmetics brand of French cosmetics company L\u2019Or\u00e9al",
+   "commons_file": "Garnier wordmark.svg",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Garnier_wordmark.svg",
+   "author": "L'Oreal",
+   "restrictions": "trademarked",
+   "status": "saved",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Garnier_wordmark.svg/330px-Garnier_wordmark.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "slug": "garnier",
-   "name": "Garnier"
+   "name": "Garnier",
+   "file": "scripts/logo-candidates/garnier.png"
   },
   {
    "status": "not_brand",
@@ -2365,7 +2357,7 @@
    "name": "Grande Cosmetics"
   },
   {
-   "status": "no_match",
+   "status": "not_brand",
    "slug": "green-people",
    "name": "Green People"
   },
@@ -2409,11 +2401,6 @@
    ],
    "slug": "gucci",
    "name": "Gucci"
-  },
-  {
-   "status": "no_match",
-   "slug": "gucci-fragrances",
-   "name": "Gucci Fragrances"
   },
   {
    "wikidata": "Q1553251",
@@ -2512,7 +2499,7 @@
   {
    "status": "no_logo",
    "wikidata": "Q3129665",
-   "description": "Cosmetics company and brand",
+   "description": "cosmetics company and brand",
    "slug": "helena-rubinstein",
    "name": "Helena Rubinstein"
   },
@@ -2781,16 +2768,18 @@
    "name": "Jimmy Choo"
   },
   {
-   "status": "no_logo",
-   "wikidata": "Q20716050",
-   "description": "British perfume entrepreneur",
+   "status": "ambiguous",
+   "wikidata": [
+    "Q20716050",
+    "Q28940761"
+   ],
    "slug": "jo-malone",
    "name": "Jo Malone"
   },
   {
    "status": "no_logo",
    "wikidata": "Q3181541",
-   "description": "British celebrity hairstylist",
+   "description": "British celebrity hairstylist (1951\u20132026)",
    "slug": "john-frieda",
    "name": "John Frieda"
   },
@@ -2819,16 +2808,18 @@
    "file": "scripts/logo-candidates/john-paul-mitchell-systems.png"
   },
   {
-   "status": "ambiguous",
-   "wikidata": [
-    "Q333718",
-    "Q102543513",
-    "Q58196345",
-    "Q30268901",
-    "Q137203619"
-   ],
+   "wikidata": "Q333718",
+   "description": "U.S. multinational manufacturer of pharmaceuticals and medical devices",
+   "commons_file": "JNJ Logo New.svg",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:JNJ_Logo_New.svg",
+   "author": "Johnson &amp; Johnson Services, Inc.",
+   "restrictions": "trademarked",
+   "status": "saved",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/JNJ_Logo_New.svg/330px-JNJ_Logo_New.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "slug": "johnson-and-johnson",
-   "name": "Johnson & Johnson"
+   "name": "Johnson & Johnson",
+   "file": "scripts/logo-candidates/johnson-and-johnson.png"
   },
   {
    "status": "no_match",
@@ -3476,7 +3467,7 @@
    "name": "Made Of More"
   },
   {
-   "status": "not_brand",
+   "status": "no_match",
    "slug": "magic-lips",
    "name": "Magic Lips"
   },
@@ -3735,11 +3726,6 @@
   },
   {
    "status": "no_match",
-   "slug": "milani-cosmetics",
-   "name": "Milani Cosmetics"
-  },
-  {
-   "status": "no_match",
    "slug": "milk-honey",
    "name": "milk + honey"
   },
@@ -3773,11 +3759,6 @@
    "description": "antiperspirant-deodorant brand",
    "slug": "mitchum",
    "name": "Mitchum"
-  },
-  {
-   "status": "no_match",
-   "slug": "mitchum-deodorant",
-   "name": "Mitchum Deodorant"
   },
   {
    "status": "ambiguous",
@@ -3969,13 +3950,6 @@
    "status": "not_brand",
    "slug": "nars",
    "name": "Nars"
-  },
-  {
-   "status": "no_logo",
-   "wikidata": "Q3869356",
-   "description": "Skin care company",
-   "slug": "nars-cosmetics",
-   "name": "Nars Cosmetics"
   },
   {
    "status": "no_logo",
@@ -4207,20 +4181,6 @@
    "name": "NYX"
   },
   {
-   "wikidata": "Q23671513",
-   "description": "cosmetics company",
-   "commons_file": "NYX Professional Makeup Logo.jpeg",
-   "license": "Public domain",
-   "page": "https://commons.wikimedia.org/wiki/File:NYX_Professional_Makeup_Logo.jpeg",
-   "author": "L'Or\u00e9al",
-   "restrictions": "trademarked",
-   "status": "saved",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/NYX_Professional_Makeup_Logo.jpeg/330px-NYX_Professional_Makeup_Logo.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "slug": "nyx-professional-makeup",
-   "name": "NYX Professional Makeup",
-   "file": "scripts/logo-candidates/nyx-professional-makeup.png"
-  },
-  {
    "wikidata": "Q7073219",
    "description": "Brazilian multinational cosmetics company",
    "commons_file": "Logotipo do O Botic\u00e1rio.svg",
@@ -4379,12 +4339,12 @@
    "name": "Origins"
   },
   {
-   "status": "not_brand",
+   "status": "no_match",
    "slug": "osea",
    "name": "OSEA"
   },
   {
-   "status": "not_brand",
+   "status": "no_match",
    "slug": "osiao",
    "name": "Osiao"
   },
@@ -5638,9 +5598,7 @@
    "name": "Sugar Cosmetics"
   },
   {
-   "status": "no_logo",
-   "wikidata": "Q137859181",
-   "description": "cosmetic company",
+   "status": "no_match",
    "slug": "sugarpill-cosmetics",
    "name": "Sugarpill Cosmetics"
   },
@@ -5770,7 +5728,9 @@
    "name": "T/Gel"
   },
   {
-   "status": "not_brand",
+   "status": "no_logo",
+   "wikidata": "Q142044404",
+   "description": "French cosmetics brand and company",
    "slug": "talika",
    "name": "Talika"
   },
@@ -5884,11 +5844,6 @@
    "status": "no_match",
    "slug": "the-gel-crew",
    "name": "The Gel Crew"
-  },
-  {
-   "status": "not_brand",
-   "slug": "the-good-one",
-   "name": "The Good One"
   },
   {
    "status": "no_match",
@@ -6186,7 +6141,9 @@
    "name": "Ultra Glow"
   },
   {
-   "status": "no_match",
+   "status": "no_logo",
+   "wikidata": "Q141856149",
+   "description": "Indian AI-first contract research organization and biopharmaceutical company",
    "slug": "ultraceuticals",
    "name": "Ultraceuticals"
   },
@@ -6512,7 +6469,7 @@
    "name": "Winky Lux"
   },
   {
-   "status": "not_brand",
+   "status": "no_match",
    "slug": "wizz",
    "name": "Wizz"
   },
@@ -6556,13 +6513,18 @@
    "name": "Youth To The People"
   },
   {
-   "status": "ambiguous",
-   "wikidata": [
-    "Q1355904",
-    "Q138529259"
-   ],
+   "wikidata": "Q138529259",
+   "description": "Italian luxury clothing brand",
+   "commons_file": "Zegna wordmark.svg",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Zegna_wordmark.svg",
+   "author": "Alessandro Sartori [2]",
+   "restrictions": "trademarked",
+   "status": "saved",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Zegna_wordmark.svg/330px-Zegna_wordmark.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "slug": "zegna",
-   "name": "Zegna"
+   "name": "Zegna",
+   "file": "scripts/logo-candidates/zegna.png"
   },
   {
    "status": "no_match",
@@ -6634,6 +6596,2029 @@
    "status": "not_brand",
    "slug": "estrid",
    "name": "Estrid"
+  },
+  {
+   "status": "no_match",
+   "slug": "billie-eilish-fragrances",
+   "name": "Billie Eilish Fragrances"
+  },
+  {
+   "status": "no_match",
+   "slug": "ariana-grande-fragrances",
+   "name": "Ariana Grande Fragrances"
+  },
+  {
+   "status": "no_match",
+   "slug": "stella-mccartney-fragrances",
+   "name": "Stella McCartney fragrances"
+  },
+  {
+   "status": "no_match",
+   "slug": "ted-baker",
+   "name": "Ted Baker Beauty and Fragrance"
+  },
+  {
+   "status": "no_logo",
+   "wikidata": "Q4759129",
+   "description": "toilet roll brand",
+   "slug": "andrex",
+   "name": "Andrex"
+  },
+  {
+   "wikidata": "Q1371867",
+   "description": "brand name for a variety of paper-based products",
+   "commons_file": "Kleenex.svg",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Kleenex.svg",
+   "author": "Kleenex",
+   "restrictions": "trademarked",
+   "status": "saved",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Kleenex.svg/330px-Kleenex.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "slug": "kleenex",
+   "name": "Kleenex",
+   "file": "scripts/logo-candidates/kleenex.png"
+  },
+  {
+   "status": "no_logo",
+   "wikidata": "Q3142214",
+   "description": "a brand of disposable diapers and baby wipes marketed by Kimberly-Clark",
+   "slug": "huggies",
+   "name": "Huggies"
+  },
+  {
+   "status": "no_logo",
+   "wikidata": "Q5175769",
+   "description": "brand of toilet paper",
+   "slug": "cottonelle",
+   "name": "Cottonelle"
+  },
+  {
+   "status": "no_logo",
+   "wikidata": "Q948607",
+   "description": "brand of feminine hygiene products",
+   "slug": "kotex",
+   "name": "Kotex"
+  },
+  {
+   "status": "no_match",
+   "slug": "depend",
+   "name": "Depend"
+  },
+  {
+   "status": "no_logo",
+   "wikidata": "Q3110656",
+   "description": "Brand of disposable undergarments designed for managing Nocturnal Enuresis",
+   "slug": "goodnites",
+   "name": "Goodnites"
+  },
+  {
+   "status": "no_logo",
+   "wikidata": "Q13636802",
+   "description": "brand of disposable training pants",
+   "slug": "pull-ups",
+   "name": "Pull-Ups"
+  },
+  {
+   "status": "no_match",
+   "slug": "cushelle",
+   "name": "Cushelle"
+  },
+  {
+   "status": "no_match",
+   "slug": "naked-paper",
+   "name": "Naked Paper"
+  },
+  {
+   "status": "no_logo",
+   "wikidata": "Q111945875",
+   "description": "Australian toilet paper company",
+   "slug": "who-gives-a-crap",
+   "name": "Who Gives A Crap"
+  },
+  {
+   "status": "no_match",
+   "slug": "beauty-of-joseon",
+   "name": "Beauty of Joseon"
+  },
+  {
+   "status": "no_match",
+   "slug": "vanicream",
+   "name": "Vanicream"
+  },
+  {
+   "status": "no_match",
+   "slug": "amlactin",
+   "name": "AmLactin"
+  },
+  {
+   "wikidata": "Q487494",
+   "description": "British multinational retailer",
+   "commons_file": "Tesco logo.png",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Tesco_logo.png",
+   "author": "Tesco Stores \u010cR a.s.",
+   "restrictions": "trademarked",
+   "status": "saved",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Tesco_logo.png/330px-Tesco_logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "slug": "tesco",
+   "name": "Tesco",
+   "file": "scripts/logo-candidates/tesco.png"
+  },
+  {
+   "wikidata": "Q297410",
+   "description": "British supermarket chain",
+   "commons_file": "ASDA logo.svg",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:ASDA_logo.svg",
+   "author": "\u2014 neuro(talk)",
+   "restrictions": "trademarked",
+   "status": "saved",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/ASDA_logo.svg/330px-ASDA_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "slug": "asda",
+   "name": "Asda",
+   "file": "scripts/logo-candidates/asda.png"
+  },
+  {
+   "status": "no_match",
+   "slug": "cocokind",
+   "name": "cocokind"
+  },
+  {
+   "status": "not_brand",
+   "slug": "necessaire",
+   "name": "N\u00e9cessaire"
+  },
+  {
+   "status": "no_match",
+   "slug": "tesco-kind-pure",
+   "name": "Tesco Kind & Pure"
+  },
+  {
+   "status": "no_logo",
+   "wikidata": "Q4668069",
+   "description": "South Korean skincare brand",
+   "slug": "missha",
+   "name": "Missha"
+  },
+  {
+   "status": "no_match",
+   "slug": "well-people",
+   "name": "Well People"
+  },
+  {
+   "status": "no_match",
+   "slug": "formula-10-0-6",
+   "name": "Formula 10.0.6"
+  },
+  {
+   "status": "not_brand",
+   "slug": "lume",
+   "name": "Lume"
+  },
+  {
+   "status": "no_match",
+   "slug": "cosrx",
+   "name": "COSRX"
+  },
+  {
+   "status": "not_brand",
+   "slug": "rael",
+   "name": "Rael"
+  },
+  {
+   "wikidata": "Q3392143",
+   "description": "American brand",
+   "commons_file": "Playtex-logo.svg",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Playtex-logo.svg",
+   "author": "Playtex",
+   "restrictions": "trademarked",
+   "status": "saved",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Playtex-logo.svg/330px-Playtex-logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "slug": "playtex",
+   "name": "Playtex",
+   "file": "scripts/logo-candidates/playtex.png"
+  },
+  {
+   "status": "no_logo",
+   "wikidata": "Q1434941",
+   "description": "the trade name of Colgate-Palmolive's liquid hand soap and body wash",
+   "slug": "softsoap",
+   "name": "Softsoap"
+  },
+  {
+   "status": "not_brand",
+   "slug": "opi",
+   "name": "OPI"
+  },
+  {
+   "status": "not_brand",
+   "slug": "starface",
+   "name": "Starface"
+  },
+  {
+   "status": "not_brand",
+   "slug": "vagisil",
+   "name": "Vagisil"
+  },
+  {
+   "status": "no_logo",
+   "wikidata": "Q7637226",
+   "description": "American feminine hygiene brand",
+   "slug": "summers-eve",
+   "name": "Summer's Eve"
+  },
+  {
+   "status": "not_brand",
+   "slug": "banana-boat",
+   "name": "Banana Boat"
+  },
+  {
+   "status": "no_match",
+   "slug": "mediheal",
+   "name": "Mediheal"
+  },
+  {
+   "status": "no_match",
+   "slug": "medicube",
+   "name": "Medicube"
+  },
+  {
+   "status": "not_brand",
+   "slug": "vacation",
+   "name": "Vacation"
+  },
+  {
+   "status": "not_brand",
+   "slug": "zum",
+   "name": "Zum"
+  },
+  {
+   "wikidata": "Q120451114",
+   "description": "American brand by Costco",
+   "commons_file": "Kirkland Signature logo.svg",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Kirkland_Signature_logo.svg",
+   "author": "Costco Wholesale Corporation",
+   "restrictions": "trademarked",
+   "status": "saved",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Kirkland_Signature_logo.svg/330px-Kirkland_Signature_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "slug": "kirkland-signature",
+   "name": "Kirkland Signature",
+   "file": "scripts/logo-candidates/kirkland-signature.png"
+  },
+  {
+   "status": "no_match",
+   "slug": "members-mark",
+   "name": "Member's Mark"
+  },
+  {
+   "status": "no_logo",
+   "wikidata": "Q7512823",
+   "description": "cigar brand, owner is in Skippack, Pennsylvania, USA",
+   "slug": "signature-select",
+   "name": "Signature Select"
+  },
+  {
+   "status": "not_brand",
+   "slug": "up-and-up",
+   "name": "up&up"
+  },
+  {
+   "status": "no_match",
+   "slug": "beauty-360",
+   "name": "Beauty 360"
+  },
+  {
+   "status": "no_logo",
+   "wikidata": "Q138815755",
+   "description": "British soap company",
+   "slug": "the-yorkshire-soap-company",
+   "name": "The Yorkshire Soap Company"
+  },
+  {
+   "status": "no_match",
+   "slug": "avon-north-america",
+   "name": "Avon (North America)"
+  },
+  {
+   "status": "not_brand",
+   "slug": "ecos",
+   "name": "ECOS"
+  },
+  {
+   "status": "no_match",
+   "slug": "mollys-suds",
+   "name": "Molly's Suds"
+  },
+  {
+   "status": "no_match",
+   "slug": "aspenclean",
+   "name": "AspenClean"
+  },
+  {
+   "status": "not_brand",
+   "slug": "orly",
+   "name": "Orly"
+  },
+  {
+   "status": "not_brand",
+   "slug": "dropps",
+   "name": "Dropps"
+  },
+  {
+   "status": "no_match",
+   "slug": "cleancult",
+   "name": "Cleancult"
+  },
+  {
+   "status": "not_brand",
+   "slug": "lovery",
+   "name": "Lovery"
+  },
+  {
+   "status": "no_logo",
+   "wikidata": "Q123785471",
+   "description": "skincare and cosmetics company",
+   "slug": "hero-cosmetics",
+   "name": "Hero Cosmetics"
+  },
+  {
+   "status": "no_logo",
+   "wikidata": "Q7630537",
+   "description": "brand that represents more than 100 products including shampoo, lotions, soaps and deodorant",
+   "slug": "suave",
+   "name": "Suave"
+  },
+  {
+   "status": "no_match",
+   "slug": "suave-male-grooming",
+   "name": "Suave Male Grooming (UK)"
+  },
+  {
+   "status": "no_match",
+   "slug": "purito",
+   "name": "Purito"
+  },
+  {
+   "status": "not_brand",
+   "slug": "orange-house",
+   "name": "Orange House"
+  },
+  {
+   "status": "no_match",
+   "slug": "the-clean-people",
+   "name": "The Clean People"
+  },
+  {
+   "status": "no_match",
+   "slug": "naturewell",
+   "name": "Naturewell"
+  },
+  {
+   "status": "no_match",
+   "slug": "sympli-beautiful",
+   "name": "Sympli Beautiful"
+  },
+  {
+   "status": "not_brand",
+   "slug": "beloved",
+   "name": "Beloved"
+  },
+  {
+   "status": "not_brand",
+   "slug": "safely",
+   "name": "Safely"
+  },
+  {
+   "status": "no_match",
+   "slug": "native",
+   "name": "Native"
+  },
+  {
+   "status": "no_match",
+   "slug": "pop-arazzi",
+   "name": "Pop-arazzi"
+  },
+  {
+   "status": "no_match",
+   "slug": "biokleen",
+   "name": "Biokleen"
+  },
+  {
+   "status": "not_brand",
+   "slug": "sonett",
+   "name": "Sonett"
+  },
+  {
+   "status": "not_brand",
+   "slug": "dreft",
+   "name": "Dreft"
+  },
+  {
+   "wikidata": "Q1372140",
+   "description": "cosmetic brand",
+   "commons_file": "Eucerin logo.svg",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Eucerin_logo.svg",
+   "author": "Eucerin",
+   "restrictions": "trademarked",
+   "status": "saved",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Eucerin_logo.svg/330px-Eucerin_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "slug": "eucerin",
+   "name": "Eucerin",
+   "file": "scripts/logo-candidates/eucerin.png"
+  },
+  {
+   "status": "not_brand",
+   "slug": "essie",
+   "name": "Essie"
+  },
+  {
+   "status": "no_match",
+   "slug": "all-laundry",
+   "name": "all (laundry detergent)"
+  },
+  {
+   "status": "no_match",
+   "slug": "klavuu",
+   "name": "Klavuu"
+  },
+  {
+   "status": "no_match",
+   "slug": "kumano-cosme",
+   "name": "Kumano Cosme"
+  },
+  {
+   "status": "no_match",
+   "slug": "fuwa3e",
+   "name": "Fuwa3e"
+  },
+  {
+   "status": "no_logo",
+   "wikidata": "Q133873004",
+   "description": "brand name of Walmart's, on products such as mouthwash and nasal allergy relief spray",
+   "slug": "equate",
+   "name": "Equate"
+  },
+  {
+   "status": "no_match",
+   "slug": "solimo",
+   "name": "Solimo"
+  },
+  {
+   "status": "not_brand",
+   "slug": "lord-razors",
+   "name": "LORD"
+  },
+  {
+   "status": "no_match",
+   "slug": "shark-razors",
+   "name": "Shark (razor blades)"
+  },
+  {
+   "status": "no_match",
+   "slug": "racer-razors",
+   "name": "Racer (razor blades)"
+  },
+  {
+   "status": "no_match",
+   "slug": "dorco",
+   "name": "Dorco"
+  },
+  {
+   "status": "ambiguous",
+   "wikidata": [
+    "Q4782724",
+    "Q4059441",
+    "Q114887008"
+   ],
+   "slug": "aquaphor",
+   "name": "Aquaphor"
+  },
+  {
+   "status": "no_logo",
+   "wikidata": "Q16935511",
+   "description": "South Korean cosmetics brand",
+   "slug": "laneige",
+   "name": "Laneige"
+  },
+  {
+   "status": "no_logo",
+   "wikidata": "Q25052155",
+   "description": "Personal care company which focuses on shampoo, conditioner and body wash.",
+   "slug": "sheamoisture",
+   "name": "SheaMoisture"
+  },
+  {
+   "status": "not_brand",
+   "slug": "dawn",
+   "name": "Dawn"
+  },
+  {
+   "status": "no_match",
+   "slug": "biofreeze",
+   "name": "Biofreeze"
+  },
+  {
+   "status": "not_brand",
+   "slug": "secret-deodorant",
+   "name": "Secret"
+  },
+  {
+   "wikidata": "Q16176002",
+   "description": "South Korean cosmetic brand",
+   "commons_file": "Innisfree-logo.svg",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Innisfree-logo.svg",
+   "author": "YYJJJ",
+   "restrictions": "",
+   "status": "needs_credit",
+   "slug": "innisfree",
+   "name": "Innisfree"
+  },
+  {
+   "status": "no_match",
+   "slug": "one-with-nature",
+   "name": "One with Nature"
+  },
+  {
+   "status": "no_match",
+   "slug": "makeup-by-mario",
+   "name": "Makeup by Mario"
+  },
+  {
+   "status": "no_match",
+   "slug": "kimchi-chic-beauty",
+   "name": "Kimchi Chic Beauty"
+  },
+  {
+   "status": "no_match",
+   "slug": "artnaturals",
+   "name": "Artnaturals"
+  },
+  {
+   "status": "no_match",
+   "slug": "skin1004",
+   "name": "SKIN1004"
+  },
+  {
+   "status": "not_brand",
+   "slug": "raw-sugar",
+   "name": "Raw Sugar"
+  },
+  {
+   "status": "not_brand",
+   "slug": "summer-fridays",
+   "name": "Summer Fridays"
+  },
+  {
+   "status": "not_brand",
+   "slug": "olivella",
+   "name": "Olivella"
+  },
+  {
+   "status": "no_match",
+   "slug": "dashing-diva",
+   "name": "Dashing Diva"
+  },
+  {
+   "status": "not_brand",
+   "slug": "everspring",
+   "name": "Everspring"
+  },
+  {
+   "status": "no_match",
+   "slug": "aplb",
+   "name": "APLB"
+  },
+  {
+   "status": "no_match",
+   "slug": "palmers",
+   "name": "Palmer's"
+  },
+  {
+   "status": "no_match",
+   "slug": "mario-badescu",
+   "name": "Mario Badescu"
+  },
+  {
+   "status": "no_match",
+   "slug": "haus-labs",
+   "name": "Haus Labs"
+  },
+  {
+   "status": "no_match",
+   "slug": "gisou",
+   "name": "Gisou"
+  },
+  {
+   "status": "no_match",
+   "slug": "elizavecca",
+   "name": "Elizavecca"
+  },
+  {
+   "status": "not_brand",
+   "slug": "pert",
+   "name": "Pert"
+  },
+  {
+   "status": "no_match",
+   "slug": "pyunkang-yul",
+   "name": "Pyunkang Yul"
+  },
+  {
+   "status": "no_match",
+   "slug": "round-lab",
+   "name": "Round Lab"
+  },
+  {
+   "status": "no_logo",
+   "wikidata": "Q131412115",
+   "description": "Korean beauty brand",
+   "slug": "holika-holika",
+   "name": "Holika Holika"
+  },
+  {
+   "status": "not_brand",
+   "slug": "tiger-balm",
+   "name": "Tiger Balm"
+  },
+  {
+   "status": "no_match",
+   "slug": "bio-oil",
+   "name": "Bio-Oil"
+  },
+  {
+   "status": "no_match",
+   "slug": "icy-hot",
+   "name": "Icy Hot"
+  },
+  {
+   "status": "no_match",
+   "slug": "olive-and-june",
+   "name": "Olive & June"
+  },
+  {
+   "status": "no_match",
+   "slug": "tierra-verde",
+   "name": "Tierra Verde (Czech)"
+  },
+  {
+   "status": "no_match",
+   "slug": "biore",
+   "name": "Bior\u00e9"
+  },
+  {
+   "status": "no_match",
+   "slug": "mary-and-may",
+   "name": "Mary&May"
+  },
+  {
+   "status": "no_match",
+   "slug": "patrick-ta-beauty",
+   "name": "Patrick Ta Beauty"
+  },
+  {
+   "status": "no_logo",
+   "wikidata": "Q51135597",
+   "description": "cosmetics line by Rihanna",
+   "slug": "fenty-beauty",
+   "name": "Fenty Beauty"
+  },
+  {
+   "status": "no_match",
+   "slug": "china-glaze",
+   "name": "China Glaze"
+  },
+  {
+   "status": "no_match",
+   "slug": "glamnetic",
+   "name": "Glamnetic"
+  },
+  {
+   "status": "no_match",
+   "slug": "california-naturals",
+   "name": "California Naturals"
+  },
+  {
+   "status": "not_brand",
+   "slug": "jason",
+   "name": "J\u0100S\u00d6N"
+  },
+  {
+   "status": "no_match",
+   "slug": "isntree",
+   "name": "Isntree"
+  },
+  {
+   "wikidata": "Q140129210",
+   "description": "British luxury beauty membership brand",
+   "commons_file": "BeautyPie Logo.svg",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:BeautyPie_Logo.svg",
+   "author": "Beauty Pie Ltd",
+   "restrictions": "",
+   "status": "saved",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/BeautyPie_Logo.svg/330px-BeautyPie_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "slug": "beauty-pie",
+   "name": "Beauty Pie",
+   "file": "scripts/logo-candidates/beauty-pie.png"
+  },
+  {
+   "status": "no_logo",
+   "wikidata": "Q139304878",
+   "description": "Italian Brand Advisory and Brand Governance firm based in Rome and Milan, working directly with chief executives, founders and boards on brand decisions.",
+   "slug": "bliss",
+   "name": "Bliss"
+  },
+  {
+   "status": "not_brand",
+   "slug": "amika",
+   "name": "Amika"
+  },
+  {
+   "status": "not_brand",
+   "slug": "beautyblender",
+   "name": "beautyblender"
+  },
+  {
+   "status": "no_logo",
+   "wikidata": "Q76089779",
+   "description": "Beauty products brand",
+   "slug": "il-makiage",
+   "name": "Il-Makiage"
+  },
+  {
+   "status": "not_brand",
+   "slug": "prose",
+   "name": "Prose"
+  },
+  {
+   "status": "no_match",
+   "slug": "l-a-girl",
+   "name": "L.A. Girl"
+  },
+  {
+   "status": "no_match",
+   "slug": "lily-lolo",
+   "name": "Lily Lolo"
+  },
+  {
+   "status": "not_brand",
+   "slug": "montagne-jeunesse",
+   "name": "Montagne Jeunesse"
+  },
+  {
+   "status": "no_match",
+   "slug": "natio",
+   "name": "Natio"
+  },
+  {
+   "status": "no_match",
+   "slug": "coola-suncare",
+   "name": "Coola Suncare"
+  },
+  {
+   "status": "no_match",
+   "slug": "dose-of-colors",
+   "name": "Dose of Colors"
+  },
+  {
+   "status": "no_match",
+   "slug": "dr-brandt",
+   "name": "Dr. Brandt"
+  },
+  {
+   "status": "not_brand",
+   "slug": "about-face",
+   "name": "about-face"
+  },
+  {
+   "status": "no_match",
+   "slug": "alleyoop",
+   "name": "Alleyoop"
+  },
+  {
+   "status": "no_match",
+   "slug": "allies-of-skin",
+   "name": "Allies of Skin"
+  },
+  {
+   "status": "no_logo",
+   "wikidata": "Q140285503",
+   "description": "South Korean vegan skincare brand",
+   "slug": "dear-klairs",
+   "name": "Dear, Klairs"
+  },
+  {
+   "status": "not_brand",
+   "slug": "benton",
+   "name": "Benton"
+  },
+  {
+   "status": "no_match",
+   "slug": "axis-y",
+   "name": "AXIS-Y"
+  },
+  {
+   "status": "not_brand",
+   "slug": "billie",
+   "name": "BILLIE"
+  },
+  {
+   "status": "no_match",
+   "slug": "bite-toothpaste-bits",
+   "name": "Bite Toothpaste Bits"
+  },
+  {
+   "status": "no_match",
+   "slug": "waterwipes",
+   "name": "WaterWipes"
+  },
+  {
+   "status": "no_match",
+   "slug": "wet-brush",
+   "name": "Wet Brush"
+  },
+  {
+   "status": "no_match",
+   "slug": "macadamia-hair",
+   "name": "Macadamia Hair"
+  },
+  {
+   "status": "not_brand",
+   "slug": "cocoa-brown",
+   "name": "Cocoa Brown"
+  },
+  {
+   "status": "no_match",
+   "slug": "eyeko",
+   "name": "Eyeko"
+  },
+  {
+   "status": "no_match",
+   "slug": "elegant-touch",
+   "name": "Elegant Touch"
+  },
+  {
+   "status": "not_brand",
+   "slug": "grace-cole",
+   "name": "Grace Cole"
+  },
+  {
+   "status": "no_match",
+   "slug": "sosu-by-suzanne-jackson",
+   "name": "SOSU by Suzanne Jackson"
+  },
+  {
+   "status": "not_brand",
+   "slug": "floral-street",
+   "name": "Floral Street"
+  },
+  {
+   "status": "not_brand",
+   "slug": "heathcote-ivory",
+   "name": "Heathcote & Ivory"
+  },
+  {
+   "status": "no_match",
+   "slug": "grow-gorgeous",
+   "name": "Grow Gorgeous"
+  },
+  {
+   "status": "no_match",
+   "slug": "crazy-color",
+   "name": "Crazy Color"
+  },
+  {
+   "status": "no_match",
+   "slug": "tints-of-nature",
+   "name": "Tints of Nature"
+  },
+  {
+   "status": "no_match",
+   "slug": "ellis-brooklyn",
+   "name": "Ellis Brooklyn"
+  },
+  {
+   "status": "no_match",
+   "slug": "dedcool",
+   "name": "DedCool"
+  },
+  {
+   "status": "no_match",
+   "slug": "djerf-avenue",
+   "name": "Djerf Avenue"
+  },
+  {
+   "status": "no_match",
+   "slug": "ceremonia",
+   "name": "Ceremonia"
+  },
+  {
+   "status": "no_match",
+   "slug": "fourth-ray",
+   "name": "Fourth Ray"
+  },
+  {
+   "status": "no_match",
+   "slug": "kaja-beauty",
+   "name": "Kaja Beauty"
+  },
+  {
+   "status": "no_match",
+   "slug": "jason-wu-beauty",
+   "name": "Jason Wu Beauty"
+  },
+  {
+   "status": "no_match",
+   "slug": "beauty-bakerie-cosmetics",
+   "name": "Beauty Bakerie Cosmetics"
+  },
+  {
+   "status": "no_match",
+   "slug": "black-radiance",
+   "name": "Black Radiance"
+  },
+  {
+   "status": "no_match",
+   "slug": "l-a-colors",
+   "name": "L.A. Colors"
+  },
+  {
+   "status": "no_match",
+   "slug": "jordana-cosmetics",
+   "name": "Jordana Cosmetics"
+  },
+  {
+   "status": "no_match",
+   "slug": "bodyography",
+   "name": "Bodyography"
+  },
+  {
+   "status": "no_logo",
+   "wikidata": "Q97358567",
+   "description": "American cosmetics company",
+   "slug": "besame-cosmetics",
+   "name": "B\u00e9same Cosmetics"
+  },
+  {
+   "status": "no_match",
+   "slug": "cake-beauty",
+   "name": "Cake Beauty"
+  },
+  {
+   "status": "no_match",
+   "slug": "being-frenshe",
+   "name": "Being Frenshe"
+  },
+  {
+   "status": "no_match",
+   "slug": "bondiboost",
+   "name": "BondiBoost"
+  },
+  {
+   "status": "no_match",
+   "slug": "bomba-curls",
+   "name": "Bomba Curls"
+  },
+  {
+   "status": "no_match",
+   "slug": "the-mane-choice",
+   "name": "The Mane Choice"
+  },
+  {
+   "status": "no_match",
+   "slug": "keracare",
+   "name": "KeraCare"
+  },
+  {
+   "status": "no_match",
+   "slug": "good-dye-young",
+   "name": "Good Dye Young"
+  },
+  {
+   "status": "no_match",
+   "slug": "overtone-haircare",
+   "name": "oVertone Haircare"
+  },
+  {
+   "status": "no_match",
+   "slug": "color-oops",
+   "name": "Color Oops"
+  },
+  {
+   "status": "no_match",
+   "slug": "kms-hair",
+   "name": "KMS Hair"
+  },
+  {
+   "status": "no_match",
+   "slug": "morrocco-method",
+   "name": "Morrocco Method"
+  },
+  {
+   "status": "no_logo",
+   "wikidata": "Q24914615",
+   "description": "Californian hair coloring company",
+   "slug": "esalon",
+   "name": "eSalon"
+  },
+  {
+   "status": "no_match",
+   "slug": "kiara-sky",
+   "name": "Kiara Sky"
+  },
+  {
+   "status": "not_brand",
+   "slug": "ohora",
+   "name": "ohora"
+  },
+  {
+   "status": "no_match",
+   "slug": "nailberry",
+   "name": "Nailberry"
+  },
+  {
+   "status": "no_logo",
+   "wikidata": "Q132097704",
+   "description": "french cosmetics company",
+   "slug": "manucurist",
+   "name": "Manucurist"
+  },
+  {
+   "status": "no_match",
+   "slug": "ncla",
+   "name": "NCLA"
+  },
+  {
+   "status": "not_brand",
+   "slug": "wibo",
+   "name": "Wibo"
+  },
+  {
+   "status": "not_brand",
+   "slug": "eveline-cosmetics",
+   "name": "Eveline Cosmetics"
+  },
+  {
+   "status": "no_match",
+   "slug": "eco-tan",
+   "name": "Eco Tan"
+  },
+  {
+   "status": "no_match",
+   "slug": "mcobeauty",
+   "name": "MCoBeauty"
+  },
+  {
+   "status": "no_match",
+   "slug": "the-fox-tan",
+   "name": "The Fox Tan"
+  },
+  {
+   "status": "no_match",
+   "slug": "sky-organics",
+   "name": "Sky Organics"
+  },
+  {
+   "status": "no_match",
+   "slug": "earth-mama-angel-baby",
+   "name": "Earth Mama Angel Baby"
+  },
+  {
+   "status": "no_match",
+   "slug": "california-baby",
+   "name": "California Baby"
+  },
+  {
+   "status": "no_match",
+   "slug": "babo-botanicals",
+   "name": "Babo Botanicals"
+  },
+  {
+   "status": "no_match",
+   "slug": "edens-garden",
+   "name": "Edens Garden"
+  },
+  {
+   "status": "no_match",
+   "slug": "aura-cacia",
+   "name": "Aura Cacia"
+  },
+  {
+   "status": "no_match",
+   "slug": "eo-products",
+   "name": "EO Products"
+  },
+  {
+   "status": "no_match",
+   "slug": "giovanni-cosmetics",
+   "name": "Giovanni Cosmetics"
+  },
+  {
+   "status": "not_brand",
+   "slug": "egyptian-magic",
+   "name": "Egyptian Magic"
+  },
+  {
+   "status": "no_match",
+   "slug": "frownies",
+   "name": "Frownies"
+  },
+  {
+   "status": "no_match",
+   "slug": "patchology",
+   "name": "Patchology"
+  },
+  {
+   "status": "no_match",
+   "slug": "peace-out-skincare",
+   "name": "Peace Out Skincare"
+  },
+  {
+   "status": "no_match",
+   "slug": "rovectin",
+   "name": "Rovectin"
+  },
+  {
+   "status": "no_match",
+   "slug": "haruharu-wonder",
+   "name": "haruharu wonder"
+  },
+  {
+   "status": "no_match",
+   "slug": "i-dew-care",
+   "name": "I Dew Care"
+  },
+  {
+   "status": "no_match",
+   "slug": "nacific",
+   "name": "NACIFIC"
+  },
+  {
+   "status": "no_match",
+   "slug": "skintific",
+   "name": "SKINTIFIC"
+  },
+  {
+   "status": "no_match",
+   "slug": "yepoda",
+   "name": "Yepoda"
+  },
+  {
+   "status": "no_logo",
+   "wikidata": "Q140196445",
+   "description": "High performance sunscreen skincare brand",
+   "slug": "naked-sundays",
+   "name": "Naked Sundays"
+  },
+  {
+   "status": "no_match",
+   "slug": "emma-lewisham",
+   "name": "Emma Lewisham"
+  },
+  {
+   "status": "no_match",
+   "slug": "inika-organic",
+   "name": "INIKA Organic"
+  },
+  {
+   "status": "not_brand",
+   "slug": "bybi",
+   "name": "BYBI"
+  },
+  {
+   "status": "no_match",
+   "slug": "pur",
+   "name": "P\u00dcR"
+  },
+  {
+   "status": "no_match",
+   "slug": "w3ll-people",
+   "name": "W3LL People"
+  },
+  {
+   "status": "no_match",
+   "slug": "made-by-dentists",
+   "name": "Made By Dentists"
+  },
+  {
+   "status": "no_match",
+   "slug": "humble-brands",
+   "name": "Humble Brands"
+  },
+  {
+   "status": "no_match",
+   "slug": "the-humble-co",
+   "name": "The Humble Co."
+  },
+  {
+   "status": "not_brand",
+   "slug": "palette",
+   "name": "Palette"
+  },
+  {
+   "status": "no_logo",
+   "wikidata": "Q5318818",
+   "description": "British brand of textile dyes and other household chemicals",
+   "slug": "dylon",
+   "name": "Dylon"
+  },
+  {
+   "status": "no_logo",
+   "wikidata": "Q5149184",
+   "description": "laundry product",
+   "slug": "colour-catcher",
+   "name": "Colour Catcher"
+  },
+  {
+   "status": "no_logo",
+   "wikidata": "Q1768447",
+   "description": "2000 live album by Alice in Chains",
+   "slug": "live",
+   "name": "LIVE"
+  },
+  {
+   "status": "no_match",
+   "slug": "personna",
+   "name": "Personna"
+  },
+  {
+   "status": "no_match",
+   "slug": "fre-skincare",
+   "name": "FR\u00c9 Skincare"
+  },
+  {
+   "status": "no_match",
+   "slug": "truly-beauty",
+   "name": "Truly Beauty"
+  },
+  {
+   "status": "not_brand",
+   "slug": "laura-mercier",
+   "name": "Laura Mercier"
+  },
+  {
+   "status": "no_match",
+   "slug": "aerin-beauty",
+   "name": "AERIN Beauty"
+  },
+  {
+   "wikidata": "Q124048166",
+   "description": "luxury skincare and makeup brand",
+   "commons_file": "Cdp-logo.svg",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Cdp-logo.svg",
+   "author": "Cle De Peau",
+   "restrictions": "",
+   "status": "saved",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Cdp-logo.svg/330px-Cdp-logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "slug": "cle-de-peau-beaute",
+   "name": "Cl\u00e9 de Peau Beaut\u00e9",
+   "file": "scripts/logo-candidates/cle-de-peau-beaute.png"
+  },
+  {
+   "status": "not_brand",
+   "slug": "hera-amorepacific",
+   "name": "HERA"
+  },
+  {
+   "status": "no_match",
+   "slug": "bambaw",
+   "name": "Bambaw"
+  },
+  {
+   "wikidata": "Q4695024",
+   "description": "Israeli cosmetics company",
+   "commons_file": "AhavaLogo.png",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:AhavaLogo.png",
+   "author": "Ahava",
+   "restrictions": "trademarked",
+   "status": "saved",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/AhavaLogo.png/330px-AhavaLogo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "slug": "ahava",
+   "name": "AHAVA",
+   "file": "scripts/logo-candidates/ahava.png"
+  },
+  {
+   "wikidata": "Q5248312",
+   "description": "American fashion manicurist",
+   "commons_file": "Deborah Lippmann logo.png",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Deborah_Lippmann_logo.png",
+   "author": "Deborah Lippmann",
+   "restrictions": "trademarked",
+   "status": "saved",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Deborah_Lippmann_logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "slug": "deborah-lippmann",
+   "name": "Deborah Lippmann",
+   "file": "scripts/logo-candidates/deborah-lippmann.png"
+  },
+  {
+   "wikidata": "Q136222804",
+   "description": "Swedish cosmetic company",
+   "commons_file": "Logo FOREO.png",
+   "license": "CC0",
+   "page": "https://commons.wikimedia.org/wiki/File:Logo_FOREO.png",
+   "author": "Charlemagneoff",
+   "restrictions": "",
+   "status": "saved",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Logo_FOREO.png/330px-Logo_FOREO.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "slug": "foreo",
+   "name": "FOREO",
+   "file": "scripts/logo-candidates/foreo.png"
+  },
+  {
+   "status": "no_match",
+   "slug": "duke-cannon",
+   "name": "Duke Cannon"
+  },
+  {
+   "status": "no_match",
+   "slug": "lord-and-berry",
+   "name": "Lord & Berry"
+  },
+  {
+   "status": "not_brand",
+   "slug": "sundari",
+   "name": "Sund\u00e3ri"
+  },
+  {
+   "status": "no_match",
+   "slug": "lavender-stardust",
+   "name": "Lavender Stardust"
+  },
+  {
+   "status": "no_match",
+   "slug": "westman-atelier",
+   "name": "Westman Atelier"
+  },
+  {
+   "status": "no_logo",
+   "wikidata": "Q97356683",
+   "description": "US beauty company",
+   "slug": "uoma-beauty",
+   "name": "UOMA Beauty"
+  },
+  {
+   "status": "not_brand",
+   "slug": "plantlife",
+   "name": "Plantlife"
+  },
+  {
+   "status": "no_match",
+   "slug": "mirabella-beauty",
+   "name": "Mirabella Beauty"
+  },
+  {
+   "status": "no_match",
+   "slug": "cheekbone-beauty",
+   "name": "Cheekbone Beauty"
+  },
+  {
+   "status": "no_match",
+   "slug": "reina-rebelde",
+   "name": "Reina Rebelde"
+  },
+  {
+   "wikidata": "Q124650696",
+   "description": "independent American hair care brand founded by Beyonc\u00e9",
+   "commons_file": "C\u00e9cred.svg",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:C%C3%A9cred.svg",
+   "author": "C\u00e9cred",
+   "restrictions": "trademarked",
+   "status": "saved",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/C%C3%A9cred.svg/330px-C%C3%A9cred.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "slug": "cecred",
+   "name": "C\u00e9cred",
+   "file": "scripts/logo-candidates/cecred.png"
+  },
+  {
+   "status": "no_match",
+   "slug": "super-smalls",
+   "name": "Super Smalls"
+  },
+  {
+   "status": "no_match",
+   "slug": "klee-naturals",
+   "name": "Klee Naturals"
+  },
+  {
+   "status": "no_match",
+   "slug": "glogirl-cosmetics",
+   "name": "Gl\u014dGirl Cosmetics"
+  },
+  {
+   "status": "no_logo",
+   "wikidata": "Q136775367",
+   "description": "Theatrical production during the 1978-79 season in Quebec",
+   "slug": "la-crique",
+   "name": "La Crique"
+  },
+  {
+   "status": "no_match",
+   "slug": "dew-of-the-gods",
+   "name": "Dew of the Gods"
+  },
+  {
+   "status": "no_match",
+   "slug": "maniology",
+   "name": "Maniology"
+  },
+  {
+   "status": "no_match",
+   "slug": "evolvetogether",
+   "name": "Evolvetogether"
+  },
+  {
+   "status": "not_brand",
+   "slug": "augustinus-bader",
+   "name": "Augustinus Bader"
+  },
+  {
+   "status": "no_match",
+   "slug": "dr-barbara-sturm",
+   "name": "Dr. Barbara Sturm"
+  },
+  {
+   "status": "no_match",
+   "slug": "victoria-beckham-beauty",
+   "name": "Victoria Beckham Beauty"
+  },
+  {
+   "status": "no_match",
+   "slug": "yensa",
+   "name": "YENSA"
+  },
+  {
+   "status": "no_match",
+   "slug": "static-nails",
+   "name": "Static Nails"
+  },
+  {
+   "status": "no_match",
+   "slug": "homemade-aromaterapi",
+   "name": "Homemade Aromaterapi"
+  },
+  {
+   "status": "not_brand",
+   "slug": "gulsha",
+   "name": "g\u00fclsha"
+  },
+  {
+   "status": "no_match",
+   "slug": "pure-mama",
+   "name": "PURE MAMA"
+  },
+  {
+   "status": "ambiguous",
+   "wikidata": [
+    "Q687934",
+    "Q55215823"
+   ],
+   "slug": "weleda",
+   "name": "Weleda"
+  },
+  {
+   "status": "no_match",
+   "slug": "danessa-myricks-beauty",
+   "name": "Danessa Myricks Beauty"
+  },
+  {
+   "status": "no_match",
+   "slug": "neosporin",
+   "name": "Neosporin"
+  },
+  {
+   "wikidata": "Q7240615",
+   "description": "brand of hemorrhoid medications",
+   "commons_file": "Preparation H Logo.webp",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Preparation_H_Logo.webp",
+   "author": "Pfizer",
+   "restrictions": "trademarked",
+   "status": "saved",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Preparation_H_Logo.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "slug": "preparation-h",
+   "name": "Preparation H",
+   "file": "scripts/logo-candidates/preparation-h.png"
+  },
+  {
+   "status": "no_match",
+   "slug": "one-size",
+   "name": "ONE/SIZE"
+  },
+  {
+   "status": "no_match",
+   "slug": "petal-fresh",
+   "name": "Petal Fresh"
+  },
+  {
+   "status": "no_match",
+   "slug": "pudaier",
+   "name": "Pudaier"
+  },
+  {
+   "status": "no_match",
+   "slug": "soothing-touch",
+   "name": "Soothing Touch"
+  },
+  {
+   "status": "no_logo",
+   "wikidata": "Q10599005",
+   "description": "Swedish company",
+   "slug": "neova",
+   "name": "NEOVA"
+  },
+  {
+   "status": "no_match",
+   "slug": "kate-tokyo",
+   "name": "KATE Tokyo"
+  },
+  {
+   "status": "not_brand",
+   "slug": "etude",
+   "name": "ETUDE"
+  },
+  {
+   "status": "not_brand",
+   "slug": "espoir",
+   "name": "espoir"
+  },
+  {
+   "status": "not_brand",
+   "slug": "narka",
+   "name": "Narka"
+  },
+  {
+   "status": "no_match",
+   "slug": "illiyoon",
+   "name": "ILLIYOON"
+  },
+  {
+   "status": "not_brand",
+   "slug": "primera",
+   "name": "Primera"
+  },
+  {
+   "status": "not_brand",
+   "slug": "jiyu",
+   "name": "JIYU"
+  },
+  {
+   "status": "no_match",
+   "slug": "spigen-beauty",
+   "name": "Spigen Beauty"
+  },
+  {
+   "status": "no_match",
+   "slug": "lotus-botanicals",
+   "name": "Lotus Botanicals"
+  },
+  {
+   "status": "no_match",
+   "slug": "la-bruket",
+   "name": "L:A BRUKET"
+  },
+  {
+   "status": "no_match",
+   "slug": "dr-g",
+   "name": "Dr.G"
+  },
+  {
+   "status": "no_match",
+   "slug": "tone-by-amp",
+   "name": "TONE by AMP"
+  },
+  {
+   "status": "not_brand",
+   "slug": "too-cool-for-school",
+   "name": "Too Cool For School"
+  },
+  {
+   "status": "no_match",
+   "slug": "is-clinical",
+   "name": "iS Clinical"
+  },
+  {
+   "status": "no_match",
+   "slug": "skinmedica",
+   "name": "SkinMedica"
+  },
+  {
+   "status": "no_match",
+   "slug": "u-beauty",
+   "name": "U Beauty"
+  },
+  {
+   "status": "not_brand",
+   "slug": "abib",
+   "name": "Abib"
+  },
+  {
+   "status": "no_match",
+   "slug": "blistex",
+   "name": "Blistex"
+  },
+  {
+   "status": "no_match",
+   "slug": "hermes",
+   "name": "Herm\u00e8s Beauty"
+  },
+  {
+   "status": "no_match",
+   "slug": "sisley-paris",
+   "name": "Sisley Paris"
+  },
+  {
+   "status": "no_match",
+   "slug": "koh-gen-do",
+   "name": "Koh Gen Do"
+  },
+  {
+   "status": "not_brand",
+   "slug": "clio",
+   "name": "CLIO"
+  },
+  {
+   "status": "no_logo",
+   "wikidata": "Q141533631",
+   "description": "South Korean cosmetics brand",
+   "slug": "heimish",
+   "name": "heimish"
+  },
+  {
+   "status": "no_logo",
+   "wikidata": "Q1227345",
+   "description": "French perfume brand",
+   "slug": "diptyque",
+   "name": "Diptyque"
+  },
+  {
+   "status": "no_match",
+   "slug": "colorescience",
+   "name": "Colorescience"
+  },
+  {
+   "status": "no_match",
+   "slug": "hydropeptide",
+   "name": "HydroPeptide"
+  },
+  {
+   "status": "not_brand",
+   "slug": "revive",
+   "name": "R\u00e9Vive"
+  },
+  {
+   "status": "no_logo",
+   "wikidata": "Q137561865",
+   "description": "cosmetic company",
+   "slug": "judydoll",
+   "name": "Judydoll"
+  },
+  {
+   "status": "no_match",
+   "slug": "skinfood",
+   "name": "SKINFOOD"
+  },
+  {
+   "status": "no_logo",
+   "wikidata": "Q16935507",
+   "description": "global South Korean cosmetics brand",
+   "slug": "nature-republic",
+   "name": "Nature Republic"
+  },
+  {
+   "status": "no_match",
+   "slug": "pca-skin",
+   "name": "PCA Skin"
+  },
+  {
+   "status": "no_match",
+   "slug": "yves-saint-laurent",
+   "name": "Yves Saint Laurent Beauty"
+  },
+  {
+   "wikidata": "Q3812045",
+   "description": "Italian cosmetics retailer",
+   "commons_file": "Kiko Milano logo.svg",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Kiko_Milano_logo.svg",
+   "author": "KIKO S.p.A.",
+   "restrictions": "trademarked",
+   "status": "saved",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Kiko_Milano_logo.svg/330px-Kiko_Milano_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "slug": "kiko-milano",
+   "name": "KIKO Milano",
+   "file": "scripts/logo-candidates/kiko-milano.png"
+  },
+  {
+   "status": "not_brand",
+   "slug": "babor",
+   "name": "BABOR"
+  },
+  {
+   "status": "ambiguous",
+   "wikidata": [
+    "Q264589",
+    "Q29017366"
+   ],
+   "slug": "carolina-herrera",
+   "name": "Carolina Herrera"
+  },
+  {
+   "status": "no_match",
+   "slug": "maison-margiela",
+   "name": "Maison Margiela Fragrances"
+  },
+  {
+   "status": "no_logo",
+   "wikidata": "Q30595852",
+   "description": "Swedish fragrance and cosmetics company",
+   "slug": "byredo",
+   "name": "Byredo"
+  },
+  {
+   "status": "not_brand",
+   "slug": "natural-ice",
+   "name": "Natural Ice"
+  },
+  {
+   "status": "no_match",
+   "slug": "dasique",
+   "name": "dasique"
+  },
+  {
+   "status": "no_match",
+   "slug": "tocobo",
+   "name": "TOCOBO"
+  },
+  {
+   "status": "no_logo",
+   "wikidata": "Q28928785",
+   "description": "trade fair for the fashion industry",
+   "slug": "fashion-fair",
+   "name": "Fashion Fair"
+  },
+  {
+   "status": "no_match",
+   "slug": "clearstem",
+   "name": "CLEARSTEM"
+  },
+  {
+   "status": "no_match",
+   "slug": "henson-shaving",
+   "name": "Henson Shaving"
+  },
+  {
+   "status": "no_match",
+   "slug": "softlips",
+   "name": "Softlips"
+  },
+  {
+   "status": "no_match",
+   "slug": "the-daily-essential-co",
+   "name": "The Daily Essential Co"
+  },
+  {
+   "status": "no_match",
+   "slug": "sbs-cosmetics",
+   "name": "SBS Cosmetics (Shades by Shan)"
+  },
+  {
+   "status": "no_match",
+   "slug": "prados-beauty",
+   "name": "Prados Beauty"
+  },
+  {
+   "status": "no_match",
+   "slug": "pmd-beauty",
+   "name": "PMD Beauty"
+  },
+  {
+   "status": "no_match",
+   "slug": "siia-cosmetics",
+   "name": "SIIA Cosmetics"
+  },
+  {
+   "status": "no_match",
+   "slug": "true-moringa",
+   "name": "True Moringa"
+  },
+  {
+   "status": "no_match",
+   "slug": "skin-centrick",
+   "name": "Skin Centrick"
+  },
+  {
+   "status": "no_match",
+   "slug": "grow-good-beauty",
+   "name": "Grow-Good Beauty"
+  },
+  {
+   "status": "no_match",
+   "slug": "dinto",
+   "name": "Dinto"
+  },
+  {
+   "status": "no_match",
+   "slug": "skinchemists",
+   "name": "skinChemists"
+  },
+  {
+   "status": "no_match",
+   "slug": "crickle-daisy",
+   "name": "Crickle Daisy"
+  },
+  {
+   "status": "no_match",
+   "slug": "cv-skinlabs",
+   "name": "CV Skinlabs"
+  },
+  {
+   "status": "no_match",
+   "slug": "fitglow-beauty",
+   "name": "Fitglow Beauty"
+  },
+  {
+   "status": "no_match",
+   "slug": "hatch-mama",
+   "name": "HATCH Mama"
+  },
+  {
+   "status": "no_match",
+   "slug": "iki-skincare",
+   "name": "IKI Skincare"
+  },
+  {
+   "status": "no_match",
+   "slug": "rose-inc",
+   "name": "Rose Inc"
+  },
+  {
+   "status": "not_brand",
+   "slug": "nailmatic",
+   "name": "Nailmatic"
+  },
+  {
+   "status": "no_match",
+   "slug": "queen-cosmetics",
+   "name": "Queen Cosmetics"
+  },
+  {
+   "status": "no_match",
+   "slug": "skin-design-london",
+   "name": "Skin Design London"
+  },
+  {
+   "status": "no_match",
+   "slug": "space-camp-wellness",
+   "name": "Space Camp Wellness"
+  },
+  {
+   "status": "no_match",
+   "slug": "ashunta-sheriff-beauty",
+   "name": "Ashunta Sheriff Beauty"
+  },
+  {
+   "status": "no_match",
+   "slug": "sioris",
+   "name": "SIORIS"
+  },
+  {
+   "status": "no_match",
+   "slug": "alix-avien",
+   "name": "Alix Avien"
+  },
+  {
+   "status": "no_match",
+   "slug": "unicskin",
+   "name": "UNICSKIN"
+  },
+  {
+   "status": "no_match",
+   "slug": "shany",
+   "name": "SHANY Cosmetics"
+  },
+  {
+   "status": "no_match",
+   "slug": "house-of-hur",
+   "name": "House of Hur"
+  },
+  {
+   "status": "no_match",
+   "slug": "nena-skincare",
+   "name": "NENA Skincare"
+  },
+  {
+   "status": "no_match",
+   "slug": "virtue-labs",
+   "name": "Virtue Labs"
+  },
+  {
+   "status": "no_match",
+   "slug": "kiss-naturals",
+   "name": "Kiss Naturals"
+  },
+  {
+   "status": "no_match",
+   "slug": "earthy-good",
+   "name": "Earthy Good"
+  },
+  {
+   "status": "no_logo",
+   "wikidata": "Q141238056",
+   "description": "Canadian beauty studio and cosmetics company founded in 2005",
+   "slug": "gee-beauty",
+   "name": "GEE Beauty"
+  },
+  {
+   "wikidata": "Q2917244",
+   "description": "American toy brand and store",
+   "commons_file": "FAO Schwarz Logo.png",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:FAO_Schwarz_Logo.png",
+   "author": "ThreeSixty Group",
+   "restrictions": "trademarked",
+   "status": "saved",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/FAO_Schwarz_Logo.png/330px-FAO_Schwarz_Logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "slug": "fao-schwarz",
+   "name": "FAO Schwarz",
+   "file": "scripts/logo-candidates/fao-schwarz.png"
+  },
+  {
+   "status": "no_match",
+   "slug": "hugh-and-grace",
+   "name": "Hugh & Grace"
+  },
+  {
+   "status": "no_match",
+   "slug": "dolce-glow",
+   "name": "Dolce Glow"
+  },
+  {
+   "status": "no_match",
+   "slug": "ctzn-cosmetics",
+   "name": "CTZN Cosmetics"
+  },
+  {
+   "status": "no_match",
+   "slug": "vegreen",
+   "name": "VEGREEN"
+  },
+  {
+   "status": "not_brand",
+   "slug": "kahi",
+   "name": "KAHI"
+  },
+  {
+   "status": "no_match",
+   "slug": "ootd-beauty",
+   "name": "#OOTD Beauty"
+  },
+  {
+   "status": "no_match",
+   "slug": "athe",
+   "name": "ath\u00e9"
+  },
+  {
+   "status": "no_match",
+   "slug": "dr-h",
+   "name": "Dr H (skinChemists)"
+  },
+  {
+   "status": "no_match",
+   "slug": "jinsoon",
+   "name": "JINsoon"
+  },
+  {
+   "status": "no_match",
+   "slug": "arencia",
+   "name": "Arencia"
+  },
+  {
+   "status": "no_match",
+   "slug": "anillo",
+   "name": "ANILLO"
+  },
+  {
+   "status": "no_match",
+   "slug": "age20s",
+   "name": "AGE20'S"
+  },
+  {
+   "status": "no_match",
+   "slug": "willow-and-watch",
+   "name": "Willow & Watch"
+  },
+  {
+   "status": "no_match",
+   "slug": "rosie-hill-organics",
+   "name": "Rosie Hill Organics"
   }
  ]
 }

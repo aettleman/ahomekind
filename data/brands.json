@@ -5883,6 +5883,14 @@
         ]
       },
       {
+        "label": "PZ Cussons: its sustainability page (\"all personal care and beauty brands are certified as free from animal testing\"; \"In the UK, all our personal care products are accredited by the Vegan Society\")",
+        "url": "https://www.pzcussons.com/sustainability/social/",
+        "kind": [
+          "cf",
+          "vegan"
+        ]
+      },
+      {
         "label": "PZ Cussons (owner): its Code of Ethical Conduct on animal testing (\"We are against all forms of animal testing in the development or marketing of our products.\")",
         "url": "https://www.pzcussons.com/wp-content/uploads/2021/04/Code-of-Ethical-Conduct-V12-English.pdf",
         "kind": [
@@ -5906,7 +5914,7 @@
     ],
     "certs": {
       "lb": false,
-      "peta": false,
+      "peta": true,
       "vs": true
     },
     "lastVerified": "2026-12-10",
@@ -6150,9 +6158,9 @@
   {
     "slug": "cenoura-and-bronze",
     "name": "Cenoura & Bronze",
-    "tier": "check",
-    "note": "Cruelty Free International approved brand. Cruelty-free approved by Cruelty Free International.",
-    "parentCompany": null,
+    "tier": "warn",
+    "note": "A Brazilian sun care and body care brand. Leaping Bunny / Cruelty Free International approved itself, but owned by Coty, which sells where some governments still require animal testing.",
+    "parentCompany": "Coty",
     "vegan": "unknown",
     "evidence": "",
     "products": [],
@@ -6163,8 +6171,22 @@
     ],
     "region": "South & Central America",
     "veganConfidence": "low",
-    "lastVerified": "2026-09-09",
+    "lastVerified": "2026-12-10",
     "sources": [
+      {
+        "label": "PETA: lists Coty as a company that tests on animals (\"Coty Inc. does test on animals.\")",
+        "url": "https://crueltyfree.peta.org/company/coty-inc/",
+        "kind": [
+          "cf"
+        ]
+      },
+      {
+        "label": "Coty: Cenoura & Bronze on its own brands page",
+        "url": "https://coty.com/our-brands/consumer-brands/cenoura-e-bronze",
+        "kind": [
+          "owner"
+        ]
+      },
       {
         "label": "Cruelty Free International: Cenoura & Bronze in its Approved Brands directory (Leaping Bunny)",
         "url": "https://www.crueltyfreeinternational.org/approved-brands/listing/coty-cenoura-bronze/",
@@ -13471,18 +13493,18 @@
     "lastVerified": "2026-12-10",
     "sources": [
       {
+        "label": "Cruelty Free International: Good One in its Approved Brands directory (Leaping Bunny)",
+        "url": "https://www.crueltyfreeinternational.org/approved-brands/listing/the-warehouse/",
+        "kind": [
+          "cf"
+        ]
+      },
+      {
         "label": "The Warehouse Group: Good One launch (May 2024: \"approved under the Cruelty Free International Leaping Bunny Programme\")",
         "url": "https://www.thewarehousegroup.co.nz/news-updates/the-warehouse-launches-health-and-body-range-good-one-1",
         "kind": [
           "cf",
           "owner"
-        ]
-      },
-      {
-        "label": "Cruelty Free International: Good One in its Approved Brands directory (Leaping Bunny)",
-        "url": "https://www.crueltyfreeinternational.org/approved-brands/listing/the-warehouse/",
-        "kind": [
-          "cf"
         ]
       }
     ],
@@ -26886,18 +26908,18 @@
     "lastVerified": "2026-12-10",
     "sources": [
       {
+        "label": "PETA: lists PZ Cussons as cruelty-free",
+        "url": "https://crueltyfree.peta.org/company/pz-cussions/",
+        "kind": [
+          "cf"
+        ]
+      },
+      {
         "label": "PZ Cussons: its sustainability page (\"all personal care and beauty brands are certified as free from animal testing\"; \"In the UK, all our personal care products are accredited by the Vegan Society\")",
         "url": "https://www.pzcussons.com/sustainability/social/",
         "kind": [
           "cf",
           "vegan"
-        ]
-      },
-      {
-        "label": "PETA: lists PZ Cussons as cruelty-free",
-        "url": "https://crueltyfree.peta.org/company/pz-cussions/",
-        "kind": [
-          "cf"
         ]
       }
     ],
@@ -30492,8 +30514,8 @@
   {
     "slug": "smol",
     "name": "Smol",
-    "tier": "check",
-    "note": "PETA lists Smol as cruelty-free and vegan, which means its whole range is free of animal-derived ingredients. Confirms no animal testing, listed on PETA's database.",
+    "tier": "good",
+    "note": "Certified cruelty-free by Leaping Bunny / Cruelty Free International and PETA. PETA lists Smol as cruelty-free and vegan, which means its whole range is free of animal-derived ingredients.",
     "parentCompany": null,
     "vegan": "full",
     "evidence": "",
@@ -30509,6 +30531,13 @@
     "region": "Europe",
     "sources": [
       {
+        "label": "Cruelty Free International: Smol in its Approved Brands directory (listed as Smol Products, same brand and logo)",
+        "url": "https://www.crueltyfreeinternational.org/approved-brands/listing/smol-products/",
+        "kind": [
+          "cf"
+        ]
+      },
+      {
         "label": "PETA: lists Smol as cruelty-free and vegan",
         "url": "https://crueltyfree.peta.org/company/smol/",
         "kind": [
@@ -30518,11 +30547,12 @@
       }
     ],
     "certs": {
-      "lb": false,
+      "lb": true,
       "peta": true
     },
     "veganBasis": "certified",
-    "veganCert": "PETA"
+    "veganCert": "PETA",
+    "lastVerified": "2026-12-10"
   },
   {
     "slug": "soak-sunday",
@@ -52414,7 +52444,7 @@
   {
     "slug": "rosie-hill-organics",
     "name": "Rosie Hill Organics",
-    "tier": "check",
+    "tier": "unverified",
     "note": "Newly certified by Leaping Bunny (listed under \"New Companies\" in Leaping Bunny's August 2026 newsletter). I haven't checked its owner or whether it's vegan yet.",
     "parentCompany": null,
     "vegan": "unknown",
@@ -52426,21 +52456,1773 @@
     "region": "",
     "veganConfidence": "low",
     "lastVerified": "2026-12-10",
-    "sources": [
-      {
-        "label": "Leaping Bunny: August 2026 newsletter, \"New Companies\"",
-        "url": "https://www.leapingbunny.org/node/351873",
-        "kind": [
-          "cf"
-        ]
-      }
-    ],
+    "sources": [],
     "certs": {
-      "lb": true,
+      "lb": false,
       "peta": false
     },
     "veganCert": null,
     "price": null,
     "claim": null
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "yves-rocher",
+    "name": "Yves Rocher",
+    "tier": "check",
+    "note": "PETA lists Yves Rocher as cruelty-free. PETA says it makes beauty, skin care, hair care and fragrance. I haven't checked whether it's vegan yet.",
+    "category": [
+      "skincare",
+      "body-shower",
+      "haircare"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": null,
+    "sources": [
+      {
+        "label": "PETA: lists Yves Rocher as cruelty-free (\"Yves Rocher is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/yves-rocher-2/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "froya-organics",
+    "name": "Froya Organics",
+    "tier": "check",
+    "note": "PETA lists Froya Organics as cruelty-free. PETA says it makes beauty, hair care and skin care. I haven't checked whether it's vegan yet.",
+    "category": [
+      "skincare",
+      "haircare"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": null,
+    "sources": [
+      {
+        "label": "PETA: lists Froya Organics as cruelty-free (\"Froya Organics is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/froya-organics-llc/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "boka",
+    "name": "Boka",
+    "tier": "check",
+    "note": "PETA lists Boka as cruelty-free. PETA says it makes oral care and personal care. I haven't checked whether it's vegan yet.",
+    "category": [
+      "dental"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": null,
+    "sources": [
+      {
+        "label": "PETA: lists Boka as cruelty-free (\"Boka is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/boka/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "xwhite",
+    "name": "Xwhite",
+    "tier": "check",
+    "note": "PETA lists Xwhite as cruelty-free. PETA says it makes oral care and personal care. I haven't checked whether it's vegan yet.",
+    "category": [
+      "dental"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": null,
+    "sources": [
+      {
+        "label": "PETA: lists Xwhite as cruelty-free (\"Xwhite is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/xwhite/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "lil-luv-dog",
+    "name": "Lil Luv Dog",
+    "tier": "check",
+    "note": "PETA lists Lil Luv Dog as cruelty-free. PETA says it makes pet care and grooming. I haven't checked whether it's vegan yet.",
+    "category": [
+      "pet-care"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": null,
+    "sources": [
+      {
+        "label": "PETA: lists Lil Luv Dog as cruelty-free (\"Lil Luv Dog is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/lil-luv-dog/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "maison-dvue",
+    "name": "MAISON D'VUE",
+    "tier": "check",
+    "note": "PETA lists MAISON D'VUE as cruelty-free, under MDV Group, LLC. PETA says it makes beauty and hair care. I haven't checked whether it's vegan yet.",
+    "category": [
+      "haircare"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": "MDV Group, LLC",
+    "sources": [
+      {
+        "label": "PETA: lists MAISON D'VUE as cruelty-free (\"MAISON D'VUE is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/maison-dvue-mdv-group-llc/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "desaix",
+    "name": "Desaix",
+    "tier": "check",
+    "note": "PETA lists Desaix as cruelty-free. PETA says it makes make-up and skin care. I haven't checked whether it's vegan yet.",
+    "category": [
+      "makeup-beauty",
+      "skincare"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": null,
+    "sources": [
+      {
+        "label": "PETA: lists Desaix as cruelty-free (\"Desaix is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/desaix/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "tossi",
+    "name": "Tossi",
+    "tier": "check",
+    "note": "PETA lists Tossi as cruelty-free, under Beauty Company Inc. PETA says it makes beauty and hair care. I haven't checked whether it's vegan yet.",
+    "category": [
+      "haircare"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": "Beauty Company Inc",
+    "sources": [
+      {
+        "label": "PETA: lists Tossi as cruelty-free (\"Tossi is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/tossi-beauty-company-inc/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "tome",
+    "name": "TOME",
+    "tier": "check",
+    "note": "PETA lists TOME as cruelty-free, under Dermata Therapeutics, Inc.. PETA says it makes beauty and skin care. I haven't checked whether it's vegan yet.",
+    "category": [
+      "skincare"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": "Dermata Therapeutics, Inc.",
+    "sources": [
+      {
+        "label": "PETA: lists TOME as cruelty-free (\"TOME is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/tome-dermata-therapeutics-inc/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "soil-bestie",
+    "name": "Soil Bestie",
+    "tier": "check",
+    "note": "PETA lists Soil Bestie as cruelty-free. PETA says it makes beauty and skin care. I haven't checked whether it's vegan yet.",
+    "category": [
+      "skincare"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": null,
+    "sources": [
+      {
+        "label": "PETA: lists Soil Bestie as cruelty-free (\"Soil Bestie is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/soil-bestie/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "swede-lips",
+    "name": "Swede Lips",
+    "tier": "check",
+    "note": "PETA lists Swede Lips as cruelty-free. PETA says it makes make-up and beauty. I haven't checked whether it's vegan yet.",
+    "category": [
+      "makeup-beauty"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": null,
+    "sources": [
+      {
+        "label": "PETA: lists Swede Lips as cruelty-free (\"Swede Lips is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/swede-lips-llc/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "norse-organics",
+    "name": "Norse Organics",
+    "tier": "check",
+    "note": "PETA lists Norse Organics as cruelty-free. PETA says it makes beauty and skin care. I haven't checked whether it's vegan yet.",
+    "category": [
+      "skincare"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": null,
+    "sources": [
+      {
+        "label": "PETA: lists Norse Organics as cruelty-free (\"Norse Organics is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/norse-organics-llc/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "wondrous-company",
+    "name": "Wondrous Company",
+    "tier": "check",
+    "note": "PETA lists Wondrous Company as cruelty-free. PETA says it makes make-up and beauty. I haven't checked whether it's vegan yet.",
+    "category": [
+      "makeup-beauty"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": null,
+    "sources": [
+      {
+        "label": "PETA: lists Wondrous Company as cruelty-free (\"Wondrous Company is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/wondrous-company-llc/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "post-goodbye",
+    "name": "Post Goodbye",
+    "tier": "check",
+    "note": "PETA lists Post Goodbye as cruelty-free. PETA says it makes make-up and beauty. I haven't checked whether it's vegan yet.",
+    "category": [
+      "makeup-beauty"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": null,
+    "sources": [
+      {
+        "label": "PETA: lists Post Goodbye as cruelty-free (\"Post Goodbye is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/post-goodbye/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "true-colour-beauty",
+    "name": "True Colour Beauty",
+    "tier": "check",
+    "note": "PETA lists True Colour Beauty as cruelty-free. PETA says it makes baby, beauty, hair, make-up and skin care. I haven't checked whether it's vegan yet.",
+    "category": [
+      "makeup-beauty",
+      "skincare",
+      "haircare"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": null,
+    "sources": [
+      {
+        "label": "PETA: lists True Colour Beauty as cruelty-free (\"True Colour Beauty is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/true-colour-beauty/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "jeju-glow",
+    "name": "JEJU GLOW",
+    "tier": "check",
+    "note": "PETA lists JEJU GLOW as cruelty-free, under MUNEOM Inc.. PETA says it makes beauty and skin care. I haven't checked whether it's vegan yet.",
+    "category": [
+      "skincare"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": "MUNEOM Inc.",
+    "sources": [
+      {
+        "label": "PETA: lists JEJU GLOW as cruelty-free (\"JEJU GLOW is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/jeju-glow-muneom-inc/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "kkonglash",
+    "name": "KKONGLASH",
+    "tier": "check",
+    "note": "PETA lists KKONGLASH as cruelty-free. PETA says it makes beauty, make-up and nail care. I haven't checked whether it's vegan yet.",
+    "category": [
+      "makeup-beauty"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": null,
+    "sources": [
+      {
+        "label": "PETA: lists KKONGLASH as cruelty-free (\"KKONGLASH is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/kkonglash/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "la-jolie-muse",
+    "name": "La Jolie Muse",
+    "tier": "check",
+    "note": "PETA lists La Jolie Muse as cruelty-free. PETA says it makes home fragrance and household care. I haven't checked whether it's vegan yet.",
+    "category": [
+      "household-cleaning"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": null,
+    "sources": [
+      {
+        "label": "PETA: lists La Jolie Muse as cruelty-free (\"La Jolie Muse is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/la-jolie-muse/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "rinaza",
+    "name": "RINAZA",
+    "tier": "check",
+    "note": "PETA lists RINAZA as cruelty-free. PETA says it makes beauty, make-up and skin care. I haven't checked whether it's vegan yet.",
+    "category": [
+      "makeup-beauty",
+      "skincare"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": null,
+    "sources": [
+      {
+        "label": "PETA: lists RINAZA as cruelty-free (\"RINAZA is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/rinaza/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "luxury-hotel-signature",
+    "name": "Luxury Hotel Signature",
+    "tier": "check",
+    "note": "PETA lists Luxury Hotel Signature as cruelty-free. PETA says it makes home fragrance and household care. I haven't checked whether it's vegan yet.",
+    "category": [
+      "household-cleaning"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": null,
+    "sources": [
+      {
+        "label": "PETA: lists Luxury Hotel Signature as cruelty-free (\"Luxury Hotel Signature is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/luxury-hotel-signature/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "un-fltrd",
+    "name": "un:fltrd",
+    "tier": "check",
+    "note": "PETA lists un:fltrd as cruelty-free, under Glauve Gallery Pvt Ltd. PETA says it makes beauty and make-up. I haven't checked whether it's vegan yet.",
+    "category": [
+      "makeup-beauty"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": "Glauve Gallery Pvt Ltd",
+    "sources": [
+      {
+        "label": "PETA: lists un:fltrd as cruelty-free (\"un:fltrd is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/unfltrd-glauve-gallery-pvt-ltd/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "joonya",
+    "name": "Joonya",
+    "tier": "check",
+    "note": "PETA lists Joonya as cruelty-free. PETA says it makes beauty, hair care, personal care and skin care. I haven't checked whether it's vegan yet.",
+    "category": [
+      "skincare",
+      "haircare",
+      "body-shower"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": null,
+    "sources": [
+      {
+        "label": "PETA: lists Joonya as cruelty-free (\"Joonya is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/joonya/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "burnt-toast",
+    "name": "Burnt Toast",
+    "tier": "check",
+    "note": "PETA lists Burnt Toast as cruelty-free, under Trent Limited. PETA says it makes beauty, fragrance, make-up, skin and sun care. I haven't checked whether it's vegan yet.",
+    "category": [
+      "makeup-beauty",
+      "skincare"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": "Trent Limited",
+    "sources": [
+      {
+        "label": "PETA: lists Burnt Toast as cruelty-free (\"Burnt Toast is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/burnt-toast-trent-limited/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "nuon-beauty",
+    "name": "NUON Beauty",
+    "tier": "check",
+    "note": "PETA lists NUON Beauty as cruelty-free, under Trent Limited. PETA says it makes bath, body, make-up, skin and sun care. I haven't checked whether it's vegan yet.",
+    "category": [
+      "makeup-beauty",
+      "skincare",
+      "body-shower"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": "Trent Limited",
+    "sources": [
+      {
+        "label": "PETA: lists NUON Beauty as cruelty-free (\"NUON Beauty is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/nuon-trent-limited/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "sieme",
+    "name": "Sieme",
+    "tier": "check",
+    "note": "PETA lists Sieme as cruelty-free, under Trent Limited. PETA says it makes beauty, hair care and skin care. I haven't checked whether it's vegan yet.",
+    "category": [
+      "skincare",
+      "haircare"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": "Trent Limited",
+    "sources": [
+      {
+        "label": "PETA: lists Sieme as cruelty-free (\"Sieme is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/sieme-trent-limited/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "studiowest",
+    "name": "Studiowest",
+    "tier": "check",
+    "note": "PETA lists Studiowest as cruelty-free, under Trent Limited. PETA says it makes bath, body, make-up and skin care. I haven't checked whether it's vegan yet.",
+    "category": [
+      "makeup-beauty",
+      "skincare",
+      "body-shower"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": "Trent Limited",
+    "sources": [
+      {
+        "label": "PETA: lists Studiowest as cruelty-free (\"Studiowest is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/studiowest-trent-limited/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "y-and-f",
+    "name": "Y&F",
+    "tier": "check",
+    "note": "PETA lists Y&F as cruelty-free, under Trent Limited. PETA says it makes beauty, hair, nail and skin care. I haven't checked whether it's vegan yet.",
+    "category": [
+      "makeup-beauty",
+      "skincare",
+      "haircare"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": "Trent Limited",
+    "sources": [
+      {
+        "label": "PETA: lists Y&F as cruelty-free (\"Y&F is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/yf-trent-limited/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "zudio-beauty",
+    "name": "Zudio Beauty",
+    "tier": "check",
+    "note": "PETA lists Zudio Beauty as cruelty-free, under Trent Limited. PETA says it makes beauty, make-up and skin care. I haven't checked whether it's vegan yet.",
+    "category": [
+      "makeup-beauty",
+      "skincare"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": "Trent Limited",
+    "sources": [
+      {
+        "label": "PETA: lists Zudio Beauty as cruelty-free (\"Zudio Beauty is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/zudio-trent-limited/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "stratum-elements",
+    "name": "Stratum Elements",
+    "tier": "check",
+    "note": "PETA lists Stratum Elements as cruelty-free. PETA says it makes beauty, make-up and skin care. I haven't checked whether it's vegan yet.",
+    "category": [
+      "makeup-beauty",
+      "skincare"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": null,
+    "sources": [
+      {
+        "label": "PETA: lists Stratum Elements as cruelty-free (\"Stratum Elements is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/stratum-elements/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "gypsy-time-beauty",
+    "name": "Gypsy Time Beauty",
+    "tier": "check",
+    "note": "PETA lists Gypsy Time Beauty as cruelty-free. PETA says it makes beauty, make-up and skin care. I haven't checked whether it's vegan yet.",
+    "category": [
+      "makeup-beauty",
+      "skincare"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": null,
+    "sources": [
+      {
+        "label": "PETA: lists Gypsy Time Beauty as cruelty-free (\"Gypsy Time Beauty is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/gypsy-time-beauty/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "intrinsic-wildlife-beauty",
+    "name": "Intrinsic Wildlife Beauty",
+    "tier": "check",
+    "note": "PETA lists Intrinsic Wildlife Beauty as cruelty-free. PETA says it makes beauty and make-up. I haven't checked whether it's vegan yet.",
+    "category": [
+      "makeup-beauty"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": null,
+    "sources": [
+      {
+        "label": "PETA: lists Intrinsic Wildlife Beauty as cruelty-free (\"Intrinsic Wildlife Beauty is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/intrinsic-wildlife-beauty-inc/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "slow-down-soap-co",
+    "name": "Slow Down Soap Co.",
+    "tier": "check",
+    "note": "PETA lists Slow Down Soap Co. as cruelty-free. PETA says it makes beauty, hair care and skin care. I haven't checked whether it's vegan yet.",
+    "category": [
+      "body-shower",
+      "haircare",
+      "skincare"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": null,
+    "sources": [
+      {
+        "label": "PETA: lists Slow Down Soap Co. as cruelty-free (\"Slow Down Soap Co. is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/slow-down-soap-co/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "nuko",
+    "name": "NUKO",
+    "tier": "check",
+    "note": "PETA lists NUKO as cruelty-free. PETA says it makes beauty, make-up and skin care. I haven't checked whether it's vegan yet.",
+    "category": [
+      "makeup-beauty",
+      "skincare"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": null,
+    "sources": [
+      {
+        "label": "PETA: lists NUKO as cruelty-free (\"NUKO is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/nuko-inc/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "barrett-fragrances",
+    "name": "Barrett Fragrances",
+    "tier": "check",
+    "note": "PETA lists Barrett Fragrances as cruelty-free. PETA says it makes fragrance. I haven't checked whether it's vegan yet.",
+    "category": [
+      "fragrance"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": null,
+    "sources": [
+      {
+        "label": "PETA: lists Barrett Fragrances as cruelty-free (\"Barrett Fragrances is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/barrett-fragrances/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "give-a-sht",
+    "name": "Give A Sht",
+    "tier": "check",
+    "note": "PETA lists Give A Sht as cruelty-free, under Fitiki. PETA says it makes animal care and supplies. I haven't checked whether it's vegan yet.",
+    "category": [
+      "pet-care"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": "Fitiki",
+    "sources": [
+      {
+        "label": "PETA: lists Give A Sht as cruelty-free (\"Give A Sht is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/give-a-sht-fitiki/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "vanity-group",
+    "name": "Vanity Group",
+    "tier": "check",
+    "note": "PETA lists Vanity Group as cruelty-free. PETA says it makes beauty, personal care and skin care. I haven't checked whether it's vegan yet.",
+    "category": [
+      "skincare",
+      "body-shower"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": null,
+    "sources": [
+      {
+        "label": "PETA: lists Vanity Group as cruelty-free (\"Vanity Group is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/vanity-group/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "twice-twice",
+    "name": "Twice Twice",
+    "tier": "check",
+    "note": "PETA lists Twice Twice as cruelty-free. PETA says it makes oral care and personal care. I haven't checked whether it's vegan yet.",
+    "category": [
+      "dental"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": null,
+    "sources": [
+      {
+        "label": "PETA: lists Twice Twice as cruelty-free (\"Twice Twice is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/twice-twice-llc/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "natural-dentist",
+    "name": "Natural Dentist",
+    "tier": "check",
+    "note": "PETA lists Natural Dentist as cruelty-free. PETA says it makes oral care and personal care. I haven't checked whether it's vegan yet.",
+    "category": [
+      "dental"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": null,
+    "sources": [
+      {
+        "label": "PETA: lists Natural Dentist as cruelty-free (\"Natural Dentist is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/natural-dentist-llc/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "neva-kozmetik",
+    "name": "NEVA KOZMETIK",
+    "tier": "check",
+    "note": "PETA lists NEVA KOZMETIK as cruelty-free, under Okay Kozmetik. PETA says it makes beauty, hair care and hair colour. I haven't checked whether it's vegan yet.",
+    "category": [
+      "haircare"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": "Okay Kozmetik",
+    "sources": [
+      {
+        "label": "PETA: lists NEVA KOZMETIK as cruelty-free (\"NEVA KOZMETIK is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/okay-kozmetik/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "purely-equines",
+    "name": "Purely Equines",
+    "tier": "check",
+    "note": "PETA lists Purely Equines as cruelty-free. PETA says it makes animal care, beauty, home fragrance and sun care. I haven't checked whether it's vegan yet.",
+    "category": [
+      "pet-care"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": null,
+    "sources": [
+      {
+        "label": "PETA: lists Purely Equines as cruelty-free (\"Purely Equines is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/purely-equines/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "get-grime",
+    "name": "Get Grime",
+    "tier": "check",
+    "note": "PETA lists Get Grime as cruelty-free. PETA says it makes beauty, deodorant, hair, skin and sun care. I haven't checked whether it's vegan yet.",
+    "category": [
+      "body-shower",
+      "skincare",
+      "haircare"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": null,
+    "sources": [
+      {
+        "label": "PETA: lists Get Grime as cruelty-free (\"Get Grime is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/get-grime/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "grimerx",
+    "name": "GRIMErx",
+    "tier": "check",
+    "note": "PETA lists GRIMErx as cruelty-free. PETA says it makes beauty, deodorant, hair, skin and sun care. I haven't checked whether it's vegan yet.",
+    "category": [
+      "body-shower",
+      "skincare",
+      "haircare"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": null,
+    "sources": [
+      {
+        "label": "PETA: lists GRIMErx as cruelty-free (\"GRIMErx is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/grimerx/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "aleph-beauty",
+    "name": "Aleph Beauty",
+    "tier": "check",
+    "note": "PETA lists Aleph Beauty as cruelty-free. I haven't checked whether it's vegan yet.",
+    "category": [],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": null,
+    "sources": [
+      {
+        "label": "PETA: lists Aleph Beauty as cruelty-free (\"Aleph Beauty is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/aleph-beauty/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "woof-and-willow",
+    "name": "Woof & Willow",
+    "tier": "check",
+    "note": "PETA lists Woof & Willow as cruelty-free. PETA says it makes animal care. I haven't checked whether it's vegan yet.",
+    "category": [
+      "pet-care"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": null,
+    "sources": [
+      {
+        "label": "PETA: lists Woof & Willow as cruelty-free (\"Woof & Willow is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/woof-willow/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "upea-cosmetics",
+    "name": "Upea Cosmetics",
+    "tier": "check",
+    "note": "PETA lists Upea Cosmetics as cruelty-free. PETA says it makes beauty and make-up. I haven't checked whether it's vegan yet.",
+    "category": [
+      "makeup-beauty"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": null,
+    "sources": [
+      {
+        "label": "PETA: lists Upea Cosmetics as cruelty-free (\"Upea Cosmetics is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/upea-cosmetics-llc/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "all-over-you",
+    "name": "All Over You",
+    "tier": "check",
+    "note": "PETA lists All Over You as cruelty-free, under Aidexa Wellness Private Limited. PETA says it makes beauty, deodorant, personal care, skin and sun care. I haven't checked whether it's vegan yet.",
+    "category": [
+      "body-shower",
+      "skincare"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": "Aidexa Wellness Private Limited",
+    "sources": [
+      {
+        "label": "PETA: lists All Over You as cruelty-free (\"All Over You is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/all-over-you-aidexa-wellness-private-limited/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "savvy",
+    "name": "SAVVY",
+    "tier": "check",
+    "note": "PETA lists SAVVY as cruelty-free. PETA says it makes beauty and nail care. I haven't checked whether it's vegan yet.",
+    "category": [
+      "makeup-beauty"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": null,
+    "sources": [
+      {
+        "label": "PETA: lists SAVVY as cruelty-free (\"SAVVY is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/savvy/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "yeni-magazacilik",
+    "name": "YENİ MAGAZACILIK",
+    "tier": "check",
+    "note": "PETA lists YENİ MAGAZACILIK as cruelty-free. PETA says it makes baby, beauty, fragrance, household, laundry and skin care. I haven't checked whether it's vegan yet.",
+    "category": [
+      "household-cleaning",
+      "laundry",
+      "skincare"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": null,
+    "sources": [
+      {
+        "label": "PETA: lists YENİ MAGAZACILIK as cruelty-free (\"YENİ MAGAZACILIK is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/yeni-magazacilik/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "dr-dougs-miracle-balms",
+    "name": "Dr. Doug's Miracle Balms",
+    "tier": "check",
+    "note": "PETA lists Dr. Doug's Miracle Balms as cruelty-free. PETA says it makes beauty, make-up, skin and personal care. I haven't checked whether it's vegan yet.",
+    "category": [
+      "skincare"
+    ],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": null,
+    "sources": [
+      {
+        "label": "PETA: lists Dr. Doug's Miracle Balms as cruelty-free (\"Dr. Doug's Miracle Balms is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/dr-dougs-miracle-balms/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "roverhair",
+    "name": "Roverhair",
+    "tier": "check",
+    "note": "PETA lists Roverhair as cruelty-free. I haven't checked whether it's vegan yet.",
+    "category": [],
+    "region": "",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": null,
+    "sources": [
+      {
+        "label": "PETA: lists Roverhair as cruelty-free (\"Roverhair is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/roverhair/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "nanolab",
+    "name": "Nanolab",
+    "tier": "check",
+    "note": "Certified cruelty-free by Cruelty Free International (Leaping Bunny). Its listing describes it as household cleaning and laundry products. I haven't checked its owner or whether it's vegan yet.",
+    "category": [
+      "household-cleaning",
+      "laundry"
+    ],
+    "region": "Europe",
+    "certs": {
+      "lb": true,
+      "peta": false
+    },
+    "parentCompany": null,
+    "sources": [
+      {
+        "label": "Cruelty Free International: Nanolab in its Approved Brands directory",
+        "url": "https://www.crueltyfreeinternational.org/approved-brands/listing/nanolab/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "the-dermal-script",
+    "name": "the dermal script",
+    "tier": "check",
+    "note": "Certified cruelty-free by Cruelty Free International (Leaping Bunny). Its listing describes it as facial skin care. I haven't checked its owner or whether it's vegan yet.",
+    "category": [
+      "skincare"
+    ],
+    "region": "Asia, USA & Canada",
+    "certs": {
+      "lb": true,
+      "peta": false
+    },
+    "parentCompany": null,
+    "sources": [
+      {
+        "label": "Cruelty Free International: the dermal script in its Approved Brands directory",
+        "url": "https://www.crueltyfreeinternational.org/approved-brands/listing/the-dermal-script/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "bao-med",
+    "name": "Bao-Med",
+    "tier": "check",
+    "note": "Certified cruelty-free by Cruelty Free International (Leaping Bunny). Its listing describes it as vegan, plant-based hair care. I haven't checked its owner or whether it's vegan yet.",
+    "category": [
+      "haircare"
+    ],
+    "region": "Asia, Australia & New Zealand, Europe, USA & Canada",
+    "certs": {
+      "lb": true,
+      "peta": false
+    },
+    "parentCompany": null,
+    "sources": [
+      {
+        "label": "Cruelty Free International: Bao-Med in its Approved Brands directory",
+        "url": "https://www.crueltyfreeinternational.org/approved-brands/listing/bao-med/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "perfect-potion",
+    "name": "Perfect Potion",
+    "tier": "check",
+    "note": "Certified cruelty-free by Cruelty Free International (Leaping Bunny). Its listing describes it as natural aromatherapy and skin care. I haven't checked its owner or whether it's vegan yet.",
+    "category": [
+      "skincare"
+    ],
+    "region": "Asia, Australia & New Zealand, USA & Canada",
+    "certs": {
+      "lb": true,
+      "peta": false
+    },
+    "parentCompany": null,
+    "sources": [
+      {
+        "label": "Cruelty Free International: Perfect Potion in its Approved Brands directory",
+        "url": "https://www.crueltyfreeinternational.org/approved-brands/listing/perfect-potion/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "belcorp",
+    "name": "Belcorp",
+    "tier": "check",
+    "note": "Certified cruelty-free by Cruelty Free International (Leaping Bunny). I haven't checked its owner or whether it's vegan yet.",
+    "category": [],
+    "region": "",
+    "certs": {
+      "lb": true,
+      "peta": false
+    },
+    "parentCompany": null,
+    "sources": [
+      {
+        "label": "Cruelty Free International: Belcorp in its Approved Brands directory",
+        "url": "https://www.crueltyfreeinternational.org/approved-brands/listing/belcorp/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
+  },
+  {
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-10",
+    "slug": "flor-y-amor",
+    "name": "Flor y Amor",
+    "tier": "check",
+    "note": "Certified cruelty-free by Cruelty Free International (Leaping Bunny). I haven't checked its owner or whether it's vegan yet.",
+    "category": [],
+    "region": "",
+    "certs": {
+      "lb": true,
+      "peta": false
+    },
+    "parentCompany": null,
+    "sources": [
+      {
+        "label": "Cruelty Free International: Flor y Amor in its Approved Brands directory",
+        "url": "https://www.crueltyfreeinternational.org/approved-brands/listing/flor-y-amor/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
   }
 ]

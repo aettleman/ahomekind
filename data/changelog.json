@@ -1,5 +1,131 @@
 [
   {
+    "date": "2026-12-10",
+    "type": "tier-change",
+    "slug": "carex",
+    "name": "Carex",
+    "summary": "Carex moved from not certified to fully cruelty-free & vegan."
+  },
+  {
+    "date": "2026-12-10",
+    "type": "tier-change",
+    "slug": "charles-worthington",
+    "name": "Charles Worthington",
+    "summary": "Charles Worthington moved from not certified to worth a closer look."
+  },
+  {
+    "date": "2026-12-10",
+    "type": "tier-change",
+    "slug": "dame",
+    "name": "DAME",
+    "summary": "DAME moved from not certified to fully cruelty-free & vegan."
+  },
+  {
+    "date": "2026-12-10",
+    "type": "note-update",
+    "slug": "dermalogica",
+    "name": "Dermalogica",
+    "summary": "Dermalogica’s listing was updated: “Leaping Bunny and PETA certified cruelty-free, but owned by Unilever, which isn't cruelty-free. Almost all products are vegan (Dermalogica…”"
+  },
+  {
+    "date": "2026-12-10",
+    "type": "note-update",
+    "slug": "devacurl",
+    "name": "DevaCurl",
+    "summary": "DevaCurl’s listing was updated: “Certified cruelty-free by Leaping Bunny and PETA, but owned by Henkel, which says animal testing is still sometimes required by law.”"
+  },
+  {
+    "date": "2026-12-10",
+    "type": "note-update",
+    "slug": "drunk-elephant",
+    "name": "Drunk Elephant",
+    "summary": "Drunk Elephant’s listing was updated: “Leaping Bunny certified itself, but owned by Shiseido, which isn't cruelty-free.”"
+  },
+  {
+    "date": "2026-12-10",
+    "type": "note-update",
+    "slug": "ecover",
+    "name": "Ecover",
+    "summary": "Ecover’s listing was updated: “Leaping Bunny certified itself, but owned by SC Johnson, which isn't cruelty-free. Ecover says its products contain no animal by-products,…”"
+  },
+  {
+    "date": "2026-12-10",
+    "type": "note-update",
+    "slug": "good-one",
+    "name": "Good One",
+    "summary": "Good One’s listing was updated: “Good One is a body and hair care range from The Warehouse in New Zealand. The Warehouse says the range is approved under Cruelty Free Inter…”"
+  },
+  {
+    "date": "2026-12-10",
+    "type": "note-update",
+    "slug": "kingfisher",
+    "name": "Kingfisher",
+    "summary": "Kingfisher’s listing was updated: “This is Kingfisher toothpaste. It isn't certified cruelty-free (it isn't on Leaping Bunny / Cruelty Free International or PETA's list) and…”"
+  },
+  {
+    "date": "2026-12-10",
+    "type": "note-update",
+    "slug": "method",
+    "name": "Method",
+    "summary": "Method’s listing was updated: “Leaping Bunny and PETA certified cruelty-free (PETA lists it as vegan too), owned by SC Johnson.”"
+  },
+  {
+    "date": "2026-12-10",
+    "type": "tier-change",
+    "slug": "original-source",
+    "name": "Original Source",
+    "summary": "Original Source moved from not certified to fully cruelty-free & vegan."
+  },
+  {
+    "date": "2026-12-10",
+    "type": "note-update",
+    "slug": "paulas-choice",
+    "name": "Paula's Choice",
+    "summary": "Paula's Choice’s listing was updated: “Leaping Bunny and PETA certified cruelty-free, but owned by Unilever, which isn't cruelty-free. Paula's Choice says not all of its products…”"
+  },
+  {
+    "date": "2026-12-10",
+    "type": "note-update",
+    "slug": "pz-cussons",
+    "name": "PZ Cussons",
+    "summary": "PZ Cussons’s listing was updated: “PETA lists PZ Cussons as cruelty-free: neither its ingredients nor its finished products are tested on animals. Its brands include Original…”"
+  },
+  {
+    "date": "2026-12-10",
+    "type": "note-update",
+    "slug": "seventh-generation",
+    "name": "Seventh Generation",
+    "summary": "Seventh Generation’s listing was updated: “PETA lists Seventh Generation as cruelty-free and vegan, which means its whole range is free of animal-derived ingredients. Seventh Generat…”"
+  },
+  {
+    "date": "2026-12-10",
+    "type": "tier-change",
+    "slug": "soap-glory",
+    "name": "Soap & Glory",
+    "summary": "Soap & Glory moved from cruelty-free itself, parent company isn’t to worth a closer look."
+  },
+  {
+    "date": "2026-12-10",
+    "type": "note-update",
+    "slug": "youth-to-the-people",
+    "name": "Youth To The People",
+    "summary": "Youth To The People’s listing was updated: “Certified cruelty-free by Leaping Bunny / Cruelty Free International. PETA lists Youth To The People as cruelty-free and vegan, which means…”"
+  },
+  {
+    "date": "2026-12-10",
+    "type": "tier-change",
+    "slug": "willow-and-watch",
+    "name": "Willow & Watch",
+    "summary": "Willow & Watch moved from worth a closer look to not certified."
+  },
+  {
+    "date": "2026-12-10",
+    "type": "added",
+    "slug": "rosie-hill-organics",
+    "name": "Rosie Hill Organics",
+    "summary": "Rosie Hill Organics was added (worth a closer look)."
+  },
+  {
     "date": "2026-11-30",
     "type": "note-update",
     "slug": "burts-bees",
@@ -1272,131 +1398,5 @@
     "slug": "homemade-aromaterapi",
     "name": "Homemade Aromaterapi",
     "summary": "Homemade Aromaterapi was added (not certified)."
-  },
-  {
-    "date": "2026-10-26",
-    "type": "added",
-    "slug": "gulsha",
-    "name": "gülsha",
-    "summary": "gülsha was added (not certified)."
-  },
-  {
-    "date": "2026-10-26",
-    "type": "added",
-    "slug": "pure-mama",
-    "name": "PURE MAMA",
-    "summary": "PURE MAMA was added (not certified)."
-  },
-  {
-    "date": "2026-10-26",
-    "type": "added",
-    "slug": "weleda",
-    "name": "Weleda",
-    "summary": "Weleda was added (not certified)."
-  },
-  {
-    "date": "2026-10-26",
-    "type": "added",
-    "slug": "danessa-myricks-beauty",
-    "name": "Danessa Myricks Beauty",
-    "summary": "Danessa Myricks Beauty was added (not certified)."
-  },
-  {
-    "date": "2026-10-26",
-    "type": "added",
-    "slug": "neosporin",
-    "name": "Neosporin",
-    "summary": "Neosporin was added (tested on animals)."
-  },
-  {
-    "date": "2026-10-26",
-    "type": "added",
-    "slug": "preparation-h",
-    "name": "Preparation H",
-    "summary": "Preparation H was added (tested on animals)."
-  },
-  {
-    "date": "2026-10-26",
-    "type": "added",
-    "slug": "one-size",
-    "name": "ONE/SIZE",
-    "summary": "ONE/SIZE was added (not certified)."
-  },
-  {
-    "date": "2026-10-26",
-    "type": "added",
-    "slug": "petal-fresh",
-    "name": "Petal Fresh",
-    "summary": "Petal Fresh was added (worth a closer look)."
-  },
-  {
-    "date": "2026-10-26",
-    "type": "added",
-    "slug": "pudaier",
-    "name": "Pudaier",
-    "summary": "Pudaier was added (not certified)."
-  },
-  {
-    "date": "2026-10-26",
-    "type": "added",
-    "slug": "soothing-touch",
-    "name": "Soothing Touch",
-    "summary": "Soothing Touch was added (not certified)."
-  },
-  {
-    "date": "2026-10-26",
-    "type": "added",
-    "slug": "neova",
-    "name": "NEOVA",
-    "summary": "NEOVA was added (not certified)."
-  },
-  {
-    "date": "2026-10-26",
-    "type": "added",
-    "slug": "kate-tokyo",
-    "name": "KATE Tokyo",
-    "summary": "KATE Tokyo was added (tested on animals)."
-  },
-  {
-    "date": "2026-10-26",
-    "type": "added",
-    "slug": "etude",
-    "name": "ETUDE",
-    "summary": "ETUDE was added (tested on animals)."
-  },
-  {
-    "date": "2026-10-26",
-    "type": "added",
-    "slug": "espoir",
-    "name": "espoir",
-    "summary": "espoir was added (tested on animals)."
-  },
-  {
-    "date": "2026-10-26",
-    "type": "added",
-    "slug": "narka",
-    "name": "Narka",
-    "summary": "Narka was added (not certified)."
-  },
-  {
-    "date": "2026-10-26",
-    "type": "added",
-    "slug": "illiyoon",
-    "name": "ILLIYOON",
-    "summary": "ILLIYOON was added (tested on animals)."
-  },
-  {
-    "date": "2026-10-26",
-    "type": "added",
-    "slug": "primera",
-    "name": "Primera",
-    "summary": "Primera was added (tested on animals)."
-  },
-  {
-    "date": "2026-10-26",
-    "type": "added",
-    "slug": "jiyu",
-    "name": "JIYU",
-    "summary": "JIYU was added (not certified)."
   }
 ]

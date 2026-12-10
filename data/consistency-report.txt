@@ -260,7 +260,6 @@ no category (only shows under 'other'): Billie Eilish Fragrances
 no category (only shows under 'other'): Ariana Grande Fragrances
 no category (only shows under 'other'): Stella McCartney fragrances
 no category (only shows under 'other'): Ted Baker Beauty and Fragrance
-tests on animals with no source: Nécessaire
 vegan full but tier check: One with Nature
 vegan full but tier check: Dashing Diva
 vegan full but tier check: Dose of Colors
@@ -274,3 +273,4 @@ tests on animals with no source: CLIO
 tests on animals with no source: Diptyque
 tests on animals with no source: Judydoll
 tests on animals with no source: Nature Republic
+no category (only shows under 'other'): Rosie Hill Organics
