@@ -630,6 +630,63 @@ body.scan-v2 .sv-trust { font:500 12.5px/1.5 'Hanken Grotesk', sans-serif; color
 body.scan-v2.scan-result-page .sv-answers { display:none !important; }
 @media (max-width:370px) { body.scan-v2 .sv-label { width:96px; } body.scan-v2 .sv-hero .sv-title { font-size:27px; } }
 @media (prefers-reduced-motion: reduce) { body.scan-v2 .sv-hero, body.scan-v2 .sv-label mark { animation:none; } body.scan-v2 .sv-vf .sv-line { animation:none; top:50%; } }
+/* The two answers (11 Dec): Cruelty-free? and Vegan? side by side, then why */
+#results .ans { max-width:520px; margin:6px auto 18px; font-family:'Hanken Grotesk', sans-serif; color:#2A1630; text-align:center; }
+#results .ans-kick { margin:0 0 14px; font:800 11px 'Hanken Grotesk', sans-serif; letter-spacing:.2em; text-transform:uppercase; color:#5A4550; }
+#results .ans-prod { display:flex; align-items:center; justify-content:center; gap:14px; margin:2px 0 16px; text-align:left; }
+#results .ans-prod-t { min-width:0; }
+#results .ans-thumb { flex:none; width:60px; height:72px; border-radius:30px 30px 16px 16px; background:#FFFFFF; overflow:hidden; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 18px -12px rgba(42,22,48,.5); }
+#results .ans-thumb img { width:100%; height:100%; object-fit:contain; }
+#results .ans-thumb-logo img { width:80%; height:80%; }
+#results .ans-prod-t:only-child { text-align:center; }
+#results .ans-brand { margin:0; font:700 13.5px/1.3 'Hanken Grotesk', sans-serif; color:#A64F2C; }
+#results .ans-name { margin:2px 0 0; font:400 23px/1.15 'Gloock', Georgia, serif; color:#2A1630; letter-spacing:0; text-wrap:balance; overflow-wrap:anywhere; }
+#results .ans-tiles { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px; }
+#results .ans-tile { border-radius:24px; padding:14px 8px 16px; display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center; text-decoration:none; box-sizing:border-box; }
+#results a.ans-tile:focus-visible, #results .ans-snap:focus-visible, #results .ans-btn2:focus-visible, #results .ans-chip:focus-visible { outline:3px solid #3A1F3D; outline-offset:3px; }
+#results .ans-q { display:inline-flex; align-items:center; gap:6px; font:800 14.5px 'Hanken Grotesk', sans-serif; }
+#results .ans-q svg { width:18px; height:18px; flex:none; }
+#results .ans-dot { width:50px; height:50px; margin-top:4px; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+#results .ans-dot svg { width:22px; height:22px; }
+#results .ans-word { font:400 31px/1 'Gloock', Georgia, serif; white-space:nowrap; letter-spacing:0; }
+#results .ans-sub { font:700 13.5px/1.35 'Hanken Grotesk', sans-serif; }
+#results .ans-tile.ans-yes { background:#DCE6D6; color:#2F5A2A; }
+#results .ans-tile.ans-claim { background:#F6E8C4; color:#4A3500; }
+#results .ans-tile.ans-no { background:#F5D3D6; color:#5E1628; }
+#results .ans-tile.ans-unsure, #results .ans-tile.ans-wait { background:#F9DCC8; color:#2A1630; }
+#results .ans-yes .ans-dot, #results .ans-mini.ans-yes { background:#4C7A3A; color:#FBF4EF; }
+#results .ans-claim .ans-dot, #results .ans-mini.ans-claim { background:#D9A21B; color:#2A1630; }
+#results .ans-no .ans-dot, #results .ans-mini.ans-no { background:#A8324E; color:#FBF4EF; }
+#results .ans-unsure .ans-dot, #results .ans-mini.ans-unsure { background:#E8804C; color:#2A1630; }
+#results .ans-wait .ans-dot, #results .ans-mini.ans-wait { background:#EBC9B4; color:#2A1630; }
+#results .ans-why { margin-top:12px; background:#FBF4EF; border-radius:24px; overflow:hidden; text-align:left; }
+#results .ans-row { display:flex; gap:14px; align-items:flex-start; padding:16px 18px; }
+#results .ans-row + .ans-row { border-top:1px solid #EBDDD5; }
+#results .ans-mini { flex:none; width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+#results .ans-mini svg { width:15px; height:15px; }
+#results .ans-body { flex:1; min-width:0; }
+#results .ans-body p { margin:0; font:400 14.5px/1.5 'Hanken Grotesk', sans-serif; color:#2A1630; }
+#results .ans-body p + p { margin-top:8px; }
+#results .ans-more { display:inline-block; margin-top:8px; font:700 14px/1.4 'Hanken Grotesk', sans-serif; color:#2A1630; text-underline-offset:3px; }
+#results .ans-snap { margin-top:12px; display:flex; align-items:center; justify-content:center; gap:8px; min-height:50px; border-radius:999px; background:#E8804C; color:#2A1630; font:800 15.5px 'Hanken Grotesk', sans-serif; text-decoration:none; }
+#results .ans-snap svg { width:19px; height:19px; }
+#results .ans-btn2 { margin-top:12px; display:block; width:100%; min-height:48px; border-radius:999px; border:1.5px solid #3A1F3D; background:transparent; color:#2A1630; font:800 15px 'Hanken Grotesk', sans-serif; cursor:pointer; }
+#results .ans-link { margin-top:6px; display:block; width:100%; min-height:40px; border:0; background:none; color:#5A4550; font:600 14px 'Hanken Grotesk', sans-serif; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+#results .ans-swaps-k { margin:12px 0 6px !important; font:700 12.5px 'Hanken Grotesk', sans-serif !important; color:#5A4550 !important; }
+#results .ans-chips { display:flex; flex-wrap:wrap; gap:6px; }
+#results .ans-chip { display:inline-flex; align-items:center; gap:5px; min-height:34px; padding:0 12px; border-radius:999px; background:#DCE6D6; color:#2F5A2A; font:700 13px 'Hanken Grotesk', sans-serif; text-decoration:none; }
+#results .ans-chip svg { width:12px; height:12px; }
+#results .ans-allergy { margin-top:10px !important; padding:10px 12px; border-radius:14px; background:#F4E6DE; font-size:13.5px !important; }
+#results .ans-labels { padding:12px 18px 14px; border-top:1px solid #EBDDD5; display:flex; flex-wrap:wrap; gap:6px; }
+#results .ans-label { padding:6px 11px; border-radius:999px; background:#F4E6DE; font:700 12.5px 'Hanken Grotesk', sans-serif; color:#2A1630; }
+#results .ans-ingr { margin-top:12px; background:#FBF4EF; border-radius:18px; padding:14px 18px; text-align:left; }
+#results .ans-ingr summary { font:700 15px 'Hanken Grotesk', sans-serif; cursor:pointer; min-height:24px; }
+#results .ans-ingr > p { margin:10px 0 0; font:400 13.5px/1.55 'Hanken Grotesk', sans-serif; color:#5A4550; overflow-wrap:anywhere; }
+#results .ans-owner { margin-top:4px; }
+#results .ans-find { margin-top:0; }
+#results .ans-find > p:first-child { margin-top:0 !important; }
+#results .ans-dbnote { text-align:center; font-size:13px; color:#6A535D; margin:-6px 12px 16px; }
+@media (max-width:360px) { #results .ans-word { font-size:27px; } #results .ans-q { font-size:13.5px; } }
 </style>
 <link rel="stylesheet" href="css/scanner.css?v=1">
 </head>
@@ -1230,6 +1287,7 @@ el("brandResult").innerHTML = brand
 ? verdictHTML(brand) + (brand.tier !== "good" && brand.tier !== "check" ? "<div id=\"swapSection2\"></div>" : "") + shareWidget("share2")
 : "<p style=\"font-size:13.5px; color:#6A535D; margin:8px 0 0;\">Not on my list yet either - try <a href=\"https://crueltyfree.peta.org/?s=" + encodeURIComponent(input.value) + "\" target=\"_blank\" rel=\"noopener\">PETA's Ultimate Cruelty-Free List</a> or <a href=\"https://www.leapingbunny.org/?s=" + encodeURIComponent(input.value) + "\" target=\"_blank\" rel=\"noopener\">Leaping Bunny</a>.</p>";
 linkBarcodeToBrand(brand, input.value);
+if(brand && el("ansCf")){ setAnswer("cf", cfAnswer(brand, null, true)); fillSwapChips(window.AHK_LAST_NAME || "", "", brand, []); if(window.AHK_VEG_INFO && !window.AHK_VEG_INFO.name){ window.AHK_VEG_INFO = Object.assign(vegInfo(null, brand), { offNonVegan: window.AHK_VEG_INFO.offNonVegan, certLabel: window.AHK_VEG_INFO.certLabel, vegLabel: window.AHK_VEG_INFO.vegLabel }); if(!el("ingredientWatch")) setAnswer("veg", vegAnswer(window.AHK_VEG_INFO, null)); } }
 if(brand && brand.tier !== "good" && brand.tier !== "check" && window.AHKSwap) AHKSwap.render(el("swapSection2"), brand);
 if(brand) wireShareWidget("share2", brand);
 if (brand && window.ahkShowKofiFloat) window.ahkShowKofiFloat();
@@ -1292,6 +1350,154 @@ else { btn.disabled = false; btn.textContent = "send to me"; msg.textContent = "
 });
 });
 }
+/* ---------- The two answers (Ash, 11 Dec) ----------
+   Every barcode result answers the scanner's two questions in the same place: "Cruelty-free?" on
+   the left, "Vegan?" on the right, then a card saying why. The vegan tile is always there, even when
+   I haven't got the ingredients: then it says "Not sure" and offers to read the label. */
+var ANS_ICON = {
+  yes: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  claim: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  no: '<path d="M7 7l10 10M17 7L7 17"/>',
+  unsure: '<path d="M9 9.2a3.1 3.1 0 0 1 6 1c0 2.2-3 2.7-3 4.8"/><path d="M12 18.6h.01"/>',
+  wait: '<circle cx="12" cy="12" r="7.5"/><path d="M12 8v4.2l2.6 1.6"/>'
+};
+var ANS_Q = {
+  cf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 10.4V5.2a1.7 1.7 0 0 1 3.4 0v4.6M12.6 9.8V4.6a1.7 1.7 0 0 1 3.4 0v5.8"/><circle cx="12.6" cy="15" r="5.2"/><path d="M11 14.6h.01M14.2 14.6h.01"/></svg>Cruelty-free?',
+  veg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19l8-8"/></svg>Vegan?'
+};
+var ANS_LEAF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18c-1-7 3-12 13-13 .5 9-4 14-11 13.5"/><path d="M6 18c2-3 5-6 8-7.5"/></svg>';
+var ANS_CAM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+var ANS_SNAP_URL = "ingredient-check.html?scanner=label";
+function ansSvg(state){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ANS_ICON[state] + '</svg>'; }
+function ansTile(kind, s){
+  var tag = s.href ? "a" : "div";
+  return '<' + tag + ' class="ans-tile ans-' + s.state + '" id="' + (kind === "cf" ? "ansCf" : "ansVeg") + '"' + (s.href ? ' href="' + s.href + '"' : '') + '>' +
+    '<span class="ans-q">' + ANS_Q[kind] + '</span>' +
+    '<span class="ans-dot">' + ansSvg(s.state) + '</span>' +
+    '<span class="ans-word">' + s.word + '</span>' +
+    '<span class="ans-sub">' + s.sub + '</span></' + tag + '>';
+}
+function ansRow(kind, r){
+  return '<div class="ans-row" id="' + (kind === "cf" ? "whyCf" : "whyVeg") + '"><span class="ans-mini ans-' + r.state + '">' + ansSvg(r.state) + '</span><div class="ans-body">' + r.html + '</div></div>';
+}
+function setAnswer(kind, a){
+  var t = el(kind === "cf" ? "ansCf" : "ansVeg"); if(t) t.outerHTML = ansTile(kind, a.tile);
+  var r = el(kind === "cf" ? "whyCf" : "whyVeg"); if(r) r.outerHTML = ansRow(kind, a.row);
+}
+function ansCertName(note){
+  var n = String(note || "").toLowerCase();
+  if(/leaping bunny/.test(n)) return "Leaping Bunny";
+  if(/cruelty free international/.test(n)) return "Cruelty Free International";
+  if(/\bpeta\b/.test(n)) return "PETA certified";
+  if(/vegan society/.test(n)) return "The Vegan Society";
+  return "Certified";
+}
+function ansJump(id, label, cls){ return '<button type="button" class="' + (cls || "ans-btn2") + '" data-jump="' + id + '">' + label + '</button>'; }
+/* Cruelty-free: from the brand list. Not certified is never shown as "tests on animals", and the reverse. */
+function cfAnswer(brand, product, identified){
+  if(brand){
+    var full = fullRecord(brand), tier = brand.tier === "unknown" ? "unverified" : brand.tier;
+    var slug = (full && full.slug) || brand.slug || "";
+    var html = '<p>' + escapeAttr(brand.note || "") + '</p>';
+    if(tier !== "good" && tier !== "check") html += '<div class="ans-swaps" id="ansSwaps" hidden></div>';
+    if(slug) html += '<a class="ans-more" href="/brands/' + encodeURIComponent(slug) + '/">See ' + escapeAttr(brand.name) + '&rsquo;s page &rarr;</a>';
+    var t;
+    if(tier === "good" || tier === "check") t = { state: "yes", word: "Yes", sub: ansCertName(brand.note) };
+    else if(tier === "warn") t = { state: "claim", word: "Yes", sub: "But its owner isn&rsquo;t" };
+    else if(tier === "bad") t = { state: "no", word: "No", sub: "Tests on animals" };
+    else if(full && full.claim) t = { state: "claim", word: "Yes", sub: "Its own claim, not certified" };
+    else t = { state: "unsure", word: "Not sure", sub: "Not certified either way" };
+    return { tile: t, row: { state: t.state, html: html } };
+  }
+  var pt = product && product.product_type;
+  if(!identified) return { tile: { state: "unsure", word: "Not sure", sub: "Barcode not found" },
+    row: { state: "unsure", html: '<p>This barcode isn&rsquo;t in the product database yet, so I can&rsquo;t tell which brand it is.</p>' + ansJump("manualBrand", "Search the brand") } };
+  if(pt === "petfood") return { tile: { state: "unsure", word: "Not sure", sub: "Pet food list coming" },
+    row: { state: "unsure", html: '<p>Some pet food companies still test on animals in labs, and I&rsquo;m building a pet food list to show which ones.</p>' + ansJump("manualBrand", "Search the company") } };
+  if(pt === "food") return { tile: { state: "unsure", word: "Not sure", sub: "My list doesn&rsquo;t cover food" },
+    row: { state: "unsure", html: '<p>My cruelty-free list covers beauty, personal care and household brands, so for food the vegan answer is the one to go by.</p>' } };
+  return { tile: { state: "unsure", word: "Not sure", sub: "Brand not on my list yet" },
+    row: { state: "unsure", html: '<p>I haven&rsquo;t checked this brand yet.</p>' + ansJump("sendBarcode", "Ask me to check it") + ansJump("manualBrand", "Or search the brand", "ans-link") } };
+}
+/* Vegan: an animal ingredient wins; then certified, then the brand's own word, then the ingredient check. */
+function vegInfo(product, brand){
+  var full = brand ? fullRecord(brand) : null;
+  var labels = ((product && product.labels_tags) || []).join(" ");
+  return {
+    name: brand ? brand.name : "",
+    certLabel: /vegan-society|v-label-vegan|certified-vegan/i.test(labels),
+    vegLabel: /en:vegan\b/i.test(labels),
+    brandCert: !!(full && full.vegan === "full" && full.veganBasis === "certified"),
+    brandFull: !!(full && full.vegan === "full"),
+    brandPartial: !!(full && full.vegan === "partial"),
+    cert: full && full.veganCert ? String(full.veganCert) : "",
+    offNonVegan: ((product && product.ingredients_analysis_tags) || []).join(" ").indexOf("non-vegan") !== -1,
+    offVegan: /(^| )en:vegan( |$)/.test(((product && product.ingredients_analysis_tags) || []).join(" "))
+  };
+}
+function ansNames(list){ return list.map(function(m){ return escapeAttr(String(m.name || "").toLowerCase()); }).join(", "); }
+function vegAnswer(v, res){
+  var snap = '<a class="ans-snap" href="' + ANS_SNAP_URL + '">' + ANS_CAM + 'Snap the ingredients</a>';
+  var nm = escapeAttr(v.name), a;
+  if(res && res !== "checking" && res.animal.length) a = { state: "no", word: "No", sub: "Animal ingredients", html: '<p>Contains ' + ansNames(res.animal) + '.</p>' };
+  else if(v.brandCert || v.certLabel) a = { state: "yes", word: "Yes", sub: "Certified", html: '<p>' + (v.brandCert ? nm + '&rsquo;s whole range is certified vegan' + (v.cert ? ' (' + escapeAttr(v.cert) + ')' : '') + '.' : 'The product database lists a certified vegan logo on this pack.') + '</p>' };
+  else if(v.brandFull) a = { state: "claim", word: "Yes", sub: "Its own claim", html: '<p>' + nm + ' says its whole range is vegan. It isn&rsquo;t certified.</p>' };
+  else if(v.vegLabel) a = { state: "claim", word: "Yes", sub: "Labelled vegan", html: '<p>The product database says this pack is labelled vegan.</p>' };
+  else if(res === "checking") a = { state: "wait", word: "Checking", sub: "Reading the ingredients", html: '<p>Checking the ingredients&hellip;</p>' };
+  else if(res && res.ambiguous.length) a = { state: "unsure", word: "Not sure", sub: "Check the label", html: '<p>These can come from plants or animals: ' + ansNames(res.ambiguous) + '. The label or the brand can tell you which.</p>' };
+  else if(res && v.offNonVegan) a = { state: "unsure", word: "Not sure", sub: "Check the label", html: '<p>The product database flags it as not vegan, but I can&rsquo;t see an animal ingredient in the list. Check the label.</p>' };
+  else if(res) a = { state: "yes", word: "Yes", sub: "By the ingredients", html: '<p>Nothing animal-derived in the ingredients.</p>' };
+  else if(v.offNonVegan) a = { state: "no", word: "No", sub: "Animal ingredients", html: '<p>The product database lists animal ingredients in this one.</p>' };
+  else if(v.brandPartial) a = { state: "unsure", word: "Not sure", sub: "Snap the label to check", href: ANS_SNAP_URL, html: '<p>Some of ' + nm + '&rsquo;s range is vegan, but I haven&rsquo;t got this one&rsquo;s ingredients yet.</p>' + snap };
+  else a = { state: "unsure", word: "Not sure", sub: "Snap the label to check", href: ANS_SNAP_URL, html: '<p>I haven&rsquo;t got this one&rsquo;s ingredients yet.</p>' + snap };
+  var warned = res && res !== "checking" && res.warned && res.warned.length ? res.warned : [];
+  if(warned.length) a.html += '<p class="ans-allergy"><b>Allergy note:</b> the label says it may contain ' + ansNames(warned) + '. That&rsquo;s about shared factories, not an ingredient, so it doesn&rsquo;t change the vegan answer. Follow it if you have an allergy.</p>';
+  return { tile: { state: a.state, word: a.word, sub: a.sub, href: a.href }, row: { state: a.state, html: a.html } };
+}
+function fillSwapChips(name, brandText, brand, categories){
+  var box = el("ansSwaps");
+  if(!box || !brand) return;
+  var picks = [];
+  try { var t = window.AHK && AHK.swaps && AHK.swaps.matchType(name, categories, brandText || brand.name); if(t && t.picks) picks = t.picks.map(function(p){ return { name: p.brand, slug: p.slug }; }); } catch(e){}
+  if(!picks.length && window.AHKSwap && AHKSwap.findAlternatives){ try { picks = AHKSwap.findAlternatives(AHK_ALL, fullRecord(brand), 3).map(function(b){ return { name: b.name, slug: b.slug }; }); } catch(e){} }
+  picks = picks.filter(function(p){ return p.name; }).slice(0, 3);
+  if(!picks.length) return;
+  box.innerHTML = '<p class="ans-swaps-k">Cruelty-free swaps</p><div class="ans-chips">' + picks.map(function(p){
+    return '<a class="ans-chip" href="' + (p.slug ? '/brands/' + encodeURIComponent(p.slug) + '/' : '#instead') + '">' + ANS_LEAF + escapeAttr(p.name) + '</a>';
+  }).join("") + '</div>';
+  box.hidden = false;
+}
+function brandMoreHTML(brand){
+  var full = fullRecord(brand), out = "";
+  if(full && full.parentCompany){
+    var tier = K_ICONS[brand.tier] ? brand.tier : "unverified";
+    var pn = kNorm(full.parentCompany), fam = AHK_ALL.filter(function(b){ return kNorm(b.parentCompany) === pn; }).length;
+    var prec = null; for(var q = 0; q < AHK_ALL.length; q++){ if(kNorm(AHK_ALL[q].name) === pn){ prec = AHK_ALL[q]; break; } }
+    var ptier = prec ? prec.tier : (tier === "warn" || tier === "bad" ? "bad" : null);
+    out += '<div class="chain"><p class="chain-kick">who owns who</p><div class="chain-node">' + kStamp(tier) + '<b>' + escapeAttr(brand.name) + '</b><span>' + K_SHORT[tier] + '</span></div><div class="chain-link">owned by</div>';
+    out += '<div class="chain-node">' + (ptier ? kStamp(ptier) : '<span class="chain-dot"></span>') + '<b>' + escapeAttr(full.parentCompany) + '</b><span>' + fam + ' brand' + (fam === 1 ? '' : 's') + ' on here</span></div></div>';
+  }
+  return out ? '<div class="k-brand k-scanres ans-owner">' + out + '</div>' : "";
+}
+function ansThumb(product, brand){
+  var img = product && (product.image_front_small_url || product.image_small_url || product.image_front_url);
+  if(img && /^https:\/\//.test(img)) return '<span class="ans-thumb"><img src="' + escapeAttr(img) + '" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>';
+  var full = brand ? fullRecord(brand) : null;
+  if(full && AHK_LOGOS.indexOf(full.slug) !== -1) return '<span class="ans-thumb ans-thumb-logo"><img src="/images/brand-logos/' + full.slug + '.png" alt="" loading="lazy"></span>';
+  return "";
+}
+/* Buttons in the answers jump to the form or search box further down the page */
+document.addEventListener("click", function(e){
+  var b = e.target && e.target.closest ? e.target.closest("[data-jump]") : null;
+  if(!b) return;
+  var t = el(b.getAttribute("data-jump"));
+  if(!t) return;
+  e.preventDefault();
+  t.scrollIntoView({ behavior: "smooth", block: "center" });
+  var f = t.matches && t.matches("input, textarea") ? t : t.querySelector("input:not([type=checkbox]):not([type=hidden]), textarea");
+  if(f) setTimeout(function(){ try { f.focus({ preventScroll: true }); } catch(x){ f.focus(); } }, 350);
+});
+
 function render(product, code, knownBrand){
 var out = "";
 window.AHK_LAST_CODE = code; window.AHK_LAST_NAME = (product && (product.product_name || product.generic_name)) || "";
@@ -1305,80 +1511,56 @@ window.AHK_BRAND_TIER = brand ? brand.tier : "";
 // "Known vegan": the brand is listed as fully vegan, or the product itself carries a vegan label/certification.
 var fullRec = brand ? fullRecord(brand) : null;
 window.AHK_KNOWN_VEGAN = (fullRec && fullRec.vegan === "full") || !!(product && /en:vegan\b|vegan-society|v-label-vegan/i.test((product.labels_tags || []).join(" ")));
-
-// What was scanned, before the verdict on it.
-var head = "";
-if(product){
-head += "<div class=\"card\">";
-if(name) head += "<h3>" + name + "</h3>";
-if(brandText) head += "<p style=\"margin-bottom:12px;\">" + brandText + "</p>";
-var chips = "";
-var an = (product.ingredients_analysis_tags || []).join(" ");
-/* English ingredients first (a UK pack can have a French list on file too) */
-var ingText = product.ingredients_text_en || product.ingredients_text || "";
-if(ingText) chips += "<span id=\"veganChip\" data-off=\"" + (an.indexOf("non-vegan") !== -1 ? "non-vegan" : an.indexOf("en:vegan") !== -1 ? "vegan" : "") + "\"></span>";
-else if(an.indexOf("non-vegan") !== -1) chips += "<span class=\"chip no\">not vegan: contains animal ingredients</span>";
-var labels = (product.labels_tags || []).join(" ");
-LABEL_MAP.forEach(function(L){
-for(var k=0;k<L.keys.length;k++){
-if(labels.indexOf(L.keys[k]) !== -1){ chips += "<span class=\"chip yes\">" + L.label + "</span>"; return; }
-}
-});
-head += chips ? ("<div style=\"margin-bottom:10px;\">" + chips + "</div>") : "";
-if(ingText) head += "<div id=\"ingredientWatch\"></div>";
-else if(window.AHK_KNOWN_VEGAN) head += "<p class=\"rcard-note\" style=\"margin-top:10px;\">No ingredients list on file for this one, but this one is known to be vegan. <a href=\"ingredient-check.html?vegan=1&camera=1\">Photograph the label</a> if you want me to read it.</p>";
-else head += "<p class=\"rcard-note\" style=\"margin-top:10px;\">No ingredients list on file for this one, so I can't tell you whether this product is vegan. <a href=\"ingredient-check.html?camera=1\">Photograph the label</a> and I'll read it directly.</p>";
-head += "</div>";
-}
+var ingText = (product && (product.ingredients_text_en || product.ingredients_text)) || "";
+var categories = (product && product.categories_tags) || [];
+window.AHK_VEG_INFO = vegInfo(product, brand);
 
 try { if(window.posthog) posthog.capture('scan_completed', { scanner: 'barcode', brand_found: !!brand, tier: brand ? brand.tier : null, identified: identified }); } catch(e){}
+
+// The two answers, then why.
+var cf = cfAnswer(brand, product, identified);
+var veg = vegAnswer(window.AHK_VEG_INFO, ingText ? "checking" : null);
+var shownBrand = brandText ? brandText.split(",")[0].trim() : (brand ? brand.name : "");
+var a = '<section class="ans" aria-label="Your answers">';
+if(name || shownBrand) a += '<div class="ans-prod">' + ansThumb(product, brand) + '<div class="ans-prod-t">' + (shownBrand ? '<p class="ans-brand">' + escapeAttr(shownBrand) + '</p>' : '') + (name ? '<h2 class="ans-name">' + escapeAttr(name) + '</h2>' : '') + '</div></div>';
+else a += '<p class="ans-kick">Barcode ' + escapeAttr(code) + '</p>';
+a += '<div class="ans-tiles">' + ansTile("cf", cf.tile) + ansTile("veg", veg.tile) + '</div>';
+a += '<div class="ans-why">' + ansRow("cf", cf.row) + ansRow("veg", veg.row);
+var chips = "", labels = ((product && product.labels_tags) || []).join(" ");
+LABEL_MAP.forEach(function(L){ for(var k = 0; k < L.keys.length; k++){ if(labels.indexOf(L.keys[k]) !== -1){ chips += '<span class="ans-label">' + L.label + '</span>'; return; } } });
+if(chips) a += '<div class="ans-labels">' + chips + '</div>';
+a += '</div>';
+if(ingText) a += '<details class="ans-ingr"><summary>See the ingredients I checked</summary><p>' + escapeAttr(ingText) + '</p><div id="ingredientWatch"></div></details>';
+a += '</section>';
+
 if(brand){
-out += verdictHTML(brand);
+out += brandMoreHTML(brand);
 out += "<div id=\"instead\" hidden></div>";
 if(brand.tier !== "good" && brand.tier !== "check") out += "<div id=\"swapSection\"></div>";
 out += shareWidget("share1");
 if (window.ahkShowKofiFloat) window.ahkShowKofiFloat();
-} else if(!identified){
-// Truly nothing came back -- no product identified at all, so this
-// is the only case that should lead with the "not on my list yet"
-// card. When the product WAS identified (below), that card would
-// wrongly read as a total dead end even though we do have a result.
-out += "<div class=\"rcard v-unknown\">";
-out += "<div class=\"rcard-top\"><div class=\"rcard-badge\" aria-hidden=\"true\">?</div><div><div class=\"rcard-name\">not on my list yet</div><div class=\"rcard-headline\">let's try another way</div></div></div>";
-out += "<p class=\"rcard-note\">The public barcode database doesn't have every product - own-brand and retailer ranges especially. That doesn't mean the brand itself isn't covered. Got the packet in your hand? You can also <a href=\"ingredient-check.html?camera=1\">photograph the ingredients list</a> instead and I'll read it directly, no barcode needed. Medicines and supplements aren't in the barcode database: photograph the &ldquo;other ingredients&rdquo; list on the box or leaflet instead. Never stop or swap a prescribed medicine without talking to your GP or pharmacist first.</p>";
-out += brandSearchWidget();
-out += "</div>";
-}
-if(!brand && identified){
-// The product itself was identified, just not its cruelty-free
-// status -- a softer, secondary note rather than the big "not on
-// my list" card, and it sits after the product info instead of
-// before it.
-out += "<div class=\"card\">";
-out += "<p class=\"section-label\" style=\"margin-top:0;\">cruelty-free status</p>";
-if(product && product.product_type === "petfood") out += "<p style=\"font-size:13.5px; color:#5A4550; margin-bottom:14px;\">This looks like pet food. Some pet food companies still test on animals in labs, and I'm building a pet food list to show which ones. For now, you can search the company below.</p>";
-else if(product && product.product_type === "food") out += "<p style=\"font-size:13.5px; color:#5A4550; margin-bottom:14px;\">This looks like food or drink. My cruelty-free list covers beauty, personal care and household brands, so for food the vegan check above is the part to go by. If the ingredients look wrong, <a href=\"ingredient-check.html?camera=1\">photograph the label</a> and I'll read it directly.</p>";
-else out += "<p style=\"font-size:13.5px; color:#5A4550; margin-bottom:14px;\">I don't have this brand in my cruelty-free list yet, so I can't give a verdict on it. You can also <a href=\"ingredient-check.html?camera=1\">photograph the ingredients list</a> to check what's actually in it.</p>";
-out += brandSearchWidget();
-out += "</div>";
+} else {
+out += "<div class=\"card ans-find\">" + brandSearchWidget() + "</div>";
+if(!identified) out += "<p class=\"rcard-note ans-dbnote\">The public barcode database doesn't have every product, own-brand and retailer ranges especially. Medicines and supplements aren't in it either.</p>";
 }
 if(!brand){
 if(identified) out += sendBarcodeWidget(code, brandText, name);
 try { if(window.posthog) posthog.capture('barcode_not_listed', { barcode: code, brand_text: brandText, product_name: name }); } catch(e){}
 }
 out += sourceBlock(brandText);
-el("results").innerHTML = "<div class=\"result-in\">" + scanAgainMarkup() + head + out + "</div>";
+el("results").innerHTML = "<div class=\"result-in\">" + scanAgainMarkup() + a + out + "</div>";
 showResultCard();
 resultOnly();
 if(brand && brand.tier !== "good" && brand.tier !== "check" && window.AHKSwap) AHKSwap.render(el("swapSection"), brand);
 // "Instead": product-type swaps (data/swaps.json). Renders nothing unless the product type is recognised.
-if(brand && window.AHK && AHK.swaps){ try { AHK.swaps.load('data/swaps.json').then(function(){ AHK.swaps.render(el("instead"), { product: name, brand: brandText || brand.name, verdict: brand.tier, categories: (product && product.categories_tags) || [] }); }); } catch(e){} }
+if(brand && window.AHK && AHK.swaps){ try { AHK.swaps.load('data/swaps.json').then(function(){ fillSwapChips(name, brandText, brand, categories); AHK.swaps.render(el("instead"), { product: name, brand: brandText || brand.name, verdict: brand.tier, categories: categories }); }); } catch(e){ fillSwapChips(name, brandText, brand, categories); } }
+else if(brand) fillSwapChips(name, brandText, brand, categories);
 if(brand) wireShareWidget("share1", brand);
 if(!brand) wireBrandLookup();
 wireReportWidget();
 if(!brand && identified) wireSendBarcode();
 wireScanAgain();
-if(product && (product.ingredients_text_en || product.ingredients_text)) renderIngredientWatch(product.ingredients_text_en || product.ingredients_text, "ingredientWatch");
+if(ingText) renderIngredientWatch(ingText, "ingredientWatch");
 }
 
 // Checks a product's actual ingredients list (as text, straight from Open
@@ -1407,6 +1589,7 @@ var ambiguous = matches.filter(function(m){ return m.type === "ambiguous"; });
 // when the ingredient check itself found nothing animal-derived or doubtful.
 var vc = el("veganChip");
 var brandVegan = !!window.AHK_KNOWN_VEGAN;
+if(window.AHK_VEG_INFO && el("ansVeg")) setAnswer("veg", vegAnswer(window.AHK_VEG_INFO, { animal: animal, ambiguous: ambiguous, warned: (LAST_WATCH && LAST_WATCH.warned) || [] }));
 if(vc){
 if(animal.length) vc.outerHTML = "<span class=\"chip no\">not vegan: contains " + animal.map(function(m){ return m.name.toLowerCase(); }).join(", ") + "</span>";
 else if(ambiguous.length && brandVegan) vc.outerHTML = "<span class=\"chip yes\">vegan</span>";

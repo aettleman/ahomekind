@@ -6,6 +6,8 @@ var dict = require("../data/ingredients.json");
 function names(list, type){ return list.filter(function(e){ return e.type === type; }).map(function(e){ return e.name; }); }
 
 var CASES = [
+  { n: "shea butter by its Latin name is a plant", t: "Aqua, Butyrospermum Parkii Butter, Theobroma Cacao Seed Butter, Persea Gratissima Butter, Parfum", animal: [], maybe: [], clean: ["Butter"] },
+  { n: "plain butter is still dairy", t: "Wheat Flour, Butter (Milk), Sugar, Salt", animal: ["Butter", "Milk"], maybe: [] },
   { n: "Oreo UK: may contain milk, soya and sunflower lecithin", t: "Wheat Flour, Sugar, Palm Oil, Rapeseed Oil, Fat Reduced Cocoa Powder 4.5%, Wheat Starch, Glucose-Fructose Syrup, Raising Agents (Potassium Hydrogen Carbonates, Ammonium Hydrogen Carbonates, Sodium Hydrogen Carbonates), Salt, Emulsifiers (Soya Lecithin, Sunflower Lecithin), Flavouring. May contain Milk.", animal: [], maybe: [], warned: ["Milk"] },
   { n: "Oreo OCR with line breaks", t: "Emulsifiers (Soya Lecithin, Sunflower\nLecithin), Flavouring. May\ncontain Milk", animal: [], maybe: [], warned: ["Milk"] },
   { n: "Oreo OCR, no full stop", t: "Salt, Emulsifiers (Soya Lecithin, Sunflower Lecithin), Flavouring May contain Milk", animal: [], maybe: [], warned: ["Milk"] },

@@ -27648,7 +27648,10 @@
       },
       {
         "label": "Revolution Beauty: \"Everything we produce is cruelty-free and always has been\" and certified by PETA",
-        "url": "https://www.revolutionbeauty.com/uk/en/brands"
+        "url": "https://www.revolutionbeauty.com/uk/en/brands",
+        "kind": [
+          "cf"
+        ]
       }
     ],
     "certs": {
