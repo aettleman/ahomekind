@@ -5161,6 +5161,23 @@ def _s106():
 _s106()
 
 
+# 107. Shop (Ash, 11 Dec): Teemill confirmed in writing that the mug and the tea towel are vegan and cruelty-free
+#      (no animal ingredients in the mug or its other materials), so every product card now carries the green leaf.
+def _s107():
+    leaf = ('<span class="ahk-stamp tier-good k-pc-stamp" title="Cruelty-free and vegan" aria-label="Cruelty-free and vegan">'
+            '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+            '<path d="M6 18c-1-7 3-12 13-13 .5 9-4 14-11 13.5"/><path d="M6 18c2-3 5-6 8-7.5"/></svg></span>')
+    def f(t):
+        t = re.sub(r'(<a class="k-pc" href="[^"]*"[^>]*><span class="k-pc-img">)(?!<span class="ahk-stamp)', lambda m: m.group(1) + leaf, t)
+        # The mug is ceramic, so the pill says the fabric is organic cotton; the old description still described the removed "picks" tab.
+        t = t.replace('</i>100% organic cotton</li>', '</i>100% organic cotton fabric</li>', 1)
+        d = "Organic cotton tees, hoodies, totes and homeware, every piece vegan and cruelty-free. For anyone who cares about animals, vegan or not."
+        t = t.replace('content="Cruelty-free and vegan product recommendations from Home Kind."', 'content="%s"' % d)
+        return t
+    n = _rw("shop.html", f)
+    print("Section 107 applied: green leaf on every shop product%s" % ("" if n else " (already there)"))
+_s107()
+
 # 104. The scanners' slim brand file, rebuilt from brands.json on every run so it never goes stale.
 def _s104():
     import json as _j
