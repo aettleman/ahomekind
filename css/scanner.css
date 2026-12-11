@@ -81,3 +81,44 @@ html.ahk-scn-on,html.ahk-scn-on body{overscroll-behavior:none}
 .ahk-scn-mic[hidden]{display:none}
 .ahk-scn-mic.on{background:#C2613A;color:#FBF4EF}
 .ahk-scn-note[hidden]{display:none}
+/* 11 Dec: front of the pack, several label photos, filming it turning */
+.ahk-scn-flash{position:absolute;inset:0;background:#FFFFFF;opacity:0;pointer-events:none;z-index:4}
+.ahk-scn-flash.on{animation:ahkScnFlash .35s ease-out}
+@keyframes ahkScnFlash{0%{opacity:.7}100%{opacity:0}}
+.ahk-scn-turn{position:absolute;left:4%;right:4%;bottom:-30px;width:92%;height:40px;display:none}
+.ahk-scn[data-mode="label"] .ahk-scn-turn{display:block;opacity:.9}
+.ahk-scn.filming .ahk-scn-turn{animation:ahkScnSway 1.6s ease-in-out infinite}
+@keyframes ahkScnSway{0%,100%{transform:translateX(0)}50%{transform:translateX(-12px)}}
+.ahk-scn-ask{display:flex;flex-direction:column;align-items:center;width:100%}
+.ahk-scn-ask[hidden],.ahk-scn-pick[hidden]{display:none}
+.ahk-scn-front{margin-top:14px;min-height:46px;padding:0 18px;display:inline-flex;align-items:center;gap:8px;border-radius:999px;border:1.5px solid #3A1F3D;background:transparent;color:#2A1630;font-size:15px;font-weight:700;cursor:pointer}
+.ahk-scn-front[hidden]{display:none}
+.ahk-scn.reading .ahk-scn-front{opacity:.5;pointer-events:none}
+.ahk-scn-pick{display:flex;flex-direction:column;align-items:center;width:100%}
+.ahk-scn-picks{margin-top:14px;display:flex;flex-direction:column;gap:8px;width:100%}
+.ahk-scn-pickb{min-height:50px;border-radius:16px;border:1.5px solid #E5CFC4;background:#FFFFFF;color:#2A1630;font-size:17px;font-weight:700;cursor:pointer}
+.ahk-scn-pickb:focus-visible,.ahk-scn-front:focus-visible,.ahk-scn-done:focus-visible,.ahk-scn-link:focus-visible{outline:3px solid #E8804C;outline-offset:3px}
+.ahk-scn-sub{margin:6px 0 0;font-size:14.5px;line-height:1.4;color:#5A4550}
+.ahk-scn-shotrow{width:100%;margin-top:10px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center}
+.ahk-scn-shotrow .ahk-scn-shutter{margin-top:0}
+.ahk-scn-thumbs{display:flex;justify-content:flex-end;padding-right:14px;min-height:46px}
+.ahk-scn-thumb{position:relative;flex:none;width:34px;height:46px;border-radius:9px;border:2px solid #FFFFFF;background:#E5CFC4 center/cover no-repeat;box-shadow:0 4px 10px rgba(42,22,48,.2)}
+.ahk-scn-thumb+.ahk-scn-thumb{margin-left:-16px}
+.ahk-scn-thumb b{position:absolute;right:-6px;bottom:-6px;width:18px;height:18px;border-radius:50%;background:#4C7A3A;color:#FBF4EF;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.ahk-scn-donebox{display:flex;justify-content:flex-start;padding-left:14px}
+.ahk-scn-done{display:inline-flex;align-items:center;gap:7px;min-height:46px;padding:0 14px;border:0;border-radius:999px;background:#3A1F3D;color:#FBF4EF;font-size:15px;font-weight:800;cursor:pointer}
+.ahk-scn-done[hidden]{display:none}
+.ahk-scn-done b{min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#FBF4EF;color:#2A1630;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
+.ahk-scn-more{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px;margin-top:6px}
+.ahk-scn-more .ahk-scn-link{gap:6px;margin-top:4px}
+.ahk-scn-more .ahk-scn-link svg{width:18px;height:18px}
+/* filming: the shutter becomes a stop button with the time going round it */
+.ahk-scn.filming .ahk-scn-shutter{border-color:transparent;background:conic-gradient(#E8804C calc(var(--ahk-scn-p,0) * 360deg),#F1E3DA 0)}
+.ahk-scn.filming .ahk-scn-shutter span{width:62px;height:62px;border-radius:50%;background:#FBF4EF;position:relative}
+.ahk-scn.filming .ahk-scn-shutter span::after{content:"";position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:6px;background:#C2613A}
+.ahk-scn.filming .ahk-scn-thumbs,.ahk-scn.filming .ahk-scn-donebox,.ahk-scn.filming .ahk-scn-more,.ahk-scn.filming .ahk-scn-tabs{visibility:hidden}
+.ahk-scn.reading .ahk-scn-pill::before,.ahk-scn.filming .ahk-scn-pill::before{background:#9DBB88}
+@media (max-height:680px){.ahk-scn-sub{display:none}.ahk-scn-front{margin-top:10px}}
+@media (prefers-reduced-motion:reduce){.ahk-scn.filming .ahk-scn-turn,.ahk-scn-flash.on{animation:none}}
+.ahk-scn.frontfirst .ahk-scn-frame{width:min(86vw,360px);height:min(40vh,300px)}
+.ahk-scn.frontfirst .ahk-scn-line{display:none}

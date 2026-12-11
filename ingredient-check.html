@@ -588,7 +588,7 @@ setStatus("I couldn't open the camera here. You can type the ingredients or choo
 // The one scanner (js/scanner.js): Label, Type and Speak are handled here; Barcode goes to the scan page.
 function openScanner(m){
 if(!window.AHKScanner){ openCamOld(); return; }
-AHKScanner.open({ mode: m || "label", modes: ["label", "type"], listen: m === "speak", onLabel: handlePhoto,
+AHKScanner.open({ mode: m || "label", modes: ["label", "type"], listen: m === "speak", onLabel: handlePhoto, onLabels: handlePhotos,
   onText: function(t){ el("icText").value = t; setStatus(""); showResult(t, null, "typed"); try { el("results").scrollIntoView({ behavior: "smooth", block: "start" }); } catch(e){} } });
 }
 function openCam(){ openScanner("label"); }
@@ -683,6 +683,63 @@ var reader = new FileReader();
 reader.onload = function(ev){ handlePhoto(ev.target.result); };
 reader.readAsDataURL(f);
 });
+/* Several photos of one label (a round bottle turned between them, or frames from filming it):
+   each is read, then the lists are joined into one. A line break mid-ingredient is joined back up,
+   and an ingredient seen in two photos (where they overlap) is only kept once. A word cut off at the
+   edge of one photo gives way to the whole word from the next. */
+function joinReads(texts){
+var items = [], keys = [];
+function key(s){ return s.toLowerCase().replace(/[^a-z0-9]/g, ""); }
+function dropKeyChars(s, k){ var i = 0; while(i < s.length && k > 0){ if(/[a-z0-9]/i.test(s[i])) k--; i++; } return s.slice(i); }
+texts.forEach(function(tx, n){
+  var parts = String(tx || "").replace(/-\n/g, "").replace(/\n+/g, " ").split(/[,;•]|\.\s/).map(function(r){ return r.replace(/\s+/g, " ").trim(); }).filter(function(s){ return key(s).length >= 2; });
+  parts.forEach(function(s, j){
+    var k = key(s), edge = j === 0 || j === parts.length - 1;
+    // where two photos meet, the last ingredient of one and the first of the next are often two halves
+    if(n > 0 && j === 0 && keys.length){
+      var pk = keys[keys.length - 1];
+      for(var L = Math.min(pk.length, k.length) - 1; L >= 4; L--){
+        if(pk.slice(-L) === k.slice(0, L)){ var rest = dropKeyChars(s, L); items[items.length - 1] += rest; keys[keys.length - 1] = key(items[items.length - 1]); return; }
+      }
+    }
+    for(var i = 0; i < keys.length; i++){
+      if(keys[i] === k) return;
+      if(edge && (keys[i].slice(-k.length) === k || keys[i].slice(0, k.length) === k)) return;   // a cut-off end of one already kept
+      if(k.length >= 5 && keys[i].length >= 5){
+        if(keys[i].indexOf(k) !== -1) return;
+        if(k.indexOf(keys[i]) !== -1){ items[i] = s; keys[i] = k; return; }
+      }
+    }
+    items.push(s); keys.push(k);
+  });
+});
+return items.join(", ");
+}
+function handlePhotos(list){
+list = (list || []).filter(Boolean);
+if(list.length < 2){ if(list[0]) handlePhoto(list[0]); return; }
+closeCam(); setStatus("");
+el("results").innerHTML = "<div class=\"icx-reading\"><img src=\"" + list[0] + "\" alt=\"\"><div style=\"flex:1\"><p id=\"icReadMsg\">Reading photo 1 of " + list.length + "…</p><div class=\"icx-bar\"><span id=\"icReadBar\"></span></div></div></div>";
+try { el("results").scrollIntoView({ behavior: "smooth", block: "start" }); } catch(e2){}
+var texts = [], i = 0;
+function next(){
+  if(i >= list.length){ finish(); return; }
+  if(el("icReadMsg")) el("icReadMsg").textContent = "Reading photo " + (i + 1) + " of " + list.length + "…";
+  readText(list[i], function(m){
+    if(m.status === "recognizing text" && el("icReadBar")) el("icReadBar").style.width = Math.max(4, Math.round(((i + m.progress) / list.length) * 100)) + "%";
+  }).then(function(text){ texts.push(text || ""); i++; next(); }, function(err){ if(i === 0){ el("results").innerHTML = ""; setStatus(readError(err)); return; } i++; next(); });
+}
+function finish(){
+  var text = joinReads(texts.filter(function(x){ return letterCount(x) >= 12; }));
+  if(letterCount(text) < 12){
+    el("results").innerHTML = "<div class=\"verdict note\"><p class=\"verdict-title\">Oops, I didn\u2019t catch that</p><p class=\"verdict-body\">I couldn\u2019t find any words in those photos. Try again a little closer to the ingredients, straight on and in good light.</p><p style=\"margin:12px 0 0\"><button type=\"button\" class=\"icx-fix\" id=\"icRetry\">Try again</button></p></div>";
+    if(el("icRetry")) el("icRetry").addEventListener("click", openCam);
+    return;
+  }
+  showResult(text, list[0], "photo");
+}
+next();
+}
 function handlePhoto(data){
 closeCam(); setStatus("");
 el("results").innerHTML = "<div class=\"icx-reading\"><img src=\"" + data + "\" alt=\"\"><div style=\"flex:1\"><p id=\"icReadMsg\">Reading the ingredients…</p><div class=\"icx-bar\"><span id=\"icReadBar\"></span></div></div></div>";
