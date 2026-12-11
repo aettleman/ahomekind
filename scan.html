@@ -686,11 +686,19 @@ body.scan-v2.scan-result-page .sv-answers { display:none !important; }
 #results .ans-find { margin-top:0; }
 #results .ans-find > p:first-child { margin-top:0 !important; }
 #results .ans-dbnote { text-align:center; font-size:13px; color:#6A535D; margin:-6px 12px 16px; }
-#results .ans-front { margin:0 0 12px; font:600 13.5px/1.45 'Hanken Grotesk', sans-serif; color:#5A4550; }
-#results .ans-inline { border:0; background:none; padding:0 2px; min-height:32px; font:700 13.5px 'Hanken Grotesk', sans-serif; color:#2A1630; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+#results .ans-front { margin:0 0 12px; padding:12px 14px; border-radius:18px; background:#FBF4EF; text-align:center; }
+#results .ans-front p { margin:0; font:600 14.5px/1.45 'Hanken Grotesk', sans-serif; color:#2A1630; }
+#results .ans-front-btns { display:flex; gap:8px; justify-content:center; margin-top:10px; }
+#results .ans-front-btns button { min-height:44px; padding:0 18px; border-radius:999px; font:800 15px 'Hanken Grotesk', sans-serif; cursor:pointer; }
+#results .ans-yes { border:0; background:#3A1F3D; color:#FBF4EF; }
+#results .ans-no { border:1.5px solid #3A1F3D; background:transparent; color:#2A1630; }
+#results .ans-front-name { display:flex; gap:8px; margin-top:10px; }
+#results .ans-front-name input { flex:1; min-width:0; min-height:44px; padding:0 12px; border:1.5px solid #E5CFC4; border-radius:12px; font:500 16px 'Hanken Grotesk', sans-serif; color:#2A1630; background:#FFFFFF; }
+#results .ans-front-name button { min-height:44px; padding:0 16px; border:0; border-radius:999px; background:#3A1F3D; color:#FBF4EF; font:800 15px 'Hanken Grotesk', sans-serif; cursor:pointer; }
+#results .ans-front-btns button:focus-visible, #results .ans-front-name button:focus-visible, #results .ans-front-name input:focus-visible { outline:3px solid #E8804C; outline-offset:2px; }
 @media (max-width:360px) { #results .ans-word { font-size:27px; } #results .ans-q { font-size:13.5px; } }
 </style>
-<link rel="stylesheet" href="css/scanner.css?v=1">
+<link rel="stylesheet" href="css/scanner.css?v=2">
 </head>
 <body class="scan-v2 sv-d">
 <a href="#main" class="skip-link">skip to content</a>
@@ -800,7 +808,8 @@ body.scan-v2.scan-result-page .sv-answers { display:none !important; }
 <script src="js/site.js?v=11"></script>
 <script src="js/ingredient-match.js?v=1"></script>
 <script src="js/vendor/zxing-0.23.0.min.js"></script>
-<script src="js/scanner.js?v=1"></script>
+<script src="js/front-read.js?v=1"></script>
+<script src="js/scanner.js?v=2"></script>
 <script>
 var BRANDS = [
 {match:["e.l.f","elf cosmetics"], name:"e.l.f. Cosmetics", tier:"good", note:"Independently owned, PETA and Vegan Society certified."},
@@ -1249,9 +1258,7 @@ var code = window.AHK_LAST_CODE;
 if(!code) return;
 try {
 if(brand){
-var all = JSON.parse(localStorage.getItem("ahk-linked-barcodes") || "{}");
-all[code] = { brand: brand.name, product: window.AHK_LAST_NAME || "", tier: brand.tier, note: brand.note || "" };
-localStorage.setItem("ahk-linked-barcodes", JSON.stringify(all));
+rememberBarcode(code, brand, window.AHK_LAST_NAME || "");
 }
 } catch(e){}
 try {
@@ -1302,7 +1309,7 @@ var AHK_SENT = {};
 // Every submission goes to Ash's private review page. Nothing becomes visible
 // to other people until she approves it there.
 function submitToInbox(p){
-var k = p.barcode + "|" + (p.brand || "").toLowerCase();
+var k = p.barcode + "|" + (p.brand || "").toLowerCase() + (p.update ? "|" + (p.product || "") : "") + (p.unknown ? "|unknown" : "") + (p.auto ? "|auto" : "");
 if(AHK_SENT[k]) return Promise.resolve(true);
 AHK_SENT[k] = true;
 return fetch(INBOX + "/submit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(p) })
@@ -1402,6 +1409,7 @@ function cfAnswer(brand, product, identified){
     var slug = (full && full.slug) || brand.slug || "";
     var html = '<p>' + escapeAttr(brand.note || "") + '</p>';
     if(tier !== "good" && tier !== "check") html += '<div class="ans-swaps" id="ansSwaps" hidden></div>';
+    if(tier === "bad" && FRONT_NOW && FRONT_NOW.claims && FRONT_NOW.claims.cf) html += '<p class="ans-allergy"><b>The pack says cruelty-free.</b> My list says this brand tests on animals, for the reason above. Check whether the logo is a real certification, such as Leaping Bunny or PETA.</p>';
     if(slug) html += '<a class="ans-more" href="/brands/' + encodeURIComponent(slug) + '/">See ' + escapeAttr(brand.name) + '&rsquo;s page &rarr;</a>';
     var t;
     if(tier === "good" || tier === "check") t = { state: "yes", word: "Yes", sub: ansCertName(brand.note) };
@@ -1445,6 +1453,7 @@ function vegAnswer(v, res){
   else if(v.brandCert || v.certLabel) a = { state: "yes", word: "Yes", sub: "Certified", html: '<p>' + (v.brandCert ? nm + '&rsquo;s whole range is certified vegan' + (v.cert ? ' (' + escapeAttr(v.cert) + ')' : '') + '.' : 'The product database lists a certified vegan logo on this pack.') + '</p>' };
   else if(v.brandFull) a = { state: "claim", word: "Yes", sub: "Its own claim", html: '<p>' + nm + ' says its whole range is vegan. It isn&rsquo;t certified.</p>' };
   else if(v.vegLabel) a = { state: "claim", word: "Yes", sub: "Labelled vegan", html: '<p>The product database says this pack is labelled vegan.</p>' };
+  else if(v.packVegan) a = { state: "claim", word: "Yes", sub: "Says vegan on the pack", html: '<p>The pack says it&rsquo;s vegan. That&rsquo;s the brand&rsquo;s own claim, not a certification on my list.</p>' };
   else if(res === "checking") a = { state: "wait", word: "Checking", sub: "Reading the ingredients", html: '<p>Checking the ingredients&hellip;</p>' };
   else if(res && res.ambiguous.length) a = { state: "unsure", word: "Not sure", sub: "Check the label", html: '<p>These can come from plants or animals: ' + ansNames(res.ambiguous) + '. The label or the brand can tell you which.</p>' };
   else if(res && v.offNonVegan) a = { state: "unsure", word: "Not sure", sub: "Check the label", html: '<p>The product database flags it as not vegan, but I can&rsquo;t see an animal ingredient in the list. Check the label.</p>' };
@@ -1500,96 +1509,39 @@ document.addEventListener("click", function(e){
   if(f) setTimeout(function(){ try { f.focus({ preventScroll: true }); } catch(x){ f.focus(); } }, 350);
 });
 
-/* ---------- Reading the front of the pack (11 Dec) ----------
-   The scanner reads the words on the front; this works out which of them is a brand on my list.
-   Only whole names and their other names count, never a look-alike: a name one letter out is only
-   ever offered as "Is it one of these?". Big words count most, because the brand is usually the
-   biggest thing on the pack, and everyday words ("Simple", "Method") only count when they're big.
-   What's left over that's big ("Nutrisse", "Hairspray") is taken as what the product is. */
-var FRONT_KEYS = null;
-var FRONT_SKIP = ["new","with","and","for","the","of","up","to","weeks","week","ml","g","pack","x","free","from","vegan","natural","all","in","your","our","by","plus","more","less","up to"];
-function frontWords(s){ return String(s || "").replace(/\(.*?\)/g, " ").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim(); }
-function frontKeys(){
-  if(FRONT_KEYS && FRONT_KEYS.n === AHK_ALL.length) return FRONT_KEYS.map;
-  var map = {};
-  AHK_ALL.forEach(function(b){
-    [b.name].concat(b.aliases || []).forEach(function(nm){
-      var w = frontWords(nm).replace(/^the /, ""), k = w.replace(/ /g, "");
-      if(k.length < 3) return;
-      (map[k] = map[k] || []).push({ b: b, n: w.split(" ").length });
-    });
-  });
-  FRONT_KEYS = { n: AHK_ALL.length, map: map };
-  return map;
+/* ---------- Snap the product (11 Dec, rebuilt after the Garnier hair dye came back as "Bold") ----------
+   Reading the pack and deciding the brand live in js/front-read.js (the rules are written there).
+   This page supplies the brand list and the everyday-words list, and handles what happens next:
+   - "sure": the answer shows straight away, with "I read Garnier on the front. Is that right?"
+   - picked from "Is it one of these?", or typed: the person has said which brand it is.
+   - a barcode the product database doesn't know is only remembered once the person says the brand is right,
+     and then they can say what the product is (filled in with what was read). Never the photo. */
+var FRONT_COMMON = null;
+fetch("data/front-words.json").then(function(r){ return r.json(); }).then(function(d){ var m = {}; (d.common || []).forEach(function(w){ m[w] = 1; }); FRONT_COMMON = m; }).catch(function(){ FRONT_COMMON = null; });
+function matchFront(read){
+  if(!window.AHKFront) return { state: "none", candidates: [] };
+  if(!AHK_ALL || !AHK_ALL.length) return { state: "none", candidates: [], notReady: true };
+  /* until the everyday-words list has loaded, every one-word brand name is treated as an everyday word: more questions, never a guess */
+  return AHKFront.match(read, AHK_ALL, { common: FRONT_COMMON || { "*": 1 } });
 }
-function frontLev(a, b, max){
-  /* letters out of place count once ("GARNEIR" is one away from Garnier) */
-  if(Math.abs(a.length - b.length) > max) return max + 1;
-  var d = [], i, j;
-  for(i = 0; i <= a.length; i++){ d[i] = [i]; }
-  for(j = 0; j <= b.length; j++) d[0][j] = j;
-  for(i = 1; i <= a.length; i++){
-    var lo = max + 1;
-    for(j = 1; j <= b.length; j++){
-      var c = a[i - 1] === b[j - 1] ? 0 : 1;
-      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c);
-      if(i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
-      if(d[i][j] < lo) lo = d[i][j];
-    }
-    if(lo > max) return max + 1;
-  }
-  return d[a.length][b.length];
+var LINKS_KEY = "ahk-linked-barcodes-v2";
+(function(){ try { localStorage.removeItem("ahk-linked-barcodes"); } catch(e){} })();   // the old list could hold a wrong guess from the first front reader
+function linkedBarcodes(){ try { return JSON.parse(localStorage.getItem(LINKS_KEY) || "{}"); } catch(e){ return {}; } }
+function rememberBarcode(code, brand, product){
+  if(!code || !brand) return;
+  try { var all = linkedBarcodes(); all[code] = { brand: brand.name, product: product || "", tier: brand.tier, note: brand.note || "" }; localStorage.setItem(LINKS_KEY, JSON.stringify(all)); } catch(e){}
 }
-function matchFront(r){
-  var keys = frontKeys(), all = (r && r.words) || [];
-  var words = all.filter(function(w){ return w.conf >= 50; }).map(function(w){ return { t: w.text, k: frontWords(w.text).replace(/ /g, ""), h: w.h || 1, conf: w.conf, line: w.line }; }).filter(function(w){ return w.k.length >= 2; });
-  if(!words.length) return { candidates: [], guess: "" };
-  var maxH = Math.max.apply(null, words.map(function(w){ return w.h; })) || 1, c = {};
-  function add(b, score, exact, span){ if(!c[b.slug] || c[b.slug].score < score) c[b.slug] = { slug: b.slug, name: b.name, brand: b, score: score, exact: exact, span: span }; }
-  for(var i = 0; i < words.length; i++){
-    var key = "", hs = 0, cs = 0;
-    for(var n = 1; n <= 4 && i + n - 1 < words.length; n++){
-      var w = words[i + n - 1];
-      if(w.line !== words[i].line) break;
-      key += w.k; hs += w.h; cs += w.conf;
-      var rel = hs / n / maxH, conf = cs / n / 100, hits = keys[key];
-      if(!hits) continue;
-      hits.forEach(function(e){
-        if(e.n === 1 && n === 1 && (key.length < 4 || COMMON_WORD_BRANDS.indexOf(key) !== -1 || FRONT_SKIP.indexOf(key) !== -1) && rel < 0.7) return;
-        add(e.b, rel * conf * (1 + 0.25 * (n - 1)) * (key.length >= 5 ? 1 : 0.8), true, [i, i + n - 1]);
-      });
-    }
-  }
-  if(!Object.keys(c).length){
-    var ks = Object.keys(keys);
-    words.forEach(function(w, i){
-      if(w.k.length < 6 || w.conf < 60) return;
-      ks.forEach(function(k){
-        if(k[0] !== w.k[0] || Math.abs(k.length - w.k.length) > 1) return;
-        var dist = k === w.k ? 0 : frontLev(k, w.k, 1);
-        if(dist === 1) keys[k].forEach(function(e){ add(e.b, w.h / maxH * 0.5, false, [i, i]); });
-      });
-    });
-  }
-  var list = Object.keys(c).map(function(s){ return c[s]; }).sort(function(a, b){ return b.score - a.score; }).slice(0, 3);
-  // what it is: the biggest words left that aren't the brand or filler
-  var used = {}, lines = {}, brandBits = list[0] ? frontWords(list[0].name).split(" ") : [];
-  if(list[0] && list[0].span) for(var u = list[0].span[0]; u <= list[0].span[1]; u++) used[u] = 1;
-  words.forEach(function(w, i){
-    if(used[i] || w.conf < 60 || !/[a-z]{3,}/i.test(w.t) || brandBits.indexOf(w.k) !== -1 || FRONT_SKIP.indexOf(w.k) !== -1) return;
-    (lines[w.line] = lines[w.line] || []).push(w);
-  });
-  var big = Object.keys(lines).map(function(l){ var ws = lines[l]; return { line: +l, h: ws.reduce(function(s, w){ return s + w.h; }, 0) / ws.length, text: ws.map(function(w){ return w.t.replace(/[^\w'&+-]/g, ""); }).join(" ") }; })
-    .filter(function(x){ return x.h >= maxH * 0.3; }).sort(function(a, b){ return b.h - a.h; }).slice(0, 2).sort(function(a, b){ return a.line - b.line; });
-  var guess = big.map(function(x){ return x.text; }).join(" ").replace(/\s+/g, " ").trim().slice(0, 60);
-  return { candidates: list.map(function(x){ return { slug: x.slug, name: x.name, brand: x.brand, score: x.score, exact: x.exact }; }), guess: guess };
+function forgetBarcode(code){
+  if(!code) return;
+  try { var all = linkedBarcodes(); delete all[code]; localStorage.setItem(LINKS_KEY, JSON.stringify(all)); } catch(e){}
 }
-/* What the product is, by name, from the open product databases (food and beauty): only a product of
-   the same brand whose name shares a real word with what was read on the front. */
+/* What the product is, by name, from the open product databases (beauty and food): only a product of the
+   same brand whose name shares a real word with what was read on the front. */
 function frontSearch(brand, guess){
-  var toks = frontWords(guess).split(" ").filter(function(t){ return t.length >= 3 && FRONT_SKIP.indexOf(t) === -1 && frontWords(brand.name).split(" ").indexOf(t) === -1; });
+  var P = AHKFront._plain, bw = P(brand.name).split(" ");
+  var toks = P(guess).split(" ").filter(function(t){ return t.length >= 3 && bw.indexOf(t) === -1 && ["and","with","for","the","new","colour","color","formula","vegan"].indexOf(t) === -1; });
   if(!toks.length) return Promise.resolve(null);
-  var qy = encodeURIComponent(brand.name + " " + guess), fields = "code,product_name,generic_name,brands,ingredients_text_en,ingredients_text,labels_tags,ingredients_analysis_tags,product_type,image_front_small_url,categories_tags";
+  var qy = encodeURIComponent(brand.name + " " + toks.join(" ")), fields = "code,product_name,generic_name,brands,ingredients_text_en,ingredients_text,labels_tags,ingredients_analysis_tags,product_type,image_front_small_url,categories_tags";
   function get(host){
     var ctl = window.AbortController ? new AbortController() : null;
     if(ctl) setTimeout(function(){ ctl.abort(); }, 8000);
@@ -1600,8 +1552,8 @@ function frontSearch(brand, guess){
     var best = null, bestS = 0;
     a[0].concat(a[1]).forEach(function(p){
       var pb = findBrand(p.brands || "");
-      if(!pb || (pb.slug || "") !== (brand.slug || "")) { if(frontWords(p.brands || "").indexOf(frontWords(brand.name)) === -1) return; }
-      var nm = " " + frontWords((p.product_name || "") + " " + (p.generic_name || "")) + " ", s = 0;
+      if(!pb || (pb.slug || "") !== (brand.slug || "")) return;   // the same brand, or nothing
+      var nm = " " + P((p.product_name || "") + " " + (p.generic_name || "")) + " ", s = 0;
       toks.forEach(function(t){ if(nm.indexOf(" " + t + " ") !== -1) s++; });
       if(!s) return;
       s += (p.ingredients_text_en || p.ingredients_text) ? 0.5 : 0;
@@ -1610,42 +1562,80 @@ function frontSearch(brand, guess){
     return best;
   });
 }
-/* Remember which brand an unknown barcode belongs to: straight away on this phone, and sent to me to
-   check so it can work for everyone. Only the barcode number, the brand and the product's name go:
-   never the photo. */
-function rememberBarcode(code, brand, product){
-  if(!code || !brand) return;
-  try {
-    var all = JSON.parse(localStorage.getItem("ahk-linked-barcodes") || "{}");
-    all[code] = { brand: brand.name, product: product || "", tier: brand.tier, note: brand.note || "" };
-    localStorage.setItem("ahk-linked-barcodes", JSON.stringify(all));
-  } catch(e){}
-  submitToInbox({ barcode: code, brand: brand.name, product: product || "", brandOnList: true, matchedBrand: brand.name, via: "front" });
-}
-function frontResult(top, m, code){
+function frontResult(top, m, how, code){
   var brand = fullRecord(top.brand) || top.brand, guess = (m && m.guess) || "";
-  if(code) rememberBarcode(code, brand, guess);
+  var confirmed = how === "picked" || how === "typed";
   document.body.classList.add("scan-result-page");
   el("results").innerHTML = "";
   setStatus("looking it up…", true);
   frontSearch(brand, guess).then(function(p){
     setStatus("");
-    window.AHK_FRONT = { matched: !!p, code: code || "" };
-    render(p || { product_name: guess, brands: brand.name }, code || (p && p.code) || "", { name: brand.name, tier: brand.tier, note: brand.note, slug: brand.slug });
+    var name = p ? (p.product_name || "") : "";
+    window.AHK_FRONT = { brand: brand, code: code || "", confirmed: confirmed, guess: name || guess, matched: !!p, claims: (m && m.claims) || {}, category: (m && m.category) || "" };
+    // only the brand has been confirmed: a product name goes with it only when the product databases gave it
+    if(confirmed && code){ rememberBarcode(code, brand, name); submitToInbox({ barcode: code, brand: brand.name, product: name, brandOnList: true, matchedBrand: brand.name, via: "front" }); }
+    render(p || { product_name: "", brands: brand.name }, code || "", { name: brand.name, tier: brand.tier, note: brand.note, slug: brand.slug });
   });
 }
-function openFront(code){
-  openScanner({ frontFirst: true, linkCode: code || "", hint: code ? "New barcode to me. Show me the front" : "Show me the front of the pack" });
+function frontBannerHTML(F){
+  var bn = escapeAttr(F.brand.name);
+  if(!F.confirmed) return '<p>I read <b>' + bn + '</b> on the front of the pack. Is that right?</p><div class="ans-front-btns"><button type="button" class="ans-yes" data-front-yes>Yes</button><button type="button" class="ans-no" data-front-no>No, try again</button></div>';
+  if(!F.code) return '<p>Thanks. This is <b>' + bn + '</b>.</p>';
+  return '<p>Thanks. I&rsquo;ll remember this barcode is <b>' + bn + '</b>. What&rsquo;s the product called?</p><form class="ans-front-name" data-front-name><label for="ansFrontName" class="visually-hidden">Product name</label><input id="ansFrontName" type="text" maxlength="120" autocomplete="off" value="' + escapeAttr(F.guess || "") + '" placeholder="e.g. Nutrisse Ultra Color hair dye"><button type="submit">Save</button></form>';
+}
+var FRONT_NOW = null;
+function openFront(code, hint){
+  openScanner({ frontFirst: true, linkCode: code || "", hint: hint || (code ? "New barcode to me. Show me the front" : "") });
+}
+/* A barcode nobody has named yet goes to my review list straight away (just the number), once per phone */
+function sentOnce(code){
+  try { var s = JSON.parse(localStorage.getItem("ahk-unknown-sent") || "{}"); if(s[code]) return true; s[code] = 1; localStorage.setItem("ahk-unknown-sent", JSON.stringify(s)); } catch(e){}
+  return false;
+}
+function reportUnknownBarcode(code){
+  if(!code || sentOnce(code)) return;
+  submitToInbox({ barcode: code, brand: "", product: "", unknown: true });
+}
+/* So does one the product database knows whose brand isn't on my list yet (the database's brand and name) */
+function reportUnlistedBrand(code, p){
+  if(!code || !p || sentOnce(code)) return;
+  var b = String(p.brands || "").split(",")[0].trim().slice(0, 80), n = String(p.product_name || p.generic_name || "").trim().slice(0, 120);
+  if(!b && !n) return;
+  submitToInbox({ barcode: code, brand: b, product: n, brandOnList: false, auto: true });
 }
 document.addEventListener("click", function(e){
-  var b = e.target && e.target.closest ? e.target.closest("[data-front],[data-rescan]") : null;
+  var b = e.target && e.target.closest ? e.target.closest("[data-front],[data-rescan],[data-front-yes],[data-front-no]") : null;
   if(!b) return;
   e.preventDefault();
+  var F = FRONT_NOW, box = el("ansFront");
+  if(b.hasAttribute("data-front-yes") && F){
+    F.confirmed = true;
+    if(F.code){ var nm = F.matched ? (F.guess || "") : ""; rememberBarcode(F.code, F.brand, nm); submitToInbox({ barcode: F.code, brand: F.brand.name, product: nm, brandOnList: true, matchedBrand: F.brand.name, via: "front" }); }
+    if(box){ box.innerHTML = frontBannerHTML(F); var inp = el("ansFrontName"); if(inp){ try { inp.focus({ preventScroll: true }); inp.select(); } catch(x){} } }
+    return;
+  }
+  if(b.hasAttribute("data-front-no")){
+    if(F && F.code) forgetBarcode(F.code);
+    openFront(F ? F.code : "", "Let’s try again. Fit the front of the pack in the frame");
+    return;
+  }
   if(b.hasAttribute("data-rescan")) openScanner(); else openFront(b.getAttribute("data-front"));
+});
+document.addEventListener("submit", function(e){
+  var f = e.target && e.target.closest ? e.target.closest("[data-front-name]") : null;
+  if(!f) return;
+  e.preventDefault();
+  var F = FRONT_NOW, v = (el("ansFrontName") || {}).value || "";
+  if(!F || !F.code) return;
+  F.guess = v.trim().slice(0, 120);
+  rememberBarcode(F.code, F.brand, F.guess);
+  submitToInbox({ barcode: F.code, brand: F.brand.name, product: F.guess, brandOnList: true, matchedBrand: F.brand.name, via: "front", update: true });
+  var box = el("ansFront"); if(box) box.innerHTML = '<p>Saved. Thank you, that helps everyone who scans this one next.</p>';
 });
 
 function render(product, code, knownBrand){
 var out = "";
+FRONT_NOW = window.AHK_FRONT || null; window.AHK_FRONT = null;
 window.AHK_LAST_CODE = code; window.AHK_LAST_NAME = (product && (product.product_name || product.generic_name)) || "";
 var name = (product && (product.product_name || product.generic_name)) || "";
 var brandText = (product && product.brands) || "";
@@ -1660,6 +1650,7 @@ window.AHK_KNOWN_VEGAN = (fullRec && fullRec.vegan === "full") || !!(product && 
 var ingText = (product && (product.ingredients_text_en || product.ingredients_text)) || "";
 var categories = (product && product.categories_tags) || [];
 window.AHK_VEG_INFO = vegInfo(product, brand);
+if(FRONT_NOW && FRONT_NOW.claims && FRONT_NOW.claims.vegan){ window.AHK_VEG_INFO.packVegan = true; window.AHK_KNOWN_VEGAN = true; }
 
 try { if(window.posthog) posthog.capture('scan_completed', { scanner: 'barcode', brand_found: !!brand, tier: brand ? brand.tier : null, identified: identified }); } catch(e){}
 
@@ -1668,9 +1659,10 @@ var cf = cfAnswer(brand, product, identified);
 var veg = vegAnswer(window.AHK_VEG_INFO, ingText ? "checking" : null);
 var shownBrand = brandText ? brandText.split(",")[0].trim() : (brand ? brand.name : "");
 var a = '<section class="ans" aria-label="Your answers">';
-if(name || shownBrand) a += '<div class="ans-prod">' + ansThumb(product, brand) + '<div class="ans-prod-t">' + (shownBrand ? '<p class="ans-brand">' + escapeAttr(shownBrand) + '</p>' : '') + (name ? '<h2 class="ans-name">' + escapeAttr(name) + '</h2>' : '') + '</div></div>';
+if(name) a += '<div class="ans-prod">' + ansThumb(product, brand) + '<div class="ans-prod-t">' + (shownBrand ? '<p class="ans-brand">' + escapeAttr(shownBrand) + '</p>' : '') + '<h2 class="ans-name">' + escapeAttr(name) + '</h2></div></div>';
+else if(shownBrand) a += '<div class="ans-prod">' + ansThumb(product, brand) + '<div class="ans-prod-t">' + (FRONT_NOW && FRONT_NOW.category ? '<p class="ans-brand">' + escapeAttr(FRONT_NOW.category) + '</p>' : '') + '<h2 class="ans-name">' + escapeAttr(shownBrand) + '</h2></div></div>';
 else a += '<p class="ans-kick">Barcode ' + escapeAttr(code) + '</p>';
-if(window.AHK_FRONT){ a += '<p class="ans-front">' + (window.AHK_FRONT.matched ? 'Matched by name from the front of the pack.' : 'Read from the front of the pack.') + (window.AHK_FRONT.code ? ' I&rsquo;ll remember this barcode.' : '') + ' <button type="button" class="ans-inline" data-rescan>Not right? Scan again</button></p>'; window.AHK_FRONT = null; }
+if(FRONT_NOW) a += '<div class="ans-front" id="ansFront" role="status">' + frontBannerHTML(FRONT_NOW) + '</div>';
 a += '<div class="ans-tiles">' + ansTile("cf", cf.tile) + ansTile("veg", veg.tile) + '</div>';
 a += '<div class="ans-why">' + ansRow("cf", cf.row) + ansRow("veg", veg.row);
 var chips = "", labels = ((product && product.labels_tags) || []).join(" ");
@@ -1778,7 +1770,7 @@ el("results").innerHTML = "";
 Promise.all([LOCAL_BARCODES_PROMISE, AHK_ALL_READY]).then(function(ready){
 var localBarcodes = ready[0];
 var local = localBarcodes && localBarcodes[code];
-if(!local){ try { local = (JSON.parse(localStorage.getItem("ahk-linked-barcodes") || "{}"))[code]; } catch(x){} }
+if(!local){ local = linkedBarcodes()[code]; }
 if(local){
 setStatus("");
 render({ product_name: local.product || "", brands: local.brand || "" }, code, { name: local.brand, tier: local.tier, note: local.note });
@@ -1789,7 +1781,7 @@ var ctl = window.AbortController ? new AbortController() : null;
 if(ctl) setTimeout(function(){ ctl.abort(); }, 12000);
 fetch("https://world.openfoodfacts.org/api/v2/product/" + code + ".json?product_type=all", ctl ? { signal: ctl.signal } : {})
 .then(function(r){ return r.json(); })
-.then(function(d){ setStatus(""); if(d && d.status === 1) render(d.product, code); else if(window.AHKScanner) openFront(code); else render(null, code); })
+.then(function(d){ setStatus(""); if(d && d.status === 1){ render(d.product, code); if(!window.AHK_BRAND_TIER) reportUnlistedBrand(code, d.product); } else { reportUnknownBarcode(code); if(window.AHKScanner && window.AHKFront) openFront(code); else render(null, code); } })
 .catch(function(){
 setStatus("");
 el("results").innerHTML = "<div class=\"result-in\">" + scanAgainMarkup() + "<div class=\"verdict v-unknown\"><div class=\"v-title\">could not reach the product database</div>" + brandSearchWidget() + "</div></div>";
@@ -2101,14 +2093,16 @@ el("scanCloseBtn").addEventListener("click", leaveImmersive);
 // ingredients page. It opens straight away when the page is arrived at to scan.
 function openScanner(opt){
   if(!window.AHKScanner){ startScan(); return; }
-  opt = opt && opt.frontFirst ? opt : {};
+  opt = opt && (opt.frontFirst || opt.mode) ? opt : {};
   var link = opt.linkCode || "";
   el("results").innerHTML = "";
   document.body.classList.remove("scan-result-page");
-  AHKScanner.open({ mode: "barcode", modes: ["barcode"], frontFirst: !!opt.frontFirst, hint: opt.hint || "",
+  AHKScanner.open({ mode: opt.mode || "front", modes: ["front", "barcode"], frontFirst: !!opt.frontFirst, hint: opt.hint || "",
     onBarcode: function(code){ onBarcodeDecoded(code); },
     matchFront: matchFront,
-    onFront: function(top, m){ frontResult(top, m, link); },
+    onFront: function(top, m, how){ frontResult(top, m, how, link); },
+    onTypeBrand: function(text){ var b = findBrand(text); if(!b) return null; var full = fullRecord(b) || b; return { top: { slug: full.slug, name: full.name, brand: full } }; },
+    onTypeBrandMissing: function(text){ var t = String(text || "").trim().slice(0, 80); if(link && t) submitToInbox({ barcode: link, brand: t, product: "", brandOnList: false, via: "typed" }); render({ product_name: "", brands: t }, link); },
     onClose: link ? function(){ render(null, link); } : null });
 }
 window.openScanner = openScanner;
@@ -2117,7 +2111,7 @@ window.openScanner = openScanner;
   var code = (sp.get("code") || "").replace(/[^0-9]/g, "");
   if(code.length >= 8 && code.length <= 14){ lookup(code); return; }
   if(sp.get("brand")) return;
-  openScanner();
+  openScanner(sp.get("scanner") === "barcode" ? { mode: "barcode" } : null);
 })();
 
 el("startBtn").addEventListener("click", function(){ openScanner(); });

@@ -1,0 +1,49 @@
+/* Run: node scripts/test-front-read.js
+   What the scanner must decide from the words it reads on the front of a pack. Each case is the words
+   with their size (height in pixels) and how sure the reader was (0-100). "sure" means it answers
+   straight away; "ask" means it asks "Is it one of these?"; "none" means it found no brand. */
+var F = require("../js/front-read.js");
+var fs = require("fs"), path = require("path");
+var B = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/brands-lite.json"), "utf8"));
+var common = {}; JSON.parse(fs.readFileSync(path.join(__dirname, "../data/front-words.json"), "utf8")).common.forEach(function (w) { common[w] = 1; });
+function W(lines) {   // [[text, height, conf], ...] one entry per line of the pack
+  var words = [], y = 0;
+  lines.forEach(function (l) {
+    var h = l[1], x = 20;
+    String(l[0]).split(" ").forEach(function (t) { var w = t.length * h * 0.62; words.push({ text: t, h: h, w: w, conf: l[2] == null ? 90 : l[2], x: x, y: y }); x += w + h * 0.35; });
+    y += h * 1.35;
+  });
+  return { words: words, engine: "tesseract" };
+}
+var CASES = [
+  { n: "Ash's Garnier hair dye: GARNIER read, 'Bold' shade and the allergy warning ignored", w: W([["GARNIER", 60], ["Nutrisse", 90], ["ULTRA COLOR", 40], ["BOLD", 70], ["Bold vibrant brown", 30], ["Permanent hair colour", 22], ["COLOUR BOND", 26], ["VEGAN FORMULA", 20], ["CAN CAUSE ALLERGIC REACTIONS", 14]]), state: "sure", top: "Garnier", vegan: true, notName: /allergic|reactions/i },
+  { n: "Garnier box, logo not read but 'Nutrisse' is", w: W([["Nutrisse", 90], ["ULTRA COLOR", 40], ["BOLD", 70], ["Permanent hair colour", 22]]), state: "sure", top: "Garnier" },
+  { n: "Garnier box, neither name read, hair words read: 'Bold' (laundry) is ruled out", w: W([["ULTRA COLOR", 40], ["BOLD", 70], ["Permanent hair colour", 22], ["CAN CAUSE ALLERGIC REACTIONS", 14]]), state: "none" },
+  { n: "Garnier box, only 'BOLD' read and nothing about hair: ask, never answer", w: W([["BOLD", 70], ["4.0", 90]]), state: "ask", top: "Bold" },
+  { n: "Bold washing liquid: an everyday 4-letter name is asked, not answered", w: W([["Bold", 100], ["2in1 washing liquid", 30], ["35 washes", 24]]), state: "ask", top: "Bold" },
+  { n: "Simple moisturiser: everyday word, biggest writing, skincare words fit", w: W([["Simple", 100], ["Kind to Skin", 40], ["Hydrating Light Moisturiser", 30]]), state: "sure", top: "Simple" },
+  { n: "Simple brand mentioned small on a shampoo: not taken", w: W([["Shampoo", 100], ["simple and gentle", 20]]), state: "ask" },
+  { n: "The Body Shop body butter", w: W([["THE BODY SHOP", 80], ["Shea", 50], ["Body Butter", 40]]), state: "sure", top: "The Body Shop" },
+  { n: "Original Source stacked over two lines", w: W([["Original", 70], ["Source", 70], ["Mint & Tea Tree", 40], ["shower gel", 20]]), state: "sure", top: "Original Source" },
+  { n: "Reader mixes l and I: GARNlER", w: W([["GARNlER", 60], ["Nutrisse", 30, 30], ["hair colour", 20]]), state: "sure", top: "Garnier" },
+  { n: "One letter wrong: GARMIER is asked about, never answered", w: W([["GARMIER", 60], ["hair colour", 20]]), state: "ask", top: "Garnier" },
+  { n: "Pack says cruelty-free but the name read tests on animals: ask", w: W([["Pantene", 80], ["Pro-V", 40], ["shampoo", 30], ["cruelty free", 14]]), state: "ask" },
+  { n: "Two distinctive names, both big: ask", w: W([["Garnier", 80], ["Nivea", 75], ["skin", 20]]), state: "ask" },
+  { n: "No brand at all", w: W([["Lovely", 80], ["hand cream", 30]]), state: "none" },
+  { n: "Unsure reader (low confidence) on the brand: ask", w: W([["Garnier", 70, 55], ["hair colour", 20]]), state: "ask", top: "Garnier" },
+  { n: "'Not suitable for vegans' on the pack is never read as saying vegan", w: W([["GARNIER", 60], ["Ultimate Blends", 40], ["Honey Treasures", 36], ["shampoo", 20], ["Not suitable for vegans", 14]]), state: "sure", top: "Garnier", vegan: false },
+  { n: "'Vegan formula' on the pack is read as saying vegan", w: W([["GARNIER", 60], ["Nutrisse", 90], ["Permanent hair colour", 22], ["VEGAN FORMULA", 16]]), state: "sure", top: "Garnier", vegan: true },
+  { n: "Revolution make-up: 'Revolution' is an everyday word, big and make-up words fit", w: W([["Revolution", 100], ["IRL Filter Foundation", 30]]), state: "sure", top: "Revolution Beauty" }
+];
+var bad = 0;
+CASES.forEach(function (c) {
+  var m = F.match(c.w, B, { common: common }), errs = [];
+  if (m.state !== c.state) errs.push("state " + m.state + " (want " + c.state + ")");
+  if (c.top && (!m.top || m.top.name !== c.top)) errs.push("top " + (m.top && m.top.name) + " (want " + c.top + ")");
+  if (c.vegan != null && m.claims.vegan !== c.vegan) errs.push("vegan claim " + m.claims.vegan);
+  if (c.notName && c.notName.test(m.guess)) errs.push("product name taken from a warning: " + m.guess);
+  console.log((errs.length ? "FAIL  " : "ok    ") + c.n + (errs.length ? "\n      " + errs.join("; ") : "") + "\n      -> " + m.state + " " + (m.top ? m.top.name : "-") + " | asks: " + m.candidates.map(function (x) { return x.name; }).join(", ") + (m.ruledOut.length ? " | ruled out: " + m.ruledOut.join(", ") : "") + " | kind: " + m.category + " | name: " + m.guess);
+  if (errs.length) bad++;
+});
+console.log((CASES.length - bad) + " of " + CASES.length + " passed");
+process.exit(bad ? 1 : 0);

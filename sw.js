@@ -11,7 +11,7 @@
 //
 // Bump CACHE_VERSION whenever the shell files below change so old caches
 // are cleared out on the next visit.
-var CACHE_VERSION = 'ahk-shell-v136';
+var CACHE_VERSION = 'ahk-shell-v137';
 var SHELL_URLS = [
 '/offline.html',
 '/css/app.css',

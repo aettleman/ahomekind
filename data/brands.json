@@ -12659,6 +12659,10 @@
         "kind": [
           "cf"
         ]
+      },
+      {
+        "label": "Boots: Garnier's permanent hair colour brands Nutrisse and Olia; Ultimate Blends; Ambre Solaire; all Garnier products approved by Cruelty Free International under the Leaping Bunny Programme",
+        "url": "https://www.boots.com/garnier"
       }
     ],
     "certs": {
@@ -12666,7 +12670,13 @@
       "peta": false
     },
     "veganBasis": "brand",
-    "lastVerified": "2026-10-26"
+    "lastVerified": "2026-10-26",
+    "aliases": [
+      "Nutrisse",
+      "Olia",
+      "Ultimate Blends",
+      "Ambre Solaire"
+    ]
   },
   {
     "slug": "gatineau",

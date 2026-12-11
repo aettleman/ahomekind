@@ -118,3 +118,5 @@ jobs:
           node-version: '20'
       - name: Ingredient checker tests
         run: node scripts/test-ingredient-match.js
+      - name: Front-of-pack brand tests (never answers from an everyday word or a misread)
+        run: node scripts/test-front-read.js

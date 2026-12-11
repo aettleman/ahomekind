@@ -1,20 +1,22 @@
-/* a home kind: one scanner for everything (Product, Label, Type or speak).
-   AHKScanner.open({ mode, modes, onBarcode, onLabel, onLabels, onText, onClose, matchFront, onFront })
+/* a home kind: one scanner for everything (Product, Barcode, Label, Type or speak).
+   AHKScanner.open({ mode, modes, onBarcode, onLabel, onLabels, onText, onClose, matchFront, onFront, frontFirst, hint })
    - modes: the ways this page can handle itself. Any other tab goes to the page that can:
-     products to scan.html, ingredients (photos, typed or spoken) to ingredient-check.html.
-   - Product: looks for a barcode, and (when the page gives matchFront) reads the brand name off the
-     front of the pack at the same time. Whichever it finds first wins. "Snap the front" reads a
-     sharper still picture, and asks "Is it one of these?" when it isn't sure.
+     products and barcodes to scan.html, ingredients (photos, typed or spoken) to ingredient-check.html.
+   - Product (the main way in): snap the front of the pack and I tell you if it's cruelty-free and vegan.
+     The words are read on the phone (js/front-read.js), and the page's matchFront decides the brand:
+     "sure" answers straight away, "ask" shows "Is it one of these?", "none" asks for another go.
+     While the camera is open it also reads live, and still picks up a barcode if one is in view.
+   - Barcode: the barcode on its own.
    - Label: snap, turn the bottle, snap again (up to six photos), or film it turning with on-screen
      guidance. The photos go to onLabels (all of them) or onLabel (the first).
    - Nothing is uploaded or kept: pictures are read on the device, and spoken words are turned into
      text by the phone's or browser's own speech-to-text. */
 (function () {
   if (window.AHKScanner) return;
-  var MODES = [["barcode", "Product"], ["label", "Label"], ["type", "Type or speak"]];
-  var GO = { barcode: "/scan.html?scanner=barcode", label: "/ingredient-check.html?scanner=label",
-             type: "/ingredient-check.html?scanner=type" };
-  var TESS = "https://unpkg.com/tesseract.js@5.1.1/dist/tesseract.min.js";
+  var MODES = [["front", "Product"], ["barcode", "Barcode"], ["label", "Label"], ["type", "Type or speak"]];
+  var GO = { front: "/scan.html?scanner=front", barcode: "/scan.html?scanner=barcode",
+             label: "/ingredient-check.html?scanner=label", type: "/ingredient-check.html?scanner=type" };
+  var CAMERA = { front: 1, barcode: 1, label: 1 };
   var MAX_SHOTS = 6, FILM_MS = 9000;
   var SV = 'width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
   var ICON = {
@@ -22,20 +24,23 @@
     torch: '<svg ' + SV + ' stroke-width="1.9"><path d="M13 2L4.5 13.5H12L11 22l8.5-11.5H12L13 2z"/></svg>',
     rabbit: '<svg ' + SV + ' stroke-width="1.9"><path d="M9.2 10.4V5.2a1.7 1.7 0 0 1 3.4 0v4.6M12.6 9.8V4.6a1.7 1.7 0 0 1 3.4 0v5.8"/><circle cx="12.6" cy="15" r="5.2"/><path d="M11 14.6h.01M14.2 14.6h.01"/></svg>',
     leaf: '<svg ' + SV + ' stroke-width="1.9"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19l8-8"/></svg>',
-    cam: '<svg ' + SV + ' stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
     film: '<svg ' + SV + ' stroke-width="2"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10.5l5-3v9l-5-3"/></svg>',
+    barcode: '<svg ' + SV + ' stroke-width="1.9"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M10 8v8M13.5 8v8M17 8v8"/></svg>',
+    photo: '<svg ' + SV + ' stroke-width="1.9"><rect x="3" y="4.5" width="18" height="15" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 15.5l-5-5L5.5 19.5"/></svg>',
+    find: '<svg ' + SV + ' stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
     search: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
     mic: '<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>'
   };
-  var o = {}, root = null, mode = "barcode", stream = null, timer = null, tries = 0, done = false;
+  var o = {}, root = null, mode = "front", stream = null, timer = null, tries = 0, done = false;
   var detector = null, zx = null, rec = null, listening = false, torchOn = false, lastFocus = null;
-  var shots = [], film = null, front = null, frontWorker = null, picking = false, openedAt = 0;
+  var shots = [], film = null, live = null, panel = "ask", picks = null, openedAt = 0;
 
   function q(s) { return root.querySelector(s); }
   function inApp() { return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); }
   function can(m) { return (o.modes || []).indexOf(m) !== -1; }
-  function readsFronts() { return typeof o.matchFront === "function" && typeof o.onFront === "function"; }
+  function readsFronts() { return typeof o.matchFront === "function" && typeof o.onFront === "function" && !!window.AHKFront; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function chips() { return '<div class="ahk-scn-chips"><span class="ahk-scn-chip">' + ICON.rabbit + 'Cruelty-free?</span><span class="ahk-scn-chip">' + ICON.leaf + 'Vegan?</span></div>'; }
 
   function build() {
     root = document.createElement("div");
@@ -55,6 +60,7 @@
       '</div>' +
       '<p class="ahk-scn-toast" role="status" hidden></p>' +
       '<div class="ahk-scn-view"><div class="ahk-scn-frame"><i></i><i></i><i></i><i></i><span class="ahk-scn-line"></span>' +
+        '<b class="ahk-scn-tick t"></b><b class="ahk-scn-tick b"></b><b class="ahk-scn-tick l"></b><b class="ahk-scn-tick r"></b>' +
         '<svg class="ahk-scn-turn" viewBox="0 0 300 46" aria-hidden="true"><path d="M268 12 C 230 40, 70 40, 32 12" fill="none" stroke="#E8804C" stroke-width="3.5" stroke-linecap="round"/><path d="M32 12 l2 13 M32 12 l12 4" fill="none" stroke="#E8804C" stroke-width="3.5" stroke-linecap="round"/></svg>' +
         '</div><p class="ahk-scn-pill" aria-live="polite"></p></div>' +
       '<div class="ahk-scn-cam" hidden><p class="ahk-scn-cam-msg"></p>' +
@@ -65,12 +71,19 @@
         '<div class="ahk-scn-tabs" role="group" aria-label="How to check">' +
           MODES.map(function (m) { return '<button type="button" class="ahk-scn-tab" data-mode="' + m[0] + '" aria-pressed="false">' + m[1] + '</button>'; }).join("") +
         '</div>' +
-        '<div class="ahk-scn-body" data-for="barcode">' +
-          '<div class="ahk-scn-ask"><p class="ahk-scn-h">Point at the product</p>' +
-          '<div class="ahk-scn-chips"><span class="ahk-scn-chip">' + ICON.rabbit + 'Cruelty-free?</span><span class="ahk-scn-chip">' + ICON.leaf + 'Vegan?</span></div>' +
-          '<button type="button" class="ahk-scn-front" data-act="front" hidden>' + ICON.cam + 'Snap the front</button></div>' +
-          '<div class="ahk-scn-pick" hidden><p class="ahk-scn-h">Is it one of these?</p><div class="ahk-scn-picks"></div>' +
-          '<button type="button" class="ahk-scn-link" data-act="pick-none">None of these</button></div></div>' +
+        '<div class="ahk-scn-body" data-for="front">' +
+          '<div class="ahk-scn-ask"><p class="ahk-scn-h" id="ahkFrontH">Snap the product</p>' + chips() +
+          '<div class="ahk-scn-shotrow ahk-scn-snaprow">' +
+          '<label class="ahk-scn-side"><i>' + ICON.photo + '</i>Upload<input type="file" accept="image/*" class="visually-hidden-scn" data-act="front-file" aria-label="Upload a photo of the product"></label>' +
+          '<button type="button" class="ahk-scn-shutter" data-act="front-snap" aria-label="Take a photo of the product"><span></span></button>' +
+          '<a class="ahk-scn-side" href="/brand-check.html" data-act="front-search"><i>' + ICON.find + '</i>Search</a></div></div>' +
+          '<div class="ahk-scn-pick" hidden><p class="ahk-scn-h" id="ahkPickH">Is it one of these?</p>' +
+          '<p class="ahk-scn-sub" id="ahkPickSub"></p><div class="ahk-scn-picks"></div>' +
+          '<form class="ahk-scn-typeb" data-form="typeb"><label for="ahkTypeB" class="visually-hidden-scn">Type the brand</label>' +
+          '<input id="ahkTypeB" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Or type the brand"><button type="submit">Check</button></form>' +
+          '<div class="ahk-scn-more"><button type="button" class="ahk-scn-link" data-act="pick-none" id="ahkPickNone">None of these</button>' +
+          '<button type="button" class="ahk-scn-link" data-act="to-barcode">' + ICON.barcode + 'Scan the barcode</button></div></div></div>' +
+        '<div class="ahk-scn-body" data-for="barcode"><p class="ahk-scn-h">Point at the barcode</p>' + chips() + '</div>' +
         '<div class="ahk-scn-body" data-for="label"><p class="ahk-scn-h">Snap the ingredients</p>' +
           '<p class="ahk-scn-sub">Round bottle? Snap, turn it, snap again.</p>' +
           '<div class="ahk-scn-shotrow"><div class="ahk-scn-thumbs" aria-live="polite"></div>' +
@@ -87,7 +100,15 @@
       '</section>';
     document.body.appendChild(root);
     root.addEventListener("click", onClick);
+    root.addEventListener("submit", function (e) {
+      if (!e.target || e.target.getAttribute("data-form") !== "typeb") return;
+      e.preventDefault();
+      var inp = q("#ahkTypeB"), v = (inp.value || "").trim();
+      if (!v) { inp.focus(); return; }
+      typedBrand(v);
+    });
     q('[data-act="file"]').addEventListener("change", onFile);
+    q('[data-act="front-file"]').addEventListener("change", onFrontFile);
     q(".ahk-scn-search").addEventListener("click", function () { stopAll(); });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && root.classList.contains("open")) close();
@@ -95,7 +116,7 @@
     document.addEventListener("visibilitychange", function () {
       if (!root.classList.contains("open")) return;
       if (document.hidden) { stopFilm(false); stopCamera(); }
-      else if (mode === "barcode" || mode === "label") startCamera();
+      else if (CAMERA[mode]) startCamera();
     });
     window.addEventListener("pagehide", stopAll);
     if (window.ResizeObserver) new ResizeObserver(measure).observe(q(".ahk-scn-panel"));
@@ -103,8 +124,16 @@
   }
   function measure() {
     if (!root) return;
-    var h = q(".ahk-scn-panel").getBoundingClientRect().height;
+    var pr = q(".ahk-scn-panel").getBoundingClientRect(), h = pr.height;
+    if (!h) return;
     if (!root.classList.contains("tall")) root.style.setProperty("--ahk-scn-ph", Math.round(h) + "px");
+    // Product: the frame is as tall as the room between the top buttons and the panel allows (leaving space
+    // for the hint under it), and always taller than it is wide, so a whole bottle or box fits standing up
+    var tb = Math.round(q(".ahk-scn-top").getBoundingClientRect().bottom), avail = Math.round(pr.top) - tb - 70;
+    var fh = Math.max(180, Math.min(470, avail)), fw = Math.round(Math.min((window.innerWidth || 390) * 0.72, 300, Math.max(150, fh * 0.74)));
+    root.style.setProperty("--ahk-scn-tb", tb + "px");
+    root.style.setProperty("--ahk-scn-fh", fh + "px");
+    root.style.setProperty("--ahk-scn-fw", fw + "px");
   }
 
   function onClick(e) {
@@ -120,8 +149,10 @@
     else if (a === "snap") { if (film) stopFilm(true); else snap(); }
     else if (a === "done") finishLabel();
     else if (a === "film") startFilm();
-    else if (a === "front") snapFront();
-    else if (a === "pick-none") endPick(true);
+    else if (a === "front-snap") snapFront();
+    else if (a === "front-search") stopAll();
+    else if (a === "pick-none") showPanel("ask", true);
+    else if (a === "to-barcode") { if (can("barcode")) { o.frontFirst = false; setMode("barcode", true); } else { stopAll(); location.href = GO.barcode; } }
     else if (a === "check") check(t.getAttribute("data-src"));
     else if (a === "listen") toggleListen();
   }
@@ -130,11 +161,12 @@
     var el = q(".ahk-scn-toast");
     el.textContent = text; el.hidden = !text;
     clearTimeout(toast.t);
-    if (text) toast.t = setTimeout(function () { el.hidden = true; }, 4200);
+    if (text) toast.t = setTimeout(function () { el.hidden = true; }, 4600);
   }
   function pill(text) { var p = q(".ahk-scn-pill"); if (p.textContent !== text) p.textContent = text; }
   function basePill() {
-    if (mode === "barcode") return o.hint || (readsFronts() ? "Looking for a barcode or brand name" : "Looking for a barcode");
+    if (mode === "front") return o.hint || "Fit the front of the pack in the frame";
+    if (mode === "barcode") return "Looking for a barcode";
     if (mode === "label") return shots.length ? "Turn it a little, then snap again" : "Fit the list inside the frame";
     return "";
   }
@@ -144,23 +176,21 @@
   /* ---------- modes ---------- */
   function setMode(m, user) {
     if (m === "speak") m = "type";
-    if (!GO[m]) m = "barcode";
+    if (!GO[m]) m = "front";
     if (user && m === mode) return;
     if (!can(m)) { stopAll(); location.href = GO[m]; return; }
     if (listening) stopListen();
     if (film) stopFilm(false);
-    if (picking) endPick(false);
     mode = m;
     root.setAttribute("data-mode", m);
     root.classList.toggle("tall", m === "type");
     [].forEach.call(root.querySelectorAll(".ahk-scn-tab"), function (b) {
       b.setAttribute("aria-pressed", b.getAttribute("data-mode") === m ? "true" : "false");
     });
-    q('[data-act="front"]').hidden = !readsFronts();
-    q(".ahk-scn-ask .ahk-scn-h").textContent = o.frontFirst ? "Show me the front" : "Point at the product";
-    root.classList.toggle("frontfirst", !!o.frontFirst && m === "barcode");
+    q("#ahkFrontH").textContent = o.frontFirst ? "Show me the front" : "Snap the product";
+    showPanel("ask");
     pill(basePill());
-    if (m === "barcode" || m === "label") { startCamera(); if (m === "barcode") startDecoding(); else stopDecoding(); }
+    if (CAMERA[m]) { startCamera(); if (m === "front" || m === "barcode") startDecoding(); else stopDecoding(); }
     else {
       stopCamera();
       camMessage("");
@@ -179,15 +209,15 @@
     q('[data-act="native"]').hidden = !(native && inApp() && window.AHKNative && typeof window.startScan === "function");
   }
   function startCamera(fromTap) {
-    if (stream || !(mode === "barcode" || mode === "label")) return;
+    if (stream || !CAMERA[mode]) return;
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      camMessage("This browser can’t use the camera. You can type or speak the ingredients instead.", false, true);
+      camMessage("This browser can’t use the camera. You can choose a photo, or type or speak the ingredients instead.", false, true);
       return;
     }
     camMessage("");
     var want = { video: { facingMode: { ideal: "environment" }, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false };
     navigator.mediaDevices.getUserMedia(want).then(function (s) {
-      if (!root.classList.contains("open") || !(mode === "barcode" || mode === "label")) { s.getTracks().forEach(function (t) { t.stop(); }); return; }
+      if (!root.classList.contains("open") || !CAMERA[mode]) { s.getTracks().forEach(function (t) { t.stop(); }); return; }
       stream = s;
       var v = q(".ahk-scn-video");
       v.srcObject = s;
@@ -195,12 +225,12 @@
       var track = s.getVideoTracks()[0], caps = {};
       try { caps = track.getCapabilities ? track.getCapabilities() : {}; } catch (x) {}
       q('[data-act="torch"]').hidden = !caps.torch;
-      if (mode === "barcode") startDecoding();
+      if (mode === "front" || mode === "barcode") startDecoding();
     }).catch(function (err) {
       var n = err && err.name;
-      if (n === "NotAllowedError" || n === "SecurityError") camMessage("Camera access is off. Allow it for this site, then try again. Or switch to Type or speak below.", true, true);
-      else if (n === "NotFoundError" || n === "OverconstrainedError") camMessage("I couldn’t find a camera on this device. Switch to Type or speak below.", false, true);
-      else camMessage("The camera didn’t start. Try again, or switch to Type or speak below.", true, true);
+      if (n === "NotAllowedError" || n === "SecurityError") camMessage("Camera access is off. Allow it for this site, then try again. Or choose a photo below.", true, true);
+      else if (n === "NotFoundError" || n === "OverconstrainedError") camMessage("I couldn’t find a camera on this device. Choose a photo below, or switch to Type or speak.", false, true);
+      else camMessage("The camera didn’t start. Try again, or choose a photo below.", true, true);
     });
   }
   function stopCamera() {
@@ -228,6 +258,23 @@
     c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
     return c;
   }
+  /* Only what's inside the frame on screen (plus a little around it), so the rest of the room is ignored.
+     The video fills the screen and is cropped to fit, so the frame is mapped back onto the camera picture. */
+  function frameCrop(max) {
+    var v = q(".ahk-scn-video"), vw = v.videoWidth, vh = v.videoHeight;
+    if (!stream || !vw || !vh) return null;
+    var vr = v.getBoundingClientRect(), fr = q(".ahk-scn-frame").getBoundingClientRect();
+    if (fr.width < 20 || fr.height < 20) return still(max);
+    var sc = Math.max(vr.width / vw, vr.height / vh), ox = vr.left + (vr.width - vw * sc) / 2, oy = vr.top + (vr.height - vh * sc) / 2;
+    var pad = 0.05, sw = fr.width / sc * (1 + 2 * pad), sh = fr.height / sc * (1 + 2 * pad);
+    var sx = Math.max(0, (fr.left - ox) / sc - fr.width / sc * pad), sy = Math.max(0, (fr.top - oy) / sc - fr.height / sc * pad);
+    sw = Math.min(vw - sx, sw); sh = Math.min(vh - sy, sh);
+    if (sw < 20 || sh < 20) return still(max);
+    var s = Math.min(1, (max || 1600) / Math.max(sw, sh)), c = document.createElement("canvas");
+    c.width = Math.round(sw * s); c.height = Math.round(sh * s);
+    c.getContext("2d").drawImage(v, sx, sy, sw, sh, 0, 0, c.width, c.height);
+    return c;
+  }
   /* How light and how sharp the middle of the picture is, from a small grey copy */
   var mcv = null;
   function measureFrame() {
@@ -247,10 +294,10 @@
     return { light: mean, sharp: lap / n };
   }
 
-  /* ---------- barcodes ---------- */
+  /* ---------- barcodes (and, on Product, reading the front as well) ---------- */
   var FORMATS = ["ean_13", "ean_8", "upc_a", "upc_e", "code_128", "code_39", "itf"];
   function startDecoding() {
-    if (timer || mode !== "barcode") return;
+    if (timer || !(mode === "front" || mode === "barcode")) return;
     done = false; tries = 0; openedAt = Date.now();
     if (!detector && window.BarcodeDetector) {
       try { detector = new window.BarcodeDetector({ formats: FORMATS }); } catch (x) { detector = null; }
@@ -280,11 +327,11 @@
   }
   var detecting = false;
   function tick() {
-    if (done || !stream || mode !== "barcode" || detecting || picking) return;
+    if (done || !stream || !(mode === "front" || mode === "barcode") || detecting || panel !== "ask" || root.classList.contains("reading")) return;
     tries++;
     if (tries % 6 === 0) guideLive();
-    if (readsFronts()) liveFront();
-    if (o.frontFirst) return;   // the barcode was just read and isn't known: only the front can help now
+    if (mode === "front" && readsFronts()) liveFront();
+    if (mode === "front" && o.frontFirst) return;   // the barcode was just read and isn't known: only the front can help now
     var v = q(".ahk-scn-video");
     if (detector) {
       detecting = true;
@@ -305,9 +352,9 @@
   }
   function guideLive() {
     var m = measureFrame();
-    if (!m || front && front.busy) return;
+    if (!m || (live && live.busy && live.say)) return;
     if (m.light < 50) pill(torchAvailable() && !torchOn ? "Too dark. Try the torch" : "Too dark. Find a bit more light");
-    else pill(basePill());
+    else if (!(live && live.say)) pill(basePill());
   }
   function found(code) {
     if (done) return;
@@ -324,117 +371,139 @@
   }
 
   /* ---------- the front of the pack ---------- */
-  function loadReader() {
-    if (window.Tesseract && Tesseract.createWorker) return Promise.resolve();
-    if (loadReader.p) return loadReader.p;
-    loadReader.p = new Promise(function (res, rej) {
-      var s = document.createElement("script");
-      s.src = TESS; s.async = true;
-      s.onload = function () { res(); };
-      s.onerror = function () { loadReader.p = null; rej(new Error("no-reader")); };
-      document.head.appendChild(s);
-    });
-    return loadReader.p;
-  }
-  function getFrontWorker() {
-    if (frontWorker) return frontWorker;
-    frontWorker = loadReader().then(function () { return Tesseract.createWorker("eng", 1); })
-      .then(function (w) { return w.setParameters({ tessedit_pageseg_mode: "11" }).then(function () { return w; }); })
-      .catch(function (e) { frontWorker = null; throw e; });
-    return frontWorker;
-  }
-  /* The reader's words with how sure it is and how big they are (brand names are usually the biggest) */
-  function readFront(canvas) {
-    return getFrontWorker().then(function (w) { return w.recognize(canvas, {}, { text: true, blocks: true }); }).then(function (r) {
-      var d = r && r.data || {}, words = [], lines = [];
-      (d.lines || []).forEach(function (l, li) {
-        var lw = [];
-        (l.words || []).forEach(function (wd) {
-          var t = String(wd.text || "").trim();
-          if (!t) return;
-          var x = { text: t, conf: wd.confidence || 0, h: wd.bbox ? wd.bbox.y1 - wd.bbox.y0 : 0, line: li };
-          words.push(x); lw.push(x);
-        });
-        if (lw.length) lines.push({ words: lw, h: lw.reduce(function (s, x) { return s + x.h; }, 0) / lw.length });
-      });
-      return { words: words, lines: lines };
-    });
-  }
-  function frontCrop() {
-    var v = q(".ahk-scn-video"), w = v.videoWidth, h = v.videoHeight;
-    if (!w || !h) return null;
-    var sw = w * 0.84, sh = h * 0.7, s = Math.min(1, 1000 / sw), c = document.createElement("canvas");
-    c.width = Math.round(sw * s); c.height = Math.round(sh * s);
-    c.getContext("2d").drawImage(v, (w - sw) / 2, (h - sh) / 2, sw, sh, 0, 0, c.width, c.height);
-    return c;
-  }
-  /* Live: once no barcode has turned up for a moment, read the middle of the picture now and then.
-     A brand only counts when the same one is read twice, so a sign on the shelf behind can't win. */
+  /* Live: every second or so the frame is read (in the browser, a quick read of one kind of writing at a
+     time). When that finds a brand it's sure of, a new picture is read in full, exactly like a photo, and it
+     only answers if that full read is sure of the same brand. When it keeps seeing something it isn't sure
+     of, it suggests a clear photo. */
   function liveFront() {
-    front = front || { busy: false, last: "", seen: 0, at: 0 };
-    if (front.busy || done || Date.now() - openedAt < (o.frontFirst ? 300 : 1200) || Date.now() - front.at < 900) return;
-    var c = frontCrop();
+    live = live || { busy: false, last: "", seen: 0, at: 0, unsure: 0, say: "" };
+    if (live.busy || done || Date.now() - openedAt < (o.frontFirst ? 300 : 900) || Date.now() - live.at < (live.last ? 120 : 700)) return;
+    var c = frameCrop(1200);
     if (!c) return;
-    front.busy = true; front.at = Date.now();
-    readFront(c).then(function (r) {
-      front.busy = false; front.at = Date.now();
-      if (done || picking || mode !== "barcode" || !root.classList.contains("open")) return;
-      var m = o.matchFront(r) || {}, top = m.candidates && m.candidates[0];
-      if (!top || !top.exact) { front.last = ""; front.seen = 0; return; }
-      if (top.slug === front.last) front.seen++; else { front.last = top.slug; front.seen = 1; }
-      if (front.seen >= 2) goFront(top, m);
-      else pill("Hold it there…");
-    }).catch(function () { front.busy = false; front.at = Date.now() + 60000; });
+    var checking = live.last;
+    live.busy = true; live.at = Date.now();
+    window.AHKFront.read(c, { live: !checking }).then(function (r) {
+      live.busy = false; live.at = Date.now();
+      if (done || panel !== "ask" || mode !== "front" || !root.classList.contains("open") || root.classList.contains("reading")) return;
+      var m = o.matchFront(r) || {};
+      if (m.state === "sure" && m.top) {
+        if (checking && m.top.slug === checking) { goFront(m.top, m, "live"); return; }
+        live.last = m.top.slug; live.seen = 1;   // found: the next read is a full one, to check it
+        live.say = "Hold it there…"; pill(live.say);
+        return;
+      }
+      live.last = ""; live.seen = 0;
+      // big words cut off at the sides of the frame: the pack is too close
+      var cut = ((r && r.words) || []).filter(function (w) { return w.h > c.height * 0.05 && w.conf >= 60 && (w.x < c.width * 0.012 || w.x + (w.w || 0) > c.width * 0.988); }).length;
+      if (cut >= 2 && m.state !== "ask") { live.say = "Move back a little so the whole front fits"; pill(live.say); return; }
+      if (m.state === "ask") {
+        live.unsure++;
+        live.say = live.unsure >= 3 ? "Tap the button for a clear photo" : "Hold it steady…";
+        pill(live.say);
+        q('[data-act="front-snap"]').classList.toggle("nudge", live.unsure >= 3);
+      } else { live.say = ""; pill(basePill()); }
+    }).catch(function () { live.busy = false; live.at = Date.now() + 60000; });
   }
-  function snapFront() {
-    var c = still(1800);
-    if (!c) { toast("The camera isn’t ready yet. Give it a second."); return; }
-    flash(); buzz(30);
-    front = front || { busy: false, last: "", seen: 0, at: 0 };
-    front.busy = true;
+  function readAndDecide(canvas) {
     root.classList.add("reading");
     pill("Reading the front…");
-    readFront(c).then(function (r) {
-      front.busy = false; root.classList.remove("reading");
+    return window.AHKFront.read(canvas, { live: false }).then(function (r) {
+      root.classList.remove("reading");
       if (done || !root.classList.contains("open")) return;
-      var m = o.matchFront(r) || {}, list = (m.candidates || []).slice(0, 3);
-      var exact = list.filter(function (x) { return x.exact; });
-      if (exact.length === 1 || (exact.length > 1 && exact[0].score >= exact[1].score * 2)) { goFront(exact[0], m); return; }
-      if (list.length) { showPick(list, m); return; }
-      pill(basePill());
-      toast("I couldn’t read a brand name. Try a little closer, with the name in the middle, or point at the barcode.");
+      var m = o.matchFront(r) || {};
+      if (m.notReady) { pill(basePill()); toast("Still loading my brand list. Try again in a second."); return; }
+      if (m.state === "sure" && m.top) goFront(m.top, m, "photo");
+      else if (m.state === "ask" && m.candidates && m.candidates.length) showPick(m);
+      else showNone(m);
     }).catch(function (e) {
-      front.busy = false; root.classList.remove("reading"); pill(basePill());
-      toast(e && e.message === "no-reader" ? "The reader needs a connection the first time. Point at the barcode instead." : "I couldn’t read that. Try again, or point at the barcode.");
+      root.classList.remove("reading"); pill(basePill());
+      showNone(null, e && e.message === "no-reader" ? "The reader needs a connection the first time. Scan the barcode instead, or try again when you’re online." : "");
     });
   }
-  function showPick(list, m) {
-    picking = { list: list, m: m };
-    q(".ahk-scn-picks").innerHTML = list.map(function (x, i) {
-      return '<button type="button" class="ahk-scn-pickb" data-pick="' + i + '">' + esc(x.name) + '</button>';
+  function snapFront() {
+    var c = frameCrop(1600);
+    if (!c) { toast("The camera isn’t ready yet. Give it a second, or choose a photo."); return; }
+    flash(); buzz(30);
+    readAndDecide(c);
+  }
+  function onFrontFile(e) {
+    var f = e.target.files && e.target.files[0];
+    e.target.value = "";
+    if (!f) return;
+    var url = URL.createObjectURL(f), img = new Image();
+    img.onload = function () {
+      var s = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas");
+      c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      readAndDecide(c);
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); toast("I couldn’t open that photo. Try another one."); };
+    img.src = url;
+  }
+  function showPanel(which, sorry) {
+    panel = which;
+    root.classList.toggle("picking", which !== "ask");
+    q(".ahk-scn-ask").hidden = which !== "ask";
+    q(".ahk-scn-pick").hidden = which === "ask";
+    q('[data-act="front-snap"]').classList.remove("nudge");
+    q("#ahkTypeB").value = "";
+    if (which === "ask") {
+      picks = null; lastM = null;
+      if (live) { live.unsure = 0; live.last = ""; live.seen = 0; live.say = ""; }
+      pill(basePill());
+      if (sorry) toast("No problem. Try again with the brand name in the middle, or scan the barcode.");
+    }
+    measure();
+  }
+  var lastM = null;   // what the last read saw on the pack ("vegan formula", hair colour), kept if the brand is typed
+  function showPick(m) {
+    lastM = m;
+    picks = { list: m.candidates.slice(0, 3), m: m };
+    var one = picks.list.length === 1;
+    q("#ahkPickH").textContent = one ? "Is it " + picks.list[0].name + "?" : "Is it one of these?";
+    q("#ahkPickSub").textContent = one ? "Check the brand name on the pack." : "Tap the brand on the pack.";
+    q(".ahk-scn-picks").innerHTML = picks.list.map(function (x, i) {
+      return '<button type="button" class="ahk-scn-pickb" data-pick="' + i + '">' + (one ? "Yes, it’s " : "") + esc(x.name) + '</button>';
     }).join("");
-    q(".ahk-scn-ask").hidden = true; q(".ahk-scn-pick").hidden = false;
-    pill("Tap the brand on the pack");
-    measure();
+    q("#ahkPickNone").textContent = one ? "No, it isn’t" : "None of these";
+    showPanel("pick");
+    pill("I’m not sure which brand this is");
+    buzz(20);
   }
-  function endPick(none) {
-    picking = false;
-    if (!root) return;
-    q(".ahk-scn-ask").hidden = false; q(".ahk-scn-pick").hidden = true;
-    pill(basePill());
-    if (none) toast("No problem. Point at the barcode, or search the brand below.");
-    measure();
+  function showNone(m, why) {
+    picks = null; lastM = m || null;
+    q("#ahkPickH").textContent = "I couldn’t read the brand";
+    q("#ahkPickSub").textContent = why || "Try again a little closer, with the brand name in the middle and no glare. Or scan the barcode.";
+    q(".ahk-scn-picks").innerHTML = "";
+    q("#ahkPickNone").textContent = "Try again";
+    showPanel("none");
+    pill("No brand name found");
   }
-  function choosePick(i) { var p = picking; if (!p || !p.list[i]) return; endPick(false); goFront(p.list[i], p.m); }
-  function goFront(top, m) {
+  /* The person types the brand themselves: on my list, it's the answer; not on my list, the page shows
+     what it can (and the barcode, if there was one, can be sent to me). */
+  function typedBrand(v) {
+    var hit = typeof o.onTypeBrand === "function" ? o.onTypeBrand(v) : null;
+    var seen = lastM || {};
+    if (hit && hit.top) { goFront(hit.top, { guess: seen.guess || "", claims: seen.claims || {}, candidates: [], category: seen.category || "", categoryKey: seen.categoryKey || "" }, "typed"); return; }
+    var miss = o.onTypeBrandMissing;
+    done = true;
+    close(true);
+    if (typeof miss === "function") miss(v);
+  }
+  function choosePick(i) {
+    var p = picks; if (!p || !p.list[i]) return;
+    goFront(p.list[i], p.m, "picked");
+  }
+  function goFront(top, m, how) {
     if (done) return;
     done = true; buzz(60);
     pill("Found " + top.name);
     setTimeout(function () {
       var cb = o.onFront;
       close(true);
-      if (typeof cb === "function") cb(top, m);
-    }, 350);
+      if (typeof cb === "function") cb(top, m, how);
+    }, how === "picked" ? 60 : 300);
   }
 
   /* ---------- label photos ---------- */
@@ -489,7 +558,7 @@
     film = { start: Date.now(), win: -1, cand: null, frames: [], best: 0, iv: null };
     root.classList.add("filming");
     q('[data-for="label"] .ahk-scn-h').textContent = "Turn it slowly";
-    q(".ahk-scn-shutter").setAttribute("aria-label", "Stop filming");
+    q('[data-for="label"] .ahk-scn-shutter').setAttribute("aria-label", "Stop filming");
     buzz(40);
     pill("Turn it slowly, all the way round");
     film.iv = setInterval(filmTick, 300);
@@ -516,7 +585,11 @@
     clearInterval(film.iv);
     var f = film;
     film = null;
-    if (root) { root.classList.remove("filming"); q('[data-for="label"] .ahk-scn-h').textContent = "Snap the ingredients"; root.style.removeProperty("--ahk-scn-p"); q(".ahk-scn-shutter").setAttribute("aria-label", "Take a photo"); }
+    if (root) {
+      root.classList.remove("filming"); root.style.removeProperty("--ahk-scn-p");
+      q('[data-for="label"] .ahk-scn-h').textContent = "Snap the ingredients";
+      q('[data-for="label"] .ahk-scn-shutter').setAttribute("aria-label", "Take a photo");
+    }
     if (!keep) { pill(basePill()); return; }
     if (f.cand) f.frames.push(f.cand);
     var best = f.frames.reduce(function (s, x) { return Math.max(s, x.sharp); }, 0);
@@ -615,23 +688,24 @@
     o = opts || {};
     if (!root) build();
     lastFocus = document.activeElement;
-    done = false; shots = []; front = null; picking = false;
+    done = false; shots = []; live = null; picks = null;
     drawShots();
-    q(".ahk-scn-ask").hidden = false; q(".ahk-scn-pick").hidden = true;
     root.classList.remove("reading", "filming");
     root.classList.add("open");
     document.documentElement.classList.add("ahk-scn-on");
     camMessage("");
     mode = null;
-    setMode(o.mode || (o.modes && o.modes[0]) || "barcode");
+    var first = o.mode || (o.modes && o.modes[0]) || "front";
+    if (first === "front" && !readsFronts()) first = "barcode";
+    setMode(first);
     if (o.listen && mode === "type" && canSpeak()) setTimeout(toggleListen, 150);
     if (mode !== "type") { try { root.focus({ preventScroll: true }); } catch (x) {} }
-    if (readsFronts() && mode === "barcode") getFrontWorker().catch(function () {});   // warm the reader up
+    if (readsFronts() && mode === "front") window.AHKFront.warm();   // get the reader ready while the camera starts
   }
   function close(keepPage) {
     if (!root || !root.classList.contains("open")) return;
     stopAll();
-    picking = false;
+    picks = null;
     root.classList.remove("open", "reading", "filming");
     document.documentElement.classList.remove("ahk-scn-on");
     var cb = o.onClose;

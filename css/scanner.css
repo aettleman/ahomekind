@@ -43,12 +43,12 @@ html.ahk-scn-on,html.ahk-scn-on body{overscroll-behavior:none}
 .ahk-scn-panel{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:560px;display:flex;flex-direction:column;background:#FBF4EF;color:#2A1630;border-radius:34px 34px 0 0;padding:10px 20px calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 -24px 60px -24px rgba(0,0,0,.6);z-index:2}
 .ahk-scn.tall .ahk-scn-panel{top:max(12vh,calc(70px + env(safe-area-inset-top,0px)))}
 .ahk-scn-grab{display:block;width:40px;height:5px;border-radius:3px;background:#E2CCC1;margin:0 auto 14px}
-.ahk-scn-tabs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.35fr);gap:4px;padding:4px;border-radius:999px;background:#F1E3DA}
-.ahk-scn-tab{min-height:42px;border:0;border-radius:999px;background:transparent;color:#5A4550;font-size:15px;font-weight:600;cursor:pointer;padding:0 4px;white-space:nowrap}
+.ahk-scn-tabs{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1.08fr) minmax(0,.86fr) minmax(0,1.5fr);gap:4px;padding:4px;border-radius:999px;background:#F1E3DA}
+.ahk-scn-tab{min-height:42px;border:0;border-radius:999px;background:transparent;color:#5A4550;font-size:14px;font-weight:600;cursor:pointer;padding:0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ahk-scn-tab[aria-pressed="true"]{background:#FFFFFF;color:#2A1630;font-weight:800;box-shadow:0 2px 8px rgba(42,22,48,.14)}
 .ahk-scn-tab:focus-visible,.ahk-scn-round:focus-visible,.ahk-scn-go:focus-visible,.ahk-scn-shutter:focus-visible,.ahk-scn-mic:focus-visible,.ahk-scn-search:focus-visible,.ahk-scn-cam button:focus-visible{outline:3px solid #E8804C;outline-offset:3px}
 .ahk-scn-body{display:none;flex-direction:column;align-items:center;text-align:center;margin-top:20px}
-.ahk-scn[data-mode="barcode"] .ahk-scn-body[data-for="barcode"],.ahk-scn[data-mode="label"] .ahk-scn-body[data-for="label"],.ahk-scn[data-mode="type"] .ahk-scn-body[data-for="type"]{display:flex}
+.ahk-scn[data-mode="front"] .ahk-scn-body[data-for="front"],.ahk-scn[data-mode="barcode"] .ahk-scn-body[data-for="barcode"],.ahk-scn[data-mode="label"] .ahk-scn-body[data-for="label"],.ahk-scn[data-mode="type"] .ahk-scn-body[data-for="type"]{display:flex}
 .ahk-scn.tall .ahk-scn-body{flex:1;min-height:0}
 .ahk-scn-h{margin:4px 0 0;font-family:'Gloock',Georgia,serif;font-weight:400;font-size:27px;line-height:1.15;color:#2A1630}
 .ahk-scn-chips{margin-top:20px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
@@ -120,5 +120,47 @@ html.ahk-scn-on,html.ahk-scn-on body{overscroll-behavior:none}
 .ahk-scn.reading .ahk-scn-pill::before,.ahk-scn.filming .ahk-scn-pill::before{background:#9DBB88}
 @media (max-height:680px){.ahk-scn-sub{display:none}.ahk-scn-front{margin-top:10px}}
 @media (prefers-reduced-motion:reduce){.ahk-scn.filming .ahk-scn-turn,.ahk-scn-flash.on{animation:none}}
-.ahk-scn.frontfirst .ahk-scn-frame{width:min(86vw,360px);height:min(40vh,300px)}
-.ahk-scn.frontfirst .ahk-scn-line{display:none}
+/* Product: snap the front of the pack. A tall frame to fill with the whole front, small marks at the middle
+   of each side to centre it, no barcode line; the corners breathe while it reads */
+.ahk-scn[data-mode="front"] .ahk-scn-view{padding:calc(var(--ahk-scn-tb,58px) + 10px) 16px 8px;gap:12px}
+.ahk-scn[data-mode="front"] .ahk-scn-frame{width:var(--ahk-scn-fw,min(68vw,280px));height:var(--ahk-scn-fh,360px);border-radius:30px}
+.ahk-scn.picking .ahk-scn-view{visibility:hidden}
+/* Product's panel is kept small so the frame can be tall: the photo upload and brand search sit either side
+   of the shutter, like a phone's own camera */
+.ahk-scn[data-mode="front"] .ahk-scn-search{display:none}
+.ahk-scn[data-mode="front"] .ahk-scn-grab{margin-bottom:10px}
+.ahk-scn[data-mode="front"] .ahk-scn-body{margin-top:12px}
+.ahk-scn[data-mode="front"] .ahk-scn-ask .ahk-scn-h{margin-top:0;font-size:25px}
+.ahk-scn[data-mode="front"] .ahk-scn-ask .ahk-scn-chips{margin-top:8px;gap:8px}
+.ahk-scn[data-mode="front"] .ahk-scn-ask .ahk-scn-chip{min-width:0;min-height:34px;padding:0 13px;gap:6px;font-size:14px}
+.ahk-scn[data-mode="front"] .ahk-scn-ask .ahk-scn-chip svg{width:17px;height:17px}
+.ahk-scn-snaprow{margin-top:12px}
+.ahk-scn-side{justify-self:center;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:64px;padding:2px 4px;border-radius:14px;color:#3A1F3D;font-size:12.5px;font-weight:700;letter-spacing:.01em;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ahk-scn-side i{width:48px;height:48px;border-radius:50%;background:#F1E3DA;display:flex;align-items:center;justify-content:center}
+.ahk-scn-side svg{width:23px;height:23px}
+.ahk-scn-side:active i{background:#E5CFC4}
+.ahk-scn-side:focus-visible,.ahk-scn-side:focus-within{outline:3px solid #E8804C;outline-offset:2px}
+.ahk-scn.reading .ahk-scn-side{opacity:.45;pointer-events:none}
+@media (max-height:620px){.ahk-scn[data-mode="front"] .ahk-scn-ask .ahk-scn-chips{display:none}.ahk-scn[data-mode="front"] .ahk-scn-ask .ahk-scn-h{font-size:23px}}
+.ahk-scn[data-mode="front"] .ahk-scn-line{display:none}
+.ahk-scn-tick{display:none}
+.ahk-scn[data-mode="front"] .ahk-scn-tick{display:block;position:absolute;background:rgba(251,244,239,.6);border-radius:2px}
+.ahk-scn-tick.t{left:50%;top:12px;width:3px;height:18px;margin-left:-1.5px}
+.ahk-scn-tick.b{left:50%;bottom:12px;width:3px;height:18px;margin-left:-1.5px}
+.ahk-scn-tick.l{top:50%;left:12px;width:18px;height:3px;margin-top:-1.5px}
+.ahk-scn-tick.r{top:50%;right:12px;width:18px;height:3px;margin-top:-1.5px}
+.ahk-scn.reading .ahk-scn-frame i{animation:ahkScnBreathe .9s ease-in-out infinite}
+.ahk-scn.reading .ahk-scn-frame{box-shadow:0 0 0 200vmax rgba(28,13,32,.55),inset 0 0 40px rgba(232,128,76,.35)}
+@keyframes ahkScnBreathe{0%,100%{border-color:#FBF4EF}50%{border-color:#E8804C}}
+.ahk-scn-shutter.nudge{animation:ahkScnNudge 1.3s ease-in-out infinite}
+@keyframes ahkScnNudge{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+.ahk-scn.reading .ahk-scn-shutter{opacity:.45;pointer-events:none}
+/* "Is it one of these?" / "I couldn't read the brand" */
+.ahk-scn-pick .ahk-scn-sub{margin-top:6px}
+.ahk-scn-typeb{display:flex;gap:8px;width:100%;margin-top:12px}
+.ahk-scn-typeb input{flex:1;min-width:0;min-height:48px;padding:0 14px;border:1.5px solid #E5CFC4;border-radius:14px;font:500 16px 'Hanken Grotesk',system-ui,sans-serif;color:#2A1630;background:#FFFFFF;outline:none}
+.ahk-scn-typeb input:focus{border-color:#C2613A}
+.ahk-scn-typeb button{min-height:48px;padding:0 18px;border:0;border-radius:999px;background:#3A1F3D;color:#FBF4EF;font-weight:800;font-size:15px;cursor:pointer}
+.ahk-scn-typeb button:focus-visible{outline:3px solid #E8804C;outline-offset:3px}
+.ahk-scn-more .ahk-scn-link svg{width:18px;height:18px}
+@media (prefers-reduced-motion:reduce){.ahk-scn.reading .ahk-scn-frame i,.ahk-scn-shutter.nudge{animation:none}}

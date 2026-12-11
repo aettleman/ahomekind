@@ -44,7 +44,19 @@ export default {
       const brand = String(b.brand || "").trim().slice(0, 80);
       const product = String(b.product || "").trim().slice(0, 120);
       if (barcode.length < 6 || barcode.length > 14) return J({ error: "barcode" }, 400, cors);
-      if (!brand && !product) return J({ error: "brand" }, 400, cors);
+      // a barcode the product database doesn't know comes in on its own (just the number), so Ash sees every one
+      const unknown = !!b.unknown && !brand && !product;
+      // sent by the app on its own: the product database knows it, but the brand isn't on the list
+      const auto = !!b.auto && !unknown;
+      if (!brand && !product && !unknown) return J({ error: "brand" }, 400, cors);
+      // one waiting record per barcode: a named one replaces an unnamed one, and a newer name replaces an older one
+      const prevId = await env.SUBMISSIONS.get("bc:" + barcode);
+      if (prevId) {
+        const prevRaw = await env.SUBMISSIONS.get("sub:" + prevId);
+        const prev = prevRaw ? JSON.parse(prevRaw) : null;
+        if (prev && (unknown || auto)) return J({ ok: true, already: true }, 200, cors);   // never replaces what a person typed
+        if (prev && prev.status !== "researching") await env.SUBMISSIONS.delete("sub:" + prevId);
+      }
       const ip = req.headers.get("CF-Connecting-IP") || "x";
       const rk = "rl:" + ip + ":" + Math.floor(Date.now() / 3600000);
       const n = parseInt((await env.SUBMISSIONS.get(rk)) || "0", 10);
@@ -54,13 +66,19 @@ export default {
       const rec = {
         id, barcode, brand, product,
         noBrand: !!b.noBrand,
+        unknown,
+        auto,
+        via: String(b.via || "").slice(0, 20),
         brandOnList: !!b.brandOnList,
         matchedBrand: String(b.matchedBrand || "").slice(0, 80),
         at: new Date().toISOString(),
       };
       await env.SUBMISSIONS.put("sub:" + id, JSON.stringify(rec), { expirationTtl: 2592000 }); // unreviewed submissions delete themselves after 30 days
+      await env.SUBMISSIONS.put("bc:" + barcode, id, { expirationTtl: 2592000 });
       if (env.DISCORD_WEBHOOK) {
-        const msg = "New barcode to review: " + barcode + " - " + (brand || product || "no brand") + (rec.brandOnList ? " (brand on your list)" : " (brand NOT on your list)");
+        const msg = unknown ? "Barcode nobody has named yet (not in the product database): " + barcode
+          : auto ? "Scanned, brand not on your list yet: " + (brand || product) + " (" + barcode + ")"
+          : "New barcode to review: " + barcode + " - " + (brand || product || "no brand") + (rec.brandOnList ? " (brand on your list)" : " (brand NOT on your list)") + (rec.via === "front" ? ", read from the front of the pack and confirmed" : "");
         ctx.waitUntil(fetch(env.DISCORD_WEBHOOK, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content: msg }) }).catch(() => {}));
       }
       return J({ ok: true }, 200, cors);
@@ -176,7 +194,11 @@ function load(){api("/admin/list").then(function(d){
  document.getElementById("top").textContent=d.subs.length+" waiting. "+d.approvedCount+" approved so far."+(d.newBrands.length?" "+d.newBrands.length+" new brand(s) approved that still need adding to the main list.":"");
   d.subs.forEach(function(s){
   var c=el("div","c");c.appendChild(el("div","bc",s.barcode));
-  var t=el("span","tag "+(s.brandOnList?"on":"off"),s.brandOnList?"brand IS on your list"+(s.matchedBrand?": "+s.matchedBrand:""):"brand NOT on your list");c.appendChild(t);
+  if(s.unknown){c.appendChild(el("span","tag off","not in the product database, nobody has named it yet"));}
+  else{var t=el("span","tag "+(s.brandOnList?"on":"off"),s.brandOnList?"brand IS on your list"+(s.matchedBrand?": "+s.matchedBrand:""):"brand NOT on your list");c.appendChild(t);}
+  if(s.auto)c.appendChild(el("span","tag off","sent automatically when someone scanned it: the product database knows it, the brand isn't on your list"));
+  if(s.via==="typed")c.appendChild(el("span","tag off","the person typed this brand on the scanner"));
+  if(s.via==="front")c.appendChild(el("span","tag on","read from the front of the pack, the person said it was right"));
   if(s.noBrand)c.appendChild(el("span","tag off","no brand on pack"));
   if(s.status==="researching")c.appendChild(el("span","tag rs","researching"));
   c.appendChild(el("div","s",new Date(s.at).toLocaleString()));
