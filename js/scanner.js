@@ -1,4 +1,4 @@
-/* a home kind: one scanner for everything (Barcode, Label, Type, Speak).
+/* a home kind: one scanner for everything (Barcode, Label, Type or speak).
    AHKScanner.open({ mode, modes, onBarcode, onLabel, onText, onClose })
    - modes: the ways this page can handle itself. Any other tab goes to the page that can:
      barcodes to scan.html, ingredients (photo, typed or spoken) to ingredient-check.html.
@@ -6,9 +6,9 @@
      are turned into text by the browser's own speech-to-text (or the keyboard's microphone). */
 (function () {
   if (window.AHKScanner) return;
-  var MODES = [["barcode", "Barcode"], ["label", "Label"], ["type", "Type"], ["speak", "Speak"]];
+  var MODES = [["barcode", "Barcode"], ["label", "Label"], ["type", "Type or speak"]];
   var GO = { barcode: "/scan.html?scanner=barcode", label: "/ingredient-check.html?scanner=label",
-             type: "/ingredient-check.html?scanner=type", speak: "/ingredient-check.html?scanner=speak" };
+             type: "/ingredient-check.html?scanner=type" };
   var PILL = { barcode: "Looking for a barcode", label: "Fit the list inside the frame" };
   var SV = 'width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
   var ICON = {
@@ -56,16 +56,11 @@
         '<div class="ahk-scn-body" data-for="label"><p class="ahk-scn-h">Snap the ingredients</p>' +
           '<button type="button" class="ahk-scn-shutter" data-act="snap" aria-label="Take the photo"><span></span></button>' +
           '<label class="ahk-scn-link">Or choose a photo<input type="file" accept="image/*" class="visually-hidden-scn" data-act="file"></label></div>' +
-        '<div class="ahk-scn-body" data-for="type"><label class="ahk-scn-h" for="ahkScnType">Type the ingredients</label>' +
+        '<div class="ahk-scn-body" data-for="type"><label class="ahk-scn-h" id="ahkScnTypeH" for="ahkScnType">Type or speak them</label>' +
           '<textarea id="ahkScnType" class="ahk-scn-text" rows="6" placeholder="e.g. aqua, glycerin, beeswax, or the barcode number" autocomplete="off" autocapitalize="none" spellcheck="false"></textarea>' +
-          '<button type="button" class="ahk-scn-go" data-act="check" data-src="type">Check</button></div>' +
-        '<div class="ahk-scn-body" data-for="speak">' +
-          '<button type="button" class="ahk-scn-mic" data-act="listen" aria-pressed="false" aria-label="Start speaking">' + ICON.mic + '</button>' +
-          '<p class="ahk-scn-h" id="ahkScnSpeakH">Tap and read them out</p>' +
-          '<label class="visually-hidden-scn" for="ahkScnSpeak">What I heard</label>' +
-          '<textarea id="ahkScnSpeak" class="ahk-scn-text" rows="4" placeholder="Your words appear here" autocomplete="off" autocapitalize="none" spellcheck="false"></textarea>' +
-          '<p class="ahk-scn-note">Say “comma” between ingredients. Nothing is recorded or kept.</p>' +
-          '<button type="button" class="ahk-scn-go" data-act="check" data-src="speak">Check</button></div>' +
+          '<p class="ahk-scn-note" id="ahkScnSpeakNote" hidden>Say \u201ccomma\u201d between ingredients. Nothing is recorded or kept.</p>' +
+          '<div class="ahk-scn-row"><button type="button" class="ahk-scn-mic" data-act="listen" aria-pressed="false" aria-label="Speak them" hidden>' + ICON.mic + '</button>' +
+          '<button type="button" class="ahk-scn-go" data-act="check" data-src="type">Check</button></div></div>' +
         '<a class="ahk-scn-search" href="/brand-check.html">' + ICON.search + 'Know the brand? Search it instead</a>' +
       '</section>';
     document.body.appendChild(root);
@@ -113,13 +108,14 @@
 
   /* ---------- modes ---------- */
   function setMode(m, user) {
+    if (m === "speak") m = "type";
     if (!GO[m]) m = "barcode";
     if (user && m === mode) return;
     if (!can(m)) { stopAll(); location.href = GO[m]; return; }
     if (listening) stopListen();
     mode = m;
     root.setAttribute("data-mode", m);
-    root.classList.toggle("tall", m === "type" || m === "speak");
+    root.classList.toggle("tall", m === "type");
     [].forEach.call(root.querySelectorAll(".ahk-scn-tab"), function (b) {
       b.setAttribute("aria-pressed", b.getAttribute("data-mode") === m ? "true" : "false");
     });
@@ -128,7 +124,7 @@
     else {
       stopCamera();
       camMessage("");
-      if (m === "type") setTimeout(function () { var ta = q("#ahkScnType"); try { ta.focus({ preventScroll: true }); } catch (x) {} }, 60);
+      q('[data-act="listen"]').hidden = !canSpeak();
     }
     measure();
   }
@@ -162,9 +158,9 @@
       if (mode === "barcode") startDecoding();
     }).catch(function (err) {
       var n = err && err.name;
-      if (n === "NotAllowedError" || n === "SecurityError") camMessage("Camera access is off. Allow it for this site, then try again. Or switch to Type or Speak below.", true, true);
-      else if (n === "NotFoundError" || n === "OverconstrainedError") camMessage("I couldn’t find a camera on this device. Switch to Type or Speak below.", false, true);
-      else camMessage("The camera didn’t start. Try again, or switch to Type or Speak below.", true, true);
+      if (n === "NotAllowedError" || n === "SecurityError") camMessage("Camera access is off. Allow it for this site, then try again. Or switch to Type or speak below.", true, true);
+      else if (n === "NotFoundError" || n === "OverconstrainedError") camMessage("I couldn’t find a camera on this device. Switch to Type or speak below.", false, true);
+      else camMessage("The camera didn’t start. Try again, or switch to Type or speak below.", true, true);
     });
   }
   function stopCamera() {
@@ -276,7 +272,8 @@
 
   /* ---------- typed or spoken ---------- */
   function check(src) {
-    var ta = q(src === "speak" ? "#ahkScnSpeak" : "#ahkScnType");
+    if (listening) stopListen();
+    var ta = q("#ahkScnType");
     var t = (ta.value || "").trim();
     if (!t) { ta.focus(); return; }
     var digits = t.replace(/[\s-]/g, "");
@@ -295,24 +292,41 @@
     return s.replace(/\s*\b(?:comma|next)\b\s*/gi, ", ").replace(/\s*\b(?:full stop|period)\b\s*/gi, ". ")
       .replace(/\s*,\s*(?:,\s*)+/g, ", ").replace(/^\s*,\s*/, "").replace(/\s+/g, " ").trim();
   }
+  // Speaking: in the app, the phone's own speech recognition (the SpeechRecognition plugin);
+  // in a browser, its speech-to-text. With neither, there's no microphone button at all:
+  // the keyboard's own microphone still works in the box.
+  function nativeSR() { var C = window.Capacitor; return C && C.isNativePlatform && C.isNativePlatform() && C.Plugins && C.Plugins.SpeechRecognition; }
+  function webSR() { return inApp() ? null : (window.SpeechRecognition || window.webkitSpeechRecognition || null); }
+  function canSpeak() { return !!(nativeSR() || webSR()); }
   function setListenUI(on) {
     listening = on;
     var b = q('[data-act="listen"]');
     b.classList.toggle("on", on);
     b.setAttribute("aria-pressed", on ? "true" : "false");
-    b.setAttribute("aria-label", on ? "Stop listening" : "Start speaking");
-    q("#ahkScnSpeakH").textContent = on ? "Listening…" : "Tap and read them out";
+    b.setAttribute("aria-label", on ? "Stop listening" : "Speak them");
+    q("#ahkScnTypeH").textContent = on ? "Listening\u2026" : "Type or speak them";
+    q("#ahkScnSpeakNote").hidden = !on && !q("#ahkScnType").value;
   }
+  var nativeHandles = [];
   function toggleListen() {
-    var ta = q("#ahkScnSpeak");
-    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR || inApp()) {
-      ta.focus();
-      toast("Tap the microphone on your keyboard and read the ingredients out.");
+    if (listening) { stopListen(); return; }
+    var ta = q("#ahkScnType"), base = ta.value.trim(), finals = [];
+    function show(extra) { ta.value = tidy([base].concat(finals).concat(extra ? [extra] : []).filter(Boolean).join(", ")); }
+    var N = nativeSR();
+    if (N) {
+      N.requestPermissions().then(function (p) {
+        if (p && p.speechRecognition && p.speechRecognition !== "granted") { toast("Speech isn\u2019t allowed for a home kind. You can turn it on in Settings."); return; }
+        nativeHandles.forEach(function (h) { try { h.remove(); } catch (x) {} }); nativeHandles = [];
+        var h1 = N.addListener("partialResults", function (d) { var m = d && d.matches && d.matches[0]; if (m) show(m); });
+        var h2 = N.addListener("listeningState", function (d) { if (d && d.status === "stopped") setListenUI(false); });
+        [h1, h2].forEach(function (h) { if (h && h.then) h.then(function (x) { nativeHandles.push(x); }); else if (h) nativeHandles.push(h); });
+        setListenUI(true);
+        return N.start({ language: "en-GB", maxResults: 1, partialResults: true, popup: false });
+      }).catch(function () { setListenUI(false); toast("I couldn\u2019t start listening. You can type them instead."); });
       return;
     }
-    if (listening) { stopListen(); return; }
-    var base = ta.value.trim(), finals = [];
+    var SR = webSR();
+    if (!SR) { ta.focus(); return; }
     rec = new SR(); rec.lang = "en-GB"; rec.continuous = true; rec.interimResults = true;
     rec.onresult = function (e) {
       var interim = "";
@@ -320,17 +334,21 @@
         var said = e.results[i][0].transcript.trim();
         if (e.results[i].isFinal) { if (said) finals.push(said); } else interim += " " + said;
       }
-      ta.value = tidy([base].concat(finals).concat(interim.trim() ? [interim] : []).filter(Boolean).join(", "));
+      show(interim.trim());
     };
     rec.onerror = function (e) {
-      if (e.error === "not-allowed" || e.error === "service-not-allowed") toast("The microphone isn’t allowed. You can tap the microphone on your keyboard instead.");
-      else if (e.error === "no-speech") toast("I didn’t hear anything. Tap the microphone and try again.");
+      if (e.error === "not-allowed" || e.error === "service-not-allowed") toast("The microphone isn\u2019t allowed here. You can type them instead.");
+      else if (e.error === "no-speech") toast("I didn\u2019t hear anything. Tap the microphone and try again.");
     };
     rec.onend = function () { setListenUI(false); };
     try { rec.start(); setListenUI(true); } catch (x) { setListenUI(false); }
   }
-  function stopListen() { if (rec) { try { rec.stop(); } catch (x) {} } setListenUI(false); }
-
+  function stopListen() {
+    var N = nativeSR();
+    if (N) { try { N.stop(); } catch (x) {} }
+    if (rec) { try { rec.stop(); } catch (x) {} }
+    setListenUI(false);
+  }
   /* ---------- open and close ---------- */
   function stopAll() { stopCamera(); if (listening) stopListen(); }
   function open(opts) {
@@ -343,6 +361,7 @@
     camMessage("");
     mode = null;
     setMode(o.mode || (o.modes && o.modes[0]) || "barcode");
+    if (o.listen && mode === "type" && canSpeak()) setTimeout(toggleListen, 150);
     if (mode !== "type") { try { root.focus({ preventScroll: true }); } catch (x) {} }
   }
   function close(keepPage) {
@@ -354,5 +373,5 @@
     if (!keepPage && typeof cb === "function") cb();
     if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (x) {} }
   }
-  window.AHKScanner = { open: open, close: close, isOpen: function () { return !!(root && root.classList.contains("open")); } };
+  window.AHKScanner = { open: open, close: close, canSpeak: canSpeak, isOpen: function () { return !!(root && root.classList.contains("open")); } };
 })();

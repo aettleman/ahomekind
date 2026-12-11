@@ -201,9 +201,9 @@
 <div class="icx-type">
 <p class="icx-works">Works on food, drink, make-up, skincare, cleaning products, pet food, supplements and medicine boxes or leaflets (use the &ldquo;other ingredients&rdquo; list).</p>
 <p class="icx-med" role="note"><b>Taking medicine?</b> Never stop or swap a prescribed medicine because of anything on this site. Always talk to your GP or pharmacist first: your health comes first.</p>
-<label class="icx-type-h" for="icText">Or type or say them</label>
+<label class="icx-type-h" for="icText">Or type or speak them</label>
 <textarea id="icText" rows="3" placeholder="Type, paste or say the ingredients, e.g. aqua, glycerin, beeswax" autocomplete="off" autocapitalize="none" spellcheck="false"></textarea>
-<div class="icx-type-row"><button type="button" class="icx-say" id="icSay" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span id="icSayLabel">Say them</span></button><button type="button" class="icx-check" id="icCheck">Check</button></div>
+<div class="icx-type-row"><button type="button" class="icx-say" id="icSay" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span id="icSayLabel">Speak</span></button><button type="button" class="icx-check" id="icCheck">Check</button></div>
 </div>
 <label class="icx-photo" for="file"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5.2-5.2a1.5 1.5 0 0 0-2.1 0L5 19.5"/></svg>Or choose a photo</label>
 <a class="icx-photo" href="/scan.html"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M10 8v8M13.5 8v8M17 8v8"/></svg>Or scan the barcode (checks the brand too)</a>
@@ -525,9 +525,24 @@ return workerP;
 function readText(dataUrl, onProgress){
 progressFn = onProgress || null;
 return new Promise(function(res){ preprocessForOCR(dataUrl, res); })
-.then(function(img){ return getWorker().then(function(w){ return w.recognize(img); }); })
-.then(function(r){ progressFn = null; return (r && r.data && r.data.text) || ""; },
+.then(function(img){ return getWorker().then(function(w){ return w.recognize(img, {}, { text: true, blocks: true }); }); })
+.then(function(r){ progressFn = null; return cleanOCR(r && r.data); },
       function(e){ progressFn = null; throw e; });
+}
+// The reader always finds "letters", even in a photo of the floor: speckles and edges look like text to it,
+// and that's the gibberish people saw under "what I actually read". It also says how sure it is of each
+// word, so a photo is only treated as text when enough real words come back with real confidence, and
+// the words it was just guessing at are dropped.
+function cleanOCR(d){
+if(!d) return "";
+var sure = 0;
+(d.words || []).forEach(function(w){ if(w.confidence >= 60 && /[a-z]{3,}/i.test(w.text)) sure++; });
+if(d.words && d.words.length && ((d.confidence || 0) < 40 || sure < 3)) return "";
+var lines = d.lines || [];
+if(!lines.length) return d.text || "";
+return lines.map(function(l){
+  return (l.words || []).filter(function(w){ return w.confidence >= 30; }).map(function(w){ return w.text; }).join(" ");
+}).filter(function(s){ return /[a-z]{2,}/i.test(s); }).join("\n");
 }
 function letterCount(t){ return ((t || "").match(/[a-z]/gi) || []).length; }
 function setStatus(t){ el("status").textContent = t || ""; }
@@ -573,7 +588,7 @@ setStatus("I couldn't open the camera here. You can type the ingredients or choo
 // The one scanner (js/scanner.js): Label, Type and Speak are handled here; Barcode goes to the scan page.
 function openScanner(m){
 if(!window.AHKScanner){ openCamOld(); return; }
-AHKScanner.open({ mode: m || "label", modes: ["label", "type", "speak"], onLabel: handlePhoto,
+AHKScanner.open({ mode: m || "label", modes: ["label", "type"], listen: m === "speak", onLabel: handlePhoto,
   onText: function(t){ el("icText").value = t; setStatus(""); showResult(t, null, "typed"); try { el("results").scrollIntoView({ behavior: "smooth", block: "start" }); } catch(e){} } });
 }
 function openCam(){ openScanner("label"); }
@@ -630,7 +645,7 @@ else if(/load|init/i.test(m.status || "")) setHint("Getting ready to read…");
 if(letterCount(text) < 12){
 busy = false; cam.classList.remove("reading");
 var p = video.play(); if(p && p.catch) p.catch(function(){});
-setHint("I couldn't read much there. Move a little closer, hold steady and try again.");
+setHint("Oops, I didn't catch that. Move a little closer, hold steady and try again.");
 return;
 }
 closeCam();
@@ -676,8 +691,9 @@ readText(data, function(m){
 if(m.status === "recognizing text" && el("icReadBar")) el("icReadBar").style.width = Math.max(4, Math.round(m.progress * 100)) + "%";
 }).then(function(text){
 if(letterCount(text) < 12){
-el("results").innerHTML = "";
-setStatus("I couldn't read much in that photo. A closer, straight-on photo of just the ingredients works best.");
+el("results").innerHTML = "<div class=\"verdict note\"><p class=\"verdict-title\">Oops, I didn\u2019t catch that</p><p class=\"verdict-body\">I couldn\u2019t find any words in that photo. Try again a little closer to the ingredients, straight on and in good light.</p><p style=\"margin:12px 0 0\"><button type=\"button\" class=\"icx-fix\" id=\"icRetry\">Try again</button></p></div>";
+setStatus("");
+if(el("icRetry")) el("icRetry").addEventListener("click", openCam);
 return;
 }
 showResult(text, data, "photo");
@@ -695,50 +711,14 @@ showResult(t, null, "typed");
 });
 
 // ----- said out loud -----
-// Uses the browser's own speech-to-text (Safari: Apple, Chrome: Google). Nothing is recorded or kept by this
-// site: the words just land in the box. Where that isn't available (including inside the app), the
-// keyboard's own microphone does the same job.
+// The scanner's microphone does the listening (the phone's own speech recognition in the app, the
+// browser's speech-to-text on the website). Where nothing can listen, there's no button: the
+// keyboard's own microphone still works in the box.
 (function(){
-var btn = el("icSay"), ta = el("icText"), lab = el("icSayLabel");
-if(!btn || !ta) return;
-var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-var inApp = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
-var rec = null, on = false;
-function tidy(s){
-return s.replace(/\s*\b(?:comma|next)\b\s*/gi, ", ").replace(/\s*\b(?:full stop|period)\b\s*/gi, ". ")
-.replace(/\s*,\s*(?:,\s*)+/g, ", ").replace(/^\s*,\s*/, "").replace(/\s+/g, " ").trim();
-}
-function stopUI(){
-on = false; btn.classList.remove("on"); btn.setAttribute("aria-pressed", "false"); lab.textContent = "Say them";
-if(ta.value.trim()) setStatus("Check what I heard, fix anything that's wrong, then tap Check.");
-}
-btn.addEventListener("click", function(){
-if(!SR || inApp){
-ta.focus();
-try { ta.scrollIntoView({ block: "center" }); } catch(e){}
-setStatus("Tap the microphone on your keyboard and read the ingredients out, saying \u201ccomma\u201d between them. Then tap Check.");
-return;
-}
-if(on){ try { rec.stop(); } catch(e){} return; }
-var base = ta.value.trim(), finals = [];
-rec = new SR(); rec.lang = "en-GB"; rec.continuous = true; rec.interimResults = true;
-rec.onresult = function(e){
-var interim = "";
-for(var i = e.resultIndex; i < e.results.length; i++){
-var said = e.results[i][0].transcript.trim();
-if(e.results[i].isFinal){ if(said) finals.push(said); } else interim += " " + said;
-}
-ta.value = tidy([base].concat(finals).concat(interim.trim() ? [interim] : []).filter(Boolean).join(", "));
-};
-rec.onerror = function(e){
-if(e.error === "not-allowed" || e.error === "service-not-allowed") setStatus("Your browser didn't allow the microphone. You can tap the microphone on your keyboard instead.");
-else if(e.error === "no-speech") setStatus("I didn't hear anything. Tap Say them and try again.");
-};
-rec.onend = stopUI;
-try { rec.start(); } catch(e){ stopUI(); return; }
-on = true; btn.classList.add("on"); btn.setAttribute("aria-pressed", "true"); lab.textContent = "Stop";
-setStatus("Listening. Read the ingredients out, saying \u201ccomma\u201d between them, then tap Stop.");
-});
+var btn = el("icSay");
+if(!btn) return;
+if(!window.AHKScanner || !AHKScanner.canSpeak()){ btn.hidden = true; btn.style.display = "none"; return; }
+btn.addEventListener("click", function(){ openScanner("speak"); });
 })();
 
 // From the scan page's "Check the ingredients", the camera opens straight away.
