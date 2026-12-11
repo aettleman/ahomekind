@@ -965,6 +965,19 @@ n = normalizeSearch(AHK_ALL[i].name);
 if(n && n === cands[p]) return AHK_ALL[i];
 }
 }
+/* Other names a brand sells under (the pack says "Revolution", the list says "Revolution Beauty"):
+   an exact match always counts; a name of two or more words may also sit inside longer brand text. */
+var wordsA = " " + raw.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim() + " ";
+for(var q=0;q<cands.length;q++){
+for(i=0;i<AHK_ALL.length;i++){
+var al = AHK_ALL[i].aliases || [];
+for(var a=0;a<al.length;a++){
+if(normalizeSearch(al[a]) === cands[q]) return AHK_ALL[i];
+var aw = " " + String(al[a]).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim() + " ";
+if(aw.trim().indexOf(" ") !== -1 && aw.length >= 10 && wordsA.indexOf(aw) !== -1) return AHK_ALL[i];
+}
+}
+}
 var words = " " + raw.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim() + " ";
 var best = null, bestLen = 0;
 for(i=0;i<AHK_ALL.length;i++){

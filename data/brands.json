@@ -27645,12 +27645,23 @@
         "kind": [
           "cf"
         ]
+      },
+      {
+        "label": "Revolution Beauty: \"Everything we produce is cruelty-free and always has been\" and certified by PETA",
+        "url": "https://www.revolutionbeauty.com/uk/en/brands"
       }
     ],
     "certs": {
       "lb": false,
       "peta": true
-    }
+    },
+    "aliases": [
+      "Revolution",
+      "Makeup Revolution",
+      "Revolution Skincare",
+      "Revolution Pro",
+      "I Heart Revolution"
+    ]
   },
   {
     "slug": "rhode-skin",
