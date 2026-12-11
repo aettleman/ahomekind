@@ -631,6 +631,7 @@ body.scan-v2.scan-result-page .sv-answers { display:none !important; }
 @media (max-width:370px) { body.scan-v2 .sv-label { width:96px; } body.scan-v2 .sv-hero .sv-title { font-size:27px; } }
 @media (prefers-reduced-motion: reduce) { body.scan-v2 .sv-hero, body.scan-v2 .sv-label mark { animation:none; } body.scan-v2 .sv-vf .sv-line { animation:none; top:50%; } }
 </style>
+<link rel="stylesheet" href="css/scanner.css?v=1">
 </head>
 <body class="scan-v2 sv-d">
 <a href="#main" class="skip-link">skip to content</a>
@@ -740,6 +741,7 @@ body.scan-v2.scan-result-page .sv-answers { display:none !important; }
 <script src="js/site.js?v=11"></script>
 <script src="js/ingredient-match.js?v=1"></script>
 <script src="js/vendor/zxing-0.23.0.min.js"></script>
+<script src="js/scanner.js?v=1"></script>
 <script>
 var BRANDS = [
 {match:["e.l.f","elf cosmetics"], name:"e.l.f. Cosmetics", tier:"good", note:"Independently owned, PETA and Vegan Society certified."},
@@ -1752,13 +1754,24 @@ el("scanCloseBtn").addEventListener("click", leaveImmersive);
 // If the camera has already been allowed on this device, open it straight
 // away -- that is the arrival the mockup shows. On a first visit the
 // permission prompt needs a real tap, so standby waits for the shutter.
-if (navigator.permissions && navigator.permissions.query) {
-  navigator.permissions.query({ name: "camera" }).then(function(s){
-    if (s.state === "granted") startScan();
-  }).catch(function(){});
+// The one scanner (js/scanner.js): Barcode is handled here; Label, Type and Speak go to the
+// ingredients page. It opens straight away when the page is arrived at to scan.
+function openScanner(){
+  if(!window.AHKScanner){ startScan(); return; }
+  el("results").innerHTML = "";
+  document.body.classList.remove("scan-result-page");
+  AHKScanner.open({ mode: "barcode", modes: ["barcode"], onBarcode: function(code){ onBarcodeDecoded(code); } });
 }
+window.openScanner = openScanner;
+(function(){
+  var sp = new URLSearchParams(location.search);
+  var code = (sp.get("code") || "").replace(/[^0-9]/g, "");
+  if(code.length >= 8 && code.length <= 14){ lookup(code); return; }
+  if(sp.get("brand")) return;
+  openScanner();
+})();
 
-el("startBtn").addEventListener("click", startScan);
+el("startBtn").addEventListener("click", function(){ openScanner(); });
 el("stopBtn").addEventListener("click", stopCamera);
 document.addEventListener("keydown", function(e){
   if(e.key !== "Escape") return;
@@ -1788,7 +1801,7 @@ document.body.classList.remove("scan-result-page");
 el("results").innerHTML = "";
 var sb = el("startBtn"); if(sb) sb.style.display = "flex";
 window.scrollTo({ top: 0, behavior: "smooth" });
-startScan();
+openScanner();
 });
 }
 
