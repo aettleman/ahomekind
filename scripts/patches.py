@@ -5218,6 +5218,37 @@ def _s109():
     print("Section 109 applied: Garnier also known by its ranges Nutrisse, Olia, Ultimate Blends and Ambre Solaire%s" % ("" if n else " (already there)"))
 _s109()
 
+# 110. New-brand check of 13 Dec (Ash: "add any more new ones"): one brand newly on PETA's cruelty-free list, read on its
+#      PETA page. The 20 "new" Cruelty Free International pages in the report were all already on the site under the
+#      names on their listings (AREU AREU, B.O.B., Formulae Prescott, Maroqueen, NSFA Beauty, Hiip, Purearth, Good One,
+#      True, MUA, ...), so nothing else was added.
+def _s110():
+    import json as _j, re as _r, unicodedata as _u
+    P_ = "data/brands.json"; raw_ = _j.load(open(P_)); B_ = raw_["brands"] if isinstance(raw_, dict) else raw_
+    def nk(s): return _r.sub(r"[^a-z0-9]", "", _u.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower().replace("&", "and"))
+    url = "https://crueltyfree.peta.org/company/odeon-meso-private/"
+    cur = next((b for b in B_ if nk(b.get("name")) == "odeon"), None)
+    if cur is not None:
+        # an earlier section re-checks every brand against its October snapshot and would mark this one "not certified"
+        # on each run, so the certification, note and source are put back every time (as in section 106)
+        if cur.get("slug") == "odeon":
+            cur.update(tier="check" if cur.get("tier") in ("unverified", "check", None) else cur["tier"], certs=dict(cur.get("certs") or {}, peta=True),
+                       note="PETA lists ODEON as cruelty-free, under Meso Private. PETA says it makes beauty, deodorant, fragrance, hair care, make-up, personal care and skin care. I haven't checked whether it's vegan yet.")
+            cur.setdefault("sources", [])
+            if not any(s.get("url") == url for s in cur["sources"]): cur["sources"].insert(0, {"label": "PETA: lists ODEON (Meso Private) as cruelty-free (\"ODEON (Meso Private) is Cruelty-Free\")", "url": url, "kind": ["cf"]})
+            _j.dump(raw_, open(P_, "w"), indent=2, ensure_ascii=False); open(P_, "a").write("\n")
+        print("Section 110 applied: ODEON already there (certification kept)"); return
+    B_.append({"slug": "odeon", "name": "ODEON", "tier": "check", "vegan": "unknown", "veganConfidence": "low", "evidence": "",
+               "products": [], "alternatives": [], "links": [], "lastVerified": "2026-12-13", "region": "",
+               "note": "PETA lists ODEON as cruelty-free, under Meso Private. PETA says it makes beauty, deodorant, fragrance, hair care, make-up, personal care and skin care. I haven't checked whether it's vegan yet.",
+               "category": ["makeup-beauty", "skincare", "haircare", "body-shower", "fragrance"], "certs": {"lb": False, "peta": True},
+               "parentCompany": "Meso Private",
+               "sources": [{"label": "PETA: lists ODEON (Meso Private) as cruelty-free (\"ODEON (Meso Private) is Cruelty-Free\")", "url": url, "kind": ["cf"]}]})
+    _j.dump(raw_, open(P_, "w"), indent=2, ensure_ascii=False); open(P_, "a").write("\n")
+    _j.dump([[x["name"], x["slug"], x.get("tier", "")] for x in B_ if x.get("slug")], open("data/search-own.json", "w"), ensure_ascii=False, separators=(",", ":"))
+    print("Section 110 applied: 1 new certified brand added (ODEON)")
+_s110()
+
 # 104. The scanners' slim brand file, rebuilt from brands.json on every run so it never goes stale.
 def _s104():
     import json as _j

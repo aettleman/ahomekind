@@ -54248,5 +54248,40 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "odeon",
+    "name": "ODEON",
+    "tier": "check",
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-13",
+    "region": "",
+    "note": "PETA lists ODEON as cruelty-free, under Meso Private. PETA says it makes beauty, deodorant, fragrance, hair care, make-up, personal care and skin care. I haven't checked whether it's vegan yet.",
+    "category": [
+      "makeup-beauty",
+      "skincare",
+      "haircare",
+      "body-shower",
+      "fragrance"
+    ],
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "parentCompany": "Meso Private",
+    "sources": [
+      {
+        "label": "PETA: lists ODEON (Meso Private) as cruelty-free (\"ODEON (Meso Private) is Cruelty-Free\")",
+        "url": "https://crueltyfree.peta.org/company/odeon-meso-private/",
+        "kind": [
+          "cf"
+        ]
+      }
+    ]
   }
 ]
