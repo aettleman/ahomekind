@@ -7,6 +7,20 @@
     "summary": "ODEON was added (worth a closer look)."
   },
   {
+    "date": "2026-12-13",
+    "type": "tier-change",
+    "slug": "willow-and-watch",
+    "name": "Willow & Watch",
+    "summary": "Willow & Watch moved from not certified to worth a closer look."
+  },
+  {
+    "date": "2026-12-13",
+    "type": "tier-change",
+    "slug": "rosie-hill-organics",
+    "name": "Rosie Hill Organics",
+    "summary": "Rosie Hill Organics moved from not certified to worth a closer look."
+  },
+  {
     "date": "2026-12-10",
     "type": "tier-change",
     "slug": "carex",
@@ -1384,19 +1398,5 @@
     "slug": "the-yorkshire-soap-company",
     "name": "The Yorkshire Soap Company",
     "summary": "The Yorkshire Soap Company’s listing was updated: “The Yorkshire Soap Company says it has never tested on animals, but it isn't certified by Leaping Bunny / Cruelty Free International or PET…”"
-  },
-  {
-    "date": "2026-10-26",
-    "type": "note-update",
-    "slug": "hero-cosmetics",
-    "name": "Hero Cosmetics",
-    "summary": "Hero Cosmetics’s listing was updated: “Hero Cosmetics says it's cruelty-free and vegan-friendly, but it isn't certified by Leaping Bunny / Cruelty Free International or PETA. Own…”"
-  },
-  {
-    "date": "2026-10-26",
-    "type": "note-update",
-    "slug": "orange-house",
-    "name": "Orange House",
-    "summary": "Orange House’s listing was updated: “Orange House says it's cruelty-free and 100% vegan, and that it never tests on animals, but it isn't certified by Leaping Bunny / Cruelty F…”"
   }
 ]

@@ -54314,5 +54314,96 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "everdrop",
+    "name": "everdrop",
+    "tier": "check",
+    "note": "everdrop says its products are certified with The Vegan Society's Vegan Trademark, which means vegan and not tested on animals by the company or on its behalf. It also says all its household and care products are PETA-approved. A German brand of household cleaning, laundry and care products.",
+    "category": [
+      "household-cleaning",
+      "laundry",
+      "body-shower"
+    ],
+    "region": "",
+    "parentCompany": null,
+    "certs": {
+      "lb": false,
+      "peta": false,
+      "vs": true
+    },
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-13",
+    "sources": [
+      {
+        "label": "everdrop: its certificates page (\"we have our products certified by the Vegan Trademark by the Vegan Society\")",
+        "url": "https://www.everdrop.de/en/mission/certificates-and-awards",
+        "kind": [
+          "cf",
+          "vegan"
+        ]
+      },
+      {
+        "label": "The Vegan Society: what the Vegan Trademark means (vegan, and not tested on animals by the company or on its behalf)",
+        "url": "https://www.vegansociety.com/trademark/what-vegan-trademark",
+        "kind": [
+          "cf",
+          "vegan"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "urtekram",
+    "name": "Urtekram",
+    "tier": "check",
+    "note": "Urtekram's toothpastes carry The Vegan Society's Vegan Trademark, which means vegan and not tested on animals by the company or on its behalf. The trademark covers the registered products. A Danish organic brand; I haven't checked its owner yet.",
+    "category": [
+      "dental"
+    ],
+    "region": "",
+    "parentCompany": null,
+    "certs": {
+      "lb": false,
+      "peta": false,
+      "vs": true
+    },
+    "vegan": "unknown",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-13",
+    "sources": [
+      {
+        "label": "Ecco Verde: Urtekram toothpastes in its \"Vegan Society certified\" dental care",
+        "url": "https://www.ecco-verde.co.uk/categories/vegan-society-certified-dental-care",
+        "kind": [
+          "cf",
+          "vegan"
+        ]
+      },
+      {
+        "label": "Open Beauty Facts: Urtekram Tea Tree toothpaste, recorded with the Vegan Society trademark",
+        "url": "https://world.openbeautyfacts.org/product/5765228837825",
+        "kind": [
+          "vegan"
+        ]
+      },
+      {
+        "label": "The Vegan Society: what the Vegan Trademark means (vegan, and not tested on animals by the company or on its behalf)",
+        "url": "https://www.vegansociety.com/trademark/what-vegan-trademark",
+        "kind": [
+          "cf",
+          "vegan"
+        ]
+      }
+    ]
   }
 ]

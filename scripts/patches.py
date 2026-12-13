@@ -5285,6 +5285,44 @@ def _s112():
     print("Section 112 applied: _headers now re-checks all scripts, stylesheets and data")
 _s112()
 
+# 113. Vegan Trademark check of 13 Dec (scripts/check-vegan-society.py found 39 brands on Open Beauty / Products Facts).
+#      Only brands confirmed somewhere other than that open database are added: everdrop (its own certificates page) and
+#      Urtekram (Ecco Verde's "Vegan Society certified" dental care, plus pack records). The rest are listed in
+#      claude/site-audit-13-dec.md as still to confirm. Brands already on the site whose owner tests (Colgate, Schwarzkopf)
+#      are NOT changed: the Vegan Trademark is per product and doesn't make the brand cruelty-free.
+def _s113():
+    import json as _j, re as _r, unicodedata as _u
+    P_ = "data/brands.json"; raw_ = _j.load(open(P_)); B_ = raw_["brands"] if isinstance(raw_, dict) else raw_
+    def nk(s): return _r.sub(r"[^a-z0-9]", "", _u.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower().replace("&", "and"))
+    VS = {"label": "The Vegan Society: what the Vegan Trademark means (vegan, and not tested on animals by the company or on its behalf)", "url": "https://www.vegansociety.com/trademark/what-vegan-trademark", "kind": ["cf", "vegan"]}
+    NEW = [
+        ("everdrop", "everdrop", ["household-cleaning", "laundry", "body-shower"],
+         "everdrop says its products are certified with The Vegan Society's Vegan Trademark, which means vegan and not tested on animals by the company or on its behalf. It also says all its household and care products are PETA-approved. A German brand of household cleaning, laundry and care products.",
+         [{"label": "everdrop: its certificates page (\"we have our products certified by the Vegan Trademark by the Vegan Society\")", "url": "https://www.everdrop.de/en/mission/certificates-and-awards", "kind": ["cf", "vegan"]}, VS]),
+        ("urtekram", "Urtekram", ["dental"],
+         "Urtekram's toothpastes carry The Vegan Society's Vegan Trademark, which means vegan and not tested on animals by the company or on its behalf. The trademark covers the registered products. A Danish organic brand; I haven't checked its owner yet.",
+         [{"label": "Ecco Verde: Urtekram toothpastes in its \"Vegan Society certified\" dental care", "url": "https://www.ecco-verde.co.uk/categories/vegan-society-certified-dental-care", "kind": ["cf", "vegan"]},
+          {"label": "Open Beauty Facts: Urtekram Tea Tree toothpaste, recorded with the Vegan Society trademark", "url": "https://world.openbeautyfacts.org/product/5765228837825", "kind": ["vegan"]}, VS]),
+    ]
+    added = 0
+    for slug, nm, cats, note, srcs in NEW:
+        cur = next((b for b in B_ if b.get("slug") == slug or nk(b.get("name")) == nk(nm)), None)
+        if cur is None:
+            B_.append({"slug": slug, "name": nm, "tier": "check", "note": note, "category": cats, "region": "", "parentCompany": None,
+                       "certs": {"lb": False, "peta": False, "vs": True}, "vegan": "unknown", "veganConfidence": "low", "evidence": "",
+                       "products": [], "alternatives": [], "links": [], "lastVerified": "2026-12-13", "sources": srcs})
+            added += 1
+        elif cur.get("slug") == slug:
+            if cur.get("tier") in ("unverified", None): cur["tier"] = "check"
+            cur["certs"] = dict(cur.get("certs") or {}, vs=True)
+            cur.setdefault("sources", [])
+            for s in srcs:
+                if not any(x.get("url") == s["url"] for x in cur["sources"]): cur["sources"].append(s)
+    _j.dump(raw_, open(P_, "w"), indent=2, ensure_ascii=False); open(P_, "a").write("\n")
+    _j.dump([[x["name"], x["slug"], x.get("tier", "")] for x in B_ if x.get("slug")], open("data/search-own.json", "w"), ensure_ascii=False, separators=(",", ":"))
+    print("Section 113 applied: %d Vegan Trademark brands added (everdrop, Urtekram)" % added)
+_s113()
+
 # 104. The scanners' slim brand file, rebuilt from brands.json on every run so it never goes stale.
 def _s104():
     import json as _j
