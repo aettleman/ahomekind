@@ -38,6 +38,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .top{width:100%;max-width:520px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px}
 .iconb{width:44px;height:44px;border-radius:50%;border:1px solid rgba(251,244,239,.2);background:rgba(28,13,32,.45);display:flex;align-items:center;justify-content:center;padding:0}
 .iconb svg{width:20px;height:20px}
+.rightb{display:flex;gap:8px}
+.backb{height:44px;display:inline-flex;align-items:center;gap:4px;padding:0 15px 0 10px;border-radius:999px;background:var(--cream);color:var(--deep);font-weight:800;font-size:15px;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.backb svg{width:20px;height:20px}
+.backb:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+@media (max-width:359px){.title{font-size:19px}.backb{padding:0 12px 0 8px}.rightb{gap:6px}}
 .iconb:focus-visible,.btn:focus-visible,.lvl:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 .title{text-align:center;font-family:Gloock,Georgia,serif;font-size:22px;line-height:1}
 .title small{display:block;margin-top:3px;font:700 12.5px 'Hanken Grotesk',sans-serif;color:var(--mute)}
@@ -102,9 +107,10 @@ canvas{display:block;touch-action:none;border-radius:22px}
 <body>
 <div class="app">
   <div class="top">
-    <button class="iconb" id="mapBtn" type="button" aria-label="All levels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="backb" id="backBtn" href="/games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</a>
     <div class="title" id="title">Happy Herd<small id="lvlName">Level 1</small></div>
-    <button class="iconb" id="soundBtn" type="button" aria-label="Sound on" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path id="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+    <div class="rightb"><button class="iconb" id="mapBtn" type="button" aria-label="All levels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <button class="iconb" id="soundBtn" type="button" aria-label="Sound on" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path id="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button></div>
   </div>
   <div class="hud">
     <div class="goals" id="goals" aria-label="Goals" role="group"></div>
@@ -460,7 +466,7 @@ async function resolve(first, moved) {
     await settled();
     await wait(40);
   }
-  if (!findMove() && !over) { toast("Shuffling the herd"); await wait(500); shuffle(); await settled(); }
+  if (!findMove() && !over) { texts.length = 0; toast("Shuffling the herd"); await wait(500); shuffle(); await settled(); }
 }
 function gravity() {
   for (let c = 0; c < N; c++) {
@@ -513,7 +519,7 @@ function burst(r, c, k) {
 function dirt(r, c) { for (let i = 0; i < 5; i++) fx.push({ x: c + .5, y: r + .5, vx: (Math.random() - .5) * 3, vy: -Math.random() * 3, life: .8, col: "#8A6644" }); }
 function beam(i, dir, w) { beams.push({ i, dir, w, life: 1 }); shake = Math.max(shake, 4); tone(660, .25, "sawtooth", .04); }
 function boom(r, c, s) { beams.push({ r, c, s, life: 1, ring: true }); shake = Math.max(shake, 7); tone(140, .3, "square", .06); buzz(30); }
-function say(t) { texts.push({ t, life: 1.4, big: true }); }
+function say(t) { texts.length = 0; texts.push({ t, life: 1.4, big: true }); }   // one word at a time: a new one replaces the last
 function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove("on"), 1400); }
 function popGoal(g) { const el = document.querySelector('[data-g="' + need.indexOf(g) + '"]'); if (el) { el.classList.add("pop"); setTimeout(() => el.classList.remove("pop"), 180); } }
 
@@ -634,18 +640,18 @@ function drawHud() {
 const STAR = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>';
 function openCard(html, focusSel) {
   $("card").classList.remove("wide"); $("card").innerHTML = html; $("layer").hidden = false;
-  const f = $("card").querySelector(focusSel || ".btn"); if (f) f.focus();
+  const f = $("card").querySelector(focusSel || ".btn.o") || $("card").querySelector(".btn"); if (f) f.focus();
 }
 function closeCard() { $("layer").hidden = true; $("card").classList.remove("wide"); }
 function showWin(st) {
   tone(784, .2, "sine", .12); tone(988, .2, "sine", .12, .15); tone(1175, .35, "sine", .12, .3);
   const last = lv >= LEVELS.length - 1;
-  openCard('<h2>The herd is home</h2><div class="stars">' + [1, 2, 3].map(i => STAR.replace("<svg", '<svg class="' + (i <= st ? "on" : "") + '"')).join("") + '</div><p>Level ' + (lv + 1) + ' done with ' + score.toLocaleString("en-GB") + ' points.</p><div class="btns">' + (last ? '' : '<button class="btn o" data-do="next">Next level</button>') + '<button class="btn l" data-do="again">Play again</button></div>');
+  openCard('<h2>The herd is home</h2><div class="stars">' + [1, 2, 3].map(i => STAR.replace("<svg", '<svg class="' + (i <= st ? "on" : "") + '"')).join("") + '</div><p>Level ' + (lv + 1) + ' done with ' + score.toLocaleString("en-GB") + ' points.</p><div class="btns"><button class="btn l" data-do="again">Play again</button>' + (last ? '' : '<button class="btn o" data-do="next">Next level</button>') + '</div>');
 }
 function showLose() {
   tone(300, .3, "sine", .08); tone(220, .4, "sine", .08, .2);
   const left = need.filter(g => g.left > 0).map(g => g.mud ? g.left + " mud" : g.score ? g.left.toLocaleString("en-GB") + " points" : g.left + " " + NAMES[g.k] + (g.left === 1 ? "" : "s")).join(", ");
-  openCard('<h2>Out of moves</h2><p>So close. Still to go: ' + left + '.</p><div class="btns"><button class="btn o" data-do="again">Try again</button><button class="btn l" data-do="map">All levels</button></div>');
+  openCard('<h2>Out of moves</h2><p>So close. Still to go: ' + left + '.</p><div class="btns"><button class="btn l" data-do="map">All levels</button><button class="btn o" data-do="again">Try again</button></div>');
 }
 function showMap() {
   const ROW = 86, H = LEVELS.length * ROW + 60, per = 20;
@@ -680,6 +686,9 @@ $("card").addEventListener("click", e => {
 });
 $("layer").addEventListener("keydown", e => { if (e.key === "Escape" && !over) closeCard(); });
 $("mapBtn").addEventListener("click", showMap);
+$("backBtn").addEventListener("click", e => {   // back to the page you came from on this site, otherwise the games page
+  try { if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); } } catch (err) {}
+});
 $("soundBtn").addEventListener("click", () => { save.sound = !save.sound; store(); syncSound(); if (save.sound) tone(660, .1, "sine", .08); });
 function syncSound() { $("soundBtn").setAttribute("aria-pressed", save.sound ? "true" : "false"); $("soundBtn").setAttribute("aria-label", save.sound ? "Sound on" : "Sound off"); $("wave").style.display = save.sound ? "" : "none"; }
 
