@@ -80,7 +80,7 @@
           '<div class="ahk-scn-pick" hidden><p class="ahk-scn-h" id="ahkPickH">Is it one of these?</p>' +
           '<p class="ahk-scn-sub" id="ahkPickSub"></p><div class="ahk-scn-picks"></div>' +
           '<form class="ahk-scn-typeb" data-form="typeb"><label for="ahkTypeB" class="visually-hidden-scn">Type the brand</label>' +
-          '<input id="ahkTypeB" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Or type the brand"><button type="submit">Check</button></form>' +
+          '<input id="ahkTypeB" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Or type the brand"><button type="submit">Check</button></form><div class="ahk-scn-sugg" aria-live="polite"></div>' +
           '<div class="ahk-scn-more"><button type="button" class="ahk-scn-link" data-act="pick-none" id="ahkPickNone">None of these</button>' +
           '<button type="button" class="ahk-scn-link" data-act="to-barcode">' + ICON.barcode + 'Scan the barcode</button></div></div></div>' +
         '<div class="ahk-scn-body" data-for="barcode"><p class="ahk-scn-h">Point at the barcode</p>' + chips() + '</div>' +
@@ -109,6 +109,10 @@
     });
     q('[data-act="file"]').addEventListener("change", onFile);
     q('[data-act="front-file"]').addEventListener("change", onFrontFile);
+    q("#ahkTypeB").addEventListener("input", function () {
+      var v = this.value || "", list = typeof o.suggestBrands === "function" ? o.suggestBrands(v) : [];
+      q(".ahk-scn-sugg").innerHTML = list.map(function (n) { return '<button type="button" class="ahk-scn-suggb" data-sugg="' + esc(n) + '">' + esc(n) + '</button>'; }).join("");
+    });
     q(".ahk-scn-search").addEventListener("click", function () { stopAll(); });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && root.classList.contains("open")) close();
@@ -137,6 +141,8 @@
   }
 
   function onClick(e) {
+    var sg = e.target.closest("[data-sugg]");
+    if (sg && root.contains(sg)) { typedBrand(sg.getAttribute("data-sugg")); return; }
     var t = e.target.closest("[data-act],[data-mode],[data-pick]");
     if (!t || !root.contains(t)) return;
     if (t.classList.contains("ahk-scn-tab")) { setMode(t.getAttribute("data-mode"), true); return; }
@@ -397,11 +403,15 @@
       var cut = ((r && r.words) || []).filter(function (w) { return w.h > c.height * 0.05 && w.conf >= 60 && (w.x < c.width * 0.012 || w.x + (w.w || 0) > c.width * 0.988); }).length;
       if (cut >= 2 && m.state !== "ask") { live.say = "Move back a little so the whole front fits"; pill(live.say); return; }
       if (m.state === "ask") {
+        // the same likely brand twice in a row: ask the person straight away ("Is it Superdrug?") rather than wait
+        var slug = m.candidates && m.candidates[0] && m.candidates[0].slug;
+        if (slug && slug === live.askSlug) { live.askSlug = ""; buzz(20); showPick(m); return; }
+        live.askSlug = slug || "";
         live.unsure++;
         live.say = live.unsure >= 3 ? "Tap the button for a clear photo" : "Hold it steady…";
         pill(live.say);
         q('[data-act="front-snap"]').classList.toggle("nudge", live.unsure >= 3);
-      } else { live.say = ""; pill(basePill()); }
+      } else { live.askSlug = ""; live.say = ""; pill(basePill()); }
     }).catch(function () { live.busy = false; live.at = Date.now() + 60000; });
   }
   function readAndDecide(canvas) {
@@ -447,10 +457,10 @@
     q(".ahk-scn-ask").hidden = which !== "ask";
     q(".ahk-scn-pick").hidden = which === "ask";
     q('[data-act="front-snap"]').classList.remove("nudge");
-    q("#ahkTypeB").value = "";
+    q("#ahkTypeB").value = ""; q(".ahk-scn-sugg").innerHTML = "";
     if (which === "ask") {
       picks = null; lastM = null;
-      if (live) { live.unsure = 0; live.last = ""; live.seen = 0; live.say = ""; }
+      if (live) { live.unsure = 0; live.last = ""; live.seen = 0; live.say = ""; live.askSlug = ""; }
       pill(basePill());
       if (sorry) toast("No problem. Try again with the brand name in the middle, or scan the barcode.");
     }
@@ -460,11 +470,12 @@
   function showPick(m) {
     lastM = m;
     picks = { list: m.candidates.slice(0, 3), m: m };
-    var one = picks.list.length === 1;
-    q("#ahkPickH").textContent = one ? "Is it " + picks.list[0].name + "?" : "Is it one of these?";
-    q("#ahkPickSub").textContent = one ? "Check the brand name on the pack." : "Tap the brand on the pack.";
+    var one = picks.list.length === 1, nm = picks.list[0].name, pm = /^(.*?)\s*\((.+)\)$/.exec(nm);
+    var main = pm ? pm[1] : nm, desc = pm ? pm[2] : "", shown = main === main.toLowerCase() ? "“" + main + "”" : main;   // "all (laundry detergent)": Is it “all”? The laundry detergent brand.
+    q("#ahkPickH").textContent = one ? "Is it " + shown + "?" : "Is it one of these?";
+    q("#ahkPickSub").textContent = one ? (desc ? "The " + desc + " brand. " : "") + "Check the brand name on the pack." : "Tap the brand on the pack.";
     q(".ahk-scn-picks").innerHTML = picks.list.map(function (x, i) {
-      return '<button type="button" class="ahk-scn-pickb" data-pick="' + i + '">' + (one ? "Yes, it’s " : "") + esc(x.name) + '</button>';
+      return '<button type="button" class="ahk-scn-pickb" data-pick="' + i + '">' + (one ? "Yes, it’s " + esc(shown) : esc(x.name)) + '</button>';
     }).join("");
     q("#ahkPickNone").textContent = one ? "No, it isn’t" : "None of these";
     showPanel("pick");
@@ -473,8 +484,8 @@
   }
   function showNone(m, why) {
     picks = null; lastM = m || null;
-    q("#ahkPickH").textContent = "I couldn’t read the brand";
-    q("#ahkPickSub").textContent = why || "Try again a little closer, with the brand name in the middle and no glare. Or scan the barcode.";
+    q("#ahkPickH").textContent = "Which brand is it?";
+    q("#ahkPickSub").textContent = why || "I couldn’t make out the name this time. Type it below, or try again with the name in the middle of the frame.";
     q(".ahk-scn-picks").innerHTML = "";
     q("#ahkPickNone").textContent = "Try again";
     showPanel("none");

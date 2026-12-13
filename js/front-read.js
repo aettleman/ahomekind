@@ -146,11 +146,149 @@
       return seq.then(function () { return { words: words, engine: "tesseract", variant: modes.join("+") }; });
     });
   }
+  /* ---------------- the in-browser reader: PaddleOCR (PP-OCRv4) on the phone ----------------
+     A text finder and a text reader (two small models, about 15 MB, downloaded once and then cached), run in
+     the browser with ONNX Runtime. It reads shop packaging far better than Tesseract: script logos
+     ("Superdrug"), white writing on colour, small print. If it can't load, Tesseract is used instead. */
+  var ORT_VER = "1.22.0", MODELS = "@gutenye/ocr-models@1.4.2/assets/";
+  var CDNS = ["https://cdn.jsdelivr.net/npm/", "https://unpkg.com/"];
+  var paddleP = null, paddleBroken = false;
+  function loadScript(urls) {
+    return urls.reduce(function (p, u) {
+      return p.catch(function () {
+        return new Promise(function (res, rej) {
+          var s = document.createElement("script"); s.src = u; s.async = true; s.crossOrigin = "anonymous";
+          s.onload = function () { res(u); }; s.onerror = function () { s.remove(); rej(new Error("load")); };
+          document.head.appendChild(s);
+        });
+      });
+    }, Promise.reject(new Error("start")));
+  }
+  function fetchBuf(path) {
+    return CDNS.reduce(function (p, base) {
+      return p.catch(function () { return fetch(base + path).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }); });
+    }, Promise.reject(new Error("start")));
+  }
+  function paddle() {
+    if (paddleP) return paddleP;
+    if (paddleBroken || typeof document === "undefined" || typeof fetch === "undefined") return Promise.reject(new Error("no-paddle"));
+    paddleP = (root.ort ? Promise.resolve(CDNS[0]) : loadScript(CDNS.map(function (c) { return c + "onnxruntime-web@" + ORT_VER + "/dist/ort.wasm.min.js"; }))).then(function (base) {
+      var ort = root.ort;
+      ort.env.wasm.numThreads = 1;
+      ort.env.wasm.wasmPaths = (typeof base === "string" && base.indexOf("onnxruntime-web") !== -1 ? base.replace(/ort\.wasm\.min\.js$/, "") : CDNS[0] + "onnxruntime-web@" + ORT_VER + "/dist/");
+      return Promise.all([fetchBuf(MODELS + "ch_PP-OCRv4_det_infer.onnx"), fetchBuf(MODELS + "ch_PP-OCRv4_rec_infer.onnx"), fetchBuf(MODELS + "ppocr_keys_v1.txt")]).then(function (b) {
+        var keys = new TextDecoder().decode(b[2]).split(/\r?\n/);
+        if (keys[keys.length - 1] === "") keys.pop();
+        var opt = { executionProviders: ["wasm"], graphOptimizationLevel: "all" };
+        return Promise.all([ort.InferenceSession.create(b[0], opt), ort.InferenceSession.create(b[1], opt)]).then(function (s) {
+          return { ort: ort, det: s[0], rec: s[1], chars: ["\u0000"].concat(keys, [" "]) };
+        });
+      });
+    }).catch(function (e) { paddleP = null; paddleBroken = true; throw e; });
+    return paddleP;
+  }
+  function pixels(src, W, H, x, y, w, h) {
+    var c = document.createElement("canvas"); c.width = W; c.height = H;
+    var g = c.getContext("2d", { willReadFrequently: true });
+    g.drawImage(src, x || 0, y || 0, w || src.width, h || src.height, 0, 0, W, H);
+    return g.getImageData(0, 0, W, H).data;
+  }
+  // the model was trained on blue-green-red pictures: same order here
+  function tensorFrom(ort, d, W, H, mean, std) {
+    var n = W * H, f = new Float32Array(3 * n);
+    for (var i = 0; i < n; i++) {
+      f[i] = (d[i * 4 + 2] / 255 - mean[0]) / std[0];
+      f[n + i] = (d[i * 4 + 1] / 255 - mean[1]) / std[1];
+      f[2 * n + i] = (d[i * 4] / 255 - mean[2]) / std[2];
+    }
+    return new ort.Tensor("float32", f, [1, 3, H, W]);
+  }
+  /* where the writing is: the finder's map, thresholded, joined into areas, each area grown a little */
+  function findBoxes(P, prob, W, H, sx, sy) {
+    var bin = new Uint8Array(W * H), lab = new Int32Array(W * H), boxes = [], i, k;
+    for (i = 0; i < W * H; i++) bin[i] = prob[i] > 0.3 ? 1 : 0;
+    var stack = new Int32Array(W * H), next = 1;
+    for (i = 0; i < W * H; i++) {
+      if (!bin[i] || lab[i]) continue;
+      var top = 0, x0 = W, y0 = H, x1 = 0, y1 = 0, sum = 0, cnt = 0;
+      stack[top++] = i; lab[i] = next;
+      while (top) {
+        k = stack[--top];
+        var x = k % W, y = (k / W) | 0;
+        sum += prob[k]; cnt++;
+        if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+        var nb = [k - 1, k + 1, k - W, k + W];
+        for (var j = 0; j < 4; j++) {
+          var q = nb[j];
+          if (q < 0 || q >= W * H || lab[q] || !bin[q]) continue;
+          if ((j === 0 && x === 0) || (j === 1 && x === W - 1)) continue;
+          lab[q] = next; stack[top++] = q;
+        }
+      }
+      next++;
+      var bw = x1 - x0 + 1, bh = y1 - y0 + 1;
+      if (Math.min(bw, bh) < 3 || sum / cnt < 0.5) continue;
+      var d = (bw * bh * 1.6) / (2 * (bw + bh));   // grow the box like PaddleOCR's "unclip" (ratio 1.6)
+      var X0 = Math.max(0, x0 - d), Y0 = Math.max(0, y0 - d), X1 = Math.min(W, x1 + 1 + d), Y1 = Math.min(H, y1 + 1 + d);
+      boxes.push({ x: X0 * sx, y: Y0 * sy, w: (X1 - X0) * sx, h: (Y1 - Y0) * sy });
+    }
+    return boxes;
+  }
+  function viaPaddle(canvas) {
+    return paddle().then(function (P) {
+      var s = Math.min(1, 960 / Math.max(canvas.width, canvas.height));
+      var W = Math.max(32, Math.round(canvas.width * s / 32) * 32), H = Math.max(32, Math.round(canvas.height * s / 32) * 32);
+      var input = tensorFrom(P.ort, pixels(canvas, W, H), W, H, [0.485, 0.456, 0.406], [0.229, 0.224, 0.225]);
+      var feeds = {}; feeds[P.det.inputNames[0]] = input;
+      return P.det.run(feeds).then(function (out) {
+        var prob = out[P.det.outputNames[0]].data;
+        var boxes = findBoxes(P, prob, W, H, canvas.width / W, canvas.height / H);
+        boxes.sort(function (a, b) { return Math.abs(a.y - b.y) > Math.min(a.h, b.h) * 0.5 ? a.y - b.y : a.x - b.x; });
+        boxes = boxes.slice(0, 60);
+        var words = [], seq = Promise.resolve();
+        boxes.forEach(function (b, li) {
+          seq = seq.then(function () {
+            var tall = b.h >= b.w * 1.5, bw = tall ? b.h : b.w, bh = tall ? b.w : b.h;
+            var RH = 48, RW = Math.max(16, Math.min(1600, Math.ceil(RH * bw / bh)));
+            var d;
+            if (tall) {   // writing that runs up the pack: turned upright first
+              var c = document.createElement("canvas"); c.width = RW; c.height = RH;
+              var g = c.getContext("2d", { willReadFrequently: true });
+              g.translate(0, RH); g.rotate(-Math.PI / 2);
+              g.drawImage(canvas, b.x, b.y, b.w, b.h, 0, 0, RH, RW);
+              d = g.getImageData(0, 0, RW, RH).data;
+            } else d = pixels(canvas, RW, RH, b.x, b.y, b.w, b.h);
+            var f = {}; f[P.rec.inputNames[0]] = tensorFrom(P.ort, d, RW, RH, [0.5, 0.5, 0.5], [0.5, 0.5, 0.5]);
+            return P.rec.run(f).then(function (o) {
+              var t = o[P.rec.outputNames[0]], T = t.dims[1], C = t.dims[2], v = t.data, text = "", last = 0, cs = 0, cn = 0;
+              for (var s2 = 0; s2 < T; s2++) {
+                var best = 0, bp = -1;
+                for (var cc = 0; cc < C; cc++) if (v[s2 * C + cc] > bp) { bp = v[s2 * C + cc]; best = cc; }
+                if (best && best !== last) { text += P.chars[best] || ""; cs += bp; cn++; }
+                last = best;
+              }
+              text = text.replace(/[^\x20-\x7E£€éèêëàâäôöûüçíñ’]/g, "").trim();   // a Latin-script pack: anything else is noise
+              if (!text || !cn) return;
+              var conf = Math.round(cs / cn * 100), toks = text.split(/\s+/), total = text.length, off = 0;
+              toks.forEach(function (tk) {
+                var tw = b.w * tk.length / total;
+                words.push({ text: tk, conf: conf, h: tall ? b.w : b.h, x: b.x + off, y: b.y, w: tw, line: li });
+                off += tw + b.w / total;
+              });
+            });
+          });
+        });
+        return seq.then(function () { return { words: words, engine: "paddle" }; });
+      });
+    });
+  }
   function read(canvas, opts) {
     opts = opts || {};
-    return viaVision(canvas).catch(function () { return viaTesseract(canvas, !!opts.live); });
+    return viaVision(canvas).catch(function () {
+      return viaPaddle(canvas).catch(function () { return viaTesseract(canvas, !!opts.live); });
+    });
   }
-  function warm() { if (!native()) tess().catch(function () {}); }
+  function warm() { if (!native()) paddle().catch(function () { tess().catch(function () {}); }); }
 
   /* ---------------- words ---------------- */
   function plain(s) {
@@ -191,7 +329,7 @@
     ["skincare", "Skincare", 1, ["skin", "face", "facial", "hydrating", "anti ageing", "anti aging", "wrinkle"]],
     ["makeup-beauty", "Make-up", 3, ["foundation", "concealer", "mascara", "lipstick", "lip gloss", "eyeliner", "eyeshadow", "eye shadow", "bronzer", "blusher", "highlighter", "primer", "setting spray", "nail polish", "nail varnish", "makeup", "make up", "palette", "contour"]],
     ["makeup-beauty", "Make-up", 1, ["lip", "lips", "lash", "lashes", "brow", "nail", "blush", "shimmer", "matte"]],
-    ["body-shower", "Body and shower", 3, ["shower gel", "body wash", "bodywash", "bath foam", "bubble bath", "hand wash", "handwash", "body lotion", "body butter", "hand cream", "deodorant", "antiperspirant", "anti perspirant", "body spray", "shower cream"]],
+    ["body-shower", "Body and shower", 3, ["shower gel", "body wash", "bodywash", "bath foam", "bubble bath", "hand wash", "handwash", "body lotion", "body butter", "hand cream", "hand and nail", "nail cream", "moisturises hands", "moisturizes hands", "deodorant", "antiperspirant", "anti perspirant", "body spray", "shower cream"]],
     ["body-shower", "Body and shower", 1, ["shower", "body", "bath", "soap"]],
     ["dental", "Dental", 3, ["toothpaste", "mouthwash", "toothbrush", "floss", "fluoride", "whitening", "enamel"]],
     ["dental", "Dental", 1, ["teeth", "tooth", "gums", "breath"]],
@@ -304,7 +442,7 @@
       var hs = 0, cs = 0;
       for (var i = span[0]; i <= span[1]; i++) { hs += toks[i].h; cs += toks[i].conf; }
       var n = span[1] - span[0] + 1, rel = Math.min(1, hs / n / maxH), conf = cs / n, cf = catFit(e.b), lv = level(e), com = lv > 0;
-      var score = Math.pow(rel, 0.7) * (conf / 100) * (how === "exact" ? 1 : how === "joined" ? 0.85 : 0.55) * (lv === 2 ? 0.5 : lv === 1 ? 0.8 : 1) *
+      var score = Math.pow(rel, 0.7) * (conf / 100) * (how === "exact" ? 1 : how === "joined" ? 0.85 : how === "near" ? 0.55 : 0.4) * (lv === 2 ? 0.5 : lv === 1 ? 0.8 : 1) *
         (e.words > 1 ? 1.15 : 1) * (cf === 1 ? 1.2 : cf === -1 ? 0.15 : 1);
       var s = e.b.slug, cur = c[s];
       if (!e.main && how === "exact") { ranges[s] = ranges[s] || {}; ranges[s][e.pkey] = 1; }
@@ -345,13 +483,31 @@
         });
       });
     }
+    /* Still nothing: a looser look, so the person gets "Is it one of these?" instead of a dead end. Two or
+       three letters out on long names, or a long piece of a name ("utrisse" from Nutrisse). Only ever a question. */
+    if (!Object.keys(c).length) {
+      toks.forEach(function (w, i) {
+        if (w.k.length < 6 || w.conf < 60 || common[w.p] || w.h < maxH * 0.12) return;
+        idx.keys.forEach(function (k) {
+          if (k.length < 6) return;
+          var lim = k.length >= 11 ? 3 : k.length >= 7 ? 2 : 1, hit = false;
+          if (Math.abs(k.length - w.k.length) <= lim && osa(k, w.k, lim) <= lim) hit = true;
+          else if (w.k.length >= 6 && k.indexOf(w.k) !== -1 && w.k.length >= k.length * 0.7) hit = true;   // the start or end of the name was cut off
+          else if (k.length >= 7 && w.k.indexOf(k) !== -1) hit = true;   // the name run into another word
+          if (hit) idx.map[k].forEach(function (e) { if (!isCommon(e)) add(e, [i, i], "maybe"); });
+        });
+      });
+    }
     var all = Object.keys(c).map(function (s) { return c[s]; }).sort(function (a, b) { return b.score - a.score; });
-    var usable = all.filter(function (x) { return x.cat !== -1; });
+    /* A short or everyday-word name ("all", "Bold") is only even asked about when it's big, clearly read, and the
+       picture has other real words on it. Otherwise it's just a scrap read off a towel or the background. */
+    var realWords = toks.filter(function (w) { return w.conf >= 70 && w.p.length >= 3 && (common[w.p] || common["*"]); }).length;
+    var usable = all.filter(function (x) { return x.cat !== -1 && (x.level !== 2 || (x.rel >= 0.6 && x.conf >= 75 && realWords >= 2)); });
     var byLevel = function (L) { return usable.filter(function (x) { return x.level === L; }); };
     var list = byLevel(0).concat(byLevel(1), byLevel(2)).slice(0, 3);
     var top = list[0] || null, state = top ? "ask" : "none";
     if (top) {
-      var minConf = vision ? 50 : 70, sure = (top.how === "exact" || top.how === "joined") && top.conf >= minConf && !top.conflict;
+      var minConf = vision ? 50 : read.engine === "paddle" ? 80 : 70, sure = (top.how === "exact" || top.how === "joined") && top.conf >= minConf && !top.conflict;
       if (sure && top.level === 2) sure = top.rel >= 0.92 && top.cat === 1 && top.pkey.length >= 5;
       else if (sure && top.level === 1) sure = top.rel >= 0.6;
       else if (sure) sure = top.rel >= 0.3;

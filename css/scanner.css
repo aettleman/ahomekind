@@ -158,6 +158,10 @@ html.ahk-scn-on,html.ahk-scn-on body{overscroll-behavior:none}
 /* "Is it one of these?" / "I couldn't read the brand" */
 .ahk-scn-pick .ahk-scn-sub{margin-top:6px}
 .ahk-scn-typeb{display:flex;gap:8px;width:100%;margin-top:12px}
+.ahk-scn-sugg{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%}
+.ahk-scn-sugg:not(:empty){margin-top:10px}
+.ahk-scn-suggb{min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid #E5CFC4;background:#FFFFFF;color:#2A1630;font-size:15px;font-weight:700;cursor:pointer}
+.ahk-scn-suggb:focus-visible{outline:3px solid #E8804C;outline-offset:2px}
 .ahk-scn-typeb input{flex:1;min-width:0;min-height:48px;padding:0 14px;border:1.5px solid #E5CFC4;border-radius:14px;font:500 16px 'Hanken Grotesk',system-ui,sans-serif;color:#2A1630;background:#FFFFFF;outline:none}
 .ahk-scn-typeb input:focus{border-color:#C2613A}
 .ahk-scn-typeb button{min-height:48px;padding:0 18px;border:0;border-radius:999px;background:#3A1F3D;color:#FBF4EF;font-weight:800;font-size:15px;cursor:pointer}

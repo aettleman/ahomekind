@@ -698,7 +698,7 @@ body.scan-v2.scan-result-page .sv-answers { display:none !important; }
 #results .ans-front-btns button:focus-visible, #results .ans-front-name button:focus-visible, #results .ans-front-name input:focus-visible { outline:3px solid #E8804C; outline-offset:2px; }
 @media (max-width:360px) { #results .ans-word { font-size:27px; } #results .ans-q { font-size:13.5px; } }
 </style>
-<link rel="stylesheet" href="css/scanner.css?v=2">
+<link rel="stylesheet" href="css/scanner.css?v=3">
 </head>
 <body class="scan-v2 sv-d">
 <a href="#main" class="skip-link">skip to content</a>
@@ -808,8 +808,8 @@ body.scan-v2.scan-result-page .sv-answers { display:none !important; }
 <script src="js/site.js?v=11"></script>
 <script src="js/ingredient-match.js?v=1"></script>
 <script src="js/vendor/zxing-0.23.0.min.js"></script>
-<script src="js/front-read.js?v=1"></script>
-<script src="js/scanner.js?v=2"></script>
+<script src="js/front-read.js?v=2"></script>
+<script src="js/scanner.js?v=3"></script>
 <script>
 var BRANDS = [
 {match:["e.l.f","elf cosmetics"], name:"e.l.f. Cosmetics", tier:"good", note:"Independently owned, PETA and Vegan Society certified."},
@@ -2101,6 +2101,17 @@ function openScanner(opt){
     onBarcode: function(code){ onBarcodeDecoded(code); },
     matchFront: matchFront,
     onFront: function(top, m, how){ frontResult(top, m, how, link); },
+    /* brand names as the person types (first letters of the name or of any word in it, then anywhere) */
+    suggestBrands: function(text){
+      var P = AHKFront._plain, qq = P(text); if(qq.length < 2 || !AHK_ALL) return [];
+      var seen = {}, out = [];
+      AHK_ALL.forEach(function(b){
+        var names = [b.name].concat(b.aliases || []), best = 9;
+        names.forEach(function(n){ var p = P(n); var s = p.indexOf(qq) === 0 ? 0 : (" " + p).indexOf(" " + qq) !== -1 ? 1 : p.replace(/ /g, "").indexOf(qq.replace(/ /g, "")) !== -1 ? 2 : 9; if(s < best) best = s; });
+        if(best < 9 && !seen[b.name]){ seen[b.name] = 1; out.push({ n: b.name, s: best }); }
+      });
+      return out.sort(function(a, b){ return a.s - b.s || a.n.length - b.n.length; }).slice(0, 4).map(function(x){ return x.n; });
+    },
     onTypeBrand: function(text){ var b = findBrand(text); if(!b) return null; var full = fullRecord(b) || b; return { top: { slug: full.slug, name: full.name, brand: full } }; },
     onTypeBrandMissing: function(text){ var t = String(text || "").trim().slice(0, 80); if(link && t) submitToInbox({ barcode: link, brand: t, product: "", brandOnList: false, via: "typed" }); render({ product_name: "", brands: t }, link); },
     onClose: link ? function(){ render(null, link); } : null });
