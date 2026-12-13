@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Happy Herd: a free animal match-3 game - a home kind</title>
+<meta name="description" content="Happy Herd, a free match-3 game with 120 levels. Swap Brenda the pig, Peggy the cow and friends to line up three, make stripy animals and hearts, clean the mud and bring the herd home. No sign-up, nothing to download.">
+<meta property="og:title" content="Happy Herd: a free animal match-3 game">
+<meta property="og:description" content="Match the animals and bring the herd home. 120 levels, free, no sign-up.">
+<meta property="og:url" content="https://ahomekind.com/games/happy-herd">
+<meta property="og:image" content="https://ahomekind.com/images/share-happy-herd.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Happy Herd: a board of cartoon pigs, cows, sheep, chicks and rabbits">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="a home kind">
+<meta name="twitter:image" content="https://ahomekind.com/images/share-happy-herd.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ahomekind.com/games/happy-herd">
+<meta name="theme-color" content="#3A1F3D">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@500;700;800&display=swap">
+<style>
+/* VOICE occasion: a cheerful game, kind and calm rather than loud
+   IDEA a patch of sanctuary meadow; every match brings animals home
+   PICTURE the board itself: six drawn animal faces on a checked meadow, mud to clean in later levels
+   COLOUR plum housing #3A1F3D, cream #FBF4EF, meadow greens #A9C98F/#9CBE82, orange #E8804C for what matters
+   TYPE Gloock for numbers and moments, Hanken Grotesk for everything else
+   LAYOUT one phone screen: goals and moves on top, the square board, score and stars beneath; centred column on a laptop */
+:root{color-scheme:dark;--plum:#3A1F3D;--deep:#2A1630;--cream:#FBF4EF;--orange:#E8804C;--green:#4C7A3A;--mute:#D9C5CF}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(120% 70% at 50% 0%,#5A3560 0%,var(--plum) 45%,var(--deep) 100%);color:var(--cream);font:500 15px/1.4 'Hanken Grotesk',system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+.app{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(10px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));gap:10px}
+.top{width:100%;max-width:520px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px}
+.iconb{width:44px;height:44px;border-radius:50%;border:1px solid rgba(251,244,239,.2);background:rgba(28,13,32,.45);display:flex;align-items:center;justify-content:center;padding:0}
+.iconb svg{width:20px;height:20px}
+.iconb:focus-visible,.btn:focus-visible,.lvl:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.title{text-align:center;font-family:Gloock,Georgia,serif;font-size:22px;line-height:1}
+.title small{display:block;margin-top:3px;font:700 12.5px 'Hanken Grotesk',sans-serif;color:var(--mute)}
+.hud{width:100%;max-width:520px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:stretch}
+.goals{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:rgba(251,244,239,.1);border-radius:18px;padding:8px 10px;min-height:62px}
+.goal{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:999px;background:rgba(28,13,32,.35);font:800 16px 'Hanken Grotesk',sans-serif;transition:transform .2s}
+.goal img,.goal .mudi{width:34px;height:34px;flex:none}
+.goal .mudi{border-radius:50%;background:radial-gradient(circle at 40% 35%,#9C7652,#6E4E33)}
+.goal.done{background:var(--green)}
+.goal.pop{transform:scale(1.15)}
+.goal .tick{display:none}.goal.done .tick{display:inline}.goal.done .n{display:none}
+.moves{min-width:84px;border-radius:18px;background:var(--cream);color:var(--deep);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 10px}
+.moves b{font:400 32px/1 Gloock,Georgia,serif}
+.moves span{font-weight:800;font-size:12px;color:#5A4550}
+.moves.low{background:var(--orange)}
+.boardwrap{position:relative;width:100%;max-width:520px;flex:none;height:min(calc(100vw - 24px),520px,calc(100svh - 250px));min-height:200px;display:flex;align-items:center;justify-content:center}
+canvas{display:block;touch-action:none;border-radius:22px}
+.foot{width:100%;max-width:520px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+.score{font:400 26px/1 Gloock,Georgia,serif;min-width:84px}
+.score small{display:block;font:800 11.5px 'Hanken Grotesk',sans-serif;color:var(--mute);margin-top:2px}
+.bar{position:relative;height:14px;border-radius:999px;background:rgba(251,244,239,.14)}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,#F2B04A,var(--orange));width:0;transition:width .4s}
+.bar .st{position:absolute;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;color:rgba(251,244,239,.35)}
+.bar .st.on{color:#FFD45C}
+.layer{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(28,13,32,.72);z-index:5}
+.layer[hidden]{display:none}
+.card{width:min(100%,400px);max-height:100%;overflow:auto;background:var(--cream);color:var(--deep);border-radius:28px;padding:24px 22px;text-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.card h2{margin:0;font:400 34px/1.1 Gloock,Georgia,serif}
+.card p{margin:10px 0 0;font-size:15.5px;line-height:1.5;color:#5A4550}
+.stars{display:flex;justify-content:center;gap:8px;margin:14px 0 4px}
+.stars svg{width:52px;height:52px;color:#E5D3C9}
+.stars svg.on{color:#F2B04A;animation:pop .45s cubic-bezier(.3,1.6,.5,1) both}
+.stars svg:nth-child(2).on{animation-delay:.18s}.stars svg:nth-child(3).on{animation-delay:.36s}
+@keyframes pop{0%{transform:scale(0)}100%{transform:scale(1)}}
+.btns{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.btn{min-height:50px;padding:0 22px;border-radius:999px;border:0;background:var(--plum);color:var(--cream);font-weight:800;font-size:16px}
+.btn.o{background:var(--orange);color:var(--deep)}
+.btn.l{background:transparent;border:1.5px solid var(--plum);color:var(--deep)}
+.card.wide{width:min(100%,440px);padding:18px 14px 16px}
+.mapscroll{position:relative;height:min(62vh,560px);overflow-y:auto;margin-top:12px;border-radius:22px;overscroll-behavior:contain;scroll-behavior:auto}
+.mapinner{position:relative;width:100%}
+.mapinner svg.path{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.chap{position:absolute;left:0;right:0}
+.chap b{position:absolute;font:400 20px Gloock,Georgia,serif;color:var(--deep);opacity:.75}
+.lvl{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;border:3px solid #fff;background:#F6EEE9;color:var(--deep);display:flex;flex-direction:column;align-items:center;justify-content:center;font:400 21px/1 Gloock,Georgia,serif;padding:0;box-shadow:0 6px 0 rgba(42,22,48,.18)}
+.lvl small{position:absolute;bottom:-17px;font:800 12px 'Hanken Grotesk',sans-serif;color:#E09A1E;letter-spacing:1px;white-space:nowrap;text-shadow:0 1px 0 #fff}
+.lvl.done{background:#FFE7B3}
+.lvl.cur{background:var(--orange);width:66px;height:66px;margin:-33px 0 0 -33px;animation:bob 1.6s ease-in-out infinite}
+.lvl:disabled{background:#E3D5CF;color:#9A8890;border-color:#EFE6E1;box-shadow:none;cursor:default}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.mapstat{margin-top:6px;font-weight:800;font-size:13.5px;color:#5A4550}
+.leave{display:inline-block;margin-top:12px;font-weight:700;font-size:14px;color:#5A4550}
+.howto{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.howto img{width:44px;height:44px}
+.toast{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:10px 18px;border-radius:999px;background:var(--cream);color:var(--deep);font-weight:800;pointer-events:none;opacity:0;transition:opacity .3s}
+.toast.on{opacity:1}
+@media (max-height:640px){.goals{min-height:52px}.goal img,.goal .mudi{width:28px;height:28px}.moves b{font-size:26px}.title{font-size:19px}}
+@media (prefers-reduced-motion:reduce){.stars svg.on,.lvl.cur{animation:none}}
+</style>
+
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <button class="iconb" id="mapBtn" type="button" aria-label="All levels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <div class="title" id="title">Happy Herd<small id="lvlName">Level 1</small></div>
+    <button class="iconb" id="soundBtn" type="button" aria-label="Sound on" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path id="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+  </div>
+  <div class="hud">
+    <div class="goals" id="goals" aria-label="Goals" role="group"></div>
+    <div class="moves" id="movesBox"><b id="moves">20</b><span>moves</span></div>
+  </div>
+  <div class="boardwrap" id="wrap"><canvas id="cv" aria-label="Game board. Swipe an animal onto its neighbour to swap them." role="img"></canvas><div class="toast" id="toast"></div></div>
+  <div class="foot">
+    <div class="score"><span id="score">0</span><small>score</small></div>
+    <div class="bar" id="bar"><i id="barFill"></i></div>
+  </div>
+</div>
+
+<div class="layer" id="layer" hidden><div class="card" id="card" role="dialog" aria-modal="true"></div></div>
+
+<script>
+{
+/* ---------------- the animals ---------------- */
+const NAMES = ["Brenda", "Peggy", "Morag", "Effie", "Isla", "Archie"];
+const KINDS = ["pig", "cow", "chick", "rabbit", "lamb", "beagle"];
+const TINT = ["#F28FB0", "#FFFFFF", "#FFD54A", "#B9A7E0", "#F5E9D6", "#D99A5B"];
+function ell(c, x, y, rx, ry, fill, rot) { c.beginPath(); c.ellipse(x, y, rx, ry, rot || 0, 0, Math.PI * 2); c.fillStyle = fill; c.fill(); }
+function eyes(c, y, dark, dx) {
+  dx = dx || 13;
+  [50 - dx, 50 + dx].forEach(x => { ell(c, x, y, 5.6, 6.6, dark || "#2A1630"); ell(c, x + 1.8, y - 2.4, 2, 2, "#FFFFFF"); });
+}
+function cheeks(c, y, col) { ell(c, 31, y, 5.5, 3.6, col || "rgba(240,120,150,.55)"); ell(c, 69, y, 5.5, 3.6, col || "rgba(240,120,150,.55)"); }
+function smile(c, y, col) { c.beginPath(); c.moveTo(45, y); c.quadraticCurveTo(50, y + 5, 55, y); c.strokeStyle = col || "#2A1630"; c.lineWidth = 2.6; c.lineCap = "round"; c.stroke(); }
+function shade(c, cx, cy, r, base) {
+  const g = c.createRadialGradient(cx - r * .35, cy - r * .45, r * .1, cx, cy, r);
+  g.addColorStop(0, "rgba(255,255,255,.55)"); g.addColorStop(.55, "rgba(255,255,255,0)"); g.addColorStop(1, "rgba(60,20,50,.18)");
+  ell(c, cx, cy, r, r, base); ell(c, cx, cy, r, r, g);
+}
+const DRAW = [
+  c => { // pig
+    c.fillStyle = "#E77598"; [[22, 20, 36, 40], [78, 20, 64, 40]].forEach(([x1, y1, x2, y2]) => { c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2 - 4, y2 - 14); c.lineTo(x2 + (x1 < 50 ? 6 : -6), y2); c.closePath(); c.fill(); });
+    shade(c, 50, 56, 36, "#F7A8C2"); eyes(c, 47); cheeks(c, 60, "rgba(231,90,130,.45)");
+    ell(c, 50, 66, 14, 10, "#EE86A6"); ell(c, 45, 66, 2.6, 3.6, "#9C3558"); ell(c, 55, 66, 2.6, 3.6, "#9C3558");
+  },
+  c => { // cow
+    ell(c, 16, 44, 11, 6.5, "#E9C8CF", -.35); ell(c, 84, 44, 11, 6.5, "#E9C8CF", .35);
+    c.fillStyle = "#E6D3A8"; c.beginPath(); c.moveTo(30, 26); c.quadraticCurveTo(24, 14, 30, 10); c.quadraticCurveTo(34, 18, 38, 24); c.fill();
+    c.beginPath(); c.moveTo(70, 26); c.quadraticCurveTo(76, 14, 70, 10); c.quadraticCurveTo(66, 18, 62, 24); c.fill();
+    shade(c, 50, 54, 35, "#FFFFFF");
+    c.fillStyle = "#2A1630"; c.beginPath(); c.moveTo(54, 22); c.bezierCurveTo(72, 18, 82, 34, 76, 48); c.bezierCurveTo(70, 52, 60, 44, 58, 36); c.bezierCurveTo(52, 32, 48, 26, 54, 22); c.fill();
+    eyes(c, 46, "#2A1630"); ell(c, 63, 46, 5.6, 6.6, "#FFFFFF"); ell(c, 63, 46, 3.6, 4.6, "#2A1630");
+    ell(c, 50, 70, 19, 11, "#F4B8C6"); ell(c, 43, 70, 2.6, 3.4, "#9C3558"); ell(c, 57, 70, 2.6, 3.4, "#9C3558");
+  },
+  c => { // chick
+    c.strokeStyle = "#E8A21A"; c.lineWidth = 3.4; c.lineCap = "round";
+    [[50, 22, 46, 10], [50, 22, 54, 9], [50, 22, 58, 13]].forEach(([a, b, x, y]) => { c.beginPath(); c.moveTo(a, b); c.quadraticCurveTo(a, y, x, y); c.stroke(); });
+    shade(c, 50, 56, 36, "#FFD54A"); ell(c, 18, 64, 8, 12, "#F7C22E", .5); ell(c, 82, 64, 8, 12, "#F7C22E", -.5);
+    eyes(c, 50); cheeks(c, 62);
+    c.fillStyle = "#F07C2B"; c.beginPath(); c.moveTo(43, 60); c.lineTo(57, 60); c.lineTo(50, 69); c.closePath(); c.fill();
+  },
+  c => { // rabbit
+    ell(c, 36, 22, 8, 21, "#A894D3", -.15); ell(c, 64, 22, 8, 21, "#A894D3", .15);
+    ell(c, 36, 24, 4, 15, "#F4B6CB", -.15); ell(c, 64, 24, 4, 15, "#F4B6CB", .15);
+    shade(c, 50, 60, 33, "#C3B4E6"); eyes(c, 55, null, 12); cheeks(c, 66);
+    c.fillStyle = "#E77598"; c.beginPath(); c.moveTo(46, 63); c.lineTo(54, 63); c.lineTo(50, 68); c.closePath(); c.fill();
+    c.fillStyle = "#FFFFFF"; c.fillRect(47, 70, 6, 6); c.strokeStyle = "#8C7BB8"; c.lineWidth = 1.2; c.strokeRect(47, 70, 6, 6); c.beginPath(); c.moveTo(50, 70); c.lineTo(50, 76); c.stroke();
+  },
+  c => { // lamb
+    for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; ell(c, 50 + Math.cos(a) * 31, 54 + Math.sin(a) * 31, 12, 12, "#FFF8EC"); }
+    shade(c, 50, 54, 32, "#FFF8EC");
+    ell(c, 24, 52, 9, 5, "#6B4E3D", .4); ell(c, 76, 52, 9, 5, "#6B4E3D", -.4);
+    ell(c, 50, 58, 19, 23, "#7A5A46");
+    [[42, 52], [58, 52]].forEach(([x, y]) => { ell(c, x, y, 4.6, 5.6, "#FFFFFF"); ell(c, x + .6, y + .6, 2.8, 3.6, "#2A1630"); });
+    ell(c, 50, 68, 4, 2.6, "#3A2A20"); smile(c, 73, "#F3D9C8");
+  },
+  c => { // beagle
+    ell(c, 19, 56, 11, 22, "#7A4A2A", .25); ell(c, 81, 56, 11, 22, "#7A4A2A", -.25);
+    shade(c, 50, 54, 33, "#D99A5B");
+    c.fillStyle = "#FFFFFF"; c.beginPath(); c.moveTo(46, 24); c.quadraticCurveTo(50, 20, 54, 24); c.lineTo(58, 60); c.quadraticCurveTo(50, 64, 42, 60); c.closePath(); c.fill();
+    ell(c, 50, 68, 16, 12, "#FFFFFF"); eyes(c, 48, null, 14);
+    ell(c, 50, 63, 6, 4.4, "#2A1630"); smile(c, 70); ell(c, 50, 76, 3.6, 4.4, "#F27E9A");
+  }
+];
+const SPR = [];
+function makeSprites(px) {
+  SPR.length = 0;
+  for (let k = 0; k < 6; k++) {
+    const cv = document.createElement("canvas"); cv.width = cv.height = px;
+    const c = cv.getContext("2d"); c.scale(px / 100, px / 100);
+    c.save(); c.globalAlpha = .22; ell(c, 50, 90, 30, 6, "#1C0D20"); c.restore();
+    DRAW[k](c); SPR.push(cv);
+  }
+  const hv = document.createElement("canvas"); hv.width = hv.height = px;
+  const h = hv.getContext("2d"); h.scale(px / 100, px / 100);
+  const g = h.createLinearGradient(15, 15, 85, 85);
+  g.addColorStop(0, "#FF9EC4"); g.addColorStop(.5, "#E8804C"); g.addColorStop(1, "#9DBB88");
+  h.beginPath(); h.moveTo(50, 84); h.bezierCurveTo(8, 58, 10, 22, 32, 20); h.bezierCurveTo(42, 19, 48, 26, 50, 32); h.bezierCurveTo(52, 26, 58, 19, 68, 20); h.bezierCurveTo(90, 22, 92, 58, 50, 84); h.closePath();
+  h.fillStyle = g; h.fill(); h.lineWidth = 3; h.strokeStyle = "#FFFFFF"; h.stroke();
+  ell(h, 36, 34, 7, 4.5, "rgba(255,255,255,.7)", -.6);
+  SPR.push(hv);
+}
+let ICONS = [];
+function makeIcons() { makeSprites(96); ICONS = SPR.slice(0, 6).map(s => s.toDataURL()); }
+
+/* ---------------- levels ---------------- */
+const L = (moves, goals, opt) => Object.assign({ moves, goals, kinds: 5, mud: null }, opt || {});
+const MUD = {
+  ring: ["........", ".111111.", ".1....1.", ".1....1.", ".1....1.", ".1....1.", ".111111.", "........"],
+  middle: ["........", "........", "..1111..", "..1221..", "..1221..", "..1111..", "........", "........"],
+  stripes: ["11....11", "11....11", "........", "..1111..", "..1111..", "........", "11....11", "11....11"],
+  full: ["11111111", "12222221", "12111121", "12111121", "12111121", "12111121", "12222221", "11111111"],
+  cross: ["...11...", "...11...", "...22...", "11222211", "11222211", "...22...", "...11...", "...11..."],
+  diamond: ["...11...", "..1111..", ".111111.", "11122111", "11122111", ".111111.", "..1111..", "...11..."],
+  corners: ["111..111", "111..111", "11....11", "........", "........", "11....11", "111..111", "111..111"],
+  columns: ["1.1..1.1", "1.1..1.1", "1.1..1.1", "1.1..1.1", "1.1..1.1", "1.1..1.1", "1.1..1.1", "1.1..1.1"],
+  rows: ["11111111", "........", "22222222", "........", "........", "22222222", "........", "11111111"],
+  checker: ["1.1.1.1.", ".1.1.1.1", "1.1.1.1.", ".1.1.1.1", "1.1.1.1.", ".1.1.1.1", "1.1.1.1.", ".1.1.1.1"],
+  bottom: ["........", "........", "........", "........", "11111111", "11111111", "12222221", "12222221"],
+  heart: ["........", ".11..11.", "11111111", "11122111", ".111111.", "..1111..", "...11...", "........"],
+  frame2: ["22222222", "2......2", "2.1111.2", "2.1..1.2", "2.1..1.2", "2.1111.2", "2......2", "22222222"],
+  top: ["12222221", "12222221", "11111111", "11111111", "........", "........", "........", "........"]
+};
+const MUD_ORDER = ["ring", "middle", "stripes", "diamond", "corners", "cross", "columns", "heart", "checker", "rows", "bottom", "top", "full", "frame2"];
+const LEVELS = [
+  L(20, [{ k: 0, n: 12 }], { stars: [1500, 3000, 4500], tip: "Swap two neighbours to line up three of the same animal." }),
+  L(20, [{ k: 1, n: 15 }, { k: 2, n: 15 }], { stars: [2000, 3500, 5000] }),
+  L(18, [{ score: 4000 }], { stars: [4000, 6000, 8000], tip: "Line up four to make a stripy animal: it clears a whole row." }),
+  L(24, [{ mud: 1 }], { mud: MUD.ring, stars: [3000, 5000, 7000], tip: "Make matches on the mud to clean it up." }),
+  L(20, [{ k: 3, n: 20 }, { k: 4, n: 20 }], { stars: [3000, 5000, 7000], tip: "An L or T shape makes a bouncy one that clears everything around it." }),
+  L(22, [{ mud: 1 }], { mud: MUD.middle, stars: [3500, 6000, 8500] }),
+  L(24, [{ k: 5, n: 25 }, { k: 0, n: 25 }], { kinds: 6, stars: [4000, 6500, 9000], tip: "Five in a row makes a heart. Swap it with any animal to clear all of them." }),
+  L(25, [{ mud: 1 }], { mud: MUD.stripes, kinds: 6, stars: [4500, 7000, 9500] }),
+  L(22, [{ score: 9000 }], { kinds: 6, stars: [9000, 12000, 15000] }),
+  L(26, [{ mud: 1 }, { k: 1, n: 20 }], { mud: MUD.cross, kinds: 6, stars: [5000, 8000, 11000] }),
+  L(34, [{ mud: 1 }], { mud: MUD.full, kinds: 6, stars: [6000, 9500, 13000] }),
+  L(24, [{ k: 2, n: 30 }, { k: 3, n: 30 }, { k: 4, n: 30 }], { kinds: 6, stars: [6000, 9000, 12000] })
+];
+/* Levels 13 to 120: the same kinds of goals, getting a little harder as the herd grows. Built from the level number,
+   so every player gets the same levels. Every tenth one is a breather with five animals instead of six. */
+const TOTAL = 120;
+function mudCount(p, layers) { let n = 0; p.forEach(row => { for (const ch of row) if (ch !== ".") n += layers ? +ch : 1; }); return n; }
+for (let i = LEVELS.length; i < TOTAL; i++) {
+  const j = i - 12, d = j / (TOTAL - 13), kinds = i % 10 === 9 ? 5 : 6, type = j % 6;
+  const pick = n => { const ks = []; let s = i * 7; while (ks.length < n) { s = (s * 31 + 11) % 997; const k = s % kinds; if (!ks.includes(k)) ks.push(k); } return ks; };
+  const ease = kinds === 5 ? 0.85 : 1;
+  let lvl;
+  if (type === 0) { const n = Math.round((18 + 14 * d) * ease); lvl = L(22, pick(2).map(k => ({ k, n })), {}); }
+  else if (type === 1 || type === 4) {
+    const name = MUD_ORDER[(i * 5) % MUD_ORDER.length], p = MUD[name];
+    const layers = d > .35 ? p : p.map(r => r.replace(/2/g, "1"));
+    const cells = mudCount(layers, true), mv = Math.max(20, Math.min(38, Math.round(cells / (2.1 - .5 * d)) + 8));
+    const goals = type === 4 ? [{ mud: 1 }, { k: pick(1)[0], n: Math.round((14 + 10 * d) * ease) }] : [{ mud: 1 }];
+    lvl = L(mv + (type === 4 ? 3 : 0), goals, { mud: layers });
+  }
+  else if (type === 2) { const target = Math.round((7000 + 5500 * d) / 500) * 500; lvl = L(21, [{ score: target }], { stars: [target, Math.round(target * 1.35), Math.round(target * 1.7)] }); }
+  else if (type === 3) { const n = Math.round((14 + 10 * d) * ease); lvl = L(24, pick(3).map(k => ({ k, n })), {}); }
+  else { const n = Math.round((24 + 6 * d) * ease); lvl = L(22, [{ k: pick(1)[0], n }], {}); }
+  lvl.kinds = kinds;
+  if (type !== 2) lvl.moves = Math.max(18, lvl.moves - Math.floor(d * 2));
+  if (!lvl.stars) { const base = Math.round(lvl.moves * (520 + 140 * d) / 100) * 100; lvl.stars = [Math.round(base * .5 / 100) * 100, base, Math.round(base * 1.45 / 100) * 100]; }
+  LEVELS.push(lvl);
+}
+const CHAPTERS = [["Meadow", "#DDEBD0"], ["Orchard", "#F3E1CF"], ["Riverside", "#D6E6EE"], ["Bluebell Wood", "#E2DDF0"], ["Hilltop", "#E8E3D2"], ["Starry Fields", "#E7D6E6"]];
+
+/* ---------------- state ---------------- */
+const N = 8;
+let save = { unlocked: 1, stars: {}, sound: true };
+try { const s = JSON.parse(localStorage.getItem("happy-herd") || "null"); if (s && s.unlocked) save = Object.assign(save, s); } catch (e) {}
+function store() { try { localStorage.setItem("happy-herd", JSON.stringify(save)); } catch (e) {} }
+let lv = 0, level, grid, mud, moves, score, need, busy = false, over = false, sel = null, idleAt = 0, hint = null, nextId = 1;
+const fx = [], texts = [], beams = [];
+
+const $ = id => document.getElementById(id);
+const cv = $("cv"), ctx = cv.getContext("2d");
+let S = 56, PAD = 8, DPR = 1, shake = 0;
+
+function rnd(n) { return Math.floor(Math.random() * n); }
+function tile(k, sp) { return { k, sp: sp || "", x: 0, y: 0, vy: 0, s: 1, a: 1, dying: 0, born: 0, id: nextId++ }; }
+function at(r, c) { return r >= 0 && r < N && c >= 0 && c < N ? grid[r][c] : null; }
+
+function startLevel(i) {
+  lv = Math.max(0, Math.min(LEVELS.length - 1, i));
+  level = LEVELS[lv]; moves = level.moves; score = 0; over = false; busy = false; sel = null; hint = null;
+  fx.length = 0; texts.length = 0; beams.length = 0;
+  need = level.goals.map(g => Object.assign({ left: g.n || g.score || 0 }, g));
+  mud = []; for (let r = 0; r < N; r++) { mud.push([]); for (let c = 0; c < N; c++) mud[r].push(level.mud ? +(level.mud[r][c] === "." ? 0 : level.mud[r][c]) : 0); }
+  need.forEach(g => { if (g.mud) g.left = mudLeft(); });
+  do { fill(true); } while (!findMove());
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) { const t = grid[r][c]; t.x = c; t.y = r - N - 1 - (N - r) * .35; t.vy = 0; }
+  $("lvlName").textContent = "Level " + (lv + 1);
+  drawHud(); idleAt = performance.now();
+  if (level.tip && !save["tip" + lv]) setTimeout(() => showTip(level.tip), 700);
+}
+function fill(fresh) {
+  if (fresh) grid = Array.from({ length: N }, () => Array(N).fill(null));
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+    if (grid[r][c]) continue;
+    let k, guard = 0;
+    do { k = rnd(level.kinds); guard++; } while (guard < 20 && ((at(r, c - 1) && at(r, c - 2) && at(r, c - 1).k === k && at(r, c - 2).k === k) || (at(r - 1, c) && at(r - 2, c) && at(r - 1, c).k === k && at(r - 2, c).k === k)));
+    grid[r][c] = tile(k);
+  }
+}
+
+/* ---------------- matching ---------------- */
+function runs() {
+  const out = [];
+  for (let r = 0; r < N; r++) for (let c = 0; c < N;) {
+    const t = grid[r][c]; let e = c + 1;
+    if (t && t.k >= 0) while (e < N && grid[r][e] && grid[r][e].k === t.k) e++;
+    if (t && t.k >= 0 && e - c >= 3) out.push({ h: true, cells: Array.from({ length: e - c }, (_, i) => [r, c + i]) });
+    c = e;
+  }
+  for (let c = 0; c < N; c++) for (let r = 0; r < N;) {
+    const t = grid[r][c]; let e = r + 1;
+    if (t && t.k >= 0) while (e < N && grid[e][c] && grid[e][c].k === t.k) e++;
+    if (t && t.k >= 0 && e - r >= 3) out.push({ h: false, cells: Array.from({ length: e - r }, (_, i) => [r + i, c]) });
+    r = e;
+  }
+  return out;
+}
+function canSwap(r1, c1, r2, c2) {
+  const a = grid[r1][c1], b = grid[r2][c2];
+  if (!a || !b) return false;
+  if (a.sp === "heart" || b.sp === "heart" || (a.sp && b.sp)) return true;
+  grid[r1][c1] = b; grid[r2][c2] = a;
+  const ok = runs().length > 0;
+  grid[r1][c1] = a; grid[r2][c2] = b;
+  return ok;
+}
+function findMove() {
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+    if (c < N - 1 && canSwap(r, c, r, c + 1)) return [[r, c], [r, c + 1]];
+    if (r < N - 1 && canSwap(r, c, r + 1, c)) return [[r, c], [r + 1, c]];
+  }
+  return null;
+}
+
+/* ---------------- sound ---------------- */
+let AC = null;
+function tone(f, d, type, vol, when) {
+  if (!save.sound) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const t0 = AC.currentTime + (when || 0), o = AC.createOscillator(), g = AC.createGain();
+    o.type = type || "sine"; o.frequency.setValueAtTime(f, t0); o.frequency.exponentialRampToValueAtTime(f * 1.5, t0 + d);
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol || .12, t0 + .015); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
+    o.connect(g); g.connect(AC.destination); o.start(t0); o.stop(t0 + d + .02);
+  } catch (e) {}
+}
+function buzz(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} }
+const SCALE = [523, 587, 659, 784, 880, 1047, 1175, 1319];
+
+/* ---------------- the turn ---------------- */
+const wait = ms => new Promise(r => setTimeout(r, ms));
+function settled() { return new Promise(res => { const chk = () => { if (allStill()) res(); else requestAnimationFrame(chk); }; chk(); }); }
+function allStill() {
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) { const t = grid[r][c]; if (t && (Math.abs(t.y - r) > .001 || Math.abs(t.x - c) > .001)) return false; }
+  return true;
+}
+async function trySwap(r1, c1, r2, c2) {
+  if (busy || over) return;
+  const a = grid[r1][c1], b = grid[r2][c2];
+  if (!a || !b) return;
+  busy = true; sel = null; hint = null;
+  grid[r1][c1] = b; grid[r2][c2] = a; tone(330, .08, "triangle", .06);
+  await settled();
+  let special = null;
+  if (a.sp === "heart" || b.sp === "heart") special = heartCombo(a.sp === "heart" ? a : b, a.sp === "heart" ? b : a, r2, c2);
+  else if (a.sp && b.sp) special = pairCombo(a, b, r2, c2);
+  if (!special && !runs().length) {
+    grid[r1][c1] = a; grid[r2][c2] = b; tone(180, .12, "sine", .05);
+    await settled(); busy = false; idleAt = performance.now(); return;
+  }
+  moves--; drawHud();
+  await resolve(special, [[r1, c1], [r2, c2]]);
+  busy = false; idleAt = performance.now();
+  checkEnd();
+}
+function heartCombo(heart, other, r, c) {
+  const set = new Set(), key = (y, x) => y * N + x;
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const t = grid[y][x];
+    if (t === heart) set.add(key(y, x));
+    else if (other.sp === "heart" || (t && t.k === other.k && other.k >= 0)) {
+      if (other.sp && other.sp !== "heart" && t !== other) t.sp = Math.random() < .5 ? "h" : "v";
+      set.add(key(y, x));
+    }
+  }
+  heart.boom = true;
+  return set;
+}
+function pairCombo(a, b, r, c) {
+  const set = new Set(), add = (y, x) => { if (at(y, x)) set.add(y * N + x); };
+  const lines = [a.sp, b.sp].filter(s => s === "h" || s === "v").length, bombs = [a.sp, b.sp].filter(s => s === "b").length;
+  a.sp = b.sp = ""; // they go off as the combo, not on their own
+  if (bombs === 2) { for (let y = r - 2; y <= r + 2; y++) for (let x = c - 2; x <= c + 2; x++) add(y, x); boom(r, c, 2.2); }
+  else if (bombs === 1) { for (let d = -1; d <= 1; d++) for (let i = 0; i < N; i++) { add(r + d, i); add(i, c + d); } beam(r, "h", 3); beam(c, "v", 3); }
+  else { for (let i = 0; i < N; i++) { add(r, i); add(i, c); } beam(r, "h", 1); beam(c, "v", 1); }
+  return set;
+}
+async function resolve(first, moved) {
+  let cascade = 0, pending = first;
+  for (;;) {
+    const rs = pending ? [] : runs();
+    if (!pending && !rs.length) break;
+    cascade++;
+    const clear = pending || new Set(), make = [];
+    if (!pending) {
+      const cellRuns = new Map();
+      rs.forEach(run => run.cells.forEach(([r, c]) => { const k = r * N + c; clear.add(k); cellRuns.set(k, (cellRuns.get(k) || 0) + 1); }));
+      rs.forEach(run => {
+        if (run.cells.length < 4 && !run.cells.some(([r, c]) => cellRuns.get(r * N + c) > 1)) return;
+        let spot = run.cells.find(([r, c]) => moved && moved.some(([y, x]) => y === r && x === c));
+        const cross = run.cells.find(([r, c]) => cellRuns.get(r * N + c) > 1);
+        if (!spot) spot = cross || run.cells[run.cells.length >> 1];
+        const [r, c] = spot, t = grid[r][c];
+        let sp = run.cells.length >= 5 ? "heart" : cross ? "b" : run.h ? "h" : "v";
+        if (make.some(m => m.r === r && m.c === c)) return;
+        make.push({ r, c, k: sp === "heart" ? -1 : t.k, sp });
+      });
+    }
+    pending = null; moved = null;
+    // specials caught in the clear go off too
+    const queue = [...clear];
+    while (queue.length) {
+      const k = queue.pop(), r = (k / N) | 0, c = k % N, t = grid[r][c];
+      if (!t || t.went || !t.sp) continue;
+      if (make.some(m => m.r === r && m.c === c && !t.sp)) continue;
+      t.went = true;
+      const add = (y, x) => { const kk = y * N + x; if (at(y, x) && !clear.has(kk)) { clear.add(kk); queue.push(kk); } };
+      if (t.sp === "h") { for (let x = 0; x < N; x++) add(r, x); beam(r, "h", 1); }
+      else if (t.sp === "v") { for (let y = 0; y < N; y++) add(y, c); beam(c, "v", 1); }
+      else if (t.sp === "b") { for (let y = r - 1; y <= r + 1; y++) for (let x = c - 1; x <= c + 1; x++) add(y, x); boom(r, c, 1.4); }
+      else if (t.sp === "heart" && !t.boom) { const kk = rnd(level.kinds); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (grid[y][x] && grid[y][x].k === kk) add(y, x); }
+    }
+    // clear
+    let got = 0;
+    const words = ["", "", "Lovely!", "Kind!", "Wonderful!", "Herd-tastic!"];
+    clear.forEach(k => {
+      const r = (k / N) | 0, c = k % N, t = grid[r][c];
+      if (!t) return;
+      const m = make.find(m => m.r === r && m.c === c);
+      if (mud[r][c] > 0) { mud[r][c]--; dirt(r, c); }
+      if (m && !t.went) { t.k = m.k; t.sp = m.sp; t.born = 1; return; }
+      need.forEach(g => { if (g.k === t.k && g.left > 0) { g.left--; popGoal(g); } });
+      burst(r, c, t.k); t.dying = 1; got++;
+    });
+    make.forEach(m => { const t = grid[m.r][m.c]; if (t && !clear.has(m.r * N + m.c)) { t.k = m.k; t.sp = m.sp; t.born = 1; } });
+    const pts = got * 60 * cascade;
+    score += pts;
+    need.forEach(g => { if (g.score) g.left = Math.max(0, g.score - score); if (g.mud) g.left = mudLeft(); });
+    if (got) { tone(SCALE[Math.min(7, cascade - 1)], .16, "sine", .12); buzz(cascade > 2 ? 25 : 12); }
+    if (cascade >= 2 && words[Math.min(5, cascade)]) say(words[Math.min(5, cascade)]);
+    drawHud();
+    await wait(230);
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (grid[r][c] && grid[r][c].dying) grid[r][c] = null;
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (grid[r][c]) { delete grid[r][c].went; delete grid[r][c].boom; }
+    gravity();
+    await settled();
+    await wait(40);
+  }
+  if (!findMove() && !over) { toast("Shuffling the herd"); await wait(500); shuffle(); await settled(); }
+}
+function gravity() {
+  for (let c = 0; c < N; c++) {
+    let w = N - 1;
+    for (let r = N - 1; r >= 0; r--) if (grid[r][c]) { const t = grid[r][c]; grid[r][c] = null; grid[w][c] = t; w--; }
+    let n = 0;
+    for (let r = w; r >= 0; r--) { const t = tile(rnd(level.kinds)); t.x = c; t.y = -1 - n; n++; grid[r][c] = t; }
+  }
+}
+function shuffle() {
+  const all = []; for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) all.push(grid[r][c]);
+  let tries = 0;
+  do {
+    for (let i = all.length - 1; i > 0; i--) { const j = rnd(i + 1); [all[i], all[j]] = [all[j], all[i]]; }
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) grid[r][c] = all[r * N + c];
+    tries++;
+  } while (tries < 50 && (runs().length || !findMove()));
+  if (!findMove()) { fill(true); for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) { grid[r][c].x = c; grid[r][c].y = r - N; } }
+}
+function mudLeft() { let n = 0; for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) n += mud[r][c]; return n; }
+function goalsDone() { return need.every(g => g.left <= 0); }
+async function checkEnd() {
+  if (over) return;
+  if (goalsDone()) {
+    over = true; busy = true;
+    say("Happy Herd!");
+    // moves left turn into stripy animals and go off: a bonus for every move saved
+    while (moves > 0) {
+      moves--; drawHud();
+      const r = rnd(N), c = rnd(N), t = grid[r][c];
+      if (t && t.k >= 0 && !t.sp) { t.sp = Math.random() < .5 ? "h" : "v"; t.born = 1; }
+      score += 200; tone(SCALE[rnd(8)], .1, "triangle", .07); drawHud();
+      await wait(140);
+    }
+    const lit = new Set(); for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (grid[r][c] && grid[r][c].sp && grid[r][c].sp !== "heart") lit.add(r * N + c);
+    if (lit.size) await resolve(lit);
+    await wait(300);
+    const st = starsFor(score);
+    save.stars[lv] = Math.max(save.stars[lv] || 0, st); save.unlocked = Math.max(save.unlocked, Math.min(LEVELS.length, lv + 2)); store();
+    showWin(st);
+  } else if (moves <= 0) { over = true; await wait(400); showLose(); }
+}
+function starsFor(s) { const t = level.stars; return s >= t[2] ? 3 : s >= t[1] ? 2 : 1; }
+
+/* ---------------- effects ---------------- */
+function burst(r, c, k) {
+  const col = k >= 0 ? TINT[k] : "#FF9EC4";
+  for (let i = 0; i < 7; i++) { const a = Math.random() * Math.PI * 2, v = 1.5 + Math.random() * 3; fx.push({ x: c + .5, y: r + .5, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 2, life: 1, col, heart: i % 3 === 0 }); }
+}
+function dirt(r, c) { for (let i = 0; i < 5; i++) fx.push({ x: c + .5, y: r + .5, vx: (Math.random() - .5) * 3, vy: -Math.random() * 3, life: .8, col: "#8A6644" }); }
+function beam(i, dir, w) { beams.push({ i, dir, w, life: 1 }); shake = Math.max(shake, 4); tone(660, .25, "sawtooth", .04); }
+function boom(r, c, s) { beams.push({ r, c, s, life: 1, ring: true }); shake = Math.max(shake, 7); tone(140, .3, "square", .06); buzz(30); }
+function say(t) { texts.push({ t, life: 1.4, big: true }); }
+function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove("on"), 1400); }
+function popGoal(g) { const el = document.querySelector('[data-g="' + need.indexOf(g) + '"]'); if (el) { el.classList.add("pop"); setTimeout(() => el.classList.remove("pop"), 180); } }
+
+/* ---------------- drawing ---------------- */
+function resize() {
+  const wrap = $("wrap"), w = Math.max(200, Math.min(wrap.clientWidth, wrap.clientHeight || wrap.clientWidth, 520));
+  DPR = Math.min(3, window.devicePixelRatio || 1);
+  PAD = Math.max(6, Math.round(w * .02)); S = (w - PAD * 2) / N;
+  cv.width = Math.round(w * DPR); cv.height = Math.round(w * DPR); cv.style.width = cv.style.height = w + "px";
+  makeSprites(Math.round(S * DPR * 1.05));
+}
+function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  // movement: tiles fall with a little gravity and slide sideways when swapped
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+    const t = grid && grid[r][c]; if (!t) continue;
+    if (t.y < r) { t.vy += 55 * dt; t.y = Math.min(r, t.y + t.vy * dt); if (t.y >= r) { t.vy = 0; t.land = 1; } }
+    else if (t.y > r) { t.y = Math.max(r, t.y - 12 * dt); }
+    if (t.x !== c) { const d = c - t.x; t.x += Math.sign(d) * Math.min(Math.abs(d), 9 * dt); }
+    if (t.land) t.land = Math.max(0, t.land - dt * 5);
+    if (t.born) t.born = Math.max(0, t.born - dt * 2.5);
+    if (t.dying) t.dying = Math.min(2, t.dying + dt * 5);
+  }
+  fx.forEach(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 9 * dt; p.life -= dt * 1.6; });
+  for (let i = fx.length - 1; i >= 0; i--) if (fx[i].life <= 0) fx.splice(i, 1);
+  beams.forEach(b => b.life -= dt * 2.2); for (let i = beams.length - 1; i >= 0; i--) if (beams[i].life <= 0) beams.splice(i, 1);
+  texts.forEach(t => t.life -= dt); for (let i = texts.length - 1; i >= 0; i--) if (texts[i].life <= 0) texts.splice(i, 1);
+  shake = Math.max(0, shake - dt * 30);
+  if (!busy && !over && !hint && now - idleAt > 6000) hint = findMove();
+  draw(now);
+  requestAnimationFrame(frame);
+}
+function draw(now) {
+  const W = cv.width, c = ctx;
+  c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, W);
+  const sx = (Math.random() - .5) * shake * DPR, sy = (Math.random() - .5) * shake * DPR;
+  c.setTransform(DPR, 0, 0, DPR, sx, sy);
+  const B = S * N + PAD * 2;
+  rr(c, 0, 0, B, B, 22); c.fillStyle = "#8FB477"; c.fill();
+  for (let r = 0; r < N; r++) for (let q = 0; q < N; q++) {
+    c.fillStyle = (r + q) % 2 ? "#A9C98F" : "#9CBE82";
+    rr(c, PAD + q * S + 1, PAD + r * S + 1, S - 2, S - 2, S * .18); c.fill();
+    if (mud && mud[r][q]) {
+      const x = PAD + q * S + S / 2, y = PAD + r * S + S / 2;
+      c.fillStyle = mud[r][q] > 1 ? "#6E4E33" : "#8A6644";
+      c.beginPath(); for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2, rad = S * (.42 + ((i * 37 + r * 11 + q * 7) % 5) * .012); c.lineTo(x + Math.cos(a) * rad, y + Math.sin(a) * rad); } c.closePath(); c.fill();
+      if (mud[r][q] > 1) { c.fillStyle = "rgba(255,255,255,.15)"; c.beginPath(); c.arc(x - S * .14, y - S * .14, S * .07, 0, 7); c.fill(); }
+    }
+  }
+  beams.forEach(b => {
+    c.save(); c.globalAlpha = Math.max(0, b.life); c.fillStyle = "#FFF6D8"; c.shadowColor = "#FFD45C"; c.shadowBlur = 18;
+    if (b.ring) { c.beginPath(); c.arc(PAD + (b.c + .5) * S, PAD + (b.r + .5) * S, S * b.s * (1.6 - b.life * .6), 0, 7); c.lineWidth = S * .25 * b.life; c.strokeStyle = "#FFF6D8"; c.stroke(); }
+    else if (b.dir === "h") { const h = S * (.35 + .6 * (b.w - 1)); c.fillRect(0, PAD + (b.i + .5) * S - h / 2, B, h * b.life); }
+    else { const w = S * (.35 + .6 * (b.w - 1)); c.fillRect(PAD + (b.i + .5) * S - w / 2, 0, w * b.life, B); }
+    c.restore();
+  });
+  const pulse = (Math.sin(now / 160) + 1) / 2;
+  for (let r = 0; r < N; r++) for (let q = 0; q < N; q++) {
+    const t = grid && grid[r][q]; if (!t) continue;
+    if (t.y < -1) continue;
+    let s = 1, a = 1;
+    if (t.dying) { s = Math.max(0, 1 + t.dying * .25 - t.dying * t.dying * .6); a = Math.max(0, 1 - t.dying * .6); }
+    if (t.born) s *= 1 + Math.sin(t.born * Math.PI) * .3;
+    const isSel = sel && sel[0] === r && sel[1] === q, isHint = hint && hint.some(([y, x]) => y === r && x === q);
+    if (isSel) s *= 1.08 + pulse * .04;
+    if (isHint) s *= 1 + pulse * .08;
+    const cx = PAD + (t.x + .5) * S, cy = PAD + (t.y + .5) * S + (isSel ? -pulse * 3 : 0);
+    const sqx = t.land ? 1 + t.land * .12 : 1, sqy = t.land ? 1 - t.land * .12 : 1;
+    const spr = SPR[t.sp === "heart" ? 6 : t.k];
+    if (!spr) continue;
+    c.save(); c.globalAlpha = a; c.translate(cx, cy + (t.land ? t.land * S * .04 : 0)); c.scale(s * sqx, s * sqy);
+    if (t.sp === "b") { c.save(); c.shadowColor = "#FFD45C"; c.shadowBlur = 16 + pulse * 10; c.beginPath(); c.arc(0, 0, S * .46, 0, 7); c.fillStyle = "rgba(255,226,140,.55)"; c.fill(); c.restore(); }
+    const d = S * .96; c.drawImage(spr, -d / 2, -d / 2, d, d);
+    if (t.sp === "h" || t.sp === "v") {
+      c.save(); c.globalAlpha = a * .9; c.fillStyle = "#FFFFFF"; c.shadowColor = "#FFFFFF"; c.shadowBlur = 8;
+      for (const o of [-.16, .16]) { if (t.sp === "h") c.fillRect(-S * .46, o * S - S * .035, S * .92, S * .07); else c.fillRect(o * S - S * .035, -S * .46, S * .07, S * .92); }
+      c.restore();
+    }
+    if (isSel) { c.lineWidth = 3; c.strokeStyle = "#FFFFFF"; rr(c, -S * .48, -S * .48, S * .96, S * .96, S * .24); c.stroke(); }
+    c.restore();
+  }
+  fx.forEach(p => {
+    c.save(); c.globalAlpha = Math.max(0, p.life); c.fillStyle = p.col; const x = PAD + p.x * S, y = PAD + p.y * S, z = S * .09 * (p.life + .3);
+    if (p.heart) { c.beginPath(); c.moveTo(x, y + z); c.bezierCurveTo(x - z * 2, y - z * .4, x - z, y - z * 1.6, x, y - z * .5); c.bezierCurveTo(x + z, y - z * 1.6, x + z * 2, y - z * .4, x, y + z); c.fill(); }
+    else { c.beginPath(); c.arc(x, y, z, 0, 7); c.fill(); }
+    c.restore();
+  });
+  texts.forEach(t => {
+    const k = Math.min(1, (1.4 - t.life) * 5), y = B * .45 - (1.4 - t.life) * 30;
+    c.save(); c.globalAlpha = Math.min(1, t.life * 2); c.textAlign = "center"; c.textBaseline = "middle";
+    c.font = Math.round(S * .9 * (0.6 + k * .4)) + "px Gloock, Georgia, serif";
+    c.lineWidth = 8; c.strokeStyle = "#3A1F3D"; c.lineJoin = "round"; c.strokeText(t.t, B / 2, y); c.fillStyle = "#FFF6D8"; c.fillText(t.t, B / 2, y);
+    c.restore();
+  });
+}
+
+/* ---------------- the numbers above and below ---------------- */
+function drawHud() {
+  $("moves").textContent = Math.max(0, moves);
+  $("movesBox").classList.toggle("low", moves <= 5 && !over);
+  $("score").textContent = score.toLocaleString("en-GB");
+  const top = level.stars[2] * 1.08;
+  $("barFill").style.width = Math.min(100, score / top * 100) + "%";
+  const bar = $("bar");
+  if (!bar.querySelector(".st")) bar.insertAdjacentHTML("beforeend", [0, 1, 2].map(() => '<svg class="st" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>').join(""));
+  bar.querySelectorAll(".st").forEach((s, i) => { s.style.left = Math.min(100, level.stars[i] / top * 100) + "%"; s.classList.toggle("on", score >= level.stars[i]); });
+  $("goals").innerHTML = need.map((g, i) => {
+    const icon = g.mud ? '<span class="mudi" aria-hidden="true"></span>' : g.score ? '' : '<img alt="" src="' + ICONS[g.k] + '">';
+    const label = g.mud ? "Clean the mud" : g.score ? "Score " + g.score.toLocaleString("en-GB") : "Bring home " + NAMES[g.k] + "s";
+    const n = g.score ? Math.max(0, g.left).toLocaleString("en-GB") + " to go" : Math.max(0, g.left);
+    return '<span class="goal' + (g.left <= 0 ? " done" : "") + '" data-g="' + i + '" aria-label="' + label + ': ' + (g.left <= 0 ? "done" : n + " left") + '">' + icon + '<span class="n">' + n + '</span><span class="tick">✓</span></span>';
+  }).join("");
+}
+
+/* ---------------- overlays ---------------- */
+const STAR = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>';
+function openCard(html, focusSel) {
+  $("card").classList.remove("wide"); $("card").innerHTML = html; $("layer").hidden = false;
+  const f = $("card").querySelector(focusSel || ".btn"); if (f) f.focus();
+}
+function closeCard() { $("layer").hidden = true; $("card").classList.remove("wide"); }
+function showWin(st) {
+  tone(784, .2, "sine", .12); tone(988, .2, "sine", .12, .15); tone(1175, .35, "sine", .12, .3);
+  const last = lv >= LEVELS.length - 1;
+  openCard('<h2>The herd is home</h2><div class="stars">' + [1, 2, 3].map(i => STAR.replace("<svg", '<svg class="' + (i <= st ? "on" : "") + '"')).join("") + '</div><p>Level ' + (lv + 1) + ' done with ' + score.toLocaleString("en-GB") + ' points.</p><div class="btns">' + (last ? '' : '<button class="btn o" data-do="next">Next level</button>') + '<button class="btn l" data-do="again">Play again</button></div>');
+}
+function showLose() {
+  tone(300, .3, "sine", .08); tone(220, .4, "sine", .08, .2);
+  const left = need.filter(g => g.left > 0).map(g => g.mud ? g.left + " mud" : g.score ? g.left.toLocaleString("en-GB") + " points" : g.left + " " + NAMES[g.k] + (g.left === 1 ? "" : "s")).join(", ");
+  openCard('<h2>Out of moves</h2><p>So close. Still to go: ' + left + '.</p><div class="btns"><button class="btn o" data-do="again">Try again</button><button class="btn l" data-do="map">All levels</button></div>');
+}
+function showMap() {
+  const ROW = 86, H = LEVELS.length * ROW + 60, per = 20;
+  const pos = i => ({ x: 50 + 30 * Math.sin(i * .85), y: H - 46 - i * ROW });
+  let chaps = "", dots = "", path = "";
+  for (let ch = 0; ch * per < LEVELS.length; ch++) {
+    const top = H - Math.min(LEVELS.length, (ch + 1) * per) * ROW - 20, bottom = ch === 0 ? H : H - ch * per * ROW - 20;
+    const [name, col] = CHAPTERS[ch % CHAPTERS.length];
+    chaps += '<div class="chap" style="top:' + top + 'px;height:' + (bottom - top) + 'px;background:' + col + '"><b style="top:' + (bottom - top - 34) + 'px;' + (pos(ch * per).x < 50 ? "right" : "left") + ':12px">' + name + '</b></div>';
+  }
+  LEVELS.forEach((_, i) => {
+    const p = pos(i), st = save.stars[i] || 0, locked = i + 1 > save.unlocked;
+    path += (i ? " L" : "M") + p.x.toFixed(1) + " " + p.y;
+    dots += '<button class="lvl' + (i === lv ? " cur" : st ? " done" : "") + '" style="left:' + p.x + '%;top:' + p.y + 'px" data-lvl="' + i + '"' + (locked ? ' disabled aria-label="Level ' + (i + 1) + ', locked"' : ' aria-label="Level ' + (i + 1) + (st ? ", " + st + " stars" : "") + '"') + '>' + (i + 1) + (st ? '<small>' + "★".repeat(st) + '</small>' : "") + '</button>';
+  });
+  const total = Object.values(save.stars).reduce((a, b) => a + (+b || 0), 0);
+  openCard('<h2>Levels</h2><p class="mapstat">' + Math.min(LEVELS.length, save.unlocked) + ' of ' + LEVELS.length + ' open · ' + total + ' of ' + LEVELS.length * 3 + ' stars</p><div class="mapscroll" id="mapScroll"><div class="mapinner" style="height:' + H + 'px">' + chaps +
+    '<svg class="path" viewBox="0 0 100 ' + H + '" preserveAspectRatio="none"><path d="' + path + '" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="2 9" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>' + dots +
+    '</div></div><div class="btns"><button class="btn l" data-do="close">Back to the game</button></div><a class="leave" href="/games">Leave the game</a>', ".lvl.cur");
+  $("card").classList.add("wide");
+  const sc = $("mapScroll"), cur = pos(lv); sc.scrollTop = Math.max(0, cur.y - sc.clientHeight / 2);
+}
+function showTip(t) {
+  openCard('<h2>Level ' + (lv + 1) + '</h2><p>' + t + '</p><div class="howto">' + ICONS.slice(0, level.kinds).map(s => '<img alt="" src="' + s + '">').join("") + '</div><div class="btns"><button class="btn o" data-do="close">Let’s go</button></div>');
+  save["tip" + lv] = 1; store();
+}
+$("card").addEventListener("click", e => {
+  const b = e.target.closest("[data-do],[data-lvl]"); if (!b) return;
+  if (b.dataset.lvl) { closeCard(); startLevel(+b.dataset.lvl); return; }
+  const d = b.dataset.do; closeCard();
+  if (d === "next") startLevel(lv + 1); else if (d === "again") startLevel(lv); else if (d === "map") showMap();
+});
+$("layer").addEventListener("keydown", e => { if (e.key === "Escape" && !over) closeCard(); });
+$("mapBtn").addEventListener("click", showMap);
+$("soundBtn").addEventListener("click", () => { save.sound = !save.sound; store(); syncSound(); if (save.sound) tone(660, .1, "sine", .08); });
+function syncSound() { $("soundBtn").setAttribute("aria-pressed", save.sound ? "true" : "false"); $("soundBtn").setAttribute("aria-label", save.sound ? "Sound on" : "Sound off"); $("wave").style.display = save.sound ? "" : "none"; }
+
+/* ---------------- touch: swipe onto a neighbour, or tap one then the other ---------------- */
+let down = null;
+function cellAt(e) {
+  const rc = cv.getBoundingClientRect(), x = e.clientX - rc.left - PAD, y = e.clientY - rc.top - PAD;
+  const c = Math.floor(x / S), r = Math.floor(y / S);
+  return r >= 0 && r < N && c >= 0 && c < N ? [r, c] : null;
+}
+cv.addEventListener("pointerdown", e => {
+  if (busy || over) return;
+  const p = cellAt(e); if (!p) return;
+  cv.setPointerCapture(e.pointerId); down = { p, x: e.clientX, y: e.clientY, moved: false }; idleAt = performance.now(); hint = null;
+});
+cv.addEventListener("pointermove", e => {
+  if (!down || down.moved) return;
+  const dx = e.clientX - down.x, dy = e.clientY - down.y;
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < S * .3) return;
+  down.moved = true;
+  const [r, c] = down.p, h = Math.abs(dx) > Math.abs(dy), r2 = h ? r : r + Math.sign(dy), c2 = h ? c + Math.sign(dx) : c;
+  if (at(r2, c2)) trySwap(r, c, r2, c2);
+});
+cv.addEventListener("pointerup", () => {
+  if (!down) return;
+  if (!down.moved) {
+    const [r, c] = down.p;
+    if (sel && Math.abs(sel[0] - r) + Math.abs(sel[1] - c) === 1) trySwap(sel[0], sel[1], r, c);
+    else { sel = sel && sel[0] === r && sel[1] === c ? null : [r, c]; tone(520, .05, "sine", .04); }
+  }
+  down = null;
+});
+cv.addEventListener("pointercancel", () => { down = null; });
+
+/* ---------------- go ---------------- */
+function boot() {
+  resize(); makeIcons(); resize(); syncSound();
+  startLevel(Math.max(0, Math.min(LEVELS.length - 1, save.unlocked - 1)));
+  requestAnimationFrame(t => { last = t; frame(t); });
+}
+new ResizeObserver(() => { if (grid) resize(); }).observe($("wrap"));
+function botMove() {   // testing only: a sensible player, to check levels are fair
+  let best = null, bv = -1;
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) for (const [dr, dc] of [[0, 1], [1, 0]]) {
+    const r2 = r + dr, c2 = c + dc; if (!at(r2, c2) || !canSwap(r, c, r2, c2)) continue;
+    const A = grid[r][c], B = grid[r2][c2]; let v = 0;
+    if (A.sp || B.sp) v += A.sp && B.sp ? 60 : (A.sp === "heart" || B.sp === "heart") ? 45 : 18;
+    grid[r][c] = B; grid[r2][c2] = A;
+    runs().forEach(run => { v += run.cells.length + (run.cells.length >= 4 ? 10 : 0) + (run.cells.length >= 5 ? 25 : 0);
+      run.cells.forEach(([y, x]) => { const t = grid[y][x]; v += y * .15; if (mud[y][x]) v += 3 * mud[y][x]; need.forEach(g => { if (g.k === t.k && g.left > 0) v += 2.5; }); }); });
+    grid[r][c] = A; grid[r2][c2] = B;
+    if (v > bv) { bv = v; best = [[r, c], [r2, c2]]; }
+  }
+  return best;
+}
+window.__hh = { state: () => ({ over, moves, score, need, lv, busy }), findMove: botMove, trySwap: (a, b, c, d) => trySwap(a, b, c, d), start: i => startLevel(i), levels: LEVELS, showMap, icons: () => ICONS };
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(boot); else boot();
+}
+</script>
+<script src="/js/analytics.js?v=1" async></script>
+</body>
+</html>

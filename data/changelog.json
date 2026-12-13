@@ -21,6 +21,20 @@
     "summary": "Rosie Hill Organics moved from not certified to worth a closer look."
   },
   {
+    "date": "2026-12-13",
+    "type": "added",
+    "slug": "everdrop",
+    "name": "everdrop",
+    "summary": "everdrop was added (worth a closer look)."
+  },
+  {
+    "date": "2026-12-13",
+    "type": "added",
+    "slug": "urtekram",
+    "name": "Urtekram",
+    "summary": "Urtekram was added (worth a closer look)."
+  },
+  {
     "date": "2026-12-10",
     "type": "tier-change",
     "slug": "carex",
@@ -1384,19 +1398,5 @@
     "slug": "signature-select",
     "name": "Signature Select",
     "summary": "Signature Select’s listing was updated: “Signature Select is a US supermarket own brand. I couldn't find an animal testing policy for it, and it isn't certified by Leaping Bunny /…”"
-  },
-  {
-    "date": "2026-10-26",
-    "type": "note-update",
-    "slug": "beauty-360",
-    "name": "Beauty 360",
-    "summary": "Beauty 360’s listing was updated: “Beauty 360 is CVS's own beauty brand. CVS's animal testing policy says it doesn't test any store-brand products on animals or ask anyone el…”"
-  },
-  {
-    "date": "2026-10-26",
-    "type": "note-update",
-    "slug": "the-yorkshire-soap-company",
-    "name": "The Yorkshire Soap Company",
-    "summary": "The Yorkshire Soap Company’s listing was updated: “The Yorkshire Soap Company says it has never tested on animals, but it isn't certified by Leaping Bunny / Cruelty Free International or PET…”"
   }
 ]

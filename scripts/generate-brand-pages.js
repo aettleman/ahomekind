@@ -398,6 +398,8 @@ function renderBrandPage(brand) {
 
 
 
+
+
 function aboutText(brand) {
   if (brand.tier !== 'good' && brand.tier !== 'check') return '';
   const sents = String(brand.note || '').split(/(?<=[.!?])\s+/).map(function (s) { return s.trim(); }).filter(Boolean);
@@ -413,7 +415,7 @@ function aboutText(brand) {
 }
 
 function buildSitemap(brands) {
-  const staticPages = ['', 'about.html', 'learn.html', 'impact.html', 'brand-check', 'scan', 'shelf.html', 'ingredient-check.html', 'shop.html', 'take-action.html', 'perfume.html', 'companies-that-test-on-animals'];
+  const staticPages = ['', 'about.html', 'learn.html', 'impact.html', 'brand-check', 'scan', 'shelf.html', 'ingredient-check.html', 'shop.html', 'take-action.html', 'perfume.html', 'companies-that-test-on-animals', 'games', 'games/happy-herd'];
   const urls = staticPages.map(function(p){ return SITE_URL + '/' + p; })
     .concat(brands.map(function(b){ return SITE_URL + '/brands/' + b.slug; }));
   const body = urls.map(function(u){ return '  <url><loc>' + u + '</loc></url>'; }).join('\n');
