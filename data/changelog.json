@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-13",
+    "type": "added",
+    "slug": "odeon",
+    "name": "ODEON",
+    "summary": "ODEON was added (worth a closer look)."
+  },
+  {
     "date": "2026-12-10",
     "type": "tier-change",
     "slug": "carex",
@@ -1391,12 +1398,5 @@
     "slug": "orange-house",
     "name": "Orange House",
     "summary": "Orange House’s listing was updated: “Orange House says it's cruelty-free and 100% vegan, and that it never tests on animals, but it isn't certified by Leaping Bunny / Cruelty F…”"
-  },
-  {
-    "date": "2026-10-26",
-    "type": "note-update",
-    "slug": "naturewell",
-    "name": "Naturewell",
-    "summary": "Naturewell’s listing was updated: “NatureWell says it's cruelty-free and against animal testing, but it isn't certified by Leaping Bunny / Cruelty Free International or PETA,…”"
   }
 ]

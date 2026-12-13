@@ -210,12 +210,12 @@
     var stack = new Int32Array(W * H), next = 1;
     for (i = 0; i < W * H; i++) {
       if (!bin[i] || lab[i]) continue;
-      var top = 0, x0 = W, y0 = H, x1 = 0, y1 = 0, sum = 0, cnt = 0;
+      var pts = [], top = 0, x0 = W, y0 = H, x1 = 0, y1 = 0, sum = 0, cnt = 0, mx = 0, my = 0, mxx = 0, myy = 0, mxy = 0;
       stack[top++] = i; lab[i] = next;
       while (top) {
         k = stack[--top];
         var x = k % W, y = (k / W) | 0;
-        sum += prob[k]; cnt++;
+        pts.push(k); sum += prob[k]; cnt++; mx += x; my += y; mxx += x * x; myy += y * y; mxy += x * y;
         if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
         var nb = [k - 1, k + 1, k - W, k + W];
         for (var j = 0; j < 4; j++) {
@@ -230,21 +230,38 @@
       if (Math.min(bw, bh) < 3 || sum / cnt < 0.5) continue;
       var d = (bw * bh * 1.6) / (2 * (bw + bh));   // grow the box like PaddleOCR's "unclip" (ratio 1.6)
       var X0 = Math.max(0, x0 - d), Y0 = Math.max(0, y0 - d), X1 = Math.min(W, x1 + 1 + d), Y1 = Math.min(H, y1 + 1 + d);
-      boxes.push({ x: X0 * sx, y: Y0 * sy, w: (X1 - X0) * sx, h: (Y1 - Y0) * sy });
+      var box = { x: X0 * sx, y: Y0 * sy, w: (X1 - X0) * sx, h: (Y1 - Y0) * sy };
+      /* a tilted line of writing (a photo taken at a slight angle): its own direction, from the spread of its
+         pixels, so it's cut out straight instead of as a box that also catches bits of the lines above and below */
+      var cx = mx / cnt, cy = my / cnt, vxx = mxx / cnt - cx * cx, vyy = myy / cnt - cy * cy, vxy = mxy / cnt - cx * cy;
+      var ang = 0.5 * Math.atan2(2 * vxy, vxx - vyy);
+      if (Math.abs(ang) > 0.035 && Math.abs(ang) < 0.6 && bw > bh * 2) {
+        var ca = Math.cos(ang), sa = Math.sin(ang), lo = 1e9, hi = -1e9, lo2 = 1e9, hi2 = -1e9;
+        for (var pi = 0; pi < pts.length; pi++) {   // the line's exact length and thickness along its own direction
+          var px = pts[pi] % W - cx, py = ((pts[pi] / W) | 0) - cy, u = px * ca + py * sa, v = -px * sa + py * ca;
+          if (u < lo) lo = u; if (u > hi) hi = u; if (v < lo2) lo2 = v; if (v > hi2) hi2 = v;
+        }
+        var len = hi - lo + 1, thick = hi2 - lo2 + 1;
+        cx += (lo + hi) / 2 * ca - (lo2 + hi2) / 2 * sa; cy += (lo + hi) / 2 * sa + (lo2 + hi2) / 2 * ca;
+        var dd = (len * thick * 1.6) / (2 * (len + thick));
+        box.rot = { cx: (cx + 0.5) * sx, cy: (cy + 0.5) * sy, w: (len + 2 * dd) * sx, h: (thick + 2 * dd) * sy, a: ang };
+      }
+      boxes.push(box);
     }
     return boxes;
   }
-  function viaPaddle(canvas) {
+  function viaPaddle(canvas, maxSide) {
     return paddle().then(function (P) {
-      var s = Math.min(1, 960 / Math.max(canvas.width, canvas.height));
+      var s = Math.min(1, (maxSide || 960) / Math.max(canvas.width, canvas.height));
       var W = Math.max(32, Math.round(canvas.width * s / 32) * 32), H = Math.max(32, Math.round(canvas.height * s / 32) * 32);
       var input = tensorFrom(P.ort, pixels(canvas, W, H), W, H, [0.485, 0.456, 0.406], [0.229, 0.224, 0.225]);
       var feeds = {}; feeds[P.det.inputNames[0]] = input;
       return P.det.run(feeds).then(function (out) {
         var prob = out[P.det.outputNames[0]].data;
         var boxes = findBoxes(P, prob, W, H, canvas.width / W, canvas.height / H);
-        boxes.sort(function (a, b) { return Math.abs(a.y - b.y) > Math.min(a.h, b.h) * 0.5 ? a.y - b.y : a.x - b.x; });
-        boxes = boxes.slice(0, 60);
+        var mid = function (b) { return b.rot ? b.rot.cy : b.y + b.h / 2; }, hh = function (b) { return b.rot ? b.rot.h : b.h; };
+        boxes.sort(function (a, b) { return Math.abs(mid(a) - mid(b)) > Math.min(hh(a), hh(b)) * 0.5 ? mid(a) - mid(b) : a.x - b.x; });
+        boxes = boxes.slice(0, maxSide ? 160 : 60);
         var words = [], seq = Promise.resolve();
         boxes.forEach(function (b, li) {
           seq = seq.then(function () {
@@ -257,6 +274,14 @@
               g.translate(0, RH); g.rotate(-Math.PI / 2);
               g.drawImage(canvas, b.x, b.y, b.w, b.h, 0, 0, RH, RW);
               d = g.getImageData(0, 0, RW, RH).data;
+            } else if (b.rot) {   // turned level first
+              var r = b.rot; RW = Math.max(16, Math.min(1600, Math.ceil(RH * r.w / r.h)));
+              var c2 = document.createElement("canvas"); c2.width = RW; c2.height = RH;
+              var g2 = c2.getContext("2d", { willReadFrequently: true });
+              g2.fillStyle = "#fff"; g2.fillRect(0, 0, RW, RH);
+              g2.translate(RW / 2, RH / 2); g2.scale(RW / r.w, RH / r.h); g2.rotate(-r.a); g2.translate(-r.cx, -r.cy);
+              g2.drawImage(canvas, 0, 0);
+              d = g2.getImageData(0, 0, RW, RH).data;
             } else d = pixels(canvas, RW, RH, b.x, b.y, b.w, b.h);
             var f = {}; f[P.rec.inputNames[0]] = tensorFrom(P.ort, d, RW, RH, [0.5, 0.5, 0.5], [0.5, 0.5, 0.5]);
             return P.rec.run(f).then(function (o) {
@@ -272,7 +297,7 @@
               var conf = Math.round(cs / cn * 100), toks = text.split(/\s+/), total = text.length, off = 0;
               toks.forEach(function (tk) {
                 var tw = b.w * tk.length / total;
-                words.push({ text: tk, conf: conf, h: tall ? b.w : b.h, x: b.x + off, y: b.y, w: tw, line: li });
+                words.push({ text: tk, conf: conf, h: b.rot ? b.rot.h : tall ? b.w : b.h, x: b.x + off, y: b.y, w: tw, line: li });
                 off += tw + b.w / total;
               });
             });
@@ -286,6 +311,15 @@
     opts = opts || {};
     return viaVision(canvas).catch(function () {
       return viaPaddle(canvas).catch(function () { return viaTesseract(canvas, !!opts.live); });
+    });
+  }
+  /* A label's text in the browser (the ingredients page): the same reader, at a higher resolution for small print.
+     Lines in reading order, joined with new lines. Resolves "" when nothing readable was found. */
+  function readLinesWeb(canvas) {
+    return viaPaddle(canvas, 1600).then(function (r) {
+      var lines = {}, order = [];
+      r.words.forEach(function (w) { if (w.conf < 50) return; if (!lines[w.line]) { lines[w.line] = []; order.push(w.line); } lines[w.line].push(w.text); });
+      return order.map(function (k) { return lines[k].join(" "); }).join("\n");
     });
   }
   function warm() { if (!native()) paddle().catch(function () { tess().catch(function () {}); }); }
@@ -554,7 +588,7 @@
     };
   }
 
-  var api = { read: read, readLines: readLines, warm: warm, match: match, hasNative: function () { return !!native(); }, _plain: plain, _canon: canon, _kindOf: kindOf };
+  var api = { read: read, readLines: readLines, readLinesWeb: readLinesWeb, warm: warm, match: match, hasNative: function () { return !!native(); }, _plain: plain, _canon: canon, _kindOf: kindOf };
   root.AHKFront = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

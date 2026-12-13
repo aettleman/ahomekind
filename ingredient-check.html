@@ -246,7 +246,7 @@
 <footer class="site-footer">a home kind. &middot; est. 2026 &middot; <a href="about.html">about</a> &middot; <a href="how-i-decide.html">how I decide</a> &middot; <a href="parent-companies.html">parent companies</a> &middot; <a href="how-this-site-is-funded.html">how this site is funded</a> &middot; <a href="take-action.html">take action</a> &middot; <a href="privacy.html">privacy</a> &middot; <a href="https://ko-fi.com/ahomekind" target="_blank" rel="noopener">support a home kind</a> &middot; <a href="https://instagram.com/ahomekind" target="_blank" rel="noopener" aria-label="a home kind on Instagram" class="footer-ig"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="vertical-align:-3px;"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg></a></footer>
 <script src="./js/site.js?v=11"></script>
 <script src="./js/ingredient-match.js?v=1"></script>
-<script src="./js/front-read.js?v=2"></script>
+<script src="./js/front-read.js?v=3"></script>
 <script src="./js/scanner.js?v=4"></script>
 <script src="https://unpkg.com/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
 <script>
@@ -536,6 +536,11 @@ function readText(dataUrl, onProgress){
 if(window.AHKFront && AHKFront.hasNative()){
   if(onProgress) onProgress({ status: "recognizing text", progress: 0.5 });
   return imgCanvas(dataUrl).then(function(c){ return AHKFront.readLines(c); }).then(function(t){ return t != null ? t : tessRead(dataUrl, onProgress); }, function(){ return tessRead(dataUrl, onProgress); });
+}
+// in a browser: the same strong reader the front-of-pack scanner uses (PaddleOCR, on the phone); the older reader only if it can't load
+if(window.AHKFront && AHKFront.readLinesWeb){
+  if(onProgress) onProgress({ status: "recognizing text", progress: 0.5 });
+  return imgCanvas(dataUrl).then(function(c){ return AHKFront.readLinesWeb(c); }).then(function(t){ return t && t.replace(/\s/g, "").length >= 6 ? t : tessRead(dataUrl, onProgress); }, function(){ return tessRead(dataUrl, onProgress); });
 }
 return tessRead(dataUrl, onProgress);
 }
