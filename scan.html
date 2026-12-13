@@ -698,7 +698,7 @@ body.scan-v2.scan-result-page .sv-answers { display:none !important; }
 #results .ans-front-btns button:focus-visible, #results .ans-front-name button:focus-visible, #results .ans-front-name input:focus-visible { outline:3px solid #E8804C; outline-offset:2px; }
 @media (max-width:360px) { #results .ans-word { font-size:27px; } #results .ans-q { font-size:13.5px; } }
 </style>
-<link rel="stylesheet" href="css/scanner.css?v=3">
+<link rel="stylesheet" href="css/scanner.css?v=4">
 </head>
 <body class="scan-v2 sv-d">
 <a href="#main" class="skip-link">skip to content</a>
@@ -809,7 +809,7 @@ body.scan-v2.scan-result-page .sv-answers { display:none !important; }
 <script src="js/ingredient-match.js?v=1"></script>
 <script src="js/vendor/zxing-0.23.0.min.js"></script>
 <script src="js/front-read.js?v=2"></script>
-<script src="js/scanner.js?v=3"></script>
+<script src="js/scanner.js?v=4"></script>
 <script>
 var BRANDS = [
 {match:["e.l.f","elf cosmetics"], name:"e.l.f. Cosmetics", tier:"good", note:"Independently owned, PETA and Vegan Society certified."},
@@ -1564,17 +1564,25 @@ function frontSearch(brand, guess){
 }
 function frontResult(top, m, how, code){
   var brand = fullRecord(top.brand) || top.brand, guess = (m && m.guess) || "";
-  var confirmed = how === "picked" || how === "typed";
+  var confirmed = how === "picked" || how === "typed", token = {};
+  frontResult.cur = token;
   document.body.classList.add("scan-result-page");
-  el("results").innerHTML = "";
-  setStatus("looking it up…", true);
-  frontSearch(brand, guess).then(function(p){
-    setStatus("");
+  /* The brand's answer shows straight away. The product databases are searched for the product itself
+     afterwards; if they find it, the page fills in its details, unless the person is already answering. */
+  function show(p){
     var name = p ? (p.product_name || "") : "";
     window.AHK_FRONT = { brand: brand, code: code || "", confirmed: confirmed, guess: name || guess, matched: !!p, claims: (m && m.claims) || {}, category: (m && m.category) || "" };
-    // only the brand has been confirmed: a product name goes with it only when the product databases gave it
-    if(confirmed && code){ rememberBarcode(code, brand, name); submitToInbox({ barcode: code, brand: brand.name, product: name, brandOnList: true, matchedBrand: brand.name, via: "front" }); }
     render(p || { product_name: "", brands: brand.name }, code || "", { name: brand.name, tier: brand.tier, note: brand.note, slug: brand.slug });
+  }
+  show(null);
+  // only the brand has been confirmed: a product name goes with it only when the product databases gave it
+  if(confirmed && code){ rememberBarcode(code, brand, ""); submitToInbox({ barcode: code, brand: brand.name, product: "", brandOnList: true, matchedBrand: brand.name, via: "front" }); }
+  frontSearch(brand, guess).then(function(p){
+    if(!p || frontResult.cur !== token || (FRONT_NOW && FRONT_NOW.touched)) return;
+    var box = el("ansFront"), ae = document.activeElement;
+    if(box && ae && box.contains(ae)) return;
+    if(confirmed && code){ rememberBarcode(code, brand, p.product_name || ""); submitToInbox({ barcode: code, brand: brand.name, product: p.product_name || "", brandOnList: true, matchedBrand: brand.name, via: "front", update: true }); }
+    show(p);
   });
 }
 function frontBannerHTML(F){
@@ -1608,6 +1616,7 @@ document.addEventListener("click", function(e){
   if(!b) return;
   e.preventDefault();
   var F = FRONT_NOW, box = el("ansFront");
+  if(F) F.touched = true;
   if(b.hasAttribute("data-front-yes") && F){
     F.confirmed = true;
     if(F.code){ var nm = F.matched ? (F.guess || "") : ""; rememberBarcode(F.code, F.brand, nm); submitToInbox({ barcode: F.code, brand: F.brand.name, product: nm, brandOnList: true, matchedBrand: F.brand.name, via: "front" }); }
@@ -1627,6 +1636,7 @@ document.addEventListener("submit", function(e){
   e.preventDefault();
   var F = FRONT_NOW, v = (el("ansFrontName") || {}).value || "";
   if(!F || !F.code) return;
+  F.touched = true;
   F.guess = v.trim().slice(0, 120);
   rememberBarcode(F.code, F.brand, F.guess);
   submitToInbox({ barcode: F.code, brand: F.brand.name, product: F.guess, brandOnList: true, matchedBrand: F.brand.name, via: "front", update: true });
@@ -2092,6 +2102,7 @@ el("scanCloseBtn").addEventListener("click", leaveImmersive);
 // The one scanner (js/scanner.js): Barcode is handled here; Label, Type and Speak go to the
 // ingredients page. It opens straight away when the page is arrived at to scan.
 function openScanner(opt){
+  frontResult.cur = null;   // a product search still running for the last result no longer fills the page
   if(!window.AHKScanner){ startScan(); return; }
   opt = opt && (opt.frontFirst || opt.mode) ? opt : {};
   var link = opt.linkCode || "";

@@ -13,7 +13,7 @@
      text by the phone's or browser's own speech-to-text. */
 (function () {
   if (window.AHKScanner) return;
-  var MODES = [["front", "Product"], ["barcode", "Barcode"], ["label", "Label"], ["type", "Type or speak"]];
+  var MODES = [["front", "Product"], ["barcode", "Barcode"], ["label", "Ingredients"], ["type", "Type or speak"]];
   var GO = { front: "/scan.html?scanner=front", barcode: "/scan.html?scanner=barcode",
              label: "/ingredient-check.html?scanner=label", type: "/ingredient-check.html?scanner=type" };
   var CAMERA = { front: 1, barcode: 1, label: 1 };
@@ -475,8 +475,10 @@
     q("#ahkPickH").textContent = one ? "Is it " + shown + "?" : "Is it one of these?";
     q("#ahkPickSub").textContent = one ? (desc ? "The " + desc + " brand. " : "") + "Check the brand name on the pack." : "Tap the brand on the pack.";
     q(".ahk-scn-picks").innerHTML = picks.list.map(function (x, i) {
-      return '<button type="button" class="ahk-scn-pickb" data-pick="' + i + '">' + (one ? "Yes, it’s " + esc(shown) : esc(x.name)) + '</button>';
-    }).join("");
+      return '<button type="button" class="ahk-scn-pickb' + (one ? ' yes' : '') + '" data-pick="' + i + '">' + (one ? "Yes, it’s " + esc(shown) : esc(x.name)) + '</button>';
+    }).join("") + (one ? '<button type="button" class="ahk-scn-pickb no" data-act="pick-none">No, it isn’t</button>' : "");
+    q(".ahk-scn-picks").classList.toggle("pair", one);
+    q("#ahkPickNone").hidden = one;   // "No, it isn't" sits next to "Yes" instead
     q("#ahkPickNone").textContent = one ? "No, it isn’t" : "None of these";
     showPanel("pick");
     pill("I’m not sure which brand this is");
@@ -487,7 +489,7 @@
     q("#ahkPickH").textContent = "Which brand is it?";
     q("#ahkPickSub").textContent = why || "I couldn’t make out the name this time. Type it below, or try again with the name in the middle of the frame.";
     q(".ahk-scn-picks").innerHTML = "";
-    q("#ahkPickNone").textContent = "Try again";
+    q("#ahkPickNone").textContent = "Try again"; q("#ahkPickNone").hidden = false; q(".ahk-scn-picks").classList.remove("pair");
     showPanel("none");
     pill("No brand name found");
   }
