@@ -195,6 +195,7 @@
 <p style="margin-top:30px; font-size:12.5px; color:#6A535D; line-height:1.9;">For the clearest read: stand close enough that two or three product names fill the box, hold the phone level and straight-on rather than at an angle, and check the label isn't sitting in a shadow. It only finds brands already on my <a href="brand-check.html">brand check</a> list. Nothing leaves your phone, the reading happens in your browser.</p>
 </main>
 <script src="https://unpkg.com/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+<script src="js/front-read.js?v=3"></script>
 <script src="js/swap.js?v=1"></script>
 <script>
 var BRANDS = [
@@ -452,13 +453,9 @@ if(liveScanActive) setTimeout(runLiveScanPass, 500);
 return;
 }
 liveScanBusy = true;
-if(typeof Tesseract === "undefined"){ liveScanBusy = false; return; }
-preprocessForOCR(frame, function(processed){
-Tesseract.recognize(processed, "eng", {
-tessedit_pageseg_mode: "11",
-preserve_interword_spaces: "1"
-}).then(function(res){
-var text = normalizeOCR(res.data.text);
+if(!readerAvailable()){ liveScanBusy = false; return; }
+readShelfText(frame, null).then(function(raw){
+var text = normalizeOCR(raw);
 var compact = text.replace(/\s+/g, "");
 var changed = false;
 BRANDS.forEach(function(b){
@@ -472,12 +469,25 @@ if(changed || !Object.keys(liveFound).length) renderLiveResults();
 liveScanBusy = false;
 if(liveScanActive) setTimeout(runLiveScanPass, 650);
 });
-});
+}
+/* The same strong reader as the product scanner and the ingredients page: the iPhone's own text recognition in the
+   app, PaddleOCR in a browser (both on the phone). The older reader only if neither can load. */
+function readerAvailable(){ return !!window.AHKFront || typeof Tesseract !== "undefined"; }
+function readShelfText(dataUrl, onProgress){
+if(window.AHKFront){
+  return new Promise(function(res, rej){ var im = new Image(); im.onload = function(){ var s = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement("canvas"); c.width = Math.round(im.naturalWidth * s); c.height = Math.round(im.naturalHeight * s); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); res(c); }; im.onerror = rej; im.src = dataUrl; })
+  .then(function(c){ if(onProgress) onProgress(0.5); return window.AHKFront.read(c, { live: false }); })
+  .then(function(r){ var lines = {}, order = []; (r.words || []).forEach(function(w){ if(w.conf < 50) return; if(!lines[w.line]){ lines[w.line] = []; order.push(w.line); } lines[w.line].push(w.text); }); if(onProgress) onProgress(1); return order.map(function(k){ return lines[k].join(" "); }).join("\n"); });
+}
+return new Promise(function(res){ preprocessForOCR(dataUrl, res); }).then(function(processed){
+  return Tesseract.recognize(processed, "eng", { tessedit_pageseg_mode: "11", preserve_interword_spaces: "1",
+    logger: function(m){ if(onProgress && m.status === "recognizing text") onProgress(m.progress); } });
+}).then(function(res){ return (res && res.data && res.data.text) || ""; });
 }
 
 function startLiveScan(){
 if(!shelfStream) return;
-if(typeof Tesseract === "undefined"){
+if(!readerAvailable()){
 setStatus("The text reader did not load. Try the barcode scanner instead.");
 return;
 }
@@ -668,23 +678,15 @@ return false;
 
 el("go").addEventListener("click", function(){
 if(!imgData) return;
-if(typeof Tesseract === "undefined"){
+if(!readerAvailable()){
 setStatus("The text reader did not load. Use the barcode scanner instead.");
 return;
 }
 el("go").style.display = "none";
 el("bar").style.display = "block";
 setStatus("Reading the shelf...");
-preprocessForOCR(imgData, function(processedData){
-Tesseract.recognize(processedData, "eng", {
-  tessedit_pageseg_mode: "11",
-  preserve_interword_spaces: "1",
-logger: function(m){
-if(m.status === "recognizing text"){
-el("barfill").style.width = Math.round(m.progress * 100) + "%";
-}
-}
-}).then(function(res){
+readShelfText(imgData, function(p){ el("barfill").style.width = Math.round(p * 100) + "%"; }).then(function(rawText){
+var res = { data: { text: rawText } };
 el("bar").style.display = "none";
 el("go").style.display = "block";
 el("go").textContent = "read it again";
@@ -701,7 +703,6 @@ render(found, res.data.text || "");
 el("bar").style.display = "none";
 el("go").style.display = "block";
 setStatus("Could not read that image. A closer, straighter photo usually helps.");
-});
 });
 });
 </script>

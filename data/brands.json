@@ -52445,7 +52445,7 @@
   {
     "slug": "willow-and-watch",
     "name": "Willow & Watch",
-    "tier": "unverified",
+    "tier": "check",
     "parentCompany": null,
     "evidence": "",
     "products": [],
@@ -52458,17 +52458,33 @@
     "vegan": "no",
     "veganConfidence": "medium",
     "note": "Leaping Bunny certified, so not tested on animals. Leaping Bunny describes Willow & Watch as small-batch tallow body care, made by hand in College Station, Texas. Tallow is rendered animal fat, usually beef fat, so its products are not vegan. This part is my own opinion, not part of the certification. Leaping Bunny certifies that a brand doesn't test on animals, and Willow & Watch meets that. But tallow is fat from animals, so animals are still harmed to make these products. They just aren't tested on. If that matters to you too, look for brands marked cruelty-free and vegan.",
-    "sources": [],
+    "sources": [
+      {
+        "label": "Leaping Bunny: Willow & Watch in its Compassionate Shopping Guide (\"our formulas are built on grass-fed tallow\")",
+        "url": "https://www.leapingbunny.org/ShopBrandDetail?BrandId=2528",
+        "kind": [
+          "cf",
+          "vegan"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: approved brands (search for the brand)",
+        "url": "https://www.leapingbunny.org/shopping-guide",
+        "kind": [
+          "cf"
+        ]
+      }
+    ],
     "certs": {
-      "lb": false,
+      "lb": true,
       "peta": false
     },
-    "lastVerified": "2026-11-30"
+    "lastVerified": "2026-12-13"
   },
   {
     "slug": "rosie-hill-organics",
     "name": "Rosie Hill Organics",
-    "tier": "unverified",
+    "tier": "check",
     "note": "Newly certified by Leaping Bunny (listed under \"New Companies\" in Leaping Bunny's August 2026 newsletter). I haven't checked its owner or whether it's vegan yet.",
     "parentCompany": null,
     "vegan": "unknown",
@@ -52479,10 +52495,25 @@
     "category": [],
     "region": "",
     "veganConfidence": "low",
-    "lastVerified": "2026-12-10",
-    "sources": [],
+    "lastVerified": "2026-12-13",
+    "sources": [
+      {
+        "label": "Leaping Bunny: August 2026 newsletter, \"New Companies\"",
+        "url": "https://www.leapingbunny.org/node/351873",
+        "kind": [
+          "cf"
+        ]
+      },
+      {
+        "label": "Leaping Bunny: approved brands (search for the brand)",
+        "url": "https://www.leapingbunny.org/shopping-guide",
+        "kind": [
+          "cf"
+        ]
+      }
+    ],
     "certs": {
-      "lb": false,
+      "lb": true,
       "peta": false
     },
     "veganCert": null,
@@ -52514,7 +52545,7 @@
     "parentCompany": null,
     "sources": [
       {
-        "label": "PETA: lists Yves Rocher as cruelty-free (\"Yves Rocher is Cruelty-Free\")",
+        "label": "PETA: Yves Rocher company page",
         "url": "https://crueltyfree.peta.org/company/yves-rocher-2/",
         "kind": [
           "cf"
@@ -52546,7 +52577,7 @@
     "parentCompany": null,
     "sources": [
       {
-        "label": "PETA: lists Froya Organics as cruelty-free (\"Froya Organics is Cruelty-Free\")",
+        "label": "PETA: Froya Organics company page",
         "url": "https://crueltyfree.peta.org/company/froya-organics-llc/",
         "kind": [
           "cf"
@@ -52577,7 +52608,7 @@
     "parentCompany": null,
     "sources": [
       {
-        "label": "PETA: lists Boka as cruelty-free (\"Boka is Cruelty-Free\")",
+        "label": "PETA: Boka company page",
         "url": "https://crueltyfree.peta.org/company/boka/",
         "kind": [
           "cf"
@@ -52608,7 +52639,7 @@
     "parentCompany": null,
     "sources": [
       {
-        "label": "PETA: lists Xwhite as cruelty-free (\"Xwhite is Cruelty-Free\")",
+        "label": "PETA: Xwhite company page",
         "url": "https://crueltyfree.peta.org/company/xwhite/",
         "kind": [
           "cf"
@@ -52639,7 +52670,7 @@
     "parentCompany": null,
     "sources": [
       {
-        "label": "PETA: lists Lil Luv Dog as cruelty-free (\"Lil Luv Dog is Cruelty-Free\")",
+        "label": "PETA: Lil Luv Dog company page",
         "url": "https://crueltyfree.peta.org/company/lil-luv-dog/",
         "kind": [
           "cf"
@@ -52670,7 +52701,7 @@
     "parentCompany": "MDV Group, LLC",
     "sources": [
       {
-        "label": "PETA: lists MAISON D'VUE as cruelty-free (\"MAISON D'VUE is Cruelty-Free\")",
+        "label": "PETA: MAISON D'VUE company page",
         "url": "https://crueltyfree.peta.org/company/maison-dvue-mdv-group-llc/",
         "kind": [
           "cf"
@@ -52702,7 +52733,7 @@
     "parentCompany": null,
     "sources": [
       {
-        "label": "PETA: lists Desaix as cruelty-free (\"Desaix is Cruelty-Free\")",
+        "label": "PETA: Desaix company page",
         "url": "https://crueltyfree.peta.org/company/desaix/",
         "kind": [
           "cf"
@@ -52733,7 +52764,7 @@
     "parentCompany": "Beauty Company Inc",
     "sources": [
       {
-        "label": "PETA: lists Tossi as cruelty-free (\"Tossi is Cruelty-Free\")",
+        "label": "PETA: Tossi company page",
         "url": "https://crueltyfree.peta.org/company/tossi-beauty-company-inc/",
         "kind": [
           "cf"
@@ -52764,7 +52795,7 @@
     "parentCompany": "Dermata Therapeutics, Inc.",
     "sources": [
       {
-        "label": "PETA: lists TOME as cruelty-free (\"TOME is Cruelty-Free\")",
+        "label": "PETA: TOME company page",
         "url": "https://crueltyfree.peta.org/company/tome-dermata-therapeutics-inc/",
         "kind": [
           "cf"
@@ -52795,7 +52826,7 @@
     "parentCompany": null,
     "sources": [
       {
-        "label": "PETA: lists Soil Bestie as cruelty-free (\"Soil Bestie is Cruelty-Free\")",
+        "label": "PETA: Soil Bestie company page",
         "url": "https://crueltyfree.peta.org/company/soil-bestie/",
         "kind": [
           "cf"
@@ -52826,7 +52857,7 @@
     "parentCompany": null,
     "sources": [
       {
-        "label": "PETA: lists Swede Lips as cruelty-free (\"Swede Lips is Cruelty-Free\")",
+        "label": "PETA: Swede Lips company page",
         "url": "https://crueltyfree.peta.org/company/swede-lips-llc/",
         "kind": [
           "cf"
@@ -52857,7 +52888,7 @@
     "parentCompany": null,
     "sources": [
       {
-        "label": "PETA: lists Norse Organics as cruelty-free (\"Norse Organics is Cruelty-Free\")",
+        "label": "PETA: Norse Organics company page",
         "url": "https://crueltyfree.peta.org/company/norse-organics-llc/",
         "kind": [
           "cf"
@@ -52888,7 +52919,7 @@
     "parentCompany": null,
     "sources": [
       {
-        "label": "PETA: lists Wondrous Company as cruelty-free (\"Wondrous Company is Cruelty-Free\")",
+        "label": "PETA: Wondrous Company company page",
         "url": "https://crueltyfree.peta.org/company/wondrous-company-llc/",
         "kind": [
           "cf"
@@ -52919,7 +52950,7 @@
     "parentCompany": null,
     "sources": [
       {
-        "label": "PETA: lists Post Goodbye as cruelty-free (\"Post Goodbye is Cruelty-Free\")",
+        "label": "PETA: Post Goodbye company page",
         "url": "https://crueltyfree.peta.org/company/post-goodbye/",
         "kind": [
           "cf"
@@ -52952,7 +52983,7 @@
     "parentCompany": null,
     "sources": [
       {
-        "label": "PETA: lists True Colour Beauty as cruelty-free (\"True Colour Beauty is Cruelty-Free\")",
+        "label": "PETA: True Colour Beauty company page",
         "url": "https://crueltyfree.peta.org/company/true-colour-beauty/",
         "kind": [
           "cf"
@@ -52983,7 +53014,7 @@
     "parentCompany": "MUNEOM Inc.",
     "sources": [
       {
-        "label": "PETA: lists JEJU GLOW as cruelty-free (\"JEJU GLOW is Cruelty-Free\")",
+        "label": "PETA: JEJU GLOW company page",
         "url": "https://crueltyfree.peta.org/company/jeju-glow-muneom-inc/",
         "kind": [
           "cf"
@@ -53014,7 +53045,7 @@
     "parentCompany": null,
     "sources": [
       {
-        "label": "PETA: lists KKONGLASH as cruelty-free (\"KKONGLASH is Cruelty-Free\")",
+        "label": "PETA: KKONGLASH company page",
         "url": "https://crueltyfree.peta.org/company/kkonglash/",
         "kind": [
           "cf"
@@ -53045,7 +53076,7 @@
     "parentCompany": null,
     "sources": [
       {
-        "label": "PETA: lists La Jolie Muse as cruelty-free (\"La Jolie Muse is Cruelty-Free\")",
+        "label": "PETA: La Jolie Muse company page",
         "url": "https://crueltyfree.peta.org/company/la-jolie-muse/",
         "kind": [
           "cf"
@@ -53077,7 +53108,7 @@
     "parentCompany": null,
     "sources": [
       {
-        "label": "PETA: lists RINAZA as cruelty-free (\"RINAZA is Cruelty-Free\")",
+        "label": "PETA: RINAZA company page",
         "url": "https://crueltyfree.peta.org/company/rinaza/",
         "kind": [
           "cf"
@@ -53108,7 +53139,7 @@
     "parentCompany": null,
     "sources": [
       {
-        "label": "PETA: lists Luxury Hotel Signature as cruelty-free (\"Luxury Hotel Signature is Cruelty-Free\")",
+        "label": "PETA: Luxury Hotel Signature company page",
         "url": "https://crueltyfree.peta.org/company/luxury-hotel-signature/",
         "kind": [
           "cf"
@@ -53139,7 +53170,7 @@
     "parentCompany": "Glauve Gallery Pvt Ltd",
     "sources": [
       {
-        "label": "PETA: lists un:fltrd as cruelty-free (\"un:fltrd is Cruelty-Free\")",
+        "label": "PETA: un:fltrd company page",
         "url": "https://crueltyfree.peta.org/company/unfltrd-glauve-gallery-pvt-ltd/",
         "kind": [
           "cf"
@@ -53172,7 +53203,7 @@
     "parentCompany": null,
     "sources": [
       {
-        "label": "PETA: lists Joonya as cruelty-free (\"Joonya is Cruelty-Free\")",
+        "label": "PETA: Joonya company page",
         "url": "https://crueltyfree.peta.org/company/joonya/",
         "kind": [
           "cf"
@@ -53204,7 +53235,7 @@
     "parentCompany": "Trent Limited",
     "sources": [
       {
-        "label": "PETA: lists Burnt Toast as cruelty-free (\"Burnt Toast is Cruelty-Free\")",
+        "label": "PETA: Burnt Toast company page",
         "url": "https://crueltyfree.peta.org/company/burnt-toast-trent-limited/",
         "kind": [
           "cf"
@@ -53237,7 +53268,7 @@
     "parentCompany": "Trent Limited",
     "sources": [
       {
-        "label": "PETA: lists NUON Beauty as cruelty-free (\"NUON Beauty is Cruelty-Free\")",
+        "label": "PETA: NUON Beauty company page",
         "url": "https://crueltyfree.peta.org/company/nuon-trent-limited/",
         "kind": [
           "cf"
@@ -53269,7 +53300,7 @@
     "parentCompany": "Trent Limited",
     "sources": [
       {
-        "label": "PETA: lists Sieme as cruelty-free (\"Sieme is Cruelty-Free\")",
+        "label": "PETA: Sieme company page",
         "url": "https://crueltyfree.peta.org/company/sieme-trent-limited/",
         "kind": [
           "cf"
@@ -53302,7 +53333,7 @@
     "parentCompany": "Trent Limited",
     "sources": [
       {
-        "label": "PETA: lists Studiowest as cruelty-free (\"Studiowest is Cruelty-Free\")",
+        "label": "PETA: Studiowest company page",
         "url": "https://crueltyfree.peta.org/company/studiowest-trent-limited/",
         "kind": [
           "cf"
@@ -53335,7 +53366,7 @@
     "parentCompany": "Trent Limited",
     "sources": [
       {
-        "label": "PETA: lists Y&F as cruelty-free (\"Y&F is Cruelty-Free\")",
+        "label": "PETA: Y&F company page",
         "url": "https://crueltyfree.peta.org/company/yf-trent-limited/",
         "kind": [
           "cf"
@@ -53367,7 +53398,7 @@
     "parentCompany": "Trent Limited",
     "sources": [
       {
-        "label": "PETA: lists Zudio Beauty as cruelty-free (\"Zudio Beauty is Cruelty-Free\")",
+        "label": "PETA: Zudio Beauty company page",
         "url": "https://crueltyfree.peta.org/company/zudio-trent-limited/",
         "kind": [
           "cf"
@@ -53399,7 +53430,7 @@
     "parentCompany": null,
     "sources": [
       {
-        "label": "PETA: lists Stratum Elements as cruelty-free (\"Stratum Elements is Cruelty-Free\")",
+        "label": "PETA: Stratum Elements company page",
         "url": "https://crueltyfree.peta.org/company/stratum-elements/",
         "kind": [
           "cf"
@@ -53431,7 +53462,7 @@
     "parentCompany": null,
     "sources": [
       {
-        "label": "PETA: lists Gypsy Time Beauty as cruelty-free (\"Gypsy Time Beauty is Cruelty-Free\")",
+        "label": "PETA: Gypsy Time Beauty company page",
         "url": "https://crueltyfree.peta.org/company/gypsy-time-beauty/",
         "kind": [
           "cf"
@@ -53462,7 +53493,7 @@
     "parentCompany": null,
     "sources": [
       {
-        "label": "PETA: lists Intrinsic Wildlife Beauty as cruelty-free (\"Intrinsic Wildlife Beauty is Cruelty-Free\")",
+        "label": "PETA: Intrinsic Wildlife Beauty company page",
         "url": "https://crueltyfree.peta.org/company/intrinsic-wildlife-beauty-inc/",
         "kind": [
           "cf"
@@ -53495,7 +53526,7 @@
     "parentCompany": null,
     "sources": [
       {
-        "label": "PETA: lists Slow Down Soap Co. as cruelty-free (\"Slow Down Soap Co. is Cruelty-Free\")",
+        "label": "PETA: Slow Down Soap Co. company page",
         "url": "https://crueltyfree.peta.org/company/slow-down-soap-co/",
         "kind": [
           "cf"
@@ -53527,7 +53558,7 @@
     "parentCompany": null,
     "sources": [
       {
-        "label": "PETA: lists NUKO as cruelty-free (\"NUKO is Cruelty-Free\")",
+        "label": "PETA: NUKO company page",
         "url": "https://crueltyfree.peta.org/company/nuko-inc/",
         "kind": [
           "cf"
@@ -53558,7 +53589,7 @@
     "parentCompany": null,
     "sources": [
       {
-        "label": "PETA: lists Barrett Fragrances as cruelty-free (\"Barrett Fragrances is Cruelty-Free\")",
+        "label": "PETA: Barrett Fragrances company page",
         "url": "https://crueltyfree.peta.org/company/barrett-fragrances/",
         "kind": [
           "cf"
@@ -53589,7 +53620,7 @@
     "parentCompany": "Fitiki",
     "sources": [
       {
-        "label": "PETA: lists Give A Sht as cruelty-free (\"Give A Sht is Cruelty-Free\")",
+        "label": "PETA: Give A Sht company page",
         "url": "https://crueltyfree.peta.org/company/give-a-sht-fitiki/",
         "kind": [
           "cf"
@@ -53621,7 +53652,7 @@
     "parentCompany": null,
     "sources": [
       {
-        "label": "PETA: lists Vanity Group as cruelty-free (\"Vanity Group is Cruelty-Free\")",
+        "label": "PETA: Vanity Group company page",
         "url": "https://crueltyfree.peta.org/company/vanity-group/",
         "kind": [
           "cf"
@@ -53652,7 +53683,7 @@
     "parentCompany": null,
     "sources": [
       {
-        "label": "PETA: lists Twice Twice as cruelty-free (\"Twice Twice is Cruelty-Free\")",
+        "label": "PETA: Twice Twice company page",
         "url": "https://crueltyfree.peta.org/company/twice-twice-llc/",
         "kind": [
           "cf"
@@ -53683,7 +53714,7 @@
     "parentCompany": null,
     "sources": [
       {
-        "label": "PETA: lists Natural Dentist as cruelty-free (\"Natural Dentist is Cruelty-Free\")",
+        "label": "PETA: Natural Dentist company page",
         "url": "https://crueltyfree.peta.org/company/natural-dentist-llc/",
         "kind": [
           "cf"
@@ -53714,7 +53745,7 @@
     "parentCompany": "Okay Kozmetik",
     "sources": [
       {
-        "label": "PETA: lists NEVA KOZMETIK as cruelty-free (\"NEVA KOZMETIK is Cruelty-Free\")",
+        "label": "PETA: NEVA KOZMETIK company page",
         "url": "https://crueltyfree.peta.org/company/okay-kozmetik/",
         "kind": [
           "cf"
@@ -53745,7 +53776,7 @@
     "parentCompany": null,
     "sources": [
       {
-        "label": "PETA: lists Purely Equines as cruelty-free (\"Purely Equines is Cruelty-Free\")",
+        "label": "PETA: Purely Equines company page",
         "url": "https://crueltyfree.peta.org/company/purely-equines/",
         "kind": [
           "cf"
@@ -53778,7 +53809,7 @@
     "parentCompany": null,
     "sources": [
       {
-        "label": "PETA: lists Get Grime as cruelty-free (\"Get Grime is Cruelty-Free\")",
+        "label": "PETA: Get Grime company page",
         "url": "https://crueltyfree.peta.org/company/get-grime/",
         "kind": [
           "cf"
@@ -53811,7 +53842,7 @@
     "parentCompany": null,
     "sources": [
       {
-        "label": "PETA: lists GRIMErx as cruelty-free (\"GRIMErx is Cruelty-Free\")",
+        "label": "PETA: GRIMErx company page",
         "url": "https://crueltyfree.peta.org/company/grimerx/",
         "kind": [
           "cf"
@@ -53840,7 +53871,7 @@
     "parentCompany": null,
     "sources": [
       {
-        "label": "PETA: lists Aleph Beauty as cruelty-free (\"Aleph Beauty is Cruelty-Free\")",
+        "label": "PETA: Aleph Beauty company page",
         "url": "https://crueltyfree.peta.org/company/aleph-beauty/",
         "kind": [
           "cf"
@@ -53871,7 +53902,7 @@
     "parentCompany": null,
     "sources": [
       {
-        "label": "PETA: lists Woof & Willow as cruelty-free (\"Woof & Willow is Cruelty-Free\")",
+        "label": "PETA: Woof & Willow company page",
         "url": "https://crueltyfree.peta.org/company/woof-willow/",
         "kind": [
           "cf"
@@ -53902,7 +53933,7 @@
     "parentCompany": null,
     "sources": [
       {
-        "label": "PETA: lists Upea Cosmetics as cruelty-free (\"Upea Cosmetics is Cruelty-Free\")",
+        "label": "PETA: Upea Cosmetics company page",
         "url": "https://crueltyfree.peta.org/company/upea-cosmetics-llc/",
         "kind": [
           "cf"
@@ -53934,7 +53965,7 @@
     "parentCompany": "Aidexa Wellness Private Limited",
     "sources": [
       {
-        "label": "PETA: lists All Over You as cruelty-free (\"All Over You is Cruelty-Free\")",
+        "label": "PETA: All Over You company page",
         "url": "https://crueltyfree.peta.org/company/all-over-you-aidexa-wellness-private-limited/",
         "kind": [
           "cf"
@@ -53965,7 +53996,7 @@
     "parentCompany": null,
     "sources": [
       {
-        "label": "PETA: lists SAVVY as cruelty-free (\"SAVVY is Cruelty-Free\")",
+        "label": "PETA: SAVVY company page",
         "url": "https://crueltyfree.peta.org/company/savvy/",
         "kind": [
           "cf"
@@ -53998,7 +54029,7 @@
     "parentCompany": null,
     "sources": [
       {
-        "label": "PETA: lists YENİ MAGAZACILIK as cruelty-free (\"YENİ MAGAZACILIK is Cruelty-Free\")",
+        "label": "PETA: YENİ MAGAZACILIK company page",
         "url": "https://crueltyfree.peta.org/company/yeni-magazacilik/",
         "kind": [
           "cf"
@@ -54029,7 +54060,7 @@
     "parentCompany": null,
     "sources": [
       {
-        "label": "PETA: lists Dr. Doug's Miracle Balms as cruelty-free (\"Dr. Doug's Miracle Balms is Cruelty-Free\")",
+        "label": "PETA: Dr. Doug's Miracle Balms company page",
         "url": "https://crueltyfree.peta.org/company/dr-dougs-miracle-balms/",
         "kind": [
           "cf"
@@ -54058,7 +54089,7 @@
     "parentCompany": null,
     "sources": [
       {
-        "label": "PETA: lists Roverhair as cruelty-free (\"Roverhair is Cruelty-Free\")",
+        "label": "PETA: Roverhair company page",
         "url": "https://crueltyfree.peta.org/company/roverhair/",
         "kind": [
           "cf"
@@ -54276,7 +54307,7 @@
     "parentCompany": "Meso Private",
     "sources": [
       {
-        "label": "PETA: lists ODEON (Meso Private) as cruelty-free (\"ODEON (Meso Private) is Cruelty-Free\")",
+        "label": "PETA: ODEON company page",
         "url": "https://crueltyfree.peta.org/company/odeon-meso-private/",
         "kind": [
           "cf"

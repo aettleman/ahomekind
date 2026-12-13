@@ -33,3 +33,13 @@
 
 /js/site.js
   Cache-Control: no-cache, must-revalidate
+
+# Every script, stylesheet and data file: the browser checks for a newer copy on each visit (13 Dec).
+/js/*
+  Cache-Control: no-cache, must-revalidate
+
+/css/*
+  Cache-Control: no-cache, must-revalidate
+
+/data/*
+  Cache-Control: no-cache, must-revalidate

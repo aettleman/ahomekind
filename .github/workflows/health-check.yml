@@ -120,3 +120,5 @@ jobs:
         run: node scripts/test-ingredient-match.js
       - name: Front-of-pack brand tests (never answers from an everyday word or a misread)
         run: node scripts/test-front-read.js
+      - name: Whole-site consistency check (brand verdicts match their notes, one text reader everywhere, no broken links)
+        run: python3 scripts/site-check.py
