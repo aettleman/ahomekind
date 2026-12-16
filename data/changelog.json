@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-16",
+    "type": "added",
+    "slug": "feather-and-down",
+    "name": "Feather & Down",
+    "summary": "Feather & Down was added (not certified)."
+  },
+  {
     "date": "2026-12-13",
     "type": "added",
     "slug": "odeon",
@@ -1391,12 +1398,5 @@
     "slug": "zum",
     "name": "Zum",
     "summary": "Zum’s listing was updated: “Zum (made by Indigo Wild) says its products are never tested on animals, but it isn't certified by Leaping Bunny / Cruelty Free Internation…”"
-  },
-  {
-    "date": "2026-10-26",
-    "type": "note-update",
-    "slug": "signature-select",
-    "name": "Signature Select",
-    "summary": "Signature Select’s listing was updated: “Signature Select is a US supermarket own brand. I couldn't find an animal testing policy for it, and it isn't certified by Leaping Bunny /…”"
   }
 ]
