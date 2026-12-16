@@ -5472,6 +5472,33 @@ function testAnswer(brand) {""")
     print('Section 116 applied: brand pages answer "Is it cruelty-free?", "Does it test on animals?" and "Is it vegan?" for search')
 _s116()
 
+# 117. Take action (Ash, 16 Dec): the Change.org advertising petition is replaced by the UK Parliament petition
+#      "Mandate That Adverts Disclose Use Of Animal Testing" (https://petition.parliament.uk/petitions/784803,
+#      open until 10 May 2027), listed with the other Parliament petition.
+def _s117():
+    import re as _r, os as _o
+    P_ = "take-action.html"
+    if not _o.path.exists(P_): return
+    t = open(P_, encoding="utf-8").read()
+    if "petitions/784803" in t:
+        print("Section 117 applied: Parliament advertising petition already listed"); return
+    card = ('<a class="letter-card" href="https://petition.parliament.uk/petitions/784803" target="_blank" rel="noopener noreferrer">\n'
+            '<p class="letter-kicker">advertising</p>\n'
+            '<h3>Make adverts say when a product is tested on animals</h3>\n'
+            '<p>Asks the Government to make every advert clearly say whether a product has been tested on animals, so people can make an informed choice, in line with the principles behind section 227 of the Digital Markets, Competition and Consumers Act 2024. Open until 10 May 2027.</p>\n'
+            '<span class="letter-card-cta">sign on UK Parliament petitions &#8599;</span>\n'
+            '</a>\n')
+    # the Change.org block goes
+    t2 = _r.sub(r'<h3 class="ta-sub">Change\.org and other sites</h3>\s*<div class="letter-cards one">\s*<a class="letter-card" href="https://www\.change\.org/[^"]*"[\s\S]*?</a>\s*</div>\s*', "", t, count=1)
+    # the new card goes in the Parliament list, after the cards already there
+    m = _r.search(r'(<h3 class="ta-sub">UK Parliament petitions</h3>\s*<div class="letter-cards one">[\s\S]*?</a>\s*)(</div>)', t2)
+    if t2 == t or not m:
+        print("Section 117: couldn't find the petitions on take-action.html, send it to Claude"); return
+    t2 = t2[:m.end(1)] + card + t2[m.start(2):]
+    open(P_, "w", encoding="utf-8").write(t2)
+    print("Section 117 applied: Change.org petition replaced by the UK Parliament advertising petition")
+_s117()
+
 # 104. The scanners' slim brand file, rebuilt from brands.json on every run so it never goes stale.
 def _s104():
     import json as _j
