@@ -36,6 +36,36 @@ export default {
       return new Response(null, { headers: corsHeaders });
     }
 
+    // "Most checked this week" (16 Dec): the five brands scanned most in the last 7 days, as totals only.
+    // Never who scanned what, never when. Nothing is shown until there are at least 20 scans in the week,
+    // so a quiet week can't point to one person.
+    if (new URL(request.url).pathname === "/top") {
+      const empty = new Response(JSON.stringify({ brands: [] }), { headers: corsHeaders });
+      try {
+        const cache = caches.default, key = new Request("https://cache.ahomekind/top-v1");
+        const hit = await cache.match(key);
+        if (hit) return new Response(hit.body, { headers: corsHeaders });
+        const q = (sql) => fetch(`${POSTHOG_HOST}/api/projects/${PROJECT_ID}/query/`, {
+          method: "POST",
+          headers: { Authorization: `Bearer ${env.POSTHOG_KEY}`, "Content-Type": "application/json" },
+          body: JSON.stringify({ query: { kind: "HogQLQuery", query: sql } }),
+        }).then((r) => (r.ok ? r.json() : null));
+        const where = "event = 'scan_completed' and timestamp >= now() - interval 7 day and properties.slug != ''";
+        const [tot, top] = await Promise.all([
+          q(`select count() from events where ${where}`),
+          q(`select properties.slug as slug, argMax(properties.brand, timestamp) as name, argMax(properties.tier, timestamp) as tier, count() as n from events where ${where} group by slug order by n desc limit 5`),
+        ]);
+        const total = tot && tot.results && tot.results[0] ? tot.results[0][0] : 0;
+        const rows = (top && top.results) || [];
+        const brands = total >= 20 ? rows.filter((r) => r[0] && r[1] && r[3] >= 2).map((r) => ({ slug: String(r[0]), name: String(r[1]), tier: String(r[2] || "") })) : [];
+        const res = new Response(JSON.stringify({ brands }), { headers: { ...corsHeaders, "Cache-Control": "max-age=900" } });
+        ctx.waitUntil(cache.put(key, res.clone()));
+        return res;
+      } catch (err) {
+        return empty;
+      }
+    }
+
     try {
       const query = {
         query: {

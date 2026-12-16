@@ -697,8 +697,61 @@ body.scan-v2.scan-result-page .sv-answers { display:none !important; }
 #results .ans-front-name button { min-height:44px; padding:0 16px; border:0; border-radius:999px; background:#3A1F3D; color:#FBF4EF; font:800 15px 'Hanken Grotesk', sans-serif; cursor:pointer; }
 #results .ans-front-btns button:focus-visible, #results .ans-front-name button:focus-visible, #results .ans-front-name input:focus-visible { outline:3px solid #E8804C; outline-offset:2px; }
 @media (max-width:360px) { #results .ans-word { font-size:27px; } #results .ans-q { font-size:13.5px; } }
+
+/* 16 Dec (Ash): the answer first, one big answer, the other smaller; "Says so" for a brand's own word */
+body.scan-result-page .beta-foot { display:none; }
+body.scan-result-page .scan-again-wrap { text-align:left; margin:0 0 4px; }
+.ans-again { display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 16px 0 12px; border:0; border-radius:999px; background:#FBF4EF; color:#3A1F3D; font:800 15px 'Hanken Grotesk', sans-serif; box-shadow:0 2px 8px rgba(58,31,61,.08); cursor:pointer; }
+.ans-again:focus-visible { outline:3px solid #E8804C; outline-offset:2px; }
+#results .ans { text-align:left; }
+#results .ans-prod { justify-content:flex-start; margin:10px 0 16px; gap:16px; }
+#results .ans-prod-t:only-child { text-align:left; }
+#results .ans-thumb { width:84px; height:84px; border-radius:22px; border:3px solid #FBF4EF; box-shadow:0 6px 16px rgba(58,31,61,.18); }
+#results .ans-thumb-photo img { object-fit:cover; }
+#results .ans-thumb-mono { background:#3A1F3D; border-radius:42px 42px 18px 18px; }
+#results .ans-thumb-mono b { font:400 40px/1 'Gloock', Georgia, serif; color:#E8804C; margin-top:8px; }
+#results .ans-brand { font:800 11.5px/1.3 'Hanken Grotesk', sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#B0501D; }
+#results .ans-name { font-size:34px; line-height:1.05; }
+#results .ans-front { text-align:left; padding:14px 16px; }
+#results .ans-front-btns { justify-content:stretch; }
+#results .ans-front-btns .ans-no { flex:1 1 0; }
+#results .ans-front-btns .ans-yes { flex:1.5 1 0; }
+#results .ans-tile.ans-says { background:#EFE1D0; color:#4A3826; }
+#results .ans-says .ans-dot, #results .ans-mini.ans-says { background:#7D6040; color:#FBF4EF; }
+#results .ans-dot svg, #results .ans-mini svg { fill:none; }
+#results .ans-q svg[viewBox="18 28 62 62"] { width:20px; height:20px; }
+#results .ans-main { margin-top:4px; border-radius:28px; overflow:hidden; background:#F9DCC8; }
+#results .ans-main:has(.ans-yes) { background:#DCE6D6; }
+#results .ans-main:has(.ans-claim) { background:#F6E8C4; }
+#results .ans-main:has(.ans-no) { background:#F5D3D6; }
+#results .ans-main:has(.ans-says) { background:#EFE1D0; }
+#results .ans-main .ans-tile { display:grid; grid-template-columns:56px minmax(0,1fr); grid-template-areas:"dot q" "dot word" "sub sub"; column-gap:14px; row-gap:0; align-items:center; justify-items:start; text-align:left; padding:20px 22px 4px; border-radius:0; background:transparent; }
+#results .ans-main .ans-dot { grid-area:dot; width:56px; height:56px; margin:0; }
+#results .ans-main .ans-dot svg { width:26px; height:26px; }
+#results .ans-main .ans-q { grid-area:q; align-self:end; font-size:13.5px; }
+#results .ans-main .ans-q svg { width:16px; height:16px; }
+#results .ans-main .ans-word { grid-area:word; align-self:start; font-size:50px; line-height:1; white-space:normal; }
+#results .ans-main .ans-sub { grid-area:sub; margin-top:12px; font-size:16.5px; font-weight:700; color:#2A1630; }
+#results .ans-main .ans-row { padding:6px 22px 20px; }
+#results .ans-main .ans-row .ans-mini { display:none; }
+#results .ans-main .ans-body p { font-size:15px; }
+#results .ans-main .ans-chip { background:#FBF4EF; }
+#results .ans-why .ans-tile { display:grid; grid-template-columns:40px auto minmax(0,1fr); grid-template-areas:"dot q q" "dot word sub"; column-gap:12px; align-items:center; justify-items:start; text-align:left; padding:14px 16px 4px; border-radius:0; background:transparent; color:#2A1630; }
+#results .ans-why .ans-dot { grid-area:dot; width:40px; height:40px; margin:0; }
+#results .ans-why .ans-dot svg { width:18px; height:18px; }
+#results .ans-why .ans-q { grid-area:q; font-size:12.5px; color:#6A535D; }
+#results .ans-why .ans-q svg { display:none; }
+#results .ans-why .ans-word { grid-area:word; font:800 17px/1.2 'Hanken Grotesk', sans-serif; }
+#results .ans-why .ans-sub { grid-area:sub; font:600 13.5px/1.3 'Hanken Grotesk', sans-serif; color:#6A535D; }
+#results .ans-why .ans-sub::before { content:"\00B7  "; }
+#results .ans-why .ans-tile + .ans-row { padding-top:6px; padding-left:68px; }
+#results .ans-why .ans-tile + .ans-row .ans-mini { display:none; }
+#results .ans-main .ans-tile, #results .ans-why .ans-tile { border:0; box-shadow:none; }
+#results .ans-help { margin:14px 4px 0; font:500 13px 'Hanken Grotesk', sans-serif; color:#6A535D; }
+#results .ans-help a { color:#2A1630; font-weight:700; }
+@media (max-width:360px) { #results .ans-main .ans-word { font-size:42px; } #results .ans-name { font-size:29px; } }
 </style>
-<link rel="stylesheet" href="css/scanner.css?v=4">
+<link rel="stylesheet" href="css/scanner.css?v=5">
 </head>
 <body class="scan-v2 sv-d">
 <a href="#main" class="skip-link">skip to content</a>
@@ -809,7 +862,7 @@ body.scan-v2.scan-result-page .sv-answers { display:none !important; }
 <script src="js/ingredient-match.js?v=1"></script>
 <script src="js/vendor/zxing-0.23.0.min.js"></script>
 <script src="js/front-read.js?v=4"></script>
-<script src="js/scanner.js?v=4"></script>
+<script src="js/scanner.js?v=5"></script>
 <script>
 var BRANDS = [
 {match:["e.l.f","elf cosmetics"], name:"e.l.f. Cosmetics", tier:"good", note:"Independently owned, PETA and Vegan Society certified."},
@@ -1368,10 +1421,13 @@ var ANS_ICON = {
   claim: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
   no: '<path d="M7 7l10 10M17 7L7 17"/>',
   unsure: '<path d="M9 9.2a3.1 3.1 0 0 1 6 1c0 2.2-3 2.7-3 4.8"/><path d="M12 18.6h.01"/>',
-  wait: '<circle cx="12" cy="12" r="7.5"/><path d="M12 8v4.2l2.6 1.6"/>'
+  wait: '<circle cx="12" cy="12" r="7.5"/><path d="M12 8v4.2l2.6 1.6"/>',
+  says: '<path d="M5 5h14v10h-9l-5 4z"/>'
 };
+/* "Vegan?" in the scanner opens the barcode view with ?ask=vegan: the vegan answer is then the big one */
+var ANS_ASK = (function(){ try { return new URLSearchParams(location.search).get("ask") || ""; } catch(e){ return ""; } })();
 var ANS_Q = {
-  cf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 10.4V5.2a1.7 1.7 0 0 1 3.4 0v4.6M12.6 9.8V4.6a1.7 1.7 0 0 1 3.4 0v5.8"/><circle cx="12.6" cy="15" r="5.2"/><path d="M11 14.6h.01M14.2 14.6h.01"/></svg>Cruelty-free?',
+  cf: '<svg viewBox="18 28 62 62" fill="currentColor" aria-hidden="true"><path d="M54.6 50.5C51.3 43.5 49.9 36 51.4 31.6c1.4-2.2 4.3-.4 5.6 3.4 1.5 4.4 1.9 10 1.4 15.2Z"/><path d="M58.2 49.4c.9-6.5 3-12.6 5.6-15.4 1.8-1.7 3.6.3 3.1 3.5-.7 4.4-3.3 9.2-6.2 13.2Z"/><path d="M33.5 88c-1.6-10.8 2.4-20.2 10.6-24.6 3.8-2 6.6-2.9 8.1-5.6.6-4 2.6-7.8 6.6-8.6 4-.8 7.6 1.6 8.7 5.2.5 1.6-.2 2.6-1.2 3.4-1.5 1.1-3.6 1.6-5.2 2.8-1.4 1.1-1.8 2.9-1.2 5.2 1 3.8 2.9 7.9.8 12.4-.8 1.8-2.3 3.1-2.1 5.2.2 1.6 1.4 3 1.3 4.4Z"/><circle cx="34.2" cy="83.2" r="4.1"/></svg>Cruelty-free?',
   veg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19l8-8"/></svg>Vegan?'
 };
 var ANS_LEAF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18c-1-7 3-12 13-13 .5 9-4 14-11 13.5"/><path d="M6 18c2-3 5-6 8-7.5"/></svg>';
@@ -1415,7 +1471,7 @@ function cfAnswer(brand, product, identified){
     if(tier === "good" || tier === "check") t = { state: "yes", word: "Yes", sub: ansCertName(brand.note) };
     else if(tier === "warn") t = { state: "claim", word: "Yes", sub: "But its owner isn&rsquo;t" };
     else if(tier === "bad") t = { state: "no", word: "No", sub: "Tests on animals" };
-    else if(full && full.claim) t = { state: "claim", word: "Yes", sub: "Its own claim, not certified" };
+    else if(full && full.claim) t = { state: "says", word: "Says so", sub: "Its own word, not certified" };
     else t = { state: "unsure", word: "Not sure", sub: "Not certified either way" };
     return { tile: t, row: { state: t.state, html: html } };
   }
@@ -1451,9 +1507,9 @@ function vegAnswer(v, res){
   var nm = escapeAttr(v.name), a;
   if(res && res !== "checking" && res.animal.length) a = { state: "no", word: "No", sub: "Animal ingredients", html: '<p>Contains ' + ansNames(res.animal) + '.</p>' };
   else if(v.brandCert || v.certLabel) a = { state: "yes", word: "Yes", sub: "Certified", html: '<p>' + (v.brandCert ? nm + '&rsquo;s whole range is certified vegan' + (v.cert ? ' (' + escapeAttr(v.cert) + ')' : '') + '.' : 'The product database lists a certified vegan logo on this pack.') + '</p>' };
-  else if(v.brandFull) a = { state: "claim", word: "Yes", sub: "Its own claim", html: '<p>' + nm + ' says its whole range is vegan. It isn&rsquo;t certified.</p>' };
-  else if(v.vegLabel) a = { state: "claim", word: "Yes", sub: "Labelled vegan", html: '<p>The product database says this pack is labelled vegan.</p>' };
-  else if(v.packVegan) a = { state: "claim", word: "Yes", sub: "Says vegan on the pack", html: '<p>The pack says it&rsquo;s vegan. That&rsquo;s the brand&rsquo;s own claim, not a certification on my list.</p>' };
+  else if(v.brandFull) a = { state: "says", word: "Says so", sub: "Its own word, not certified", html: '<p>' + nm + ' says its whole range is vegan. It isn&rsquo;t certified.</p>' };
+  else if(v.vegLabel) a = { state: "says", word: "Says so", sub: "Labelled vegan", html: '<p>The product database says this pack is labelled vegan.</p>' };
+  else if(v.packVegan) a = { state: "says", word: "Says so", sub: "Says vegan on the pack", html: '<p>The pack says it&rsquo;s vegan. That&rsquo;s the brand&rsquo;s own claim, not a certification on my list.</p>' };
   else if(res === "checking") a = { state: "wait", word: "Checking", sub: "Reading the ingredients", html: '<p>Checking the ingredients&hellip;</p>' };
   else if(res && res.ambiguous.length) a = { state: "unsure", word: "Not sure", sub: "Check the label", html: '<p>These can come from plants or animals: ' + ansNames(res.ambiguous) + '. The label or the brand can tell you which.</p>' };
   else if(res && v.offNonVegan) a = { state: "unsure", word: "Not sure", sub: "Check the label", html: '<p>The product database flags it as not vegan, but I can&rsquo;t see an animal ingredient in the list. Check the label.</p>' };
@@ -1470,7 +1526,9 @@ function fillSwapChips(name, brandText, brand, categories){
   if(!box || !brand) return;
   var picks = [];
   try { var t = window.AHK && AHK.swaps && AHK.swaps.matchType(name, categories, brandText || brand.name); if(t && t.picks) picks = t.picks.map(function(p){ return { name: p.brand, slug: p.slug }; }); } catch(e){}
-  if(!picks.length && window.AHKSwap && AHKSwap.findAlternatives){ try { picks = AHKSwap.findAlternatives(AHK_ALL, fullRecord(brand), 3).map(function(b){ return { name: b.name, slug: b.slug }; }); } catch(e){} }
+  var rec = fullRecord(brand), ck = FRONT_NOW && FRONT_NOW.categoryKey;
+  if(rec && ck && (rec.category || []).indexOf(ck) !== -1 && (rec.category || []).length > 1) rec = Object.assign({}, rec, { category: [ck], alternatives: [] });
+  if(!picks.length && window.AHKSwap && AHKSwap.findAlternatives){ try { picks = AHKSwap.findAlternatives(AHK_ALL, rec, 3).map(function(b){ return { name: b.name, slug: b.slug }; }); } catch(e){} }
   picks = picks.filter(function(p){ return p.name; }).slice(0, 3);
   if(!picks.length) return;
   box.innerHTML = '<p class="ans-swaps-k">Cruelty-free swaps</p><div class="ans-chips">' + picks.map(function(p){
@@ -1491,10 +1549,14 @@ function brandMoreHTML(brand){
   return out ? '<div class="k-brand k-scanres ans-owner">' + out + '</div>' : "";
 }
 function ansThumb(product, brand){
+  if(FRONT_NOW && FRONT_NOW.photo && /^data:image\/jpeg;base64,/.test(FRONT_NOW.photo)) return '<span class="ans-thumb ans-thumb-photo"><img src="' + FRONT_NOW.photo + '" alt="The pack you scanned"></span>';
   var img = product && (product.image_front_small_url || product.image_small_url || product.image_front_url);
   if(img && /^https:\/\//.test(img)) return '<span class="ans-thumb"><img src="' + escapeAttr(img) + '" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>';
   var full = brand ? fullRecord(brand) : null;
   if(full && AHK_LOGOS.indexOf(full.slug) !== -1) return '<span class="ans-thumb ans-thumb-logo"><img src="/images/brand-logos/' + full.slug + '.png" alt="" loading="lazy"></span>';
+  // no photo or logo: the brand's first letter in the arch from the a home kind logo, so a result is never bare
+  var nm = brand ? String(brand.name || "").replace(/^the\s+/i, "").trim() : "";
+  if(nm) return '<span class="ans-thumb ans-thumb-mono" aria-hidden="true"><b>' + escapeAttr(nm.charAt(0).toUpperCase()) + '</b></span>';
   return "";
 }
 /* Buttons in the answers jump to the form or search box further down the page */
@@ -1571,7 +1633,7 @@ function frontResult(top, m, how, code){
      afterwards; if they find it, the page fills in its details, unless the person is already answering. */
   function show(p){
     var name = p ? (p.product_name || "") : "";
-    window.AHK_FRONT = { brand: brand, code: code || "", confirmed: confirmed, guess: name || guess, matched: !!p, claims: (m && m.claims) || {}, category: (m && m.category) || "" };
+    window.AHK_FRONT = { brand: brand, code: code || "", confirmed: confirmed, guess: name || guess, matched: !!p, claims: (m && m.claims) || {}, category: (m && m.category) || "", categoryKey: (m && m.categoryKey) || "", photo: (m && m.photo) || "" };
     render(p || { product_name: "", brands: brand.name }, code || "", { name: brand.name, tier: brand.tier, note: brand.note, slug: brand.slug });
   }
   show(null);
@@ -1587,8 +1649,8 @@ function frontResult(top, m, how, code){
 }
 function frontBannerHTML(F){
   var bn = escapeAttr(F.brand.name);
-  if(!F.confirmed) return '<p>I read <b>' + bn + '</b> on the front of the pack. Is that right?</p><div class="ans-front-btns"><button type="button" class="ans-yes" data-front-yes>Yes</button><button type="button" class="ans-no" data-front-no>No, try again</button></div>';
-  if(!F.code) return '<p>Thanks. This is <b>' + bn + '</b>.</p>';
+  if(!F.confirmed) return '<p>I read <b>' + bn + '</b> on the pack. Is that right?</p><div class="ans-front-btns"><button type="button" class="ans-no" data-front-no>No, try again</button><button type="button" class="ans-yes" data-front-yes>Yes, it&rsquo;s ' + bn + '</button></div>';
+  if(!F.code) return '';
   return '<p>Thanks. I&rsquo;ll remember this barcode is <b>' + bn + '</b>. What&rsquo;s the product called?</p><form class="ans-front-name" data-front-name><label for="ansFrontName" class="visually-hidden">Product name</label><input id="ansFrontName" type="text" maxlength="120" autocomplete="off" value="' + escapeAttr(F.guess || "") + '" placeholder="e.g. Nutrisse Ultra Color hair dye"><button type="submit">Save</button></form>';
 }
 var FRONT_NOW = null;
@@ -1620,6 +1682,7 @@ document.addEventListener("click", function(e){
   if(b.hasAttribute("data-front-yes") && F){
     F.confirmed = true;
     if(F.code){ var nm = F.matched ? (F.guess || "") : ""; rememberBarcode(F.code, F.brand, nm); submitToInbox({ barcode: F.code, brand: F.brand.name, product: nm, brandOnList: true, matchedBrand: F.brand.name, via: "front" }); }
+    if(box && !frontBannerHTML(F)){ box.remove(); return; }
     if(box){ box.innerHTML = frontBannerHTML(F); var inp = el("ansFrontName"); if(inp){ try { inp.focus({ preventScroll: true }); inp.select(); } catch(x){} } }
     return;
   }
@@ -1662,7 +1725,7 @@ var categories = (product && product.categories_tags) || [];
 window.AHK_VEG_INFO = vegInfo(product, brand);
 if(FRONT_NOW && FRONT_NOW.claims && FRONT_NOW.claims.vegan){ window.AHK_VEG_INFO.packVegan = true; window.AHK_KNOWN_VEGAN = true; }
 
-try { if(window.posthog) posthog.capture('scan_completed', { scanner: 'barcode', brand_found: !!brand, tier: brand ? brand.tier : null, identified: identified }); } catch(e){}
+try { if(window.posthog) posthog.capture('scan_completed', { scanner: FRONT_NOW ? 'front' : 'barcode', brand_found: !!brand, tier: brand ? brand.tier : null, identified: identified, slug: brand ? (brand.slug || "") : "", brand: brand ? brand.name : "" }); } catch(e){}
 
 // The two answers, then why.
 var cf = cfAnswer(brand, product, identified);
@@ -1672,14 +1735,18 @@ var a = '<section class="ans" aria-label="Your answers">';
 if(name) a += '<div class="ans-prod">' + ansThumb(product, brand) + '<div class="ans-prod-t">' + (shownBrand ? '<p class="ans-brand">' + escapeAttr(shownBrand) + '</p>' : '') + '<h2 class="ans-name">' + escapeAttr(name) + '</h2></div></div>';
 else if(shownBrand) a += '<div class="ans-prod">' + ansThumb(product, brand) + '<div class="ans-prod-t">' + (FRONT_NOW && FRONT_NOW.category ? '<p class="ans-brand">' + escapeAttr(FRONT_NOW.category) + '</p>' : '') + '<h2 class="ans-name">' + escapeAttr(shownBrand) + '</h2></div></div>';
 else a += '<p class="ans-kick">Barcode ' + escapeAttr(code) + '</p>';
-if(FRONT_NOW) a += '<div class="ans-front" id="ansFront" role="status">' + frontBannerHTML(FRONT_NOW) + '</div>';
-a += '<div class="ans-tiles">' + ansTile("cf", cf.tile) + ansTile("veg", veg.tile) + '</div>';
-a += '<div class="ans-why">' + ansRow("cf", cf.row) + ansRow("veg", veg.row);
+if(FRONT_NOW && frontBannerHTML(FRONT_NOW)) a += '<div class="ans-front" id="ansFront" role="status">' + frontBannerHTML(FRONT_NOW) + '</div>';
+/* One big answer (what was asked: cruelty-free, or vegan when the scan started from "Vegan?"), the other smaller below */
+var vegFirst = ANS_ASK === "vegan";
+var first = vegFirst ? ["veg", veg] : ["cf", cf], second = vegFirst ? ["cf", cf] : ["veg", veg];
+a += '<div class="ans-main">' + ansTile(first[0], first[1].tile) + ansRow(first[0], first[1].row) + '</div>';
+a += '<div class="ans-why">' + ansTile(second[0], second[1].tile) + ansRow(second[0], second[1].row);
 var chips = "", labels = ((product && product.labels_tags) || []).join(" ");
 LABEL_MAP.forEach(function(L){ for(var k = 0; k < L.keys.length; k++){ if(labels.indexOf(L.keys[k]) !== -1){ chips += '<span class="ans-label">' + L.label + '</span>'; return; } } });
 if(chips) a += '<div class="ans-labels">' + chips + '</div>';
 a += '</div>';
 if(ingText) a += '<details class="ans-ingr"><summary>See the ingredients I checked</summary><p>' + escapeAttr(ingText) + '</p><div id="ingredientWatch"></div></details>';
+a += '<p class="ans-help">Something wrong? <a href="mailto:hello@ahomekind.com">Tell me</a></p>';
 a += '</section>';
 
 if(brand){
@@ -2108,7 +2175,7 @@ function openScanner(opt){
   var link = opt.linkCode || "";
   el("results").innerHTML = "";
   document.body.classList.remove("scan-result-page");
-  AHKScanner.open({ mode: opt.mode || "front", modes: ["front", "barcode"], frontFirst: !!opt.frontFirst, hint: opt.hint || "",
+  AHKScanner.open({ mode: opt.mode || "front", modes: ["front", "barcode"], frontFirst: !!opt.frontFirst, hint: opt.hint || "", ask: ANS_ASK,
     onBarcode: function(code){ onBarcodeDecoded(code); },
     matchFront: matchFront,
     onFront: function(top, m, how){ frontResult(top, m, how, link); },
@@ -2150,7 +2217,7 @@ document.addEventListener("keydown", function(e){
 // press "scan a product" again -- one tap restarts the camera and
 // scrolls it back into view immediately.
 function scanAgainMarkup(){
-return "<div class=\"scan-again-wrap\"><button type=\"button\" class=\"shelf-cta\" id=\"scanAgainBtn\">&#8635; scan again</button></div>";
+return "<div class=\"scan-again-wrap\"><button type=\"button\" class=\"ans-again\" id=\"scanAgainBtn\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 5l-7 7 7 7\"/></svg>Scan again</button></div>";
 }
 // Once a result is showing, the scanner itself steps out of the way so the
 // answer is the whole page; "scan again" brings the scanner back.

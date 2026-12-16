@@ -1,4 +1,5 @@
-/* a home kind: one scanner for everything (Product, Barcode, Label, Type or speak).
+/* a home kind: one scanner for everything. Two questions at the top (16 Dec, Ash): "Cruelty-free?" reads the
+   brand on the front of the pack, "Vegan?" reads the ingredients. Barcode and typing sit either side of the shutter.
    AHKScanner.open({ mode, modes, onBarcode, onLabel, onLabels, onText, onClose, matchFront, onFront, frontFirst, hint })
    - modes: the ways this page can handle itself. Any other tab goes to the page that can:
      products and barcodes to scan.html, ingredients (photos, typed or spoken) to ingredient-check.html.
@@ -13,7 +14,7 @@
      text by the phone's or browser's own speech-to-text. */
 (function () {
   if (window.AHKScanner) return;
-  var MODES = [["front", "Product"], ["barcode", "Barcode"], ["label", "Ingredients"], ["type", "Type or speak"]];
+  var TOP_URL = "https://ahomekind-scan-counter.ettlemanash.workers.dev/top";   // "Most checked this week": totals only, never who
   var GO = { front: "/scan.html?scanner=front", barcode: "/scan.html?scanner=barcode",
              label: "/ingredient-check.html?scanner=label", type: "/ingredient-check.html?scanner=type" };
   var CAMERA = { front: 1, barcode: 1, label: 1 };
@@ -24,6 +25,8 @@
     torch: '<svg ' + SV + ' stroke-width="1.9"><path d="M13 2L4.5 13.5H12L11 22l8.5-11.5H12L13 2z"/></svg>',
     rabbit: '<svg ' + SV + ' stroke-width="1.9"><path d="M9.2 10.4V5.2a1.7 1.7 0 0 1 3.4 0v4.6M12.6 9.8V4.6a1.7 1.7 0 0 1 3.4 0v5.8"/><circle cx="12.6" cy="15" r="5.2"/><path d="M11 14.6h.01M14.2 14.6h.01"/></svg>',
     leaf: '<svg ' + SV + ' stroke-width="1.9"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19l8-8"/></svg>',
+    bunny: '<svg width="26" height="26" viewBox="18 28 62 62" fill="currentColor" aria-hidden="true"><path d="M54.6 50.5C51.3 43.5 49.9 36 51.4 31.6c1.4-2.2 4.3-.4 5.6 3.4 1.5 4.4 1.9 10 1.4 15.2Z"/><path d="M58.2 49.4c.9-6.5 3-12.6 5.6-15.4 1.8-1.7 3.6.3 3.1 3.5-.7 4.4-3.3 9.2-6.2 13.2Z"/><path d="M33.5 88c-1.6-10.8 2.4-20.2 10.6-24.6 3.8-2 6.6-2.9 8.1-5.6.6-4 2.6-7.8 6.6-8.6 4-.8 7.6 1.6 8.7 5.2.5 1.6-.2 2.6-1.2 3.4-1.5 1.1-3.6 1.6-5.2 2.8-1.4 1.1-1.8 2.9-1.2 5.2 1 3.8 2.9 7.9.8 12.4-.8 1.8-2.3 3.1-2.1 5.2.2 1.6 1.4 3 1.3 4.4Z"/><circle cx="34.2" cy="83.2" r="4.1"/></svg>',
+    keys: '<svg ' + SV + ' stroke-width="1.9"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg>',
     film: '<svg ' + SV + ' stroke-width="2"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10.5l5-3v9l-5-3"/></svg>',
     barcode: '<svg ' + SV + ' stroke-width="1.9"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M10 8v8M13.5 8v8M17 8v8"/></svg>',
     photo: '<svg ' + SV + ' stroke-width="1.9"><rect x="3" y="4.5" width="18" height="15" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 15.5l-5-5L5.5 19.5"/></svg>',
@@ -33,14 +36,14 @@
   };
   var o = {}, root = null, mode = "front", stream = null, timer = null, tries = 0, done = false;
   var detector = null, zx = null, rec = null, listening = false, torchOn = false, lastFocus = null;
-  var shots = [], film = null, live = null, panel = "ask", picks = null, openedAt = 0;
+  var shots = [], film = null, live = null, panel = "ask", picks = null, openedAt = 0, side = "cf", topP = null;
 
   function q(s) { return root.querySelector(s); }
   function inApp() { return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); }
   function can(m) { return (o.modes || []).indexOf(m) !== -1; }
   function readsFronts() { return typeof o.matchFront === "function" && typeof o.onFront === "function" && !!window.AHKFront; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function chips() { return '<div class="ahk-scn-chips"><span class="ahk-scn-chip">' + ICON.rabbit + 'Cruelty-free?</span><span class="ahk-scn-chip">' + ICON.leaf + 'Vegan?</span></div>'; }
+  function sideBtn(act, icon, text) { return '<button type="button" class="ahk-scn-side" data-act="' + act + '"><i>' + icon + '</i>' + text + '</button>'; }
 
   function build() {
     root = document.createElement("div");
@@ -65,32 +68,33 @@
         '</div><p class="ahk-scn-pill" aria-live="polite"></p></div>' +
       '<div class="ahk-scn-cam" hidden><p class="ahk-scn-cam-msg"></p>' +
         '<button type="button" data-act="camera">Turn on the camera</button>' +
-        '<button type="button" class="alt" data-act="native" hidden>Use the phone’s scanner</button></div>' +
+        '<button type="button" class="alt" data-act="native" hidden>Use the phone’s scanner</button>' +
+        '<label class="alt ahk-scn-up" data-up="front">Choose a photo<input type="file" accept="image/*" class="visually-hidden-scn" data-act="front-file" aria-label="Choose a photo of the product"></label>' +
+        '<label class="alt ahk-scn-up" data-up="label">Choose photos<input type="file" accept="image/*" multiple class="visually-hidden-scn" data-act="file" aria-label="Choose photos of the ingredients"></label></div>' +
       '<section class="ahk-scn-panel" aria-label="How to check">' +
         '<span class="ahk-scn-grab" aria-hidden="true"></span>' +
-        '<div class="ahk-scn-tabs" role="group" aria-label="How to check">' +
-          MODES.map(function (m) { return '<button type="button" class="ahk-scn-tab" data-mode="' + m[0] + '" aria-pressed="false">' + m[1] + '</button>'; }).join("") +
+        '<div class="ahk-scn-tabs" role="group" aria-label="What do you want to know?">' +
+          '<button type="button" class="ahk-scn-tab" data-mode="front" aria-pressed="false">' + ICON.bunny + '<span><b>Cruelty-free?</b><small>reads the brand</small></span></button>' +
+          '<button type="button" class="ahk-scn-tab" data-mode="label" aria-pressed="false">' + ICON.leaf + '<span><b>Vegan?</b><small>reads the ingredients</small></span></button>' +
         '</div>' +
         '<div class="ahk-scn-body" data-for="front">' +
-          '<div class="ahk-scn-ask"><p class="ahk-scn-h" id="ahkFrontH">Snap the product</p>' + chips() +
-          '<div class="ahk-scn-shotrow ahk-scn-snaprow">' +
-          '<label class="ahk-scn-side"><i>' + ICON.photo + '</i>Upload<input type="file" accept="image/*" class="visually-hidden-scn" data-act="front-file" aria-label="Upload a photo of the product"></label>' +
+          '<div class="ahk-scn-ask"><p class="ahk-scn-h" id="ahkFrontH"></p>' +
+          '<div class="ahk-scn-shotrow ahk-scn-snaprow">' + sideBtn("to-barcode", ICON.barcode, "Barcode") +
           '<button type="button" class="ahk-scn-shutter" data-act="front-snap" aria-label="Take a photo of the product"><span></span></button>' +
-          '<a class="ahk-scn-side" href="/brand-check.html" data-act="front-search"><i>' + ICON.find + '</i>Search</a></div></div>' +
+          sideBtn("type-brand", ICON.find, "Type a brand") + '</div>' +
+          '<div class="ahk-scn-top5" hidden><p class="ahk-scn-top5-k">Most checked this week</p><div class="ahk-scn-top5-c"></div></div></div>' +
           '<div class="ahk-scn-pick" hidden><p class="ahk-scn-h" id="ahkPickH">Is it one of these?</p>' +
           '<p class="ahk-scn-sub" id="ahkPickSub"></p><div class="ahk-scn-picks"></div>' +
           '<form class="ahk-scn-typeb" data-form="typeb"><label for="ahkTypeB" class="visually-hidden-scn">Type the brand</label>' +
           '<input id="ahkTypeB" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Or type the brand"><button type="submit">Check</button></form><div class="ahk-scn-sugg" aria-live="polite"></div>' +
           '<div class="ahk-scn-more"><button type="button" class="ahk-scn-link" data-act="pick-none" id="ahkPickNone">None of these</button>' +
           '<button type="button" class="ahk-scn-link" data-act="to-barcode">' + ICON.barcode + 'Scan the barcode</button></div></div></div>' +
-        '<div class="ahk-scn-body" data-for="barcode"><p class="ahk-scn-h">Point at the barcode</p>' + chips() + '</div>' +
-        '<div class="ahk-scn-body" data-for="label"><p class="ahk-scn-h">Snap the ingredients</p>' +
-          '<p class="ahk-scn-sub">Round bottle? Snap, turn it, snap again.</p>' +
-          '<div class="ahk-scn-shotrow"><div class="ahk-scn-thumbs" aria-live="polite"></div>' +
-          '<button type="button" class="ahk-scn-shutter" data-act="snap" aria-label="Take a photo"><span></span></button>' +
-          '<div class="ahk-scn-donebox"><button type="button" class="ahk-scn-done" data-act="done" hidden>Check<b>0</b></button></div></div>' +
-          '<div class="ahk-scn-more"><button type="button" class="ahk-scn-link" data-act="film">' + ICON.film + 'Or film it turning</button>' +
-          '<label class="ahk-scn-link">Or choose photos<input type="file" accept="image/*" multiple class="visually-hidden-scn" data-act="file"></label></div></div>' +
+        '<div class="ahk-scn-body" data-for="barcode"><p class="ahk-scn-h">Point at the barcode</p></div>' +
+        '<div class="ahk-scn-body" data-for="label"><p class="ahk-scn-h"></p>' +
+          '<div class="ahk-scn-shotrow"><div class="ahk-scn-lside">' + sideBtn("to-barcode", ICON.barcode, "Barcode") + '<div class="ahk-scn-thumbs" aria-live="polite"></div></div>' +
+          '<button type="button" class="ahk-scn-shutter" data-act="snap" aria-label="Take a photo of the ingredients"><span></span></button>' +
+          '<div class="ahk-scn-donebox">' + sideBtn("to-type", ICON.keys, "Type them") + '<button type="button" class="ahk-scn-done" data-act="done" hidden>Check<b>0</b></button></div></div>' +
+          '<button type="button" class="ahk-scn-pillbtn" data-act="film">' + ICON.film + 'Round bottle? Film it turning</button></div>' +
         '<div class="ahk-scn-body" data-for="type"><label class="ahk-scn-h" id="ahkScnTypeH" for="ahkScnType">Type or speak them</label>' +
           '<textarea id="ahkScnType" class="ahk-scn-text" rows="6" placeholder="e.g. aqua, glycerin, beeswax, or the barcode number" autocomplete="off" autocapitalize="none" spellcheck="false"></textarea>' +
           '<p class="ahk-scn-note" id="ahkScnSpeakNote" hidden>Say “comma” between ingredients. Nothing is recorded or kept.</p>' +
@@ -158,7 +162,9 @@
     else if (a === "front-snap") snapFront();
     else if (a === "front-search") stopAll();
     else if (a === "pick-none") showPanel("ask", true);
-    else if (a === "to-barcode") { if (can("barcode")) { o.frontFirst = false; setMode("barcode", true); } else { stopAll(); location.href = GO.barcode; } }
+    else if (a === "to-barcode") { if (can("barcode")) { o.frontFirst = false; setMode("barcode", true); } else { stopAll(); location.href = GO.barcode + (side === "vegan" ? "&ask=vegan" : ""); } }
+    else if (a === "to-type") setMode("type", true);
+    else if (a === "type-brand") showTypeBrand();
     else if (a === "check") check(t.getAttribute("data-src"));
     else if (a === "listen") toggleListen();
   }
@@ -171,9 +177,9 @@
   }
   function pill(text) { var p = q(".ahk-scn-pill"); if (p.textContent !== text) p.textContent = text; }
   function basePill() {
-    if (mode === "front") return o.hint || "Fit the front of the pack in the frame";
+    if (mode === "front") return o.hint || "Point at the brand. It scans by itself.";
     if (mode === "barcode") return "Looking for a barcode";
-    if (mode === "label") return shots.length ? "Turn it a little, then snap again" : "Fit the list inside the frame";
+    if (mode === "label") return shots.length ? "Turn it a little, then snap again" : "Point at the ingredients list";
     return "";
   }
   function buzz(ms) { if (navigator.vibrate) { try { navigator.vibrate(ms || 40); } catch (x) {} } }
@@ -188,12 +194,15 @@
     if (listening) stopListen();
     if (film) stopFilm(false);
     mode = m;
+    if (m === "label" || m === "type") side = "vegan"; else if (m === "front") side = "cf"; else if (!o.ask) side = "cf";
     root.setAttribute("data-mode", m);
+    root.setAttribute("data-side", side);
     root.classList.toggle("tall", m === "type");
     [].forEach.call(root.querySelectorAll(".ahk-scn-tab"), function (b) {
-      b.setAttribute("aria-pressed", b.getAttribute("data-mode") === m ? "true" : "false");
+      b.setAttribute("aria-pressed", (b.getAttribute("data-mode") === "label") === (side === "vegan") ? "true" : "false");
     });
-    q("#ahkFrontH").textContent = o.frontFirst ? "Show me the front" : "Snap the product";
+    q("#ahkFrontH").textContent = o.frontFirst ? "Show me the front" : "";
+    if (m === "front") loadTop();
     showPanel("ask");
     pill(basePill());
     if (CAMERA[m]) { startCamera(); if (m === "front" || m === "barcode") startDecoding(); else stopDecoding(); }
@@ -235,7 +244,7 @@
     }).catch(function (err) {
       var n = err && err.name;
       if (n === "NotAllowedError" || n === "SecurityError") camMessage("Camera access is off. Allow it for this site, then try again. Or choose a photo below.", true, true);
-      else if (n === "NotFoundError" || n === "OverconstrainedError") camMessage("I couldn’t find a camera on this device. Choose a photo below, or switch to Type or speak.", false, true);
+      else if (n === "NotFoundError" || n === "OverconstrainedError") camMessage("I couldn’t find a camera on this device. Choose a photo below, or type instead.", false, true);
       else camMessage("The camera didn’t start. Try again, or choose a photo below.", true, true);
     });
   }
@@ -393,7 +402,7 @@
       if (done || panel !== "ask" || mode !== "front" || !root.classList.contains("open") || root.classList.contains("reading")) return;
       var m = o.matchFront(r) || {};
       if (m.state === "sure" && m.top) {
-        if (checking && m.top.slug === checking) { goFront(m.top, m, "live"); return; }
+        if (checking && m.top.slug === checking) { m.photo = thumb(c); goFront(m.top, m, "live"); return; }
         live.last = m.top.slug; live.seen = 1;   // found: the next read is a full one, to check it
         live.say = "Hold it there…"; pill(live.say);
         return;
@@ -405,7 +414,7 @@
       if (m.state === "ask") {
         // the same likely brand twice in a row: ask the person straight away ("Is it Superdrug?") rather than wait
         var slug = m.candidates && m.candidates[0] && m.candidates[0].slug;
-        if (slug && slug === live.askSlug) { live.askSlug = ""; buzz(20); showPick(m); return; }
+        if (slug && slug === live.askSlug) { live.askSlug = ""; buzz(20); m.photo = thumb(c); showPick(m); return; }
         live.askSlug = slug || "";
         live.unsure++;
         live.say = live.unsure >= 3 ? "Tap the button for a clear photo" : "Hold it steady…";
@@ -422,12 +431,53 @@
       if (done || !root.classList.contains("open")) return;
       var m = o.matchFront(r) || {};
       if (m.notReady) { pill(basePill()); toast("Still loading my brand list. Try again in a second."); return; }
+      m.photo = thumb(canvas);
       if (m.state === "sure" && m.top) goFront(m.top, m, "photo");
       else if (m.state === "ask" && m.candidates && m.candidates.length) showPick(m);
       else showNone(m);
     }).catch(function (e) {
       root.classList.remove("reading"); pill(basePill());
       showNone(null, e && e.message === "no-reader" ? "The reader needs a connection the first time. Scan the barcode instead, or try again when you’re online." : "");
+    });
+  }
+  /* A small copy of the picture that was read, for the result page only. It stays in this page's memory
+     and is gone when the page is left: never saved or sent. */
+  function thumb(c) {
+    try {
+      var s = Math.min(1, 240 / Math.max(c.width, c.height)), t = document.createElement("canvas");
+      t.width = Math.round(c.width * s); t.height = Math.round(c.height * s);
+      t.getContext("2d").drawImage(c, 0, 0, t.width, t.height);
+      return t.toDataURL("image/jpeg", 0.8);
+    } catch (x) { return ""; }
+  }
+  function showTypeBrand() {
+    picks = null; lastM = null;
+    q("#ahkPickH").textContent = "Which brand is it?";
+    q("#ahkPickSub").textContent = "Type the name on the pack.";
+    q(".ahk-scn-picks").innerHTML = ""; q(".ahk-scn-picks").classList.remove("pair");
+    q("#ahkPickNone").textContent = "Back to the camera"; q("#ahkPickNone").hidden = false;
+    q("#ahkTypeB").placeholder = "The brand name";
+    showPanel("none");
+    pill(basePill());
+    setTimeout(function () { try { q("#ahkTypeB").focus(); } catch (x) {} }, 60);
+  }
+  /* "Most checked this week": brand totals from everyone's scans, never who scanned what. Only shown when the
+     counter has enough scans to list; until then (or offline) the space stays empty. */
+  var TIER_STATE = { good: "yes", check: "yes", warn: "warn", bad: "no" };
+  function loadTop() {
+    if (!topP) topP = (window.fetch ? fetch(TOP_URL, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }) : Promise.reject())
+      .catch(function () { return null; });
+    topP.then(function (d) {
+      var box = root && q(".ahk-scn-top5"), list = (d && d.brands) || [];
+      if (!box) return;
+      list = list.filter(function (b) { return b && b.slug && b.name; }).slice(0, 5);
+      if (list.length < 3) { box.hidden = true; return; }
+      q(".ahk-scn-top5-c").innerHTML = list.map(function (b) {
+        var st = TIER_STATE[b.tier] || "says";
+        return '<a class="ahk-scn-top5-b" href="/brands/' + encodeURIComponent(b.slug) + '/"><i class="st-' + st + '"></i>' + esc(b.name) + '</a>';
+      }).join("");
+      box.hidden = false;
+      measure();
     });
   }
   function snapFront() {
@@ -469,6 +519,7 @@
   var lastM = null;   // what the last read saw on the pack ("vegan formula", hair colour), kept if the brand is typed
   function showPick(m) {
     lastM = m;
+    q("#ahkTypeB").placeholder = "Or type the brand";
     picks = { list: m.candidates.slice(0, 3), m: m };
     var one = picks.list.length === 1, nm = picks.list[0].name, pm = /^(.*?)\s*\((.+)\)$/.exec(nm);
     var main = pm ? pm[1] : nm, desc = pm ? pm[2] : "", shown = main === main.toLowerCase() ? "“" + main + "”" : main;   // "all (laundry detergent)": Is it “all”? The laundry detergent brand.
@@ -486,6 +537,7 @@
   }
   function showNone(m, why) {
     picks = null; lastM = m || null;
+    q("#ahkTypeB").placeholder = "Or type the brand";
     q("#ahkPickH").textContent = "Which brand is it?";
     q("#ahkPickSub").textContent = why || "I couldn’t make out the name this time. Type it below, or try again with the name in the middle of the frame.";
     q(".ahk-scn-picks").innerHTML = "";
@@ -533,6 +585,7 @@
     }).join("");
     var d = q('[data-act="done"]');
     d.hidden = !n;
+    root.classList.toggle("has-shots", n > 0);
     d.querySelector("b").textContent = String(n);
     d.setAttribute("aria-label", "Check " + n + " photo" + (n === 1 ? "" : "s"));
     if (mode === "label" && !film) pill(basePill());
@@ -600,7 +653,7 @@
     film = null;
     if (root) {
       root.classList.remove("filming"); root.style.removeProperty("--ahk-scn-p");
-      q('[data-for="label"] .ahk-scn-h').textContent = "Snap the ingredients";
+      q('[data-for="label"] .ahk-scn-h').textContent = "";
       q('[data-for="label"] .ahk-scn-shutter').setAttribute("aria-label", "Take a photo");
     }
     if (!keep) { pill(basePill()); return; }
@@ -707,7 +760,7 @@
     root.classList.add("open");
     document.documentElement.classList.add("ahk-scn-on");
     camMessage("");
-    mode = null;
+    mode = null; side = o.ask === "vegan" ? "vegan" : "cf";
     var first = o.mode || (o.modes && o.modes[0]) || "front";
     if (first === "front" && !readsFronts()) first = "barcode";
     setMode(first);

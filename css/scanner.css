@@ -176,3 +176,50 @@ html.ahk-scn-on,html.ahk-scn-on body{overscroll-behavior:none}
 .ahk-scn-more .ahk-scn-link svg{width:18px;height:18px}
 @media (prefers-reduced-motion:reduce){.ahk-scn.reading .ahk-scn-frame i,.ahk-scn-shutter.nudge{animation:none}}
 .ahk-scn-link[hidden]{display:none}
+/* ---- 16 Dec (Ash): two questions instead of four tabs ---- */
+.ahk-scn-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:6px;border-radius:24px;background:#F0E2DA}
+.ahk-scn-tab{min-height:62px;border-radius:19px;padding:0 8px;display:flex;align-items:center;justify-content:center;gap:9px;color:#3A1F3D;font-size:15px;white-space:normal;text-align:left}
+.ahk-scn-tab span{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.ahk-scn-tab b{font-size:16.5px;font-weight:800}
+.ahk-scn-tab small{font-size:12px;font-weight:600;color:#6A535D}
+.ahk-scn-tab svg{flex:none;width:26px;height:26px}
+.ahk-scn-tab[aria-pressed="true"]{background:#3A1F3D;color:#FBF4EF;font-weight:800;box-shadow:0 4px 12px rgba(58,31,61,.25)}
+.ahk-scn-tab[aria-pressed="true"] small{color:rgba(251,244,239,.82)}
+.ahk-scn-tab[data-mode="front"][aria-pressed="true"] svg{color:#E8804C}
+.ahk-scn[data-side="vegan"] .ahk-scn-tab[aria-pressed="true"]{background:#3E6B3A;box-shadow:0 4px 12px rgba(62,107,58,.3)}
+@media (max-width:370px){.ahk-scn-tab{gap:6px;padding:0 4px}.ahk-scn-tab b{font-size:15px}.ahk-scn-tab small{font-size:11px}.ahk-scn-tab svg{width:22px;height:22px}}
+.ahk-scn .ahk-scn-h:empty{display:none}
+.ahk-scn-body{margin-top:16px}
+.ahk-scn[data-mode="front"] .ahk-scn-body{margin-top:16px}
+.ahk-scn-snaprow{margin-top:0}
+.ahk-scn-side{border:0;background:transparent;font-family:inherit}
+/* vegan: green shutter, Barcode | shutter | Type them, then photos taken and Check in their place */
+.ahk-scn[data-side="vegan"] .ahk-scn-shutter{border-color:#3E6B3A}
+.ahk-scn[data-side="vegan"] .ahk-scn-shutter span{background:#3E6B3A}
+.ahk-scn[data-side="vegan"] .ahk-scn-pill::before{background:#8FC487}
+.ahk-scn-lside{display:flex;justify-content:center}
+.ahk-scn-lside .ahk-scn-thumbs{padding-right:0}
+.ahk-scn-donebox{justify-content:center;padding-left:0}
+.ahk-scn:not(.has-shots) .ahk-scn-thumbs{display:none}
+.ahk-scn.has-shots .ahk-scn-lside .ahk-scn-side,.ahk-scn.has-shots .ahk-scn-donebox .ahk-scn-side{display:none}
+.ahk-scn[data-side="vegan"] .ahk-scn-done{background:#3E6B3A}
+.ahk-scn-pillbtn{margin-top:14px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #3E6B3A;background:transparent;color:#3E6B3A;font-size:14px;font-weight:800;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.ahk-scn-pillbtn svg{width:18px;height:18px}
+.ahk-scn-pillbtn:focus-visible{outline:3px solid #E8804C;outline-offset:3px}
+.ahk-scn.filming .ahk-scn-pillbtn,.ahk-scn.filming .ahk-scn-lside,.ahk-scn.has-shots .ahk-scn-pillbtn{visibility:hidden}
+.ahk-scn.filming .ahk-scn-shutter{background:conic-gradient(#3E6B3A calc(var(--ahk-scn-p,0) * 360deg),#F1E3DA 0)}
+/* "Most checked this week": brand totals, never who */
+.ahk-scn-top5{width:100%;margin-top:14px;display:flex;flex-direction:column;gap:8px;text-align:left}
+.ahk-scn-top5[hidden]{display:none}
+.ahk-scn-top5-k{margin:0;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#6A535D}
+.ahk-scn-top5-c{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.ahk-scn-top5-c::-webkit-scrollbar{display:none}
+.ahk-scn-top5-b{flex:none;min-height:40px;padding:0 13px 0 6px;border-radius:999px;background:#F0E2DA;color:#2A1630;font-size:14px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+.ahk-scn-top5-b:focus-visible{outline:3px solid #E8804C;outline-offset:2px}
+.ahk-scn-top5-b i{width:26px;height:26px;border-radius:50%;flex:none;background:#E8804C}
+.ahk-scn-top5-b i.st-yes{background:#3E6B3A}.ahk-scn-top5-b i.st-no{background:#A8324E}.ahk-scn-top5-b i.st-warn{background:#D9A21B}.ahk-scn-top5-b i.st-says{background:#7D6040}
+/* the old search link only on the barcode view; uploads live in the no-camera box */
+.ahk-scn:not([data-mode="barcode"]) .ahk-scn-search{display:none}
+.ahk-scn-cam label.alt{min-height:48px;padding:0 22px;border-radius:999px;background:transparent;color:#FBF4EF;border:1.5px solid rgba(251,244,239,.45);font-weight:700;font-size:15.5px;display:inline-flex;align-items:center;cursor:pointer}
+.ahk-scn:not([data-mode="front"]) .ahk-scn-up[data-up="front"],.ahk-scn:not([data-mode="label"]) .ahk-scn-up[data-up="label"]{display:none}
+@media (max-height:680px){.ahk-scn-top5{display:none}.ahk-scn-tab{min-height:54px}}
