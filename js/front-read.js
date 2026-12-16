@@ -369,7 +369,7 @@
     ["dental", "Dental", 1, ["teeth", "tooth", "gums", "breath"]],
     ["household-cleaning", "Cleaning", 3, ["washing up", "dishwasher", "disinfectant", "limescale", "surface cleaner", "multi purpose", "multipurpose", "toilet cleaner", "glass cleaner", "degreaser", "air freshener", "oven cleaner", "kills 99"]],
     ["household-cleaning", "Cleaning", 1, ["cleaner", "cleaning", "kitchen", "bathroom", "toilet", "surfaces", "germs", "bleach"]],
-    ["laundry", "Laundry", 3, ["laundry", "detergent", "washing liquid", "washing powder", "non bio", "fabric conditioner", "fabric softener", "stain remover", "washes", "liquitabs", "capsules", "pods"]],
+    ["laundry", "Laundry", 3, ["laundry", "detergent", "washing liquid", "washing powder", "non bio", "fabric conditioner", "fabric softener", "stain remover", "stain removal", "fast dissolving", "washes", "liquitabs", "capsules", "pods"]],
     ["laundry", "Laundry", 1, ["fabric", "bio", "whites", "softener"]],
     ["fragrance", "Fragrance", 3, ["eau de parfum", "eau de toilette", "cologne", "perfume"]],
     ["period-menstrual", "Period care", 3, ["tampon", "tampons", "sanitary", "period pants", "menstrual", "pantyliners", "panty liners"]],
@@ -424,7 +424,7 @@
     var common = opt.common || {}, vision = read && read.engine === "vision";
     var idx = index(brands || []);
     var raw = ((read && read.words) || []).map(function (w) {
-      var p = plain(w.text).replace(/ /g, "");
+      var p = plain(String(w.text || "").replace(/([A-Za-z])[!|](?=[A-Za-z]|$)/g, "$1l")).replace(/ /g, "");   // "ARIE!": a ! or | at the end of a word is an l
       return { t: w.text, p: p, k: canon(p), h: w.h || 0, conf: w.conf || 0, x: w.x || 0, y: w.y || 0, w: w.w || (w.h || 0) * Math.max(1, p.length) * 0.6 };
     }).filter(function (w) { return w.p.length >= 1 && w.h > 0 && w.conf >= (vision ? 30 : 40); });
     // the two passes read many words twice: keep one of each, the surer one
@@ -453,7 +453,8 @@
     var maxH = 0;
     toks.forEach(function (w) { if (w.p.length >= 2 && w.conf >= 50 && /[a-z]/.test(w.p) && w.h > maxH) maxH = w.h; });
     if (!maxH) maxH = Math.max.apply(null, toks.map(function (w) { return w.h; })) || 1;
-    var text = " " + toks.filter(function (w) { return w.conf >= 50; }).map(function (w) { return plain(w.t); }).join(" ") + " ";
+    // "50WASHES" read as one word still says washes: numbers and letters are split apart for this
+    var text = " " + toks.filter(function (w) { return w.conf >= 50; }).map(function (w) { return plain(w.t).replace(/([0-9])([a-z])/g, "$1 $2").replace(/([a-z])([0-9])/g, "$1 $2"); }).join(" ") + " ";
     var kind = kindOf(text);
     var claims = { cf: CF_RE.test(text), vegan: VEGAN_RE.test(text) && !NOT_VEGAN_RE.test(text) };
     /* 0: a distinctive name. 1: a name made only of everyday words ("Original Source"). 2: one everyday
@@ -537,18 +538,26 @@
        picture has other real words on it. Otherwise it's just a scrap read off a towel or the background. */
     var realWords = toks.filter(function (w) { return w.conf >= 70 && w.p.length >= 3 && (common[w.p] || common["*"]); }).length;
     var usable = all.filter(function (x) { return x.cat !== -1 && (x.level !== 2 || (x.rel >= 0.6 && x.conf >= 75 && realWords >= 2)); });
-    var byLevel = function (L) { return usable.filter(function (x) { return x.level === L; }); };
-    var list = byLevel(0).concat(byLevel(1), byLevel(2)).slice(0, 3);
+    /* Small print naming another brand ("with Lenor freshness" on a Bold box) is never the brand when a name
+       three times its size was read: it isn't offered at all. */
+    var bigRel = usable.reduce(function (m, x) { return Math.max(m, x.rel); }, 0);
+    usable = usable.filter(function (x) { return !(bigRel >= 0.9 && x.rel < 0.35 && x.rel * 3 <= bigRel); });
+    // the biggest, clearest name comes first (score already weighs size, how clearly it was read and the kind of product)
+    var list = usable.slice().sort(function (a, b) { return b.score - a.score; }).slice(0, 3);
     var top = list[0] || null, state = top ? "ask" : "none";
     if (top) {
       var minConf = vision ? 50 : read.engine === "paddle" ? 80 : 70, sure = (top.how === "exact" || top.how === "joined") && top.conf >= minConf && !top.conflict;
-      if (sure && top.level === 2) sure = top.rel >= 0.92 && top.cat === 1 && top.pkey.length >= 5;
+      /* An everyday word ("Bold", "Fairy", "Daz") is answered straight away only when it's the biggest writing on the
+         pack, read clearly, with words around it that say it's that kind of product (washes, non bio...). */
+      if (sure && top.level === 2) sure = top.rel >= 0.92 && top.cat === 1 && realWords >= 2 &&
+        top.pkey.length >= (top.rel >= 0.97 && top.conf >= (vision ? 60 : 90) ? 3 : 5);
       else if (sure && top.level === 1) sure = top.rel >= 0.6;
       else if (sure) sure = top.rel >= 0.3;
       if (sure) {
         var rivals = usable.filter(function (x) {
           if (x.slug === top.slug) return false;
           if (top.level === 0 && x.level === 2) return false;   // a big distinctive name isn't shaken by an everyday word ("Bold" as a shade)
+          if (x.rel < top.rel * 0.5) return false;   // nor by a name in writing half its size
           return x.score >= top.score * (top.level === 0 ? 0.6 : 0.5);
         });
         if (rivals.length) sure = false;

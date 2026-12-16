@@ -37,7 +37,7 @@ function escapeHtml(str) {
 }
 
 function pageTitle(brand) {
-  return 'Is ' + brand.name + ' Cruelty-Free? - a home kind';
+  return 'Is ' + brand.name + ' Cruelty-Free and Vegan? - a home kind';
 }
 
 var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -49,7 +49,9 @@ function formatVerifiedDate(iso) {
 }
 
 function pageDescription(brand) {
-  return escapeHtml(brand.note || ('Find out whether ' + brand.name + ' is cruelty-free and vegan.'));
+  // the snippet under the search result starts with the answer, then the detail
+  const s = plainText(cfAnswer(brand)) + ' ' + (brand.note || ('Find out whether ' + brand.name + ' is cruelty-free and vegan.'));
+  return escapeHtml(s.length > 300 ? s.slice(0, 297).replace(/\s+\S*$/, '') + '...' : s);
 }
 
 function renderSection(title, items, emptyNote) {
@@ -112,6 +114,40 @@ const VERDICT_HEADLINE = {
 };
 const CLAIM_HEADLINE = 'Says it\'s cruelty-free. Not certified yet.';
 function regionSentence(brand) { return brand.region ? ' Regions on its listing: ' + escapeHtml(brand.region) + '.' : ''; }
+// Who certified it, from the certs on file (Leaping Bunny / CFI, PETA, The Vegan Society)
+function certNames(brand) {
+  const c = brand.certs || {}, out = [];
+  if (c.lb) out.push('Leaping Bunny / Cruelty Free International');
+  if (c.peta) out.push('PETA');
+  if (c.vs) out.push("The Vegan Society's Vegan Trademark");
+  return out.length ? out.join(' and ') : 'Leaping Bunny / Cruelty Free International or PETA';
+}
+// Plain text for the search snippet and structured data (no tags, no entities)
+function plainText(s) {
+  return String(s || '').replace(/<[^>]+>/g, '').split('&quot;').join('"').split('&lt;').join('<').split('&gt;').join('>').split('&amp;').join('&').replace(/\s+/g, ' ').trim();
+}
+// "Is X cruelty-free?" answered in one or two sentences, first word first
+function cfAnswer(brand) {
+  const n = escapeHtml(brand.name), p = brand.parentCompany ? escapeHtml(brand.parentCompany) : null;
+  if (brand.tier === 'good' || brand.tier === 'check') return 'Yes. ' + n + ' is certified cruelty-free by ' + certNames(brand) + '.';
+  if (brand.tier === 'warn') return 'The brand is, but its owner isn\'t. ' + n + ' is certified cruelty-free by ' + certNames(brand) + ', but ' + (p || 'the company that owns it') + ' tests on animals or sells where the law requires it.';
+  if (brand.tier === 'bad') return 'No. ' + n + ' tests on animals, or sells where animal testing is required by law' + (p ? '. It\'s owned by ' + p : '') + '.';
+  if (brand.claim) return 'Not certified. ' + n + ' says it doesn\'t test on animals, but it isn\'t certified by Leaping Bunny / Cruelty Free International, PETA or The Vegan Society, so nobody independent has checked.';
+  return 'Not confirmed. I couldn\'t find a cruelty-free certification or an animal testing policy for ' + n + '.';
+}
+// "Is X vegan?"
+function veganAnswer(brand) {
+  const n = escapeHtml(brand.name);
+  let a;
+  if (brand.vegan === 'full') a = brand.veganBasis === 'certified' ? 'Yes. ' + n + ' is certified vegan by ' + escapeHtml(brand.veganCert || 'a vegan certifier') + '.'
+    : brand.veganBasis === 'brand' ? n + ' says its products are vegan, but that isn\'t certified.' : 'Not confirmed yet.';
+  else if (brand.certs && brand.certs.vs) a = 'Yes, for the products it has registered with The Vegan Society: the Vegan Trademark means vegan. Look for the sunflower logo on the pack.';
+  else if (brand.vegan === 'partial') a = 'Not everything. Some of ' + n + '\'s products are vegan and some aren\'t, so check the label.' + (brand.veganCert ? ' Some are certified by ' + escapeHtml(brand.veganCert) + '.' : '');
+  else if (brand.vegan === 'no') a = 'No. ' + n + ' isn\'t vegan.';
+  else a = 'Not confirmed yet. I haven\'t been able to check whether ' + n + ' is vegan.';
+  if (brand.tier === 'bad' && (brand.vegan === 'full' || brand.vegan === 'partial')) a += ' A vegan product still isn\'t cruelty-free if the company tests on animals.';
+  return a;
+}
 function testAnswer(brand) {
   if (brand.answer) return escapeHtml(brand.answer);
   const n = escapeHtml(brand.name), p = brand.parentCompany ? escapeHtml(brand.parentCompany) : null;
@@ -121,7 +157,7 @@ function testAnswer(brand) {
     if (c.peta) by.push('PETA');
     let s = by.length ? n + ' is listed as cruelty-free by ' + by.join(' and ') + '.' : '';
     if (c.vs) s += (s ? ' ' : '') + (brand.vegan === 'full' ? 'Its products are' : 'The products it has registered are') + ' certified by The Vegan Society, whose <a href="https://www.vegansociety.com/trademark/what-vegan-trademark" target="_blank" rel="noopener">Vegan Trademark</a> means they\'re vegan and not tested on animals by the company or on its behalf.';
-    if (!s) s = n + ' is listed as cruelty-free by Leaping Bunny / Cruelty Free International or PETA.';
+    if (!s) s = n + ' is certified cruelty-free by ' + certNames(brand) + '.';
     return 'No. ' + s + regionSentence(brand) + ' The sources are below.';
   }
   if (brand.tier === 'warn') return 'Not itself, but its owner does. ' + n + ' is listed as cruelty-free, but ' + (p || 'the company that owns it') + ' tests on animals or sells where the law requires it.' + regionSentence(brand);
@@ -271,6 +307,13 @@ function renderBrandPage(brand) {
       { "@type": "ListItem", "position": 3, "name": brand.name, "item": canonical }
     ]
   }) + '</script>');
+  const faq = [['Is ' + brand.name + ' cruelty-free?', cfAnswer(brand)], ['Does ' + brand.name + ' test on animals?', testAnswer(brand)], ['Is ' + brand.name + ' vegan?', veganAnswer(brand)]];
+  const ld = { "@context": "https://schema.org", "@graph": [
+    { "@type": "WebPage", "@id": canonical, "url": canonical, "name": title, "description": plainText(description), "inLanguage": "en-GB",
+      "isPartOf": { "@type": "WebSite", "name": "a home kind", "url": SITE_URL + '/' }, "about": { "@type": "Brand", "name": brand.name },
+      "dateModified": brand.lastVerified || undefined, "author": { "@type": "Organization", "name": "a home kind", "url": SITE_URL + '/' } },
+    { "@type": "FAQPage", "mainEntity": faq.map(function (q) { return { "@type": "Question", "name": q[0], "acceptedAnswer": { "@type": "Answer", "text": plainText(q[1]) } }; }) } ] };
+  lines.push('<script type="application/ld+json" id="ahkFaqLd">' + JSON.stringify(ld).split('<').join('\\u003c') + '</script>');
   lines.push('<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">');
   lines.push('<link rel="stylesheet" href="../../css/app.css?v=9">');
   const hasLogo = LOGO_SLUGS.indexOf(brand.slug) !== -1;
@@ -308,7 +351,10 @@ function renderBrandPage(brand) {
   if (brand.tier !== 'good' && brand.tier !== 'check') lines.push('<p>' + escapeHtml(brand.note) + '</p>');
   if (parentTestFlag) lines.push(parentTestFlag);
   lines.push('</div>');
-  lines.push('<section class="k-qa"><h2 style="font-size:1.1rem;margin:22px 0 6px">Does ' + escapeHtml(brand.name) + ' test on animals?</h2><p style="margin:0 0 6px">' + testAnswer(brand) + '</p></section>');
+  const QH = '<h2 style="font-size:1.1rem;margin:22px 0 6px">', QP = '<p style="margin:0 0 6px">';
+  lines.push('<section class="k-qa">' + QH + 'Is ' + escapeHtml(brand.name) + ' cruelty-free?</h2>' + QP + cfAnswer(brand) + '</p>'
+    + QH + 'Does ' + escapeHtml(brand.name) + ' test on animals?</h2>' + QP + testAnswer(brand) + '</p>'
+    + QH + 'Is ' + escapeHtml(brand.name) + ' vegan?</h2>' + QP + veganAnswer(brand) + ' <a href="/vegan-vs-cruelty-free">Why vegan and cruelty-free aren\'t the same</a>.</p></section>');
   if (brand.claim && brand.tier === 'unverified') lines.push(claimBox(brand));
   lines.push(veganButNotCrueltyFreeWarning);
   lines.push('<dl class="k-facts"><div><dt>Vegan</dt><dd>' + veganLine + '</dd></div><div><dt>Owner</dt><dd>' + (brand.parentCompany ? escapeHtml(brand.parentCompany) : ownerWord(brand)) + '</dd></div>' + (brand.price ? '<div><dt>Price</dt><dd>' + escapeHtml(brand.price) + '</dd></div>' : '') + '</dl>');
@@ -334,6 +380,8 @@ function renderBrandPage(brand) {
 
   return lines.join('\n');
 }
+
+
 
 
 

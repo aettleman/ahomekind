@@ -42,6 +42,38 @@ funded = ("<p>A Home Kind is just me. No brand pays to be listed or to be rated 
  "<p>That's everything. I haven't earned anything from the site yet.</p>")
 page("how-i-decide.html", "How I decide - a home kind", "how it works", "How I decide", decide, "How I decide whether a brand is certified, not certified or tests on animals.")
 page("how-this-site-is-funded.html", "How this site is funded - a home kind", "the small print", "How this site is funded", funded, "No brand pays to be listed. Here is how a home kind is funded.")
+# ---------- search answer pages (14 Dec): questions people ask Google, answered plainly with structured data ----------
+def ld(obj): return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False).replace("<", "\\u003c") + '</script>'
+VQ = [
+ ("Does vegan mean cruelty-free?", "No, not on its own. Vegan is about what's in a product: no animal ingredients. Cruelty-free is about how it was made: not tested on animals. A product can be one without the other."),
+ ("Can a vegan product be tested on animals?", "Yes. A brand can make a product with no animal ingredients and still test on animals, pay someone else to, or sell in a country where the law can require animal tests. A vegan label only tells you about the formula."),
+ ("Can a cruelty-free product contain animal ingredients?", "Yes. A brand can be certified cruelty-free and still use beeswax, honey, lanolin, carmine or other animal ingredients. Leaping Bunny / Cruelty Free International and PETA's cruelty-free list are about animal testing, not ingredients."),
+ ("Which certification covers both vegan and cruelty-free?", "The Vegan Society's Vegan Trademark (the sunflower logo). It means the product is vegan and hasn't been tested on animals by the company, on its behalf, or by any company it controls."),
+]
+vs_body = ("<p><strong>No, not on its own.</strong> Vegan is about what's in a product: no animal ingredients. Cruelty-free is about how it was made: not tested on animals. A product can be one without the other.</p>"
+ + H2 % "Vegan, but not cruelty-free" + "<p>A brand can make a product with no animal ingredients and still test on animals, pay someone else to, or sell in a country where the law can require animal tests. A vegan label only tells you about the formula.</p>"
+ + H2 % "Cruelty-free, but not vegan" + "<p>A brand can be certified cruelty-free and still use beeswax, honey, lanolin, carmine or other animal ingredients. Leaping Bunny / Cruelty Free International and PETA's cruelty-free list are about animal testing, not ingredients.</p>"
+ + H2 % "How to tell if it's both" + "<ul><li><strong>The Vegan Society's Vegan Trademark</strong> (the sunflower) covers both. The product is vegan, and hasn't been tested on animals by the company, on its behalf, or by any company it controls.</li>"
+ "<li><strong>Leaping Bunny or PETA</strong> for cruelty-free, plus a vegan label or vegan certification on the product itself.</li>"
+ "<li>The words &quot;vegan&quot; or &quot;cruelty-free&quot; printed on a pack aren't a certification on their own, so look for who backs them.</li></ul>"
+ + H2 % "Check a brand" + '<p>Search any brand on <a href="/brand-check.html">a home kind</a> to see whether it\'s certified cruelty-free and whether it\'s vegan, with the sources. You can also <a href="/scan">scan a label</a> to spot animal ingredients, or see <a href="/vegan-cruelty-free-brands">every brand I list as cruelty-free and vegan</a>.</p>'
+ + ld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in VQ]}))
+page("vegan-vs-cruelty-free.html", "Does vegan mean cruelty-free? - a home kind", "a quick answer", "Does vegan mean cruelty-free?", vs_body,
+     "No. Vegan means no animal ingredients; cruelty-free means not tested on animals. A product can be one without the other. Here's how to tell if it's both.")
+CATN = {"skincare": "Skincare", "makeup-beauty": "Make-up", "body-shower": "Body and shower", "haircare": "Hair", "household-cleaning": "Cleaning", "laundry": "Laundry",
+        "hygiene": "Deodorant and hygiene", "dental": "Teeth", "paper-hygiene": "Toilet paper and tissues", "period-menstrual": "Period care", "food-kitchen": "Kitchen", "stationery": "Stationery", "pet-food": "Pets"}
+VB = sorted([b for b in brands if b.get("slug") and (b.get("tier") == "good" or (b.get("tier") == "check" and b.get("vegan") == "full"))], key=lambda b: b["name"].lower())
+_groups = {}
+for b in VB: _groups.setdefault((b.get("category") or ["other"])[0], []).append(b)
+def _vtag(b): return "certified vegan" if b.get("veganBasis") == "certified" else "says it's vegan"
+vb_body = ("<p>Every brand here is certified cruelty-free by Leaping Bunny / Cruelty Free International, PETA or The Vegan Society, and is vegan. Each one says whether the vegan part is certified or the brand's own word. Tap a brand for the sources.</p>"
+ "<p>%d brands, checked %s. Brands change, so each page shows when I last checked it. Not sure about one? <a href=\"/brand-check.html\">Search any brand</a>, or read <a href=\"/vegan-vs-cruelty-free\">why vegan and cruelty-free aren't the same</a>.</p>" % (len(VB), datetime.date.today().strftime("%-d %B %Y"))
+ + "".join(H2 % E(CATN.get(c, c.replace("-", " ").capitalize())) + "<ul>" + "".join('<li><a href="/brands/%s">%s</a> <span style="opacity:.7">&middot; %s</span></li>' % (b["slug"], E(b["name"]), _vtag(b)) for b in _groups[c]) + "</ul>"
+           for c in sorted(_groups, key=lambda c: -len(_groups[c])))
+ + ld({"@context": "https://schema.org", "@type": "ItemList", "name": "Vegan and cruelty-free brands", "numberOfItems": len(VB),
+       "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": b["name"], "url": "https://ahomekind.com/brands/" + b["slug"]} for i, b in enumerate(VB)]}))
+page("vegan-cruelty-free-brands.html", "Vegan and cruelty-free brands (UK) - a home kind", "the list", "Vegan and cruelty-free brands", vb_body,
+     "Every brand on a home kind that is certified cruelty-free and vegan, by category, each with its sources and when it was last checked.")
 FOOT = re.compile(r'<a href="((?:\.\./)*)about\.html">about</a>')
 def foot(m):
     p = m.group(1)
@@ -329,7 +361,7 @@ if os.path.exists("sitemap.xml"):
     mm = re.search(r"<loc>(https?://[^/<]+)", sm)
     if mm:
         base = mm.group(1)
-        new = ["how-i-decide", "how-this-site-is-funded", "parent-companies"] + ["parent-" + ps for ps in groups]
+        new = ["how-i-decide", "how-this-site-is-funded", "parent-companies", "vegan-vs-cruelty-free", "vegan-cruelty-free-brands"] + ["parent-" + ps for ps in groups]
         add_ = "".join("<url><loc>%s/%s</loc></url>" % (base, u) for u in new if "/%s</loc>" % u not in sm)
         if add_: open("sitemap.xml", "w", encoding="utf-8").write(sm.replace("</urlset>", add_ + "</urlset>"))
 
