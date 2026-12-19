@@ -98,8 +98,12 @@
     max = max || 3;
     var results = [];
     var seen = {};
+    /* same price or cheaper than the brand it replaces (same rule as js/verdict.js swapFits) */
+    function band(p){ return /^\u00a3{1,4}$/.test(p || "") ? p.length : 0; }
+    var pb = band(record && record.price);
+    function fits(b){ var s = band(b.price); return pb ? (s > 0 && s <= pb) : s < 4; }
     function add(b){
-      if(!b || seen[b.slug] || b.tier !== "good") return;
+      if(!b || seen[b.slug] || b.tier !== "good" || !fits(b)) return;
       seen[b.slug] = true;
       results.push(b);
     }
@@ -116,10 +120,11 @@
       // high vegan confidence and cheaper first, otherwise keep list order
       var order = { high: 0, medium: 1, low: 2 };
       function rank(b){ return order.hasOwnProperty(b.veganConfidence) ? order[b.veganConfidence] : 3; }
+      function near(b){ var s = band(b.price); return pb ? pb - s : (s ? s : 5); }
       pool.sort(function(a, b){
-        var byVegan = rank(a) - rank(b);
-        if(byVegan !== 0) return byVegan;
-        return (a.price || "").length - (b.price || "").length;
+        var byPrice = near(a) - near(b);   // closest price first
+        if(byPrice !== 0) return byPrice;
+        return rank(a) - rank(b);
       });
       pool.forEach(add);
     }

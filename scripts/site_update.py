@@ -37,7 +37,7 @@ decide = (H2 % "Four answers" + "<p>Every brand gets one of four answers.</p>"
  "<li><strong>The Vegan Society checks the paperwork itself.</strong> Brands send it ingredient and supplier declarations and renew every one or two years. Leaping Bunny also audits brands, so it's the strictest of the three.</li></ul>"
  + H2 % "Mistakes" + "<p>I check certifier lists, brand websites and public databases, and I check as much as I can by hand. Brands change, so each page shows when I last checked it. If you spot a mistake, email hello@ahomekind.com and I'll fix it.</p>")
 funded = ("<p>A Home Kind is just me. No brand pays to be listed or to be rated better, and I don't take brand sponsorship. There are no adverts on the site.</p>"
- + H2 % "Where any income comes from" + "<p>Some links are Amazon affiliate links, which earn me a small commission if you buy, at no extra cost to you. They're marked &quot;paid link&quot; and never change what a brand is shown as.</p>"
+ + H2 % "Where any income comes from" + "<p>Some links are affiliate links, through Awin, to brands certified cruelty-free that I&rsquo;ve been approved by. If you buy through one I may earn a small commission, at no extra cost to you. They're marked &quot;paid link&quot; and never change what a brand is shown as.</p>"
  "<p>The shop sells tees and homeware through Teemill that I've checked are cruelty-free and vegan.</p>"
  "<p>That's everything. I haven't earned anything from the site yet.</p>")
 page("how-i-decide.html", "How I decide - a home kind", "how it works", "How I decide", decide, "How I decide whether a brand is certified, not certified or tests on animals.")

@@ -74,6 +74,8 @@ var BRAND_INTENT = 'cruelty free crueltyfree vegan test tests tested testing ani
 var ING_INTENT = 'vegan animal animals from made derived contain contains in what come comes plant ok okay safe ingredient ingredients'.split(' ');
 var STOP = 'is it a an the do does did i im you are to of for in on at what whats how why can my me if and or be really actually that this there about with so just any get got much would will was were should could they them their its am who where which when'.split(' ');
 var TIER = { good:['Cruelty-free &amp; vegan','Not tested, nothing from animals.'], check:['Cruelty-free','Not tested. Vegan varies by product.'], warn:['Owner isn&rsquo;t','Certified brand, but their parent company tests.'], bad:['Tested','Tests on animals, or sells where it&rsquo;s legally required.'], unverified:['Not certified','Says it&rsquo;s cruelty-free, but no Leaping Bunny, PETA or Vegan Society certification.'] };
+var VEG_HEAD = { cert:'Cruelty-free &amp; vegan', no:'Cruelty-free, not vegan' };
+var VEG_LINE = { cert:'Certified vegan.', says:'Says it&rsquo;s vegan (its own word).', varies:'Vegan varies by product.', no:'Not vegan.', unknown:'Vegan status not confirmed yet.' };
 var TIER_COL = { good:'#7C9A78', check:'#A9C4A3', warn:'#E8804C', bad:'#D7708A', unverified:'#B9A3B0' };
 
 function nz(s){ s = String(s || '').toLowerCase(); try { s = s.normalize('NFKD').replace(/[̀-ͯ]/g, ''); } catch(e) {} return s.replace(/&/g, ' and ').replace(/[‘’']/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(); }
@@ -97,7 +99,7 @@ function loadData(){
   if (loading) return loading;
   function j(u){ return fetch(u).then(function(r){ return r.ok ? r.json() : []; }).catch(function(){ return []; }); }
   loading = Promise.all([j('/data/search-own.json'), j('/data/ingredients.json'), j('/data/food-ingredients.json')]).then(function(r){
-    brands = r[0].map(function(x){ return { n:x[0], k:nz(x[0]), slug:x[1], t:x[2] }; }).filter(function(x){ return x.k.length >= 2; });
+    brands = r[0].map(function(x){ return { n:x[0], k:nz(x[0]), slug:x[1], t:x[2], v:x[3] || 'unknown' }; }).filter(function(x){ return x.k.length >= 2; });
     ings = [];
     r[1].concat(r[2]).forEach(function(i){ (i.terms || []).forEach(function(t){ ings.push({ k:nz(t), i:i }); }); });
   });
@@ -115,7 +117,8 @@ function findBrand(q){
   var rest = leftover(q, '', BRAND_INTENT).join(' ');
   if (rest.length < 3) return null;
   var pre = brands.filter(function(b){ return b.k.indexOf(rest + ' ') === 0; }).sort(function(a, c){ return a.k.length - c.k.length; });
-  if (pre[0]) pre[0].exact = 0;
+  /* "bperfect" for BPerfect Cosmetics: the rest of the name only says what kind of brand it is, so it's the brand asked about */
+  if (pre[0]) pre[0].exact = /^(cosmetics|cosmetic|beauty|skincare|skin care|haircare|hair care|london|organics|organic|naturals|makeup|make up|paris|co|company|labs|botanicals|products|fragrances|laboratories|inc|ltd|international|professional)$/.test(pre[0].k.slice(rest.length + 1)) ? 1 : 0;
   return pre[0] || null;
 }
 function findIng(q){
@@ -204,6 +207,8 @@ function mount(root, opts){
   }
   function brandAnswer(b, q){
     var t = TIER[b.t] || ['Checked', ''];
+    // cruelty-free brands: the vegan line comes from the brand list, the same words as its page (js/verdict.js)
+    if (b.t === 'check') t = [VEG_HEAD[b.v] || 'Cruelty-free', 'Not tested. ' + (VEG_LINE[b.v] || VEG_LINE.unknown)];
     out.innerHTML = '<article class="ask-a">' + you(q) + '<h3>' + esc(b.n) + '</h3><div class="ask-tier"><i style="background:' + (TIER_COL[b.t] || '#B9A3B0') + '"></i>' + t[0] + '</div><p class="ask-p">' + t[1] + '</p><a class="ask-go" href="/brands/' + encodeURIComponent(b.slug) + '/">See the full check, sources and owner &rarr;</a></article>';
   }
   function ingAnswer(g, q){

@@ -131,7 +131,7 @@
   {
     "slug": "7th-heaven",
     "name": "7th Heaven",
-    "tier": "good",
+    "tier": "check",
     "note": "7th Heaven is the new name of Montagne Jeunesse, and Montagne Jeunesse's old website redirects here, so this is the same brand as Montagne Jeunesse. Cruelty Free International lists it as approved under the name 7th Heaven (Leaping Bunny), and PETA lists it as cruelty-free under the name Montagne Jeunesse. It says its products are always vegan and mentions membership of the Vegetarian Society. A UK brand making its products in Britain since 1985.",
     "parentCompany": null,
     "vegan": "full",
@@ -144,7 +144,7 @@
     ],
     "region": "Europe",
     "veganConfidence": "low",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "Cruelty Free International: 7th Heaven (formerly Montagne Jeunesse) in its Approved Brands directory (Leaping Bunny)",
@@ -379,7 +379,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Acuvue as a company that tests on animals (listed as \"Acuvue (Johnson & Johnson)\")",
@@ -527,7 +527,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Aim as a company that tests on animals (listed as \"Aim (Church & Dwight)\")",
@@ -604,7 +604,7 @@
         ]
       }
     ],
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "certs": {
       "lb": false,
       "peta": false
@@ -675,9 +675,9 @@
       "haircare"
     ],
     "veganConfidence": "low",
-    "dateChecked": "2026-12-16",
+    "dateChecked": "2026-12-19",
     "region": "Europe",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "Alberto Balsam: About (says it is part of Unilever, under Elida Beauty)",
@@ -748,7 +748,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Algenist as a company that tests on animals",
@@ -1023,7 +1023,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Ambi as a company that tests on animals (listed as \"Ambi (Johnson & Johnson)\")",
@@ -1373,7 +1373,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Acqua di Parma as a company that tests on animals (listed as \"Aqua di Parma\")",
@@ -1522,7 +1522,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Aramis as a company that tests on animals (listed as \"Aramis (Estee Lauder)\")",
@@ -1788,9 +1788,9 @@
     "slug": "arkive",
     "name": "Arkive Headcare",
     "tier": "good",
-    "note": "Leaping Bunny certified, 100% vegan, independent brand founded by Adam Reed.",
+    "note": "Certified cruelty-free by Leaping Bunny / Cruelty Free International, and registered with The Vegan Society's Vegan Trademark (Ash checked, 17 Dec). Says all its products are vegan. Independent brand founded by Adam Reed.",
     "parentCompany": null,
-    "vegan": "unclear",
+    "vegan": "full",
     "evidence": "Cruelty Free International listing",
     "products": [],
     "alternatives": [],
@@ -1807,12 +1807,31 @@
         "kind": [
           "cf"
         ]
+      },
+      {
+        "label": "Arkive Headcare: its promise page (all products vegan, certified by The Vegan Society)",
+        "url": "https://arkiveheadcare.com/pages/our-promise",
+        "kind": [
+          "vegan"
+        ]
+      },
+      {
+        "label": "The Vegan Society: Vegan Trademark product search (search “Arkive” to see its registered products)",
+        "url": "https://www.vegansociety.com/search/products",
+        "kind": [
+          "cf",
+          "vegan"
+        ]
       }
     ],
     "certs": {
       "lb": true,
-      "peta": false
-    }
+      "peta": false,
+      "vs": true
+    },
+    "lastVerified": "2026-12-17",
+    "veganBasis": "certified",
+    "veganCert": "Vegan Society"
   },
   {
     "slug": "arm-and-hammer",
@@ -1903,7 +1922,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Arrid as a company that tests on animals (listed as \"Arrid (Church & Dwight)\")",
@@ -2068,7 +2087,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Atelier Cologne as a company that tests on animals",
@@ -2483,7 +2502,7 @@
         ]
       }
     ],
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "certs": {
       "lb": false,
       "peta": false
@@ -2492,7 +2511,7 @@
   {
     "slug": "avon",
     "name": "Avon (outside North America)",
-    "tier": "good",
+    "tier": "check",
     "note": "This listing doesn't cover Avon in the US or Canada. Avon there is a different company and isn't certified cruelty-free. Avon International is certified cruelty-free by Leaping Bunny / Cruelty Free International. Its listing names Africa & The Middle East, Asia, Europe and South & Central America. Avon confirmed to me by email that all of its products are vegan, but it has no vegan certification. Regent LP, an investment company rather than a manufacturer, owns Avon in Europe, Asia and Africa (it bought Avon International from Natura, reported as closed in January 2026), and Natura keeps Latin America. Regent has no animal testing policy of its own that applies to Avon. What counts is each brand's own policy. Not sure which Avon you're buying? Check that it comes from one of Avon's sites outside North America, such as avon.uk.com in the UK or avon.co.in in India, and look for the Leaping Bunny logo. Avon's site for the US and Canada, avon.com, isn't covered. Avon's India site says all of its beauty products are approved under the Leaping Bunny programme.",
     "parentCompany": "Regent LP",
     "vegan": "full",
@@ -2546,7 +2565,7 @@
       }
     ],
     "veganBasis": "brand",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "answer": "In the regions on its listing, no: Avon International is certified cruelty-free. In the US and Canada, Avon is a separate company that isn't certified, and its US site says it sells in China, where animal testing is required for some cosmetic categories. The sources are below.",
     "certs": {
       "lb": true,
@@ -2746,7 +2765,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Bain de Soleil as a company that tests on animals",
@@ -2817,7 +2836,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Balenciaga as a company that tests on animals",
@@ -2928,7 +2947,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Band-Aid as a company that tests on animals (listed as \"Band-Aid (Johnson & Johnson)\")",
@@ -3140,7 +3159,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Bausch + Lomb as a company that tests on animals (listed as \"Bausch + Lomb (Valeant Pharmaceuticals)\")",
@@ -3496,7 +3515,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Beiersdorf as a company that tests on animals",
@@ -3692,7 +3711,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists BENGAY as a company that tests on animals (listed as \"BENGAY (Johnson & Johnson)\")",
@@ -3739,7 +3758,7 @@
     ],
     "veganConfidence": "low",
     "region": "Africa & The Middle East, Asia, Australia & New Zealand, Europe, South & Central America, USA & Canada",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Bic as a company that tests on animals (listed as \"Bic Corporation\")",
@@ -3822,9 +3841,10 @@
         ]
       },
       {
-        "label": "The Vegan Society trademark",
-        "url": "https://www.vegansociety.com/",
+        "label": "The Vegan Society: Vegan Trademark product search (search “Bio-D” to see its registered products)",
+        "url": "https://www.vegansociety.com/search/products",
         "kind": [
+          "cf",
           "vegan"
         ]
       },
@@ -3839,7 +3859,7 @@
     ],
     "veganBasis": "certified",
     "veganCert": "Vegan Society",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-17",
     "certs": {
       "lb": true,
       "peta": false,
@@ -4109,7 +4129,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Biotene as a company that tests on animals (listed as \"Biotene (GlaxoSmithKline)\")",
@@ -4307,9 +4327,9 @@
       "household-cleaning"
     ],
     "veganConfidence": "low",
-    "dateChecked": "2026-12-16",
+    "dateChecked": "2026-12-19",
     "region": "Europe",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "Henkel: animal testing, detergents and cleaning products",
@@ -4355,7 +4375,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Blue Buffalo as a company that tests on animals",
@@ -4806,7 +4826,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Bounce as a company that tests on animals (listed as \"Bounce (Procter & Gamble)\")",
@@ -4883,7 +4903,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Bounty as a company that tests on animals (listed as \"Bounty (Procter & Gamble)\")",
@@ -5056,7 +5076,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Braun as a company that tests on animals (listed as \"Braun (Procter & Gamble)\")",
@@ -5134,7 +5154,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Breathe Right as a company that tests on animals (listed as \"Breathe Right (GlaxoSmithKline)\")",
@@ -5268,7 +5288,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Burberry as a company that tests on animals",
@@ -5416,7 +5436,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists BVLGARI parfums as a company that tests on animals",
@@ -5561,7 +5581,7 @@
       "lb": false,
       "peta": true
     },
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "veganBasis": "certified",
     "veganCert": "PETA"
   },
@@ -5623,7 +5643,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Cacharel as a company that tests on animals (listed as \"Cacharel (L’Oreal)\")",
@@ -5661,7 +5681,7 @@
     ],
     "region": "",
     "veganConfidence": "low",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Calgon bath & body as cruelty-free (listed as \"Calgon\")",
@@ -5701,7 +5721,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Calgon Water Softener as a company that tests on animals (listed as \"Calgon Water Softener (Reckitt Benckiser)\")",
@@ -5788,7 +5808,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Calvin Klein Cosmetics as a company that tests on animals",
@@ -6046,7 +6066,7 @@
     "veganConfidence": "medium",
     "region": "Europe, USA & Canada",
     "claim": "Catrice says it's cruelty-free.",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Catrice as cruelty-free",
@@ -6269,7 +6289,7 @@
       "lb": false,
       "peta": false
     },
-    "lastVerified": "2026-12-16"
+    "lastVerified": "2026-12-19"
   },
   {
     "slug": "chapstick",
@@ -6670,7 +6690,7 @@
         ]
       }
     ],
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "certs": {
       "lb": false,
       "peta": false
@@ -6794,7 +6814,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Clarins as a company that tests on animals (listed as \"Clarins of Paris\")",
@@ -7486,7 +7506,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Coppertone as a company that tests on animals",
@@ -8125,7 +8145,7 @@
     ],
     "veganConfidence": "medium",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "Cruelty Free International: Daise in its Approved Brands directory (Leaping Bunny)",
@@ -9254,7 +9274,7 @@
       "lb": false,
       "peta": true
     },
-    "lastVerified": "2026-12-16"
+    "lastVerified": "2026-12-19"
   },
   {
     "slug": "dr-pawpaw",
@@ -9724,7 +9744,7 @@
         ]
       }
     ],
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "certs": {
       "lb": true,
       "peta": true
@@ -9752,7 +9772,7 @@
     "region": "Europe",
     "parentTestsOnAnimals": true,
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "Karo Healthcare: annual summary and sustainability statement 2025 (animal welfare, p.55)",
@@ -10628,7 +10648,7 @@
     "veganConfidence": "medium",
     "region": "Europe, USA & Canada",
     "claim": "essence says it's cruelty-free, including in mainland China.",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists essence as cruelty-free",
@@ -12489,10 +12509,10 @@
   {
     "slug": "fussy",
     "name": "Fussy",
-    "tier": "good",
-    "note": "Leaping Bunny certified, vegan, independent brand.",
+    "tier": "check",
+    "note": "Leaping Bunny certified, independent brand. Says its deodorants and body bars are vegan.",
     "parentCompany": null,
-    "vegan": "unclear",
+    "vegan": "unknown",
     "evidence": "",
     "products": [],
     "alternatives": [],
@@ -12510,12 +12530,20 @@
         "kind": [
           "cf"
         ]
+      },
+      {
+        "label": "Fussy: its FAQs (deodorant and body bars vegan)",
+        "url": "https://www.getfussy.com/us/pages/faqs",
+        "kind": [
+          "vegan"
+        ]
       }
     ],
     "certs": {
       "lb": true,
       "peta": false
-    }
+    },
+    "lastVerified": "2026-12-17"
   },
   {
     "slug": "gaia-skincare",
@@ -14595,7 +14623,7 @@
     ],
     "region": "Australia & New Zealand, Europe",
     "veganConfidence": "low",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "Cruelty Free International: Hiip in its Approved Brands directory (Leaping Bunny)",
@@ -14945,7 +14973,7 @@
       "lb": false,
       "peta": true
     },
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "veganBasis": "certified",
     "veganCert": "PETA"
   },
@@ -16028,7 +16056,7 @@
     ],
     "region": "Europe",
     "veganConfidence": "low",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "Cruelty Free International: John Lewis & Partners in its Approved Brands directory (Leaping Bunny)",
@@ -16186,7 +16214,7 @@
         ]
       }
     ],
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "certs": {
       "lb": false,
       "peta": false
@@ -18627,7 +18655,7 @@
         ]
       }
     ],
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "certs": {
       "lb": false,
       "peta": false
@@ -18689,16 +18717,17 @@
         ]
       },
       {
-        "label": "The Vegan Society trademark",
-        "url": "https://www.vegansociety.com/",
+        "label": "The Vegan Society: Vegan Trademark product search (search “Little Soap Company” to see its registered products)",
+        "url": "https://www.vegansociety.com/search/products",
         "kind": [
+          "cf",
           "vegan"
         ]
       }
     ],
     "veganBasis": "certified",
     "veganCert": "Vegan Society",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-17",
     "certs": {
       "lb": true,
       "peta": false,
@@ -20198,7 +20227,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "claim": "",
     "sources": [
       {
@@ -21200,16 +21229,17 @@
         ]
       },
       {
-        "label": "The Vegan Society trademark",
-        "url": "https://www.vegansociety.com/",
+        "label": "The Vegan Society: Vegan Trademark product search (search “Miniml” to see its registered products)",
+        "url": "https://www.vegansociety.com/search/products",
         "kind": [
+          "cf",
           "vegan"
         ]
       }
     ],
     "veganBasis": "certified",
     "veganCert": "Vegan Society",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-17",
     "certs": {
       "lb": true,
       "peta": false,
@@ -21316,7 +21346,7 @@
       "lb": false,
       "peta": false
     },
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "aliases": [
       "Mitchum Deodorant"
     ]
@@ -22300,7 +22330,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Nars as a company that tests on animals (listed as \"Nars Cosmetics\")",
@@ -22345,7 +22375,7 @@
     "region": "Europe",
     "veganBasis": "certified",
     "veganCert": "Vegetarian Society",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Natracare as cruelty-free and vegan",
@@ -22676,7 +22706,7 @@
     ],
     "region": "",
     "veganConfidence": "low",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists NATURIUM)",
@@ -22850,7 +22880,7 @@
         ]
       }
     ],
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "certs": {
       "lb": false,
       "peta": false
@@ -23376,10 +23406,10 @@
   {
     "slug": "nsfa-beauty",
     "name": "NSFA Beauty",
-    "tier": "good",
-    "note": "A 100% vegan & cruelty-free brand launched in 2018 by Czech influencer ANY. Cruelty-free approved by Cruelty Free International.",
+    "tier": "check",
+    "note": "Cruelty Free International lists it as a 100% vegan and cruelty-free brand. Launched in 2018 by Czech influencer ANY.",
     "parentCompany": null,
-    "vegan": "unclear",
+    "vegan": "full",
     "evidence": "",
     "products": [],
     "alternatives": [],
@@ -23389,7 +23419,7 @@
     ],
     "region": "Europe",
     "veganConfidence": "medium",
-    "lastVerified": "2026-09-09",
+    "lastVerified": "2026-12-17",
     "sources": [
       {
         "label": "Cruelty Free International: NSFA Beauty in its Approved Brands directory (Leaping Bunny)",
@@ -23402,7 +23432,8 @@
     "certs": {
       "lb": true,
       "peta": false
-    }
+    },
+    "veganBasis": "brand"
   },
   {
     "slug": "nu-skin-international",
@@ -23923,7 +23954,7 @@
         ]
       }
     ],
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "certs": {
       "lb": false,
       "peta": false
@@ -24492,7 +24523,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Origins as a company that tests on animals (listed as \"Origins (Estee Lauder)\")",
@@ -24657,7 +24688,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Oust as a company that tests on animals (listed as \"Oust (SC Johnson)\")",
@@ -25567,16 +25598,17 @@
         ]
       },
       {
-        "label": "The Vegan Society trademark",
-        "url": "https://www.vegansociety.com/",
+        "label": "The Vegan Society: Vegan Trademark product search (search “PHB Ethical Beauty” to see its registered products)",
+        "url": "https://www.vegansociety.com/search/products",
         "kind": [
+          "cf",
           "vegan"
         ]
       }
     ],
     "veganBasis": "certified",
     "veganCert": "Vegan Society",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-17",
     "certs": {
       "lb": true,
       "peta": true,
@@ -25930,7 +25962,7 @@
       "lb": false,
       "peta": false
     },
-    "lastVerified": "2026-12-16"
+    "lastVerified": "2026-12-19"
   },
   {
     "slug": "planted-skincare",
@@ -27075,7 +27107,7 @@
         ]
       }
     ],
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "certs": {
       "lb": false,
       "peta": false
@@ -27194,7 +27226,7 @@
         ]
       }
     ],
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "certs": {
       "lb": true,
       "peta": true
@@ -27501,7 +27533,7 @@
       "lb": false,
       "peta": false
     },
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "claim": "Its own site says: \"We do not test any of our products on animals. Our products are also not tested on animals on our behalf by any third-party.\""
   },
   {
@@ -27692,7 +27724,7 @@
     ],
     "region": "",
     "veganConfidence": "low",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Rhode Skin as cruelty-free and vegan",
@@ -28561,9 +28593,10 @@
         ]
       },
       {
-        "label": "The Vegan Society trademark",
-        "url": "https://www.vegansociety.com/",
+        "label": "The Vegan Society: Vegan Trademark product search (search “Salt of the Earth” to see its registered products)",
+        "url": "https://www.vegansociety.com/search/products",
         "kind": [
+          "cf",
           "vegan"
         ]
       },
@@ -28577,7 +28610,7 @@
     ],
     "veganBasis": "certified",
     "veganCert": "Vegan Society",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-17",
     "certs": {
       "lb": true,
       "peta": false,
@@ -28729,7 +28762,7 @@
       "lb": false,
       "peta": false
     },
-    "lastVerified": "2026-12-16"
+    "lastVerified": "2026-12-19"
   },
   {
     "slug": "sansin",
@@ -31674,16 +31707,16 @@
       "lb": false,
       "peta": false
     },
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "claim": "Its own site says it \"has and will always be cruelty free (Leaping Bunny Certified)\"."
   },
   {
     "slug": "sukin",
     "name": "Sukin",
-    "tier": "good",
-    "note": "Leaping Bunny certified and 100% vegan -- Australian, independent, sold in Superdrug and Holland & Barrett.",
+    "tier": "check",
+    "note": "Leaping Bunny certified. Says it's a 100% vegan brand. Australian, independent, sold in Superdrug and Holland & Barrett.",
     "parentCompany": null,
-    "vegan": "unclear",
+    "vegan": "full",
     "evidence": "",
     "products": [],
     "alternatives": [],
@@ -31702,12 +31735,21 @@
         "kind": [
           "cf"
         ]
+      },
+      {
+        "label": "Sukin: its brand values page (100% vegan brand)",
+        "url": "https://sukinnaturals.com/pages/brand-values",
+        "kind": [
+          "vegan"
+        ]
       }
     ],
     "certs": {
       "lb": true,
       "peta": false
-    }
+    },
+    "lastVerified": "2026-12-17",
+    "veganBasis": "brand"
   },
   {
     "slug": "sun-bum",
@@ -32273,21 +32315,29 @@
   {
     "slug": "symbiosis-london",
     "name": "Symbiosis London",
-    "tier": "good",
-    "note": "Carries PETA's cruelty-free and vegan marks on pack. Noted from the packaging rather than a published certifier listing, so worth re-checking against PETA's own database when convenient.",
+    "tier": "check",
+    "note": "PETA lists it as cruelty-free (as Symbiosis Skincare). Some of its range is vegan: its website has a vegan-friendly collection.",
     "parentCompany": null,
-    "vegan": "unclear",
+    "vegan": "partial",
     "evidence": "https://symbiosis-skincare.com/collections/vegan-friendly",
     "products": [],
     "alternatives": [],
-    "links": [],
-    "price": "",
+    "links": [
+      {
+        "label": "Buy from Symbiosis",
+        "url": "https://www.awin1.com/cread.php?awinmid=112378&awinaffid=3063701&ued=https%3A%2F%2Fsymbiosis-skincare.com%2F",
+        "affiliate": true,
+        "retailer": "Symbiosis",
+        "active": true
+      }
+    ],
+    "price": "££££",
     "category": [
       "skincare"
     ],
     "veganConfidence": "high",
     "region": "",
-    "lastVerified": "2026-09-13",
+    "lastVerified": "2026-12-17",
     "sources": [
       {
         "label": "PETA: lists Symbiosis London as cruelty-free (listed as \"Symbiosis Skincare\")",
@@ -32773,7 +32823,7 @@
       "lb": false,
       "peta": true
     },
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "veganBasis": "certified",
     "veganCert": "PETA"
   },
@@ -33031,7 +33081,7 @@
     ],
     "region": "Africa & The Middle East, Europe",
     "veganConfidence": "high",
-    "lastVerified": "2026-10-10",
+    "lastVerified": "2026-12-17",
     "claim": "",
     "price": "££",
     "stockists": [
@@ -33050,9 +33100,10 @@
         ]
       },
       {
-        "label": "The Vegan Society trademark",
-        "url": "https://www.vegansociety.com/",
+        "label": "The Vegan Society: Vegan Trademark product search (search “The Cheeky Panda” to see its registered products)",
+        "url": "https://www.vegansociety.com/search/products",
         "kind": [
+          "cf",
           "vegan"
         ]
       },
@@ -33064,11 +33115,13 @@
         ]
       }
     ],
-    "veganBasis": "brand",
+    "veganBasis": "certified",
     "certs": {
       "lb": true,
-      "peta": false
-    }
+      "peta": false,
+      "vs": true
+    },
+    "veganCert": "Vegan Society"
   },
   {
     "slug": "the-cocoon-original-vietnam",
@@ -33378,10 +33431,10 @@
   {
     "slug": "the-natural-deodorant-co",
     "name": "The Natural Deodorant Co",
-    "tier": "good",
-    "note": "Cruelty Free International certified, 100% vegan, independent UK brand.",
+    "tier": "check",
+    "note": "Cruelty Free International certified, independent UK brand. Says it's 100% vegan.",
     "parentCompany": null,
-    "vegan": "unclear",
+    "vegan": "full",
     "evidence": "Cruelty Free International listing",
     "products": [],
     "alternatives": [],
@@ -33398,12 +33451,21 @@
         "kind": [
           "cf"
         ]
+      },
+      {
+        "label": "The Natural Deodorant Co.: its about page (100% vegan)",
+        "url": "https://naturaldeoco.com/about/",
+        "kind": [
+          "vegan"
+        ]
       }
     ],
     "certs": {
       "lb": true,
       "peta": false
-    }
+    },
+    "lastVerified": "2026-12-17",
+    "veganBasis": "brand"
   },
   {
     "slug": "the-natural-soapworks",
@@ -33520,16 +33582,17 @@
         ]
       },
       {
-        "label": "The Vegan Society trademark",
-        "url": "https://www.vegansociety.com/",
+        "label": "The Vegan Society: Vegan Trademark product search (search “The Pink Stuff” to see its registered products)",
+        "url": "https://www.vegansociety.com/search/products",
         "kind": [
+          "cf",
           "vegan"
         ]
       }
     ],
     "veganBasis": "certified",
     "veganCert": "Vegan Society",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-17",
     "certs": {
       "lb": true,
       "peta": false,
@@ -35609,7 +35672,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: Victoria's Secret isn't on its cruelty-free list (its page says it may not be cruelty-free)",
@@ -36117,7 +36180,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Wella as a company that tests on animals (listed as \"Wella (Coty)\")",
@@ -36511,7 +36574,7 @@
     ],
     "veganConfidence": "low",
     "region": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Woolite as a company that tests on animals (listed as \"Woolite (Reckitt Benckiser)\")",
@@ -38114,7 +38177,7 @@
     "veganConfidence": "high",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists cocokind)",
@@ -38286,7 +38349,7 @@
   {
     "slug": "well-people",
     "name": "Well People",
-    "tier": "good",
+    "tier": "check",
     "note": "Certified cruelty-free by Leaping Bunny (listed in its Compassionate Shopping Guide). I couldn't find it on PETA's cruelty-free list. Its FAQ says all its products are 100% vegan, but it has no vegan certification. Owned by e.l.f. Beauty.",
     "parentCompany": "e.l.f. Beauty",
     "vegan": "full",
@@ -38301,7 +38364,7 @@
     "veganConfidence": "medium",
     "region": "",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Well People)",
@@ -38357,7 +38420,7 @@
     "veganConfidence": "high",
     "region": "",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Formula 10.0.6 as cruelty-free",
@@ -38472,7 +38535,7 @@
     "veganConfidence": "high",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Rael)",
@@ -38651,7 +38714,7 @@
     "veganConfidence": "medium",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Starface World Incorporated)",
@@ -38894,7 +38957,7 @@
   {
     "slug": "vacation",
     "name": "Vacation",
-    "tier": "good",
+    "tier": "check",
     "note": "Certified cruelty-free by Leaping Bunny. Its FAQ says its products are 100% vegan, but it has no vegan certification.",
     "parentCompany": null,
     "vegan": "full",
@@ -38908,7 +38971,7 @@
     "veganConfidence": "medium",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Vacation®)",
@@ -38994,7 +39057,7 @@
     "veganConfidence": "low",
     "region": "",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "Costco (owner): its Kirkland Signature Shampoo page (\"Animal cruelty free\", one product only)",
@@ -39092,7 +39155,7 @@
     "veganConfidence": "low",
     "region": "",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "Target (owner): its answer on the up&up \"cruelty-free\" label (says it is a self-declared claim)",
@@ -39226,7 +39289,7 @@
   {
     "slug": "ecos",
     "name": "ECOS",
-    "tier": "good",
+    "tier": "check",
     "note": "Certified cruelty-free by Leaping Bunny / Cruelty Free International. Its help centre says all its products are vegan, but it has no vegan certification. Made by Earth Friendly Products, which is independently owned by its founding family.",
     "parentCompany": null,
     "vegan": "full",
@@ -39241,7 +39304,7 @@
     "veganConfidence": "medium",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists ECOS)",
@@ -39305,7 +39368,7 @@
     "veganConfidence": "medium",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "Cruelty Free International: Molly's Suds in its Approved Brands directory (Leaping Bunny)",
@@ -39354,7 +39417,7 @@
     "veganConfidence": "medium",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists AspenClean)",
@@ -39405,7 +39468,7 @@
   {
     "slug": "orly",
     "name": "Orly",
-    "tier": "good",
+    "tier": "check",
     "note": "Certified cruelty-free by Leaping Bunny / Cruelty Free International. Orly says its polishes are fully vegan, but it has no vegan certification. Independently owned: a family-owned company since 1975.",
     "parentCompany": null,
     "vegan": "full",
@@ -39419,7 +39482,7 @@
     "veganConfidence": "medium",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists ORLY)",
@@ -39474,7 +39537,7 @@
     "veganConfidence": "high",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Dropps)",
@@ -39535,7 +39598,7 @@
     "veganConfidence": "medium",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Cleancult)",
@@ -39583,7 +39646,7 @@
     "veganConfidence": "medium",
     "region": "",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Lovery)",
@@ -39742,7 +39805,7 @@
     "veganConfidence": "low",
     "region": "Europe",
     "claim": "Suave Male Grooming says it never tests on animals or uses ingredients tested on animals.",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "Suave Male Grooming (UK): its own statement on animal testing (\"We never test on animals or use ingredients tested on animals;\")",
@@ -39776,7 +39839,7 @@
     "veganConfidence": "low",
     "region": "Asia",
     "claim": "Purito says its products are vegan and cruelty-free, and that its suppliers don't test on animals.",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "Purito: its own statement on animal testing (\"All of our products are vegan and cruelty-free, our ingredient suppliers do not conducts tests on animals either.\")",
@@ -40175,7 +40238,7 @@
     "veganConfidence": "medium",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Biokleen as cruelty-free and vegan",
@@ -40232,7 +40295,7 @@
     "veganConfidence": "medium",
     "region": "Europe",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Sonett as cruelty-free",
@@ -40280,7 +40343,7 @@
     "veganConfidence": "low",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "Procter & Gamble: its animal testing position (published on its Downy page)",
@@ -40320,7 +40383,7 @@
     "veganConfidence": "low",
     "region": "",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: Eucerin isn't on its cruelty-free list (its page says it may not be cruelty-free)",
@@ -40373,7 +40436,7 @@
     "veganConfidence": "low",
     "region": "",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: Essie isn't on its cruelty-free list (its page says it may not be cruelty-free)",
@@ -40426,7 +40489,7 @@
     "veganConfidence": "low",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "Henkel: its position on test methods",
@@ -40661,7 +40724,7 @@
     "veganConfidence": "low",
     "region": "",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "LORD: Shark razors",
@@ -40700,7 +40763,7 @@
     "veganConfidence": "low",
     "region": "",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "LORD: Racer razors",
@@ -40739,7 +40802,7 @@
     "veganConfidence": "low",
     "region": "Asia",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "Dorco USA: about",
@@ -40778,7 +40841,7 @@
     "veganConfidence": "low",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "Beiersdorf: research for alternatives to animal testing",
@@ -40818,7 +40881,7 @@
     "veganConfidence": "low",
     "region": "Asia",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: Laneige isn't on its cruelty-free list (its page says it may not be cruelty-free)",
@@ -40866,7 +40929,7 @@
     "veganConfidence": "low",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "SheaMoisture: its FAQ (animal testing statement)",
@@ -40905,7 +40968,7 @@
     "veganConfidence": "low",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "Dawn: is Dawn cruelty-free?",
@@ -40944,7 +41007,7 @@
     "veganConfidence": "low",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "Reckitt: its animal testing policy",
@@ -41040,7 +41103,7 @@
     "veganConfidence": "low",
     "region": "Asia",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Innisfree as cruelty-free",
@@ -41087,7 +41150,7 @@
     "veganConfidence": "low",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists One with Nature)",
@@ -41136,7 +41199,7 @@
     "veganConfidence": "low",
     "region": "",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Makeup By Mario)",
@@ -41183,7 +41246,7 @@
     "veganConfidence": "low",
     "region": "",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Kimchi Chic Beauty as cruelty-free",
@@ -41217,7 +41280,7 @@
     "veganConfidence": "low",
     "region": "",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Artnaturals as cruelty-free",
@@ -41249,7 +41312,7 @@
     "veganConfidence": "low",
     "region": "Asia",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists SKIN1004 as cruelty-free (listed as \"SKIN1004 (Craver Corporation)\")",
@@ -41283,7 +41346,7 @@
     "veganConfidence": "low",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Raw Sugar as cruelty-free (listed as \"Raw Sugar (Bolero Home Décor)\")",
@@ -41323,7 +41386,7 @@
     "veganConfidence": "low",
     "region": "",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists Summer Fridays)",
@@ -41385,7 +41448,7 @@
     "veganConfidence": "low",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Olivella as cruelty-free and vegan (listed as \"Olivella (Umbria Olii International USA)\")",
@@ -41427,7 +41490,7 @@
     "veganConfidence": "low",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "PETA: lists Dashing Diva as cruelty-free and vegan",
@@ -41619,7 +41682,7 @@
   {
     "slug": "haus-labs",
     "name": "Haus Labs",
-    "tier": "good",
+    "tier": "check",
     "note": "Certified cruelty-free by Leaping Bunny. Haus Labs says it's cruelty-free and vegan, but it has no vegan certification and PETA doesn't list it. Founded by Lady Gaga and Ben Jones in 2019, formerly called Haus Laboratories.",
     "parentCompany": null,
     "vegan": "full",
@@ -41633,7 +41696,7 @@
     "veganConfidence": "low",
     "region": "",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists HAUS LABS BY LADY GAGA)",
@@ -41880,7 +41943,7 @@
     "veganConfidence": "low",
     "region": "Asia",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "Holika Holika: its website (Enprani Co., Ltd.)",
@@ -42308,7 +42371,7 @@
     "veganConfidence": "medium",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists China Glaze)",
@@ -42354,7 +42417,7 @@
     "veganConfidence": "medium",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists GLAMNETIC)",
@@ -42408,7 +42471,7 @@
     "veganConfidence": "medium",
     "region": "USA & Canada",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "sources": [
       {
         "label": "Leaping Bunny: Compassionate Shopping Guide (lists California Naturals)",
@@ -42908,7 +42971,7 @@
   {
     "slug": "montagne-jeunesse",
     "name": "Montagne Jeunesse",
-    "tier": "good",
+    "tier": "check",
     "note": "Montagne Jeunesse now trades as 7th Heaven, and its old website redirects to the 7th Heaven site, so this is the same brand as 7th Heaven. Cruelty Free International lists it as approved under the name 7th Heaven (Leaping Bunny), and PETA lists it as cruelty-free under the name Montagne Jeunesse. It says its products are always vegan and mentions membership of the Vegetarian Society. A UK brand making its products in Britain since 1985.",
     "parentCompany": null,
     "vegan": "full",
@@ -42956,7 +43019,7 @@
     "alternatives": [],
     "links": [],
     "region": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "certs": {
       "lb": true,
       "peta": true
@@ -43130,7 +43193,7 @@
     "links": [],
     "region": "",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "certs": {
       "lb": true,
       "peta": true
@@ -44083,7 +44146,7 @@
     "links": [],
     "region": "",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "certs": {
       "lb": false,
       "peta": true
@@ -44839,7 +44902,7 @@
     "links": [],
     "region": "",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "certs": {
       "lb": false,
       "peta": true
@@ -44881,7 +44944,7 @@
     "links": [],
     "region": "",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "price": "££",
     "certs": {
       "lb": false,
@@ -45979,7 +46042,7 @@
     "links": [],
     "region": "",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "certs": {
       "lb": true,
       "peta": true
@@ -46141,7 +46204,7 @@
     "links": [],
     "region": "",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "certs": {
       "lb": false,
       "peta": true
@@ -46200,7 +46263,7 @@
   {
     "slug": "eo-products",
     "name": "EO Products",
-    "tier": "good",
+    "tier": "check",
     "note": "PETA lists EO Products as cruelty-free. Its own about page shows the Leaping Bunny logo, links to its Leaping Bunny / Cruelty Free International brand page, and says it is a Certified B Corp. It says its products are vegan, but has no vegan certification. Independently owned by its founders, Susan Griffin-Black and Brad Black, as a family-owned company in San Rafael, California.",
     "parentCompany": null,
     "vegan": "full",
@@ -46453,7 +46516,7 @@
   {
     "slug": "peace-out-skincare",
     "name": "Peace Out Skincare",
-    "tier": "good",
+    "tier": "check",
     "note": "Certified cruelty-free by Leaping Bunny / Cruelty Free International. PETA lists Peace Out Skincare as cruelty-free. Its FAQ says all its products are vegan, but it has no vegan certification. It was founded by Enrico Frezza in 2017, and in 2022 took a $20 million growth investment from 5th Century Partners. I couldn't find any sale of the brand since.",
     "parentCompany": null,
     "vegan": "full",
@@ -46509,7 +46572,7 @@
   {
     "slug": "rovectin",
     "name": "Rovectin",
-    "tier": "good",
+    "tier": "check",
     "note": "PETA lists Rovectin (RLAP) as cruelty-free. Its CEO, Sungsoo Lee, has said all its products are vegan and cruelty-free, but it has no vegan certification that I could find. The brand is made by RLAP Co., Ltd., based in Seoul, South Korea.",
     "parentCompany": null,
     "vegan": "full",
@@ -46550,7 +46613,7 @@
   {
     "slug": "haruharu-wonder",
     "name": "haruharu wonder",
-    "tier": "good",
+    "tier": "check",
     "note": "PETA lists haruharu wonder as cruelty-free. It describes itself as a clean vegan skincare brand, but has no vegan certification that I could find. Its founder and CEO is Jae won Jeong; I couldn't find a parent company.",
     "parentCompany": null,
     "vegan": "full",
@@ -47108,7 +47171,7 @@
     "links": [],
     "region": "",
     "claim": "",
-    "lastVerified": "2026-12-16",
+    "lastVerified": "2026-12-19",
     "certs": {
       "lb": false,
       "peta": true
@@ -54332,7 +54395,7 @@
       "peta": false,
       "vs": true
     },
-    "vegan": "unknown",
+    "vegan": "partial",
     "veganConfidence": "low",
     "evidence": "",
     "products": [],
@@ -54356,7 +54419,8 @@
           "vegan"
         ]
       }
-    ]
+    ],
+    "veganCert": "Vegan Society"
   },
   {
     "slug": "urtekram",
@@ -54373,7 +54437,7 @@
       "peta": false,
       "vs": true
     },
-    "vegan": "unknown",
+    "vegan": "partial",
     "veganConfidence": "low",
     "evidence": "",
     "products": [],
@@ -54404,7 +54468,8 @@
           "vegan"
         ]
       }
-    ]
+    ],
+    "veganCert": "Vegan Society"
   },
   {
     "slug": "feather-and-down",
@@ -54440,6 +54505,57 @@
         "kind": [
           "cf",
           "vegan",
+          "owner"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "k18",
+    "name": "K18",
+    "aliases": [
+      "K18 Hair",
+      "K18 Biomimetic Hairscience"
+    ],
+    "tier": "warn",
+    "note": "Certified cruelty-free by Leaping Bunny / Cruelty Free International since 2019, but owned by Unilever, which isn't cruelty-free. K18 says its products are vegan (its own word, not a vegan certification).",
+    "category": [
+      "haircare"
+    ],
+    "region": "",
+    "parentCompany": "Unilever",
+    "certs": {
+      "lb": true,
+      "peta": false
+    },
+    "vegan": "full",
+    "veganBasis": "brand",
+    "veganConfidence": "medium",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-17",
+    "sources": [
+      {
+        "label": "Leaping Bunny: K18 Biomimetic Hairscience (certified since 2019; parent company not certified)",
+        "url": "https://www.leapingbunny.org/Web/Web/Shopping-Guide/Brand-Detail.aspx?BrandId=1538",
+        "kind": [
+          "cf",
+          "owner"
+        ]
+      },
+      {
+        "label": "K18: its help centre (\"vegan, cruelty-free beauty products\")",
+        "url": "https://k18-hair.gorgias.help/en-US/is-this-product-cruelty-free-450027",
+        "kind": [
+          "vegan"
+        ]
+      },
+      {
+        "label": "Sidley: K18 agrees to be acquired by Unilever (22 December 2023)",
+        "url": "https://www.sidley.com/en/newslanding/newsannouncements/2023/12/sidley-represents-haircare-brand-k18-in-its-acquisition-by-unilever",
+        "kind": [
           "owner"
         ]
       }

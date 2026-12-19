@@ -122,3 +122,5 @@ jobs:
         run: node scripts/test-front-read.js
       - name: Whole-site consistency check (brand verdicts match their notes, one text reader everywhere, no broken links)
         run: python3 scripts/site-check.py
+      - name: Every brand says the same thing everywhere (brand page, Brand check, scanner, search, Ask, swaps) and can be found by name
+        run: node scripts/audit-consistency.js

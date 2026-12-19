@@ -321,8 +321,29 @@
      "slug": "sukin",
      "cert": "leaping-bunny",
      "price": "£",
-     "note": "",
-     "where": []
+     "note": "Sukin says its whole range is vegan.",
+     "where": [
+      "Holland & Barrett"
+     ],
+     "product": "Micellar Cleansing Water, 250ml"
+    },
+    {
+     "brand": "Symbiosis London",
+     "slug": "symbiosis-london",
+     "cert": "peta",
+     "price": "££££",
+     "product": "Purifying & Imperfections Correcting Micellar Water",
+     "note": "A luxury one, £69. From its vegan-friendly range.",
+     "where": [
+      "Symbiosis website"
+     ],
+     "buy": [
+      {
+       "url": "https://www.awin1.com/cread.php?awinmid=112378&awinaffid=3063701&ued=https%3A%2F%2Fsymbiosis-skincare.com%2Fcollections%2Fvegan-friendly%2Fproducts%2Factivated-charcoal-propanediol-purifying-imperfections-correcting-micellar-water-669203926496",
+       "shop": "Symbiosis",
+       "paid": true
+      }
+     ]
     }
    ],
    "none": {
@@ -574,6 +595,24 @@
      "price": "££",
      "note": "Not everything is vegan, so check the label.",
      "where": []
+    },
+    {
+     "brand": "Symbiosis London",
+     "slug": "symbiosis-london",
+     "cert": "peta",
+     "price": "£",
+     "product": "Skintight Recovery Eye & Cheek Pads",
+     "note": "Pads rather than a cream, £8 for the essential pack. From its vegan-friendly range.",
+     "where": [
+      "Symbiosis website"
+     ],
+     "buy": [
+      {
+       "url": "https://www.awin1.com/cread.php?awinmid=112378&awinaffid=3063701&ued=https%3A%2F%2Fsymbiosis-skincare.com%2Fcollections%2Fvegan-friendly%2Fproducts%2Fcollagen-hyaluronic-acid-solo-2-1-eye-cheek-skintight-recovery-pads-essential-pack-5060762541178",
+       "shop": "Symbiosis",
+       "paid": true
+      }
+     ]
     }
    ],
    "none": {
@@ -1792,21 +1831,29 @@
      "slug": "bio-d",
      "cert": "leaping-bunny",
      "price": "£",
-     "note": "Everything they make is vegan.",
-     "where": []
+     "note": "About £5 to £6.60. Vegan Society approved.",
+     "where": [
+      "Ocado",
+      "Ethical Superstore"
+     ],
+     "product": "Concentrated Non-Bio Laundry Liquid, 1L (25 washes)"
     },
     {
      "brand": "Miniml",
      "slug": "miniml",
      "cert": "leaping-bunny",
      "price": "££",
-     "note": "Everything they make is vegan.",
-     "where": []
+     "note": "£24.99, about 15p a wash. Suitable for vegans.",
+     "where": [
+      "Ethical Superstore",
+      "Big Green Smile"
+     ],
+     "product": "Non-Bio Laundry Liquid, 5L refill (165 washes)"
     },
     {
      "brand": "Smol",
      "slug": "smol",
-     "cert": "peta",
+     "cert": "both",
      "price": "££",
      "note": "Everything they make is vegan.",
      "where": []

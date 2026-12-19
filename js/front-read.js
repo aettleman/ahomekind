@@ -402,6 +402,7 @@
 
   /* ---------------- the brand index ---------------- */
   var IDX = null;
+  var SHORT_SUFFIX = / (cosmetics|cosmetic|beauty|skincare|skin care|haircare|hair care|london|organics|organic|naturals|makeup|make up|paris|co|company|labs|botanicals|products|fragrances|laboratories|inc|ltd|international|professional)$/;
   function index(brands) {
     if (IDX && IDX.src === brands && IDX.n === brands.length) return IDX;
     var map = {};
@@ -413,6 +414,17 @@
         if (key.length < 3) return;
         (map[key] = map[key] || []).push({ b: b, words: toks.length, toks: toks, key: key, pkey: pkey, main: nm === b.name });
       });
+    });
+    /* The pack often shows the name without "Cosmetics", "London", "Skincare" (BPERFECT for BPerfect Cosmetics):
+       that shorter name counts too, but only when no other brand has it and it's distinctive (checked in match) */
+    brands.forEach(function (b) {
+      var w = plain(String(b.name).replace(/\(.*?\)/g, " ")).replace(/^the /, ""), s = w.replace(SHORT_SUFFIX, "");
+      if (s === w) return;
+      var toks = s.split(" ").filter(Boolean);
+      if (!toks.length || /^(of|the|and|for|by|n)$/.test(toks[toks.length - 1])) return;
+      var pkey = toks.join(""), key = canon(pkey);
+      if (pkey.length < 4 || map[key]) return;
+      map[key] = [{ b: b, words: toks.length, toks: toks, key: key, pkey: pkey, main: false, short: true }];
     });
     IDX = { src: brands, n: brands.length, map: map, keys: Object.keys(map) };
     return IDX;
@@ -498,7 +510,7 @@
         }
         key += w.k;
         var hits = idx.map[key];
-        if (hits) hits.forEach(function (e) { add(e, [i, i + n - 1], "exact"); });
+        if (hits) hits.forEach(function (e) { if (!(e.short && isCommon(e))) add(e, [i, i + n - 1], "exact"); });
       }
       // two names run together by the reader ("GARNIERNutrisse"): a distinctive name at the start of one word
       var t = toks[i];
@@ -534,6 +546,13 @@
       });
     }
     var all = Object.keys(c).map(function (s) { return c[s]; }).sort(function (a, b) { return b.score - a.score; });
+    /* A name read whole inside a longer brand name isn't another brand: "Tropic" in HAWAIIAN TROPIC, "Wild" in
+       wet n wild, "Essence" in Desert Essence, "Billie" in Billie Eilish */
+    all = all.filter(function (x) {
+      return !all.some(function (y) {
+        return y !== x && y.how === "exact" && y.span[0] <= x.span[0] && y.span[1] >= x.span[1] && y.span[1] - y.span[0] > x.span[1] - x.span[0];
+      });
+    });
     /* A short or everyday-word name ("all", "Bold") is only even asked about when it's big, clearly read, and the
        picture has other real words on it. Otherwise it's just a scrap read off a towel or the background. */
     var realWords = toks.filter(function (w) { return w.conf >= 70 && w.p.length >= 3 && (common[w.p] || common["*"]); }).length;

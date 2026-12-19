@@ -77,6 +77,7 @@
         (p.cert ? '<span class="ahk-cert">' + (CERT[p.cert] || esc(p.cert)) + '</span>' : '') +
         (p.price ? '<span class="ahk-sw-pr">' + esc(p.price) + '</span>' : '') +
       '</div>' +
+      (p.product ? '<p class="ahk-sw-prod">' + esc(p.product) + '</p>' : '') +
       (p.note ? '<p class="ahk-sw-d">' + esc(p.note) + '</p>' : '') +
       (where ? '<p class="ahk-sw-where">' + where + '</p>' : '') +
       buyHTML(p) +
@@ -110,11 +111,20 @@
 
   /* Only offer swaps when the scan is actually a problem. A certified result
      gets a short "nothing needed" line instead of a shopping list. */
+  /* same price or cheaper than the scanned brand, closest first (same rule as js/verdict.js swapFits) */
+  function band(p) { return /^\u00a3{1,4}$/.test(p || '') ? p.length : 0; }
+  function fitPicks(picks, price) {
+    var pb = band(price);
+    return (picks || []).filter(function (p) { var s = band(p.price); return pb ? (s > 0 && s <= pb) : s < 4; })
+      .sort(function (a, b) { var x = band(a.price), y = band(b.price); return (pb ? (pb - x) - (pb - y) : (x || 5) - (y || 5)); });
+  }
+
   function render(el, o) {
     if (!el) return null;
     el.innerHTML = '';
-    var type = matchType(o.product, o.categories, o.brand);
-    if (!type) return null;
+    var type0 = matchType(o.product, o.categories, o.brand);
+    if (!type0) return null;
+    var type = Object.assign({}, type0, { picks: fitPicks(type0.picks, o.price) });
 
     var fine = o.verdict === 'good' || o.verdict === 'check';
     var head = '<div class="ahk-ihd"><h2>Instead</h2><span>' +
@@ -193,6 +203,7 @@
     load: load,
     render: render,
     matchType: matchType,
+    fitPicks: fitPicks,
     tell: tell,
     get data() { return DATA; },
     set data(d) { DATA = d; }

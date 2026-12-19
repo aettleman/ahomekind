@@ -46,7 +46,12 @@ var CASES = [
   { n: "Superdrug hand cream, script logo read one letter out by the in-browser reader: 'Is it Superdrug?'", w: P([["STRENGTHENS", 89, 100], ["NAILS", 163, 99], ["&MOISTURISES", 70, 98], ["HANDS", 67, 97], ["Superdhrug", 61, 87], ["HAND& NAIL CREAM", 49, 98]]), state: "ask", top: "Superdrug" },
   { n: "Superdrug logo read cleanly: answered", w: P([["STRENGTHENS", 89, 100], ["NAILS", 163, 99], ["Superdrug", 61, 92], ["HAND& NAIL CREAM", 49, 98]]), state: "sure", top: "Superdrug" },
   { n: "In-browser reader, unsure of the brand word (conf 72): ask", w: P([["GARNIER", 140, 72], ["Nutrisse", 180, 60], ["Permanent haircolour", 99, 91]]), state: "ask", top: "Garnier" },
-  { n: "Revolution make-up: 'Revolution' is an everyday word, big and make-up words fit", w: W([["Revolution", 100], ["IRL Filter Foundation", 30]]), state: "sure", top: "Revolution Beauty" }
+  { n: "Revolution make-up: 'Revolution' is an everyday word, big and make-up words fit", w: W([["Revolution", 100], ["IRL Filter Foundation", 30]]), state: "sure", top: "Revolution Beauty" },
+  { n: "BPerfect lip liner: the pack says BPERFECT, the list says BPerfect Cosmetics", w: P([["BPERFECT", 100, 97], ["Lip liner", 30, 95]]), state: "sure", top: "BPerfect Cosmetics" },
+  { n: "Hawaiian Tropic sun cream: never Tropic Skincare", w: P([["HAWAIIAN TROPIC", 80, 97], ["sun cream SPF 30", 30, 95]]), state: "sure", top: "Hawaiian Tropic" },
+  { n: "Tropic Skincare: the pack just says Tropic", w: P([["Tropic", 90, 97], ["skin smoothie", 30, 95]]), state: "sure", top: "Tropic Skincare" },
+  { n: "Desert Essence: not asked about essence", w: P([["Desert Essence", 70, 97], ["shampoo", 30, 95]]), state: "sure", top: "Desert Essence" },
+  { n: "Billie Eilish perfume: not the razor brand Billie", w: P([["Billie Eilish", 70, 97], ["eau de parfum", 20, 95]]), state: "sure", top: "Billie Eilish Fragrances" }
 ];
 var bad = 0;
 CASES.forEach(function (c) {

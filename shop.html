@@ -24,6 +24,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="A Home Kind">
+<style>.k-picks-lead{font-size:14px;margin:4px 0 0}.k-picks-note{font-size:12.5px;opacity:.8;margin:18px 0 0}.k-pc .ahk-paid{display:block;font-size:10.5px;color:#6A535D;letter-spacing:.04em;text-transform:uppercase;margin-top:3px}.k-pc .k-pc-img .pk{height:100%}</style>
 </head>
 <body>
 <a href="#main" class="skip-link">skip to content</a>
@@ -47,6 +48,7 @@
 <div class="k-stabs" role="tablist" aria-label="Shop sections">
 <button type="button" role="tab" class="on" data-panel="hk" aria-selected="true"><b class="t-hk">a home kind<em>.</em></b><small>collection</small></button>
 <button type="button" role="tab" class="lou" data-panel="lou" aria-selected="false"><b class="t-lou">Lou Lawrence</b><small>collection</small></button>
+<button type="button" role="tab" class="picks" data-panel="picks" aria-selected="false"><b>Cruelty-free</b><small>picks</small></button>
 </div>
 <section class="k-merch k-spanel" id="panel-hk" role="tabpanel" aria-label="a home kind collection">
 <ul class="k-tags2 k-tags-top"><li><i style="background:#F5BA82"></i>100% organic cotton fabric</li><li><i style="background:#9DBF98"></i>Vegan and cruelty free</li><li><i style="background:#8FB8DE"></i>Environmentally friendly</li></ul>
@@ -66,6 +68,7 @@
 </div>
 <div class="k-mcta k-mcta-bottom"><a class="k-mbtn" href="https://ahomekind.teemill.com/collection/all-products/" target="_blank" rel="noopener">Shop the collection <span aria-hidden="true">&rarr;</span></a></div>
 </section>
+<section class="k-spanel" id="panel-picks" role="tabpanel" aria-label="Cruelty-free picks" hidden><p class="k-picks-lead">Products I&rsquo;d swap to: each from a brand certified cruelty-free, and vegan.</p><div class="k-pgrid"><a class="k-pc" data-slug="symbiosis-london" href="https://www.awin1.com/cread.php?awinmid=112378&awinaffid=3063701&ued=https%3A%2F%2Fsymbiosis-skincare.com%2Fcollections%2Fvegan-friendly%2Fproducts%2Fcollagen-hyaluronic-acid-solo-2-1-eye-cheek-skintight-recovery-pads-essential-pack-5060762541178" target="_blank" rel="sponsored nofollow noopener"><span class="k-pc-img"><span class="ahk-stamp tier-good k-pc-stamp" title="Cruelty-free (PETA) and vegan" aria-label="Cruelty-free (PETA) and vegan"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18c-1-7 3-12 13-13 .5 9-4 14-11 13.5"/><path d="M6 18c2-3 5-6 8-7.5"/></svg></span><span class="pk jar" style="--c:#F6C9B8;--cap:#3A1F3D"><i></i></span></span><b>Symbiosis London</b><span>Eye &amp; cheek pads &middot; &pound;8</span><span class="ahk-paid">paid link</span></a><a class="k-pc" data-slug="symbiosis-london" href="https://www.awin1.com/cread.php?awinmid=112378&awinaffid=3063701&ued=https%3A%2F%2Fsymbiosis-skincare.com%2Fcollections%2Fvegan-friendly%2Fproducts%2Factivated-charcoal-propanediol-purifying-imperfections-correcting-micellar-water-669203926496" target="_blank" rel="sponsored nofollow noopener"><span class="k-pc-img"><span class="ahk-stamp tier-good k-pc-stamp" title="Cruelty-free (PETA) and vegan" aria-label="Cruelty-free (PETA) and vegan"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18c-1-7 3-12 13-13 .5 9-4 14-11 13.5"/><path d="M6 18c2-3 5-6 8-7.5"/></svg></span><span class="pk bottle" style="--c:#8FB3D9;--cap:#3A1F3D"><i></i></span></span><b>Symbiosis London</b><span>Micellar water &middot; &pound;69</span><span class="ahk-paid">paid link</span></a></div><p class="k-picks-note">These are paid links: if you buy through one I may earn a small commission, at no extra cost to you. It never changes a brand&rsquo;s answer. <a href="how-this-site-is-funded.html">How this site is funded</a>.</p></section>
 <section class="k-spanel k-lou" id="panel-lou" role="tabpanel" aria-label="Lou Lawrence collection" hidden>
 <div class="k-lou-head"><img class="k-lou-port" src="images/lou-lawrence.jpg" alt="Lou Lawrence" width="60" height="60"><div><h2>Lou Lawrence collection</h2><span class="k-lou-soon">coming soon</span></div></div>
 <p class="k-lou-hand">warm characters from everyday moments</p>
@@ -83,11 +86,11 @@
   var btns=document.querySelectorAll('.k-stabs button');
   function show(id){
     btns.forEach(function(b){ var on=b.dataset.panel===id; b.classList.toggle('on',on); b.setAttribute('aria-selected',on?'true':'false'); });
-    ['hk','lou'].forEach(function(k){ var el=document.getElementById('panel-'+k); if(el) el.hidden=(k!==id); });
+    ['hk','lou','picks'].forEach(function(k){ var el=document.getElementById('panel-'+k); if(el) el.hidden=(k!==id); });
   }
   btns.forEach(function(b){ b.addEventListener('click',function(){ show(b.dataset.panel); history.replaceState(null,'',b.dataset.panel==='hk'?location.pathname:'#'+b.dataset.panel); }); });
   var h=location.hash.replace('#','');
-  if(h==='lou') show(h);
+  if(h==='lou'||h==='picks') show(h);
 })();
 </script>
 </body>

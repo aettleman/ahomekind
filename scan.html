@@ -20,7 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/app.css?v=9">
 <link rel="stylesheet" href="css/brand-logo.css?v=1">
-<link rel="stylesheet" href="css/swaps.css?v=2">
+<link rel="stylesheet" href="css/swaps.css?v=3">
 <link rel="manifest" href="manifest.json?v=2">
 <meta name="theme-color" content="#3A1F3D">
 <link rel="icon" href="favicon.ico?v=2" sizes="any"><link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
@@ -861,8 +861,8 @@ body.scan-result-page .scan-again-wrap { text-align:left; margin:0 0 4px; }
 <script src="js/site.js?v=11"></script>
 <script src="js/ingredient-match.js?v=1"></script>
 <script src="js/vendor/zxing-0.23.0.min.js"></script>
-<script src="js/front-read.js?v=4"></script>
-<script src="js/scanner.js?v=5"></script>
+<script src="js/front-read.js?v=5"></script>
+<script src="js/scanner.js?v=6"></script>
 <script>
 var BRANDS = [
 {match:["e.l.f","elf cosmetics"], name:"e.l.f. Cosmetics", tier:"good", note:"Independently owned, PETA and Vegan Society certified."},
@@ -888,7 +888,7 @@ var BRANDS = [
 {match:["l'oreal","loreal","elvive","elseve","revitalift","infallible","true match","casting creme gloss","magic retouch","age perfect","men expert","studio line"], name:"L'Oréal", tier:"bad", note:"The world's largest cosmetics company. Sells into mainland China, where animal testing can still be legally required, and has lobbied against a full EU testing ban. Parent company of Maybelline, Garnier, Redken, NYX and more. Recognised here by product-line names too (Elvive, Revitalift, Infallible and others), since the L'Oréal name doesn't always appear on the front of the pack."},
 {match:["garnier","ambre solaire","belle color","ultimate blends","fructis","nutrisse","moisture bomb","skinactive"], name:"Garnier", tier:"warn", note:"Leaping Bunny certified, owned by LOreal."},
 {match:["no7","no.7","no 7","no seven","number 7","number seven"], name:"No7", tier:"unverified", note:"No7 says it doesn't test on animals, but it isn't certified by Leaping Bunny / Cruelty Free International or PETA, so nobody independent has checked. Owned by Walgreens Boots Alliance, which isn't cruelty-free."},
-{match:["boots"], name:"Boots own brand", tier:"check", note:"Many Boots own-brand beauty ranges are Leaping Bunny approved, including Botanics, Boots Ingredients, Soltan, Tea Tree & Witch Hazel and Boots Vitamin C. Not every Boots product is, and No7 isn't certified - look for the Leaping Bunny logo on the pack."},
+{match:["boots"], name:"Boots", tier:"check", note:"Many Boots own-brand beauty ranges are Leaping Bunny approved, including Botanics, Boots Ingredients, Soltan, Tea Tree & Witch Hazel and Boots Vitamin C. Not every Boots product is, and No7 isn't certified - look for the Leaping Bunny logo on the pack."},
 {match:["simple"], name:"Simple", tier:"warn", note:"PETA certified, owned by Unilever."},
 {match:["the ordinary"], name:"The Ordinary", tier:"warn", note:"PETA certified. Owned by Estée Lauder, which isn't cruelty-free."},
 {match:["drunk elephant"], name:"Drunk Elephant", tier:"warn", note:"Leaping Bunny certified itself, but owned by Shiseido, which isn't cruelty-free."},
@@ -1045,15 +1045,34 @@ function findBrand(text, fromName){
 var w = wordsOf(text);
 if(w.length < 3) return null;
 if(fromName) w = " " + w.trim().split(" ").slice(0, 4).join(" ") + " ";   // a brand leads a product name
+/* A brand's exact name (or other name) always wins: "Wet n Wild" is Wet n Wild, never Wild */
+if(!fromName){ var ex = findExactFull(text); if(ex) return ex; }
+var hand = null, handLen = 0;
 for(var i=0;i<BRANDS.length;i++){
 for(var j=0;j<BRANDS[i].match.length;j++){
 var m = wordsOf(BRANDS[i].match[j]);
 if(m.length < 3) continue;
 if(fromName && COMMON_WORD_BRANDS.indexOf(m.trim()) !== -1) continue;
-if(fromName ? w.indexOf(m) === 0 : w.indexOf(m) !== -1) return BRANDS[i];
+if((fromName ? w.indexOf(m) === 0 : w.indexOf(m) !== -1) && m.trim().length > handLen){ hand = BRANDS[i]; handLen = m.trim().length; }
 }
 }
-return findInFullList(text, fromName);
+var full = findInFullList(text, fromName);
+/* the longer name wins ("Desert Essence" over Essence, "China Glaze" over Glaze) */
+if(full && hand && wordsOf(String(full.name).replace(/\(.*?\)/g, " ")).trim().length > handLen) return full;
+return hand || full;
+}
+function findExactFull(text){
+if(!AHK_ALL || !AHK_ALL.length) return null;
+var k = normalizeSearch(text), k2 = normalizeSearch(String(text || "").replace(/^\s*the\s+/i, ""));
+if(!k) return null;
+/* its own name first, then other names ("Montagne Jeunesse" is its own page, also another name of 7th Heaven) */
+for(var pass=0;pass<2;pass++){
+for(var i=0;i<AHK_ALL.length;i++){
+var b = AHK_ALL[i], names = pass ? (b.aliases || []) : [b.name, String(b.name || "").replace(/\(.*?\)/g, " ")];
+for(var j=0;j<names.length;j++){ var n = normalizeSearch(names[j]); if(n && (n === k || n === k2 || normalizeSearch(String(names[j]).replace(/^\s*the\s+/i, "")) === k2)) return b; }
+}
+}
+return null;
 }
 /* The hand-written list above is only there for sub-brand names (Elvive is L'Oreal). Its verdicts
    are replaced by the main brand list as soon as that loads, so the scanner and the brand search
@@ -1106,6 +1125,20 @@ var nm = " " + String(AHK_ALL[i].name || "").normalize('NFD').replace(/[\u0300-\
 var L = nm.trim().length;
 if(fromName && (L < 4 || COMMON_WORD_BRANDS.indexOf(nm.trim()) !== -1 || words.indexOf(nm) !== 0)) continue;
 if(L > bestLen && ((L >= 4 && words.indexOf(nm) !== -1) || (L >= 2 && words.indexOf(nm) === 0))){ best = AHK_ALL[i]; bestLen = L; }
+}
+/* Typed or given without the end of the name ("Bperfect" for BPerfect Cosmetics, "Iconic" for Iconic London):
+   the one brand whose name starts with it and only adds "Cosmetics", "London", "Skincare" and the like */
+if(!fromName){
+var tw = words.trim(), pre = [], tidy = [];
+var SUF = /^(cosmetics|cosmetic|beauty|skincare|skin care|haircare|hair care|london|organics|organic|naturals|makeup|make up|paris|co|company|labs|botanicals|products|fragrances|laboratories|inc|ltd|international|professional)$/;
+if(tw.replace(/ /g, "").length >= 4){
+for(i=0;i<AHK_ALL.length;i++){
+var pn = String(AHK_ALL[i].name || "").replace(/\(.*?\)/g, " ").normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().replace(/^the /, "");
+if(pn.indexOf(tw + " ") === 0){ pre.push(AHK_ALL[i]); if(SUF.test(pn.slice(tw.length + 1))) tidy.push(AHK_ALL[i]); }
+}
+if(tidy.length === 1 && (!best || tw.length > bestLen)) return tidy[0];
+if(!best && pre.length === 1) return pre[0];
+}
 }
 return best;
 }
@@ -1427,7 +1460,7 @@ var ANS_ICON = {
 /* "Vegan?" in the scanner opens the barcode view with ?ask=vegan: the vegan answer is then the big one */
 var ANS_ASK = (function(){ try { return new URLSearchParams(location.search).get("ask") || ""; } catch(e){ return ""; } })();
 var ANS_Q = {
-  cf: '<svg viewBox="18 28 62 62" fill="currentColor" aria-hidden="true"><path d="M54.6 50.5C51.3 43.5 49.9 36 51.4 31.6c1.4-2.2 4.3-.4 5.6 3.4 1.5 4.4 1.9 10 1.4 15.2Z"/><path d="M58.2 49.4c.9-6.5 3-12.6 5.6-15.4 1.8-1.7 3.6.3 3.1 3.5-.7 4.4-3.3 9.2-6.2 13.2Z"/><path d="M33.5 88c-1.6-10.8 2.4-20.2 10.6-24.6 3.8-2 6.6-2.9 8.1-5.6.6-4 2.6-7.8 6.6-8.6 4-.8 7.6 1.6 8.7 5.2.5 1.6-.2 2.6-1.2 3.4-1.5 1.1-3.6 1.6-5.2 2.8-1.4 1.1-1.8 2.9-1.2 5.2 1 3.8 2.9 7.9.8 12.4-.8 1.8-2.3 3.1-2.1 5.2.2 1.6 1.4 3 1.3 4.4Z"/><circle cx="34.2" cy="83.2" r="4.1"/></svg>Cruelty-free?',
+  cf: '<svg viewBox="18 28 62 62" fill="currentColor" aria-hidden="true"><path d="M54.6 50.5C51.3 43.5 49.9 36 51.4 31.6c1.4-2.2 4.3-.4 5.6 3.4 1.5 4.4 1.9 10 1.4 15.2Z"/><path d="M58.2 49.4c.9-6.5 3-12.6 5.6-15.4 1.8-1.7 3.6.3 3.1 3.5-.7 4.4-3.3 9.2-6.2 13.2Z"/><path d="M33.5 88c-1.6-10.8 2.4-20.2 10.6-24.6 3.8-2 6.6-2.9 8.1-5.6.3-2.6 1-5.3 2.4-7.3 1.2-.9 2.7-1.2 4.2-1.3 4-.8 7.6 1.6 8.7 5.2.5 1.6-.2 2.6-1.2 3.4-1.5 1.1-3.6 1.6-5.2 2.8-1.4 1.1-1.8 2.9-1.2 5.2 1 3.8 2.9 7.9.8 12.4-.8 1.8-2.3 3.1-2.1 5.2.2 1.6 1.4 3 1.3 4.4Z"/><circle cx="34.2" cy="83.2" r="4.1"/></svg>Cruelty-free?',
   veg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19l8-8"/></svg>Vegan?'
 };
 var ANS_LEAF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18c-1-7 3-12 13-13 .5 9-4 14-11 13.5"/><path d="M6 18c2-3 5-6 8-7.5"/></svg>';
@@ -1507,7 +1540,7 @@ function vegAnswer(v, res){
   var nm = escapeAttr(v.name), a;
   if(res && res !== "checking" && res.animal.length) a = { state: "no", word: "No", sub: "Animal ingredients", html: '<p>Contains ' + ansNames(res.animal) + '.</p>' };
   else if(v.brandCert || v.certLabel) a = { state: "yes", word: "Yes", sub: "Certified", html: '<p>' + (v.brandCert ? nm + '&rsquo;s whole range is certified vegan' + (v.cert ? ' (' + escapeAttr(v.cert) + ')' : '') + '.' : 'The product database lists a certified vegan logo on this pack.') + '</p>' };
-  else if(v.brandFull) a = { state: "says", word: "Says so", sub: "Its own word, not certified", html: '<p>' + nm + ' says its whole range is vegan. It isn&rsquo;t certified.</p>' };
+  else if(v.brandFull) a = { state: "says", word: "Says so", sub: "Its own word", html: '<p>' + nm + ' says its products are vegan. That&rsquo;s its own word: I haven&rsquo;t found a vegan certification.</p>' };
   else if(v.vegLabel) a = { state: "says", word: "Says so", sub: "Labelled vegan", html: '<p>The product database says this pack is labelled vegan.</p>' };
   else if(v.packVegan) a = { state: "says", word: "Says so", sub: "Says vegan on the pack", html: '<p>The pack says it&rsquo;s vegan. That&rsquo;s the brand&rsquo;s own claim, not a certification on my list.</p>' };
   else if(res === "checking") a = { state: "wait", word: "Checking", sub: "Reading the ingredients", html: '<p>Checking the ingredients&hellip;</p>' };
@@ -1525,8 +1558,9 @@ function fillSwapChips(name, brandText, brand, categories){
   var box = el("ansSwaps");
   if(!box || !brand) return;
   var picks = [];
-  try { var t = window.AHK && AHK.swaps && AHK.swaps.matchType(name, categories, brandText || brand.name); if(t && t.picks) picks = t.picks.map(function(p){ return { name: p.brand, slug: p.slug }; }); } catch(e){}
   var rec = fullRecord(brand), ck = FRONT_NOW && FRONT_NOW.categoryKey;
+  /* same price or cheaper than this brand (js/swaps.js fitPicks) */
+  try { var t = window.AHK && AHK.swaps && AHK.swaps.matchType(name, categories, brandText || brand.name); if(t && t.picks) picks = (AHK.swaps.fitPicks ? AHK.swaps.fitPicks(t.picks, (rec || {}).price) : t.picks).map(function(p){ return { name: p.brand, slug: p.slug }; }); } catch(e){}
   if(rec && ck && (rec.category || []).indexOf(ck) !== -1 && (rec.category || []).length > 1) rec = Object.assign({}, rec, { category: [ck], alternatives: [] });
   if(!picks.length && window.AHKSwap && AHKSwap.findAlternatives){ try { picks = AHKSwap.findAlternatives(AHK_ALL, rec, 3).map(function(b){ return { name: b.name, slug: b.slug }; }); } catch(e){} }
   picks = picks.filter(function(p){ return p.name; }).slice(0, 3);
@@ -1769,7 +1803,7 @@ showResultCard();
 resultOnly();
 if(brand && brand.tier !== "good" && brand.tier !== "check" && window.AHKSwap) AHKSwap.render(el("swapSection"), brand);
 // "Instead": product-type swaps (data/swaps.json). Renders nothing unless the product type is recognised.
-if(brand && window.AHK && AHK.swaps){ try { AHK.swaps.load('data/swaps.json').then(function(){ fillSwapChips(name, brandText, brand, categories); AHK.swaps.render(el("instead"), { product: name, brand: brandText || brand.name, verdict: brand.tier, categories: categories }); }); } catch(e){ fillSwapChips(name, brandText, brand, categories); } }
+if(brand && window.AHK && AHK.swaps){ try { AHK.swaps.load('data/swaps.json').then(function(){ fillSwapChips(name, brandText, brand, categories); AHK.swaps.render(el("instead"), { product: name, brand: brandText || brand.name, verdict: brand.tier, categories: categories, price: ((fullRecord(brand) || {}).price || "") }); }); } catch(e){ fillSwapChips(name, brandText, brand, categories); } }
 else if(brand) fillSwapChips(name, brandText, brand, categories);
 if(brand) wireShareWidget("share1", brand);
 if(!brand) wireBrandLookup();
@@ -2320,8 +2354,8 @@ show();
 }
 })();
 </script>
-<script src="js/swaps.js?v=2"></script>
-<script src="js/swap.js?v=1"></script>
+<script src="js/swaps.js?v=3"></script>
+<script src="js/swap.js?v=2"></script>
 <script>
 /* The installed app should open on the home page. iOS often saves the page
    that was showing when it was added, ignoring the manifest's start_url, so

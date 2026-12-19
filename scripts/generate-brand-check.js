@@ -15,6 +15,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const V = require('../js/verdict.js');   // one answer everywhere (section 120)
 
 const ROOT = path.join(__dirname, '..');
 const DATA_PATH = path.join(ROOT, 'data', 'brands.json');
@@ -58,6 +59,8 @@ const CATEGORY_MAP = {
   'dental': 'mouth-care',
   'household-cleaning': 'household',
   'laundry': 'household',
+  'paper-hygiene': 'hygiene',
+  'hygiene': 'hygiene',
   'paper-hygiene': 'hygiene',
   'hygiene': 'hygiene',
   'paper-hygiene': 'hygiene',
@@ -306,8 +309,8 @@ function renderCard(brand) {
       ? '<p class="parent-test-flag good">&#127807; parent company doesn\'t test on animals</p>'
       : '<p class="parent-test-flag unverified">&#128269; parent company\'s testing policy is also unverified</p>';
   }
-  return '<div class="' + cardClass + '" data-category="' + dataCategory + '"' + (dataRegion ? ' data-region="' + dataRegion + '"' : '') + (/^\u00a3{1,4}$/.test(brand.price || '') ? ' data-price="' + brand.price.length + '"' : '') + (brand.veganBasis === 'certified' ? ' data-vegcert="1"' : '') + (brand.veganBasis === 'brand' ? ' data-vegsays="1"' : '') + (brand.certs && brand.certs.vs ? ' data-vs="1"' : '') + (brand.aliases && brand.aliases.length ? ' data-aliases="' + String(brand.aliases.join(' ')).replace(/["<>&]/g, '') + '"' : '') + '>' +
-    '<p class="' + ratingClass + '">' + tier.emoji + ' ' + (brand.tier === 'unverified' && brand.claim ? 'says it\'s cruelty-free, not certified' : tier.label) + '</p>' +
+  return '<div class="' + cardClass + '" data-category="' + dataCategory + '"' + (dataRegion ? ' data-region="' + dataRegion + '"' : '') + (/^\u00a3{1,4}$/.test(brand.price || '') ? ' data-price="' + brand.price.length + '"' : '') + (brand.veganBasis === 'certified' ? ' data-vegcert="1"' : '') + (brand.veganBasis === 'brand' ? ' data-vegsays="1"' : '') + ' data-veg="' + V.vegan(brand) + '"' + (brand.certs && brand.certs.vs ? ' data-vs="1"' : '') + (brand.aliases && brand.aliases.length ? ' data-aliases="' + String(brand.aliases.join(' ')).replace(/["<>&]/g, '') + '"' : '') + '>' +
+    '<p class="' + ratingClass + '">' + tier.emoji + ' ' + V.cardLabel(brand) + '</p>' +
     '<h3>' + nameHtml + '</h3>' +
     '<p>' + escapeHtml(brand.note) + '</p>' + parentNote + '</div>';
 }

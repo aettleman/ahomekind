@@ -10,6 +10,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const V = require('../js/verdict.js');   // one answer everywhere (section 120)
 
 const ROOT = path.join(__dirname, '..');
 const DATA_PATH = path.join(ROOT, 'data', 'brands.json');
@@ -88,8 +89,11 @@ function renderSources(b) {
 }
 function renderLinks(links) {
   if (!links || links.length === 0) return '';
-  const rows = links.map(function(l){ return '<a href="' + escapeHtml(l.url) + '" target="_blank" rel="noopener">' + escapeHtml(l.label || l.url) + '</a>'; }).join(' &middot; ');
-  return '<p class="section-label">where to buy</p>\n<p style="font-size:13.5px;">' + rows + '</p>';
+  const live = links.filter(function(l){ return l && l.url && l.active !== false; });
+  if (!live.length) return '';
+  const rows = live.map(function(l){ return l.affiliate ? '<a class="k-buy" href="' + escapeHtml(l.url) + '" target="_blank" rel="sponsored nofollow noopener">' + escapeHtml(l.label || l.url) + ' &rarr;</a> <span style="font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:.7">paid link</span>' : '<a href="' + escapeHtml(l.url) + '" target="_blank" rel="noopener">' + escapeHtml(l.label || l.url) + '</a>'; }).join(' &middot; ');
+  const paid = live.some(function(l){ return l.affiliate; });
+  return '<p class="section-label">where to buy</p>\n<p style="font-size:13.5px;">' + rows + '</p>' + (paid ? '<p style="font-size:12.5px;opacity:.8;margin-top:4px;">If you buy through a paid link I may earn a small commission, at no extra cost to you. It never changes a brand\'s answer.</p>' : '');
 }
 
 // Round stamp icons, shared with brand-check.html's rows -- leaf for
@@ -136,18 +140,7 @@ function cfAnswer(brand) {
   return 'Not confirmed. I couldn\'t find a cruelty-free certification or an animal testing policy for ' + n + '.';
 }
 // "Is X vegan?"
-function veganAnswer(brand) {
-  const n = escapeHtml(brand.name);
-  let a;
-  if (brand.vegan === 'full') a = brand.veganBasis === 'certified' ? 'Yes. ' + n + ' is certified vegan by ' + escapeHtml(brand.veganCert || 'a vegan certifier') + '.'
-    : brand.veganBasis === 'brand' ? n + ' says its products are vegan, but that isn\'t certified.' : 'Not confirmed yet.';
-  else if (brand.certs && brand.certs.vs) a = 'Yes, for the products it has registered with The Vegan Society: the Vegan Trademark means vegan. Look for the sunflower logo on the pack.';
-  else if (brand.vegan === 'partial') a = 'Not everything. Some of ' + n + '\'s products are vegan and some aren\'t, so check the label.' + (brand.veganCert ? ' Some are certified by ' + escapeHtml(brand.veganCert) + '.' : '');
-  else if (brand.vegan === 'no') a = 'No. ' + n + ' isn\'t vegan.';
-  else a = 'Not confirmed yet. I haven\'t been able to check whether ' + n + ' is vegan.';
-  if (brand.tier === 'bad' && (brand.vegan === 'full' || brand.vegan === 'partial')) a += ' A vegan product still isn\'t cruelty-free if the company tests on animals.';
-  return a;
-}
+function veganAnswer(brand) { return V.veganAnswer(brand); }
 function testAnswer(brand) {
   if (brand.answer) return escapeHtml(brand.answer);
   const n = escapeHtml(brand.name), p = brand.parentCompany ? escapeHtml(brand.parentCompany) : null;
@@ -229,13 +222,14 @@ function buildSwaps(brand, allBrands) {
   if (!cat) return '';
   const pool = allBrands.filter(function(b){
     if (b.slug === brand.slug) return false;
-    if (b.tier !== 'good' && b.tier !== 'check' && !(b.tier === 'unverified' && b.claim)) return false;
+    if (b.tier !== 'good' && b.tier !== 'check') return false;   // certified only
+    if (!V.swapFits(brand, b)) return false;   // same price or cheaper (section 121)
     if (cat && b.category && b.category.indexOf(cat) === -1) return false;
     return true;
   });
   // Prefer brands with a known price and an independent owner: the kind of
   // swap someone can actually pick up in a UK shop.
-  pool.sort(function(x, y){ return ((y.price ? 2 : 0) + (y.parentCompany ? 0 : 1) + (y.tier === 'good' ? 1 : 0) - (y.tier === 'unverified' ? 5 : 0)) - ((x.price ? 2 : 0) + (x.parentCompany ? 0 : 1) + (x.tier === 'good' ? 1 : 0) - (x.tier === 'unverified' ? 5 : 0)); });
+  pool.sort(function(x, y){ return (V.swapRank(brand, x) - V.swapRank(brand, y)) * 100 + ((y.price ? 2 : 0) + (y.parentCompany ? 0 : 1) + (y.tier === 'good' ? 1 : 0) - (y.tier === 'unverified' ? 5 : 0)) - ((x.price ? 2 : 0) + (x.parentCompany ? 0 : 1) + (x.tier === 'good' ? 1 : 0) - (x.tier === 'unverified' ? 5 : 0)); });
   const top = pool.slice(0, 12);
   if (!top.length) return '';
   const h = hashOf(brand.slug);
@@ -257,10 +251,7 @@ function renderBrandPage(brand) {
   const title = pageTitle(brand);
   const description = pageDescription(brand);
   const canonical = SITE_URL + '/brands/' + brand.slug;
-  const veganLine = brand.vegan === 'full' ? (brand.veganBasis === 'certified' ? 'Vegan, certified by ' + escapeHtml(brand.veganCert || 'a vegan certifier') : brand.veganBasis === 'brand' ? "Says it's vegan, not certified" : 'not yet confirmed')
-    : brand.vegan === 'partial' ? (brand.veganCert ? 'varies by product (some certified by ' + escapeHtml(brand.veganCert) + ')' : 'varies by product')
-    : brand.vegan === 'no' ? 'not vegan'
-    : (brand.uncheckedOn ? 'not checked yet (as of ' + brand.uncheckedOn + ')' : 'not yet confirmed');
+  const veganLine = V.veganLine(brand);
   const veganPillClass = brand.vegan === 'full' ? 'vegan-yes'
     : brand.vegan === 'partial' ? 'vegan-partial'
     : 'vegan-unknown';
@@ -347,7 +338,7 @@ function renderBrandPage(brand) {
   lines.push('<div class="k-bp-grid"><div class="k-bp-l">');
   lines.push('<div class="bp">' + (hasLogo ? '<div class="k-arch-box has-logo"><img src="../../images/brand-logos/' + brand.slug + '.png" alt="' + escapeHtml(brand.name) + ' logo" width="132" height="96" loading="lazy"></div>' : '<div class="k-arch-box" style="background:' + TIER_WASH[brand.tier === 'unknown' ? 'unverified' : brand.tier] + '">' + pkHtml(brand) + '</div>') + '<div><p class="k-kick bp-k">' + catLabel + '</p><h1>' + escapeHtml(brand.name) + '</h1><p>' + certLine(brand) + '</p></div></div>');
   lines.push('<div class="vcard tier-' + tier.className + '"><div class="bigst"><span>' + (brand.tier === 'unverified' && brand.claim ? '<b>says</b>CF' : (STAMP_TEXT[brand.tier] || STAMP_TEXT.unverified)) + '</span></div>');
-  lines.push('<h2>' + (brand.tier === 'unverified' && brand.claim ? CLAIM_HEADLINE : (brand.uncheckedOn && brand.tier === 'check' && (!brand.vegan || brand.vegan === 'unknown') ? 'Cruelty-free. Vegan status not checked yet.' : (VERDICT_HEADLINE[brand.tier] || VERDICT_HEADLINE.unverified))) + '</h2>');
+  lines.push('<h2>' + V.headline(brand) + '</h2>');
   if (brand.tier !== 'good' && brand.tier !== 'check') lines.push('<p>' + escapeHtml(brand.note) + '</p>');
   if (parentTestFlag) lines.push(parentTestFlag);
   lines.push('</div>');
@@ -380,6 +371,8 @@ function renderBrandPage(brand) {
 
   return lines.join('\n');
 }
+
+
 
 
 
