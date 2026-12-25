@@ -54560,5 +54560,62 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "nail-hq",
+    "name": "Nail HQ",
+    "aliases": [
+      "NailHQ"
+    ],
+    "tier": "check",
+    "note": "PETA lists Nail HQ as cruelty-free. It says its nail treatments and polishes are vegan friendly (its own word: I haven't found a vegan certificate). Made for Invogue Ltd, a UK company.",
+    "category": [
+      "makeup-beauty"
+    ],
+    "region": "",
+    "parentCompany": "Invogue Ltd",
+    "certs": {
+      "lb": false,
+      "peta": true
+    },
+    "vegan": "full",
+    "veganBasis": "brand",
+    "veganConfidence": "medium",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-25",
+    "sources": [
+      {
+        "label": "PETA: lists Nail HQ (Bespoke Europe) as cruelty-free",
+        "url": "https://crueltyfree.peta.org/company/nail-hq-bespoke-europe/",
+        "kind": [
+          "cf"
+        ]
+      },
+      {
+        "label": "Invogue's own shop: Nail HQ cuticle oil (\"PETA Approved, Cruelty-Free & Vegan Friendly\")",
+        "url": "https://soinvogue.com/product/nail-hq-cuticle-oil/",
+        "kind": [
+          "cf",
+          "vegan"
+        ]
+      },
+      {
+        "label": "Scratch magazine: the people behind Nail HQ, its treatments \"are vegan, cruelty-free\" (25 Feb 2021)",
+        "url": "https://www.scratchmagazine.co.uk/feature/behind-the-brand-meet-the-mind-behind-nail-hq",
+        "kind": [
+          "vegan"
+        ]
+      },
+      {
+        "label": "Morrisons: Nail HQ strengthener, manufactured for Invogue Ltd",
+        "url": "https://groceries.morrisons.com/products/nail-hq-essentials-strengthener-633540011",
+        "kind": [
+          "owner"
+        ]
+      }
+    ]
   }
 ]

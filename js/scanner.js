@@ -314,6 +314,10 @@
   function startDecoding() {
     if (timer || !(mode === "front" || mode === "barcode")) return;
     done = false; tries = 0; openedAt = Date.now();
+    readers();
+    timer = setInterval(tick, 260);
+  }
+  function readers() {
     if (!detector && window.BarcodeDetector) {
       try { detector = new window.BarcodeDetector({ formats: FORMATS }); } catch (x) { detector = null; }
     }
@@ -324,8 +328,43 @@
       hints.set(ZXing.DecodeHintType.TRY_HARDER, true);
       zx.setHints(hints);
     }
-    timer = setInterval(tick, 260);
   }
+  /* ---------- a photo of the barcode ----------
+     Someone who photographs the barcode instead of the front still gets their answer (Ash, 25 Dec): the photo is
+     checked for a barcode first, then for the numbers printed under one. */
+  function barcodeDigits(d) {   // 8, 12 or 13 digits whose last one checks out
+    if (!/^(\d{8}|\d{12}|\d{13})$/.test(d)) return false;
+    for (var i = d.length - 2, s = 0, w = 3; i >= 0; i--, w = 4 - w) s += +d.charAt(i) * w;
+    return (10 - s % 10) % 10 === +d.charAt(d.length - 1);
+  }
+  function codeIn(c) {
+    readers();
+    var first = detector ? detector.detect(c).then(function (r) { return r && r.length ? String(r[0].rawValue || "") : ""; }).catch(function () { return ""; }) : Promise.resolve("");
+    return first.then(function (code) {
+      if (code || !zx) return code;
+      var W = c.width, H = c.height, t = document.createElement("canvas"), x = t.getContext("2d", { willReadFrequently: true });
+      // the whole photo, then the middle; upright, then on its side
+      var tries = [[0, 0, W, H, 0], [W * 0.1, H * 0.25, W * 0.8, H * 0.5, 0], [0, 0, W, H, 1], [W * 0.25, H * 0.1, W * 0.5, H * 0.8, 1]];
+      for (var i = 0; i < tries.length; i++) {
+        var a = tries[i], s = Math.min(1, 1200 / Math.max(a[2], a[3])), w = Math.round(a[2] * s), h = Math.round(a[3] * s);
+        t.width = a[4] ? h : w; t.height = a[4] ? w : h; x.save();
+        if (a[4]) { x.translate(h / 2, w / 2); x.rotate(Math.PI / 2); x.drawImage(c, a[0], a[1], a[2], a[3], -w / 2, -h / 2, w, h); } else x.drawImage(c, a[0], a[1], a[2], a[3], 0, 0, w, h);
+        x.restore();
+        try { var r = zx.decodeWithState(new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(new ZXing.HTMLCanvasElementLuminanceSource(t)))); if (r && r.getText()) return r.getText(); } catch (e) { /* none here */ }
+      }
+      return "";
+    });
+  }
+  /* What the reader saw: { code } when the printed numbers are a real barcode, { likely } when it's mostly numbers */
+  function numbersIn(r) {
+    if (r && r.codes && r.codes.length) return { code: r.codes[0] };
+    var lines = {}, letters = 0, all = "";
+    ((r && r.words) || []).forEach(function (w) { var t = String(w.text || ""); letters += t.replace(/[^a-z]/gi, "").length; if (/^[\d<>|]+$/.test(t)) { lines[w.line] = (lines[w.line] || "") + t.replace(/\D/g, ""); all += t.replace(/\D/g, ""); } });
+    var list = Object.keys(lines).map(function (k) { return lines[k]; }).concat(all);
+    for (var i = 0; i < list.length; i++) if (barcodeDigits(list[i])) return { code: list[i] };
+    return { code: "", likely: all.length >= 8 && letters <= 12 };
+  }
+  var BAR_SAY = "That’s a barcode. Checking it…";
   function stopDecoding() { if (timer) { clearInterval(timer); timer = null; } }
   var cv = null;
   function frameCanvas(rotate) {
@@ -371,18 +410,18 @@
     if (m.light < 50) pill(torchAvailable() && !torchOn ? "Too dark. Try the torch" : "Too dark. Find a bit more light");
     else if (!(live && live.say)) pill(basePill());
   }
-  function found(code) {
+  function found(code, say) {
     if (done) return;
     done = true;
     code = String(code).trim();
     buzz(60);
-    pill("Got it");
+    pill(say || "Got it");
     setTimeout(function () {
       var cb = o.onBarcode;
       close(true);
       if (typeof cb === "function") cb(code);
-      else location.href = "/scan.html?code=" + encodeURIComponent(code);
-    }, 180);
+      else location.href = "/scan.html?code=" + encodeURIComponent(code) + (side === "vegan" ? "&ask=vegan" : "");
+    }, say ? 700 : 180);
   }
 
   /* ---------- the front of the pack ---------- */
@@ -396,10 +435,14 @@
     var c = frameCrop(1200);
     if (!c) return;
     var checking = live.last;
+    // in the app, every other look that found nothing is a sideways one, for brands printed up the side of the pack
+    var side = checking || live.askSlug ? live.deg || 0 : window.AHKFront.hasNative && AHKFront.hasNative() ? [0, 90, 0, 270][live.turn = ((live.turn || 0) + 1) % 4] : 0;
+    live.deg = side;
     live.busy = true; live.at = Date.now();
-    window.AHKFront.read(c, { live: !checking }).then(function (r) {
+    window.AHKFront.read(turned(c, side), { live: !checking }).then(function (r) {
       live.busy = false; live.at = Date.now();
       if (done || panel !== "ask" || mode !== "front" || !root.classList.contains("open") || root.classList.contains("reading")) return;
+      if (!o.frontFirst && r && r.codes && r.codes.length) { found(r.codes[0], BAR_SAY); return; }
       var m = o.matchFront(r) || {};
       if (m.state === "sure" && m.top) {
         if (checking && m.top.slug === checking) { m.photo = thumb(c); goFront(m.top, m, "live"); return; }
@@ -409,7 +452,7 @@
       }
       live.last = ""; live.seen = 0;
       // big words cut off at the sides of the frame: the pack is too close
-      var cut = ((r && r.words) || []).filter(function (w) { return w.h > c.height * 0.05 && w.conf >= 60 && (w.x < c.width * 0.012 || w.x + (w.w || 0) > c.width * 0.988); }).length;
+      var cut = (side ? [] : (r && r.words) || []).filter(function (w) { return w.h > c.height * 0.05 && w.conf >= 60 && (w.x < c.width * 0.012 || w.x + (w.w || 0) > c.width * 0.988); }).length;
       if (cut >= 2 && m.state !== "ask") { live.say = "Move back a little so the whole front fits"; pill(live.say); return; }
       if (m.state === "ask") {
         // the same likely brand twice in a row: ask the person straight away ("Is it Superdrug?") rather than wait
@@ -423,18 +466,57 @@
       } else { live.askSlug = ""; live.say = ""; pill(basePill()); }
     }).catch(function () { live.busy = false; live.at = Date.now() + 60000; });
   }
+  /* The picture turned a quarter: 90 reads writing that runs up the pack, 270 writing that runs down it */
+  function turned(c, deg) {
+    if (!deg) return c;
+    var t = document.createElement("canvas"), x; t.width = c.height; t.height = c.width; x = t.getContext("2d");
+    x.translate(t.width / 2, t.height / 2); x.rotate(deg * Math.PI / 180); x.drawImage(c, -c.width / 2, -c.height / 2);
+    return t;
+  }
+  /* A brand printed sideways (nail oil, lip balm): when the photo gives no sure answer, it is read again on each side */
+  function sideways(canvas, m) {
+    var quick = window.AHKFront.hasNative && AHKFront.hasNative();
+    if (m.notReady || m.state === "sure" || (m.state === "ask" && !quick)) return Promise.resolve(m);
+    pill("Trying it sideways…");
+    var best = m;
+    return [90, 270].reduce(function (p, d) {
+      return p.then(function () {
+        if (best.state === "sure" || done) return;
+        return window.AHKFront.read(turned(canvas, d), { live: false }).then(function (r2) {
+          var m2 = o.matchFront(r2) || {};
+          if (m2.state === "sure" || (m2.state === "ask" && best.state !== "ask")) best = m2;
+        });
+      });
+    }, Promise.resolve()).then(function () { return best; }, function () { return best; });
+  }
   function readAndDecide(canvas) {
     root.classList.add("reading");
-    pill("Reading the front…");
-    return window.AHKFront.read(canvas, { live: false }).then(function (r) {
+    pill("Reading it…");
+    return (o.frontFirst ? Promise.resolve("") : codeIn(canvas)).then(function (code) {
+      if (!code) return window.AHKFront.read(canvas, { live: false });
+      root.classList.remove("reading");
+      if (!done && root.classList.contains("open")) found(code, BAR_SAY);
+      return null;
+    }).then(function (r) {
+      if (!r) return;
       root.classList.remove("reading");
       if (done || !root.classList.contains("open")) return;
-      var m = o.matchFront(r) || {};
+      var m = o.matchFront(r) || {}, num = numbersIn(r);
+      if ((num.code || num.likely) && m.state === "none") {
+        if (o.frontFirst) { showPanel("ask"); toast("That’s the barcode, and it’s a new one to me. Turn it round and show me the front."); return; }
+        if (num.code) { found(num.code, BAR_SAY); return; }
+        if (can("barcode")) { setMode("barcode", true); toast("That looks like a barcode. Hold it in the frame and it scans by itself."); return; }
+      }
       if (m.notReady) { pill(basePill()); toast("Still loading my brand list. Try again in a second."); return; }
-      m.photo = thumb(canvas);
-      if (m.state === "sure" && m.top) goFront(m.top, m, "photo");
-      else if (m.state === "ask" && m.candidates && m.candidates.length) showPick(m);
-      else showNone(m);
+      root.classList.add("reading");
+      return sideways(canvas, m).then(function (m) {
+        root.classList.remove("reading");
+        if (done || !root.classList.contains("open")) return;
+        m.photo = thumb(canvas);
+        if (m.state === "sure" && m.top) goFront(m.top, m, "photo");
+        else if (m.state === "ask" && m.candidates && m.candidates.length) showPick(m);
+        else showNone(m);
+      });
     }).catch(function (e) {
       root.classList.remove("reading"); pill(basePill());
       showNone(null, e && e.message === "no-reader" ? "The reader needs a connection the first time. Scan the barcode instead, or try again when you’re online." : "");
@@ -595,6 +677,11 @@
     if (!c) { toast("The camera isn’t ready yet. Give it a second."); return; }
     flash(); buzz(30);
     addShot(c.toDataURL("image/jpeg", 0.92));
+    // a photo of just the barcode, not the ingredients beside it: look the product up instead
+    if (shots.length === 1 && window.AHKFront && AHKFront.peek) AHKFront.peek(c).then(function (p) {
+      if (done || mode !== "label" || shots.length !== 1 || !root.classList.contains("open") || !p.codes.length || p.letters > 40) return;
+      shots = []; drawShots(); found(p.codes[0], BAR_SAY);
+    });
   }
   function onFile(e) {
     var files = [].slice.call(e.target.files || []).slice(0, MAX_SHOTS);

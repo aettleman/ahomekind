@@ -73,6 +73,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #E8804C;outline-offset:2p
 </main>
 <footer class="f-foot"><div class="f-w"><span class="f-wm">a home kind<i>.</i></span><p>Is it cruelty-free? Find out in seconds.</p><a class="f-btn" href="/">Check anything else</a></div></footer>
 <script src="/js/verdict.js"></script>
+<script src="/js/listed.js?v=1"></script>
 <script src="/js/rabbit.js"></script>
 <script>
 (function () {
@@ -86,7 +87,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #E8804C;outline-offset:2p
   } catch (e) { L = null; }
   if (!L || typeof L !== 'object' || L.v !== 1) L = null;
   var who = L ? clean(L.n, 24) : '', them = who || 'them', wants = [];
-  var slugs = L && Array.isArray(L.b) ? L.b.filter(function (s) { return /^[a-z0-9-]{1,80}$/.test(s); }).slice(0, 30) : [];
+  var slugs = L && Array.isArray(L.b) ? L.b.filter(function (s) { return /^~?[a-z0-9-]{1,80}$/.test(s); }).slice(0, 30) : [];
   var things = L && Array.isArray(L.t) ? L.t.filter(Array.isArray).map(function (t) { return [clean(t[0], 40), clean(t[1], 60)]; }).filter(function (t) { return t[0]; }).slice(0, 20) : [];
   var r = L && Array.isArray(L.r) ? L.r : [];
   if (who) { $('fH').textContent = 'Buying for ' + who + '?'; document.title = who + '\u2019s wish list | a home kind'; $('fTh').textContent = who + ' would love'; }
@@ -94,13 +95,16 @@ button:focus-visible,a:focus-visible{outline:3px solid #E8804C;outline-offset:2p
   rabbit('wave');
   if (!L) $('fN').hidden = false;
 
-  var list = [], by = {};
+  var list = [], by = {}, own = {};
   function norm(s) { return String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim(); }
   function find(q) {
     q = norm(q); if (!q) return [];
     var a = [];
     list.forEach(function (b) { var best = 9; [b.name].concat(b.aliases || []).forEach(function (n) { var k = norm(n).replace(/^the /, ''), s = k === q ? 0 : k.indexOf(q) === 0 ? 1 : (' ' + k).indexOf(' ' + q) > -1 ? 2 : 9; if (s < best) best = s; }); if (best < 9) a.push([best, b]); });
-    return a.sort(function (x, y) { return x[0] - y[0] || x[1].name.length - y[1].name.length; }).slice(0, 6).map(function (x) { return x[1]; });
+    var out = a.sort(function (x, y) { return x[0] - y[0] || x[1].name.length - y[1].name.length; }).slice(0, 6).map(function (x) { return x[1]; });
+    // then the brands PETA and Leaping Bunny list that I haven't written up yet
+    if (out.length < 6 && window.AHKListed) AHKListed.suggest(q, 6).forEach(function (b) { if (out.length < 6 && !own[b.key.slice(1)]) out.push(b); });
+    return out;
   }
   function sayIt(b) {
     var cf = b.tier === 'good' || b.tier === 'check', v = V.vegan(b), line = V.headline(b), t, bg, ink = '#2A1630', mood;
@@ -108,11 +112,12 @@ button:focus-visible,a:focus-visible{outline:3px solid #E8804C;outline-offset:2p
     else if (cf && v === 'unknown') { t = 'That works.'; bg = '#DFEAD9'; mood = 'happy'; }
     else if (cf) { t = 'Check the label.'; bg = '#DDE4BE'; mood = 'scan'; }
     else if (b.tier === 'unverified') { t = 'I\u2019m not sure.'; bg = '#E2D7DC'; mood = 'shrug'; }
+    else if (b.tier === 'warn') { t = 'Yes, but\u2026'; bg = '#D2E7DD'; mood = 'wave'; line = ''; }
     else { t = 'Not for ' + them + '.'; bg = '#3A1F3D'; ink = '#FBF4EF'; mood = 'worry'; }
     var A = $('fA'); A.textContent = ''; A.hidden = false; A.style.background = bg; A.style.color = ink;
     var B = document.createElement('b'); B.textContent = t; A.appendChild(B);
-    var p = document.createElement('p'); p.textContent = b.name + ': ' + line.charAt(0).toLowerCase() + line.slice(1); A.appendChild(p);
-    var w = document.createElement('p'), a = document.createElement('a'); a.href = '/brands/' + b.slug + '/'; a.textContent = 'See why'; w.appendChild(a); A.appendChild(w);
+    var p = document.createElement('p'); p.textContent = line ? b.name + ': ' + line.charAt(0).toLowerCase() + line.slice(1) : b.name + ' is cruelty-free. Its owner' + (b.parentCompany ? ', ' + b.parentCompany + ',' : '') + ' isn\u2019t. Some people are happy with that and some aren\u2019t, so ask ' + them + ' first.'; A.appendChild(p);
+    var w = document.createElement('p'), a = document.createElement('a'); a.href = b.listed ? b.href : '/brands/' + b.slug + '/'; a.textContent = 'See why'; if (b.listed && !b.page) { a.target = '_blank'; a.rel = 'noopener'; } w.appendChild(a); A.appendChild(w);
     $('fS').textContent = ''; rabbit(mood); $('fQ').value = b.name; $('fQ').blur(); A.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
   function missing(q) {
@@ -124,10 +129,11 @@ button:focus-visible,a:focus-visible{outline:3px solid #E8804C;outline-offset:2p
     var s = $('fS'), q = $('fQ').value; s.textContent = ''; $('fA').hidden = true;
     find(q).forEach(function (b) { var x = document.createElement('button'); x.type = 'button'; x.textContent = b.name; x.addEventListener('click', function () { sayIt(b); }); s.appendChild(x); });
   }
-  fetch('/data/brands.json').then(function (x) { return x.json(); }).then(function (d) {
-    list = d; d.forEach(function (b) { by[b.slug] = b; });
+  Promise.all([fetch('/data/brands.json').then(function (x) { return x.json(); }), window.AHKListed ? AHKListed.load() : null]).then(function (r) {
+    var d = r[0]; list = d; d.forEach(function (b) { by[b.slug] = b; });
+    d.forEach(function (b) { [b.name].concat(b.aliases || [], V.shortName(b.name) || []).forEach(function (n) { var k = norm(n).replace(/ /g, ''); if (!own[k]) own[k] = b; }); });
     var box = $('fB').querySelector('div');
-    slugs.forEach(function (s) { var b = by[s]; if (!b) return; var x = document.createElement('button'); x.type = 'button'; x.textContent = b.name; x.addEventListener('click', function () { sayIt(b); }); box.appendChild(x); });
+    slugs.forEach(function (s) { var b = s.charAt(0) === '~' ? own[s.slice(1)] || (window.AHKListed && AHKListed.byKey(s)) : by[s]; if (!b) return; var x = document.createElement('button'); x.type = 'button'; x.textContent = b.name; x.addEventListener('click', function () { sayIt(b); }); box.appendChild(x); });
     $('fB').hidden = !box.children.length;
     if ($('fQ').value) paint();
   }).catch(function () {});

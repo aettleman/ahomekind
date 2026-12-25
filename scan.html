@@ -861,8 +861,9 @@ body.scan-result-page .scan-again-wrap { text-align:left; margin:0 0 4px; }
 <script src="js/site.js?v=11"></script>
 <script src="js/ingredient-match.js?v=1"></script>
 <script src="js/vendor/zxing-0.23.0.min.js"></script>
-<script src="js/front-read.js?v=5"></script>
-<script src="js/scanner.js?v=6"></script>
+<script src="js/front-read.js?v=6"></script>
+<script src="js/listed.js?v=1"></script>
+<script src="js/scanner.js?v=7"></script>
 <script>
 var BRANDS = [
 {match:["e.l.f","elf cosmetics"], name:"e.l.f. Cosmetics", tier:"good", note:"Independently owned, PETA and Vegan Society certified."},
@@ -1046,7 +1047,7 @@ var w = wordsOf(text);
 if(w.length < 3) return null;
 if(fromName) w = " " + w.trim().split(" ").slice(0, 4).join(" ") + " ";   // a brand leads a product name
 /* A brand's exact name (or other name) always wins: "Wet n Wild" is Wet n Wild, never Wild */
-if(!fromName){ var ex = findExactFull(text); if(ex) return ex; }
+if(!fromName){ var ex = findExactFull(text) || findExactHand(text) || findListed(text); if(ex) return ex; }
 var hand = null, handLen = 0;
 for(var i=0;i<BRANDS.length;i++){
 for(var j=0;j<BRANDS[i].match.length;j++){
@@ -1060,6 +1061,18 @@ var full = findInFullList(text, fromName);
 /* the longer name wins ("Desert Essence" over Essence, "China Glaze" over Glaze) */
 if(full && hand && wordsOf(String(full.name).replace(/\(.*?\)/g, " ")).trim().length > handLen) return full;
 return hand || full;
+}
+/* A sub-brand name in the short list above, exactly as written ("Elvive") */
+function findExactHand(text){
+var k = wordsOf(text).trim(); if(!k) return null;
+for(var i=0;i<BRANDS.length;i++) for(var j=0;j<BRANDS[i].match.length;j++) if(wordsOf(BRANDS[i].match[j]).trim() === k) return BRANDS[i];
+return null;
+}
+/* Then the brands PETA and Leaping Bunny list that I haven't written up yet (js/listed.js), by their whole name only */
+function findListed(text){
+var L = window.AHKListed && AHKListed.isReady() ? AHKListed.find(text) : null; if(!L) return null;
+var own = findInFullList(text);   // "Stila" on PETA's list is my own Stila Cosmetics
+return own && bKey(own.name).indexOf(bKey(text)) === 0 ? own : L;
 }
 function findExactFull(text){
 if(!AHK_ALL || !AHK_ALL.length) return null;
@@ -1293,7 +1306,7 @@ function fullRecord(brand){
   var i, nb = bKey(brand.name);
   if (brand.slug) for (i = 0; i < AHK_ALL.length; i++) if (AHK_ALL[i].slug === brand.slug) return AHK_ALL[i];
   for (i = 0; i < AHK_ALL.length; i++) if (bKey(AHK_ALL[i].name) === nb) return AHK_ALL[i];
-  return null;
+  return brand.listed ? brand : findListed(brand.name);
 }
 function verdictHTML(brand){
   var tier = brand.tier === "unknown" ? "unverified" : (K_ICONS[brand.tier] ? brand.tier : "unverified");
@@ -1394,7 +1407,15 @@ var INBOX = "https://barcode-inbox.ettlemanash.workers.dev";
 var AHK_SENT = {};
 // Every submission goes to Ash's private review page. Nothing becomes visible
 // to other people until she approves it there.
+/* Something with no barcode (a bottle that came out of its box): the review list files things by number, so it gets one
+   of its own that no shop barcode uses, the same one each time for the same thing (Ash, 25 Dec: cuticle oil) */
+function noBarcodeId(brand, product){
+var s = kNorm(brand) + "|" + kNorm(product), h = 7;
+for(var i=0;i<s.length;i++) h = (h * 31 + s.charCodeAt(i)) % 1000000000;
+return "99999" + ("00000000" + h).slice(-9);
+}
 function submitToInbox(p){
+if(!p.barcode) p = Object.assign({}, p, { barcode: noBarcodeId(p.brand, p.product), product: String(p.product || "").trim() ? p.product + " (no barcode)" : "(no barcode)" });
 var k = p.barcode + "|" + (p.brand || "").toLowerCase() + (p.update ? "|" + (p.product || "") : "") + (p.unknown ? "|unknown" : "") + (p.auto ? "|auto" : "");
 if(AHK_SENT[k]) return Promise.resolve(true);
 AHK_SENT[k] = true;
@@ -1406,7 +1427,7 @@ function sendBarcodeWidget(code, brandText, name){
 var h = "<div class=\"card\" id=\"sendBarcode\" style=\"border-color:#E8804C;\">";
 h += "<h3>help me add this one</h3>";
 h += "<p style=\"margin-bottom:10px;\">Tell me what this is and I'll check it. Nothing goes on the list until I've looked.</p>";
-h += "<label class=\"report-foot\" for=\"sb-code\" style=\"display:block;margin:0 0 2px;\">barcode number</label>";
+h += "<label class=\"report-foot\" for=\"sb-code\" style=\"display:block;margin:0 0 2px;\">barcode number, if it has one</label>";
 h += "<input type=\"text\" inputmode=\"numeric\" class=\"report-field\" id=\"sb-code\" value=\"" + escapeAttr(code || "") + "\">";
 h += "<label class=\"report-foot\" for=\"sb-brand\" style=\"display:block;margin:0 0 2px;\">brand name, exactly as it's printed on the pack (or the shop, if it's their own brand, e.g. Lidl)</label>";
 h += "<input type=\"text\" class=\"report-field\" id=\"sb-brand\" placeholder=\"brand name\" value=\"" + escapeAttr(brandText) + "\">";
@@ -1433,7 +1454,7 @@ var code = el("sb-code").value.replace(/\D/g, "");
 var brand = el("sb-brand").value.trim();
 var prod = el("sb-product").value.trim();
 var msg = el("sb-msg");
-if(code.length < 6 || code.length > 14){ msg.textContent = "A barcode has 6 to 14 digits. Please check the number."; return; }
+if(code && (code.length < 6 || code.length > 14)){ msg.textContent = "A barcode has 6 to 14 digits. Please check the number, or leave it empty."; return; }
 if(!nb.checked && !brand){ msg.textContent = "Please type the brand name, or tick \"I can't see a brand name on it\"."; return; }
 if(prod.replace(/[^a-z0-9]/gi, "").length < 6 || prod.split(/\s+/).length < 2){ msg.textContent = "Please type what the product is (at least two words, e.g. \"micellar water\"). Without it I can't check it."; return; }
 if(brand && prod.toLowerCase() === brand.toLowerCase()){ msg.textContent = "Please type the product as well as the brand, e.g. \"" + brand + " shampoo\"."; return; }
@@ -1500,6 +1521,7 @@ function cfAnswer(brand, product, identified){
     if(tier !== "good" && tier !== "check") html += '<div class="ans-swaps" id="ansSwaps" hidden></div>';
     if(tier === "bad" && FRONT_NOW && FRONT_NOW.claims && FRONT_NOW.claims.cf) html += '<p class="ans-allergy"><b>The pack says cruelty-free.</b> My list says this brand tests on animals, for the reason above. Check whether the logo is a real certification, such as Leaping Bunny or PETA.</p>';
     if(slug) html += '<a class="ans-more" href="/brands/' + encodeURIComponent(slug) + '/">See ' + escapeAttr(brand.name) + '&rsquo;s page &rarr;</a>';
+    else if(full && full.listed) html += '<a class="ans-more" href="' + escapeAttr(full.href) + '" target="_blank" rel="noopener">See it on ' + (full.certs.lb ? "Leaping Bunny" : "PETA") + '&rsquo;s list &rarr;</a>';
     var t;
     if(tier === "good" || tier === "check") t = { state: "yes", word: "Yes", sub: ansCertName(brand.note) };
     else if(tier === "warn") t = { state: "claim", word: "Yes", sub: "But its owner isn&rsquo;t" };
@@ -1618,7 +1640,9 @@ function matchFront(read){
   if(!window.AHKFront) return { state: "none", candidates: [] };
   if(!AHK_ALL || !AHK_ALL.length) return { state: "none", candidates: [], notReady: true };
   /* until the everyday-words list has loaded, every one-word brand name is treated as an everyday word: more questions, never a guess */
-  return AHKFront.match(read, AHK_ALL, { common: FRONT_COMMON || { "*": 1 } });
+  var m = AHKFront.match(read, AHK_ALL, { common: FRONT_COMMON || { "*": 1 } });
+  if(m && m.state === "none" && window.AHKListed){ var L = AHKListed.onPack(read, FRONT_COMMON); if(L) m = Object.assign({}, m, { state: "ask", candidates: [{ slug: L.slug || L.key, name: L.name, brand: L }] }); }
+  return m;
 }
 var LINKS_KEY = "ahk-linked-barcodes-v2";
 (function(){ try { localStorage.removeItem("ahk-linked-barcodes"); } catch(e){} })();   // the old list could hold a wrong guess from the first front reader
@@ -1648,7 +1672,7 @@ function frontSearch(brand, guess){
     var best = null, bestS = 0;
     a[0].concat(a[1]).forEach(function(p){
       var pb = findBrand(p.brands || "");
-      if(!pb || (pb.slug || "") !== (brand.slug || "")) return;   // the same brand, or nothing
+      if(!pb || (pb.slug || "") !== (brand.slug || "") || (!pb.slug && bKey(pb.name) !== bKey(brand.name))) return;   // the same brand, or nothing
       var nm = " " + P((p.product_name || "") + " " + (p.generic_name || "")) + " ", s = 0;
       toks.forEach(function(t){ if(nm.indexOf(" " + t + " ") !== -1) s++; });
       if(!s) return;
@@ -1749,6 +1773,8 @@ var brandText = (product && product.brands) || "";
 /* a hand-linked barcode still takes its verdict from the main brand list */
 if(knownBrand){ var kf = fullRecord(knownBrand); if(kf) knownBrand = { name: kf.name, tier: kf.tier, note: kf.note, slug: kf.slug }; }
 var brand = knownBrand || findBrand(brandText) || (brandText ? null : findBrand(name, true));
+if(brand && brand.listed && !knownBrand && product && /^(food|petfood)$/.test(product.product_type || "")) brand = null;   // a food brand with the same name as a beauty one
+if(!brand && brandText && window.AHKListed && !AHKListed.isReady()) AHKListed.load().then(function(){ if(window.AHK_LAST_CODE === code && findListed(brandText)) render(product, code, knownBrand); });
 var identified = !!(name || brandText);
 window.AHK_BRAND_TIER = brand ? brand.tier : "";
 // "Known vegan": the brand is listed as fully vegan, or the product itself carries a vegan label/certification.
@@ -2209,6 +2235,7 @@ function openScanner(opt){
   var link = opt.linkCode || "";
   el("results").innerHTML = "";
   document.body.classList.remove("scan-result-page");
+  if(window.AHKListed) AHKListed.load();
   AHKScanner.open({ mode: opt.mode || "front", modes: ["front", "barcode"], frontFirst: !!opt.frontFirst, hint: opt.hint || "", ask: ANS_ASK,
     onBarcode: function(code){ onBarcodeDecoded(code); },
     matchFront: matchFront,
@@ -2222,7 +2249,9 @@ function openScanner(opt){
         names.forEach(function(n){ var p = P(n); var s = p.indexOf(qq) === 0 ? 0 : (" " + p).indexOf(" " + qq) !== -1 ? 1 : p.replace(/ /g, "").indexOf(qq.replace(/ /g, "")) !== -1 ? 2 : 9; if(s < best) best = s; });
         if(best < 9 && !seen[b.name]){ seen[b.name] = 1; out.push({ n: b.name, s: best }); }
       });
-      return out.sort(function(a, b){ return a.s - b.s || a.n.length - b.n.length; }).slice(0, 4).map(function(x){ return x.n; });
+      out = out.sort(function(a, b){ return a.s - b.s || a.n.length - b.n.length; }).slice(0, 4).map(function(x){ return x.n; });
+      if(out.length < 4 && window.AHKListed) AHKListed.suggest(text, 8).forEach(function(b){ if(out.length < 4 && !findExactFull(b.name)) out.push(b.name); });
+      return out;
     },
     onTypeBrand: function(text){ var b = findBrand(text); if(!b) return null; var full = fullRecord(b) || b; return { top: { slug: full.slug, name: full.name, brand: full } }; },
     onTypeBrandMissing: function(text){ var t = String(text || "").trim().slice(0, 80); if(link && t) submitToInbox({ barcode: link, brand: t, product: "", brandOnList: false, via: "typed" }); render({ product_name: "", brands: t }, link); },

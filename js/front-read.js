@@ -34,6 +34,16 @@
     if (nativeBroken || !C || !C.isNativePlatform || !C.isNativePlatform()) return null;
     try { return (C.Plugins && C.Plugins.AHKVision) || (C.registerPlugin ? C.registerPlugin("AHKVision") : null); } catch (e) { return null; }
   }
+  /* barcodes the iPhone saw in the same picture (UPC codes come back with a 0 in front; everything else here drops it) */
+  function codesOf(r) { return ((r && r.barcodes) || []).map(function (c) { c = String(c || "").replace(/\D/g, ""); return c.length === 13 && c.charAt(0) === "0" ? c.slice(1) : c; }).filter(function (c) { return c.length >= 8 && c.length <= 14; }); }
+  /* A quick look at a photo, in the iPhone app: any barcode in it, and how much writing there is beside it */
+  function peek(canvas) {
+    var V = native();
+    if (!V || !V.readText) return Promise.resolve({ codes: [], letters: 0 });
+    return V.readText({ image: canvas.toDataURL("image/jpeg", 0.85), minHeight: 0.01 }).then(function (r) {
+      return { codes: codesOf(r), letters: ((r && r.lines) || []).map(function (l) { return l.text || ""; }).join("").replace(/[^a-z]/gi, "").length };
+    }).catch(function () { return { codes: [], letters: 0 }; });
+  }
   function viaVision(canvas) {
     var V = native();
     if (!V || !V.readText) return Promise.reject(new Error("no-native"));
@@ -50,7 +60,7 @@
           off += tw + lw / total;
         });
       });
-      return { words: words, engine: "vision" };
+      return { words: words, engine: "vision", codes: codesOf(r) };
     }, function (e) {
       if (e && (e.code === "UNIMPLEMENTED" || /not implemented|unimplemented/i.test(e.message || ""))) nativeBroken = true;   // an app built before the reader was added
       throw e;
@@ -616,7 +626,7 @@
     };
   }
 
-  var api = { read: read, readLines: readLines, readLinesWeb: readLinesWeb, warm: warm, match: match, hasNative: function () { return !!native(); }, _plain: plain, _canon: canon, _kindOf: kindOf };
+  var api = { peek: peek, read: read, readLines: readLines, readLinesWeb: readLinesWeb, warm: warm, match: match, hasNative: function () { return !!native(); }, _plain: plain, _canon: canon, _kindOf: kindOf };
   root.AHKFront = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

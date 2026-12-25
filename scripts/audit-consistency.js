@@ -105,9 +105,10 @@ function grab(src, start) {
 }
 function grabVar(src, start) { var i = src.indexOf(start), j = src.indexOf("];", i); if (src.slice(i, i + 60).indexOf("{") > 0 && src.indexOf("};", i) < j && start.indexOf("[") < 0) j = src.indexOf("};", i); return src.slice(i, j + 2); }
 var code = [grabVar(scan, "var NUMBER_WORDS = {").replace(/\][;]$/, "};"), grab(scan, "function normalizeSearch("), grab(scan, "function wordsOf("),
-  grabVar(scan, "var COMMON_WORD_BRANDS = ["), grabVar(scan, "var BRANDS = ["), grab(scan, "function findBrand("), grab(scan, "function findExactFull("), grab(scan, "function bKey("),
+  grabVar(scan, "var COMMON_WORD_BRANDS = ["), grabVar(scan, "var BRANDS = ["), grab(scan, "function findBrand("), grab(scan, "function findExactFull("), grab(scan, "function findExactHand("), grab(scan, "function findListed("), grab(scan, "function bKey("),
   grab(scan, "function kNorm("), grab(scan, "function syncBrands("), grab(scan, "function findInFullList("), grab(scan, "function fullRecord(")].join("\n");
-var ctx = { AHK_ALL: J("data/brands-lite.json"), console: console };
+require("../js/listed.js"); globalThis.AHKListed.take(J("data/search-extra.json"));   // the brands on PETA's and Leaping Bunny's lists, as the scanner has them
+var ctx = { AHK_ALL: J("data/brands-lite.json"), console: console }; ctx.window = { AHKListed: globalThis.AHKListed }; ctx.AHKListed = globalThis.AHKListed;
 vm.createContext(ctx); vm.runInContext(code + "\nsyncBrands();", ctx);
 function scanFind(t) { var r = vm.runInContext("(function(t){ var b = findBrand(t); var f = b ? fullRecord(b) : null; return f ? f.slug : (b ? '?' + b.name : null); })", ctx)(t); return r; }
 vm.runInContext("BRANDS", ctx).forEach(function (e) { var f = vm.runInContext("fullRecord", ctx)(e); if (!f) bad("scanner", { name: e.name }, "hand-written scanner entry isn't on the brand list"); });
@@ -122,6 +123,8 @@ B.forEach(function (b) {
     var g2 = scanFind(s); if (g2 !== b.slug) bad("find", b, "typing '" + s + "' finds " + (g2 || "nothing"));
   }
 });
+
+if (!(J("data/stats.json").all > 9000)) bad("count", { name: "stats.json" }, "the app says over 9,000 brands, but the count is " + J("data/stats.json").all);
 
 /* ---------- 4b. reading the brand name off a pack (js/front-read.js) ---------- */
 function bk(n) { return String(n || "").replace(/\(.*?\)/g, "").replace(/^the\s+/i, "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, ""); }

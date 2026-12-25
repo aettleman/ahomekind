@@ -5589,6 +5589,34 @@ def _s124():
 _s124()
 
 
+# 128. Nail HQ (Ash, 25 Dec: "it should be on the list"; her cuticle oil, out of its box, so no barcode). PETA lists it as
+#   "Nail HQ (Bespoke Europe)", cruelty-free. Its maker's own shop calls the cuticle oil and the polish "Cruelty-Free & Vegan
+#   Friendly" (its own word, no vegan certificate found). Before this it was only in the extra search list, which the
+#   scanner didn't look at: js/listed.js now gives the scanner and the app that whole list.
+def _s128():
+    import json as _j, re as _r, unicodedata as _u
+    P_ = "data/brands.json"; raw_ = _j.load(open(P_)); B_ = raw_["brands"] if isinstance(raw_, dict) else raw_
+    def nk(s): return _r.sub(r"[^a-z0-9]", "", _u.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower().replace("&", "and"))
+    if not any(b.get("slug") == "nail-hq" for b in B_):
+        B_.append({
+            "slug": "nail-hq", "name": "Nail HQ", "aliases": ["NailHQ"], "tier": "check",
+            "note": "PETA lists Nail HQ as cruelty-free. It says its nail treatments and polishes are vegan friendly (its own word: I haven't found a vegan certificate). Made for Invogue Ltd, a UK company.",
+            "category": ["makeup-beauty"], "region": "", "parentCompany": "Invogue Ltd",
+            "certs": {"lb": False, "peta": True}, "vegan": "full", "veganBasis": "brand", "veganConfidence": "medium", "evidence": "",
+            "products": [], "alternatives": [], "links": [], "lastVerified": "2026-12-25",
+            "sources": [
+                {"label": "PETA: lists Nail HQ (Bespoke Europe) as cruelty-free", "url": "https://crueltyfree.peta.org/company/nail-hq-bespoke-europe/", "kind": ["cf"]},
+                {"label": "Invogue's own shop: Nail HQ cuticle oil (\"PETA Approved, Cruelty-Free & Vegan Friendly\")", "url": "https://soinvogue.com/product/nail-hq-cuticle-oil/", "kind": ["cf", "vegan"]},
+                {"label": "Scratch magazine: the people behind Nail HQ, its treatments \"are vegan, cruelty-free\" (25 Feb 2021)", "url": "https://www.scratchmagazine.co.uk/feature/behind-the-brand-meet-the-mind-behind-nail-hq", "kind": ["vegan"]},
+                {"label": "Morrisons: Nail HQ strengthener, manufactured for Invogue Ltd", "url": "https://groceries.morrisons.com/products/nail-hq-essentials-strengthener-633540011", "kind": ["owner"]},
+            ]})
+        _j.dump(raw_, open(P_, "w"), indent=2, ensure_ascii=False); open(P_, "a").write("\n")
+    X = _j.load(open("data/search-extra.json")); keep = [x for x in X if nk(x[0]) != "nailhq"]
+    if len(keep) != len(X): _j.dump(keep, open("data/search-extra.json", "w"), ensure_ascii=False, separators=(",", ":"))
+    print("Section 128 applied: Nail HQ added (PETA cruelty-free, vegan by its own word)")
+_s128()
+
+
 # 120. One answer everywhere (Ash, 17 Dec: "Make sure nothing like this can happen across the site... I don't want any
 #   mismatch of info, especially when it comes to people getting a direct result of a search"). BPerfect's page said
 #   "Vegan status varies by product" while its own answer below said certified vegan: every brand on that answer got
@@ -5910,6 +5938,24 @@ def _s127():
     miss = [x for x in ("for.html", "js/rabbit.js", "images/share-wish.jpg") if not _o.path.exists(x)]
     print("Section 127 applied: wish list page and the app on the privacy page" + (" (MISSING: " + ", ".join(miss) + ")" if miss else ""))
 _s127()
+
+
+# 129. How many brands you can look up (Ash, 25 Dec: "how many brands are actually on here?"): every brand I've written up plus
+#   every brand on PETA's and Leaping Bunny's lists that isn't one of mine under its own name, another name or a short name,
+#   each counted once. The homepage shows it as brands you can check, not brands I've checked, because I haven't looked into
+#   all of them myself yet. The app says "Over 9,000 brands"; scripts/audit-consistency.js checks that stays true.
+def _s129():
+    import json as _j, subprocess as _sp
+    js = ("require('./js/listed.js');const V=require('./js/verdict.js'),fs=require('fs');const nz=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').replace(/&/g,'and').replace(/[^a-z0-9]/g,'');"
+          "let B=JSON.parse(fs.readFileSync('data/brands.json'));B=B.brands||B;const own={};B.forEach(b=>[b.name,...(b.aliases||[]),V.shortName(b.name)].forEach(n=>{if(n)own[nz(n)]=1}));"
+          "console.log(B.length+globalThis.AHKListed.take(JSON.parse(fs.readFileSync('data/search-extra.json'))).filter(r=>!own[r.key.slice(1)]).length)")
+    r = _sp.run(["node", "-e", js], capture_output=True, text=True)
+    if r.returncode: print("Section 129 NOT applied:", r.stderr[-200:]); return
+    n = int(r.stdout.strip()); st = _j.load(open("data/stats.json")); st["all"] = n; _j.dump(st, open("data/stats.json", "w"))
+    import re as _r
+    _rw("index.html", lambda t: _r.sub(r'<span data-ahk-count="(?:total|all)">[\d,]+</span> brands (?:checked so far|you can check)', '<span data-ahk-count="all">{:,}</span> brands you can check'.format(n), t, count=1))
+    print("Section 129 applied: %d brands you can check" % n)
+_s129()
 
 
 # 104. The scanners' slim brand file, rebuilt from brands.json on every run so it never goes stale.
