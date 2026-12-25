@@ -5991,15 +5991,15 @@ _s129()
 #   is kept when someone joins, writes or sends a message.
 def _s131():
     import re as _r
-    R = [("Be kind.", "No insults, and nothing nasty about anyone&rsquo;s looks, body, beliefs or background."), ("Talk about products, not people.", "Don&rsquo;t name or pick on anyone, here or anywhere else."),
+    R = [("Be kind.", "No bad language or insults, and nothing nasty about anyone&rsquo;s looks, body, beliefs or background."), ("Talk about products, not people.", "Don&rsquo;t name or pick on anyone, here or anywhere else."),
          ("Keep private things private.", "No surnames, addresses, emails, phone numbers or usernames."), ("Only say what you know.", "Don&rsquo;t say a brand tests on animals unless it&rsquo;s true. Its answer shows beside it, so check that first."),
-         ("No links, adverts or selling.", ""), ("Nothing illegal, hateful, violent or sexual.", "It won&rsquo;t go up, and I&rsquo;ll stop you posting."), ("Feeling unwell, or worried about a pet?", "Ask a doctor or a vet, not the Hub.")]
+         ("No links, adverts or selling.", ""), ("Nothing illegal, hateful, violent or sexual.", "It won&rsquo;t stay up, and I&rsquo;ll stop you posting."), ("Feeling unwell, or worried about a pet?", "Ask a doctor or a vet, not the Hub.")]
     lab = lambda t: '<p class="section-label" style="margin-top:32px;">%s</p>\n' % t
     body = ('<main class="wrap" id="main">\n<div class="k-ph"><p class="k-kick">in the a home kind app</p><h1 class="k-h1">The Kind Hub rules</h1></div>\n'
             '<p>The Kind Hub is where people using the app ask questions and share good swaps. You need to be 16 or over to post. Anyone can read it.</p>\n'
             '<ol style="padding-left:22px;line-height:1.7;">' + "".join("<li style=\"margin-bottom:8px;\"><b>%s</b>%s</li>" % (a, " " + b if b else "") for a, b in R) + "</ol>\n"
-            + lab("before anything goes up") + "<p>I read every post and reply myself before anyone else can see it. If I don&rsquo;t put yours up, I tell you why in the app, under Hub, then Mine.</p>\n"
-            + lab("if you see something wrong") + "<p>Tap the three dots on any post or reply, then Report. You don&rsquo;t have to join to do that. If two people report the same thing, it comes down until I&rsquo;ve looked again. Anything illegal is taken down as soon as I know about it. If someone is in danger, call 999.</p>\n"
+            + lab("before anything goes up") + "<p>Every post and reply is checked automatically. Bad language, and anything sexual or hateful, won&rsquo;t send. If something could go either way, I read it first. The rest goes straight up, and I look through it myself after. If I take yours down, or don&rsquo;t put it up, I tell you why in the app, under Hub, then Mine.</p>\n"
+            + lab("if you see something wrong") + "<p>Tap the three dots on any post or reply, then Report. You don&rsquo;t have to join to do that. If I haven&rsquo;t looked at it yet, it comes down straight away until I have. If I have, it comes down when a second person reports it, until I&rsquo;ve looked again. Anything illegal is taken down as soon as I know about it. If someone is in danger, call 999.</p>\n"
             + lab("if you think i got it wrong") + "<p>If I didn&rsquo;t put something up, took it down, or stopped you posting, and you think that was a mistake, email me and I&rsquo;ll look at it again and reply. You can use the same address to complain about anything in the Hub.</p>\n"
             + lab("taking your own words down") + "<p>You can take down anything you&rsquo;ve written, or leave and delete all of it, in the app under Hub, then Mine.</p>\n"
             + lab("who runs it") + '<p>Me, Ash. I&rsquo;m the person responsible for the Kind Hub: <a href="mailto:hello@ahomekind.com">hello@ahomekind.com</a>. What&rsquo;s kept when you join is on the <a href="/privacy.html#the-hub">privacy page</a>.</p>\n</main>')
@@ -6008,17 +6008,20 @@ def _s131():
     if i < 0 or j < 0: print("Section 131 NOT applied: privacy.html has changed shape"); return
     h = t[:i] + body + t[j + 7:]
     h = _r.sub(r"<title>.*?</title>", "<title>The Kind Hub rules - a home kind</title>", h, count=1)
-    h = _r.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="The rules of the Kind Hub, the community in the a home kind app: be kind, no links or selling, and everything is read before it goes up.">', h, count=1)
+    h = _r.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="The rules of the Kind Hub, the community in the a home kind app: be kind, no links or selling, and everything is checked before it goes up.">', h, count=1)
     h = h.replace("privacy.html", "hub-rules.html", 0)
     h = _r.sub(r'(<link rel="canonical" href="https://ahomekind\.com/)privacy(?:\.html)?(")', r"\1hub-rules\2", h); h = _r.sub(r'(property="og:url" content="https://ahomekind\.com/)privacy(?:\.html)?(")', r"\1hub-rules\2", h)
-    h = _r.sub(r'(property="og:title" content=")[^"]*(")', r"\1The Kind Hub rules\2", h); h = _r.sub(r'(property="og:description" content=")[^"]*(")', r"\1Be kind, no links or selling, and everything is read before it goes up.\2", h)
+    h = _r.sub(r'(property="og:title" content=")[^"]*(")', r"\1The Kind Hub rules\2", h); h = _r.sub(r'(property="og:description" content=")[^"]*(")', r"\1Be kind, no links or selling, and everything is checked before it goes up.\2", h)
     if not __import__("os").path.exists("hub-rules.html") or open("hub-rules.html", encoding="utf-8").read() != h: open("hub-rules.html", "w", encoding="utf-8").write(h)
     P = ('<p class="section-label" id="the-hub" style="margin-top:32px;">the kind hub and messages to me</p>\n'
-         '<p>You can read the Kind Hub in the app without joining. If you join, I keep the name you choose, what your rabbit looks like, the date you joined, and what you write there. There&rsquo;s no password and I don&rsquo;t ask for your email or real name. A private key on your phone shows that it&rsquo;s you. Everyone using the app can see your name, your rabbit and any of your posts and replies that I&rsquo;ve put up.</p>\n'
+         '<p>You can read the Kind Hub in the app without joining. If you join, I keep the name you choose, what your rabbit looks like, the date you joined, and what you write there. There&rsquo;s no password and I don&rsquo;t ask for your email or real name. A private key on your phone shows that it&rsquo;s you. Everyone using the app can see your name, your rabbit and any of your posts and replies that are up. Everything you write is checked automatically for bad language and anything hurtful before it goes up.</p>\n'
          '<p>You can take down anything you&rsquo;ve written, or leave and delete everything straight away, in the app under Hub, then Mine. Posts I don&rsquo;t put up are deleted after 30 days. If you report something, I see what you reported and why, and reports I&rsquo;ve dealt with are deleted after 180 days. If you send me a message, I keep it, and your email if you gave one, until I&rsquo;ve dealt with it and it&rsquo;s at least 30 days old. To limit spam, a scrambled version of your internet address, which changes every day, is kept for about two days.</p>\n'
          '<p>This is all held by Cloudflare, the company that also hosts this site. I use it to run the Hub, keep it safe and reply to you, and for nothing else. The <a href="/hub-rules.html">Kind Hub rules</a> say how it works.</p>\n')
     def f(t):
-        if 'id="the-hub"' in t: return t
+        if 'id="the-hub"' in t:   # already there: keep it up to date
+            a = t.find('<p class="section-label" id="the-hub"'); z = t.find('<p class="section-label" style="margin-top:32px;">barcodes and brands you send in</p>', a)
+            if a < 0 or z < 0: print("  privacy page: could not update the Hub's part"); return t
+            return t[:a] + P + t[z:]
         k = t.find('<p class="section-label" style="margin-top:32px;">barcodes and brands you send in</p>')
         if k < 0: print("  privacy page: could not find the place for the Hub"); return t
         t = t[:k] + P + t[k:]
