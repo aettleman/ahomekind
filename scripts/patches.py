@@ -5892,6 +5892,26 @@ def _s126():
 _s126()
 
 
+# 127. The app's wish list page and the app's part of the privacy page (Ash, 25 Dec). for.html is what someone sees when they
+#   open a wish list sent from the app. The list travels inside the link after the #, so it is never sent to the site;
+#   that page has no analytics and is not in the sitemap. Its rabbit is js/rabbit.js (made in ahomekind-app/design).
+def _s127():
+    H = ('<p class="section-label" id="the-app" style="margin-top:32px;">the app and wish lists</p>\n'
+         '<p>The a home kind app for iPhone works the same way as this site, with the same anonymous counts. Your rabbit, its name, the things in your home and your wish list are saved on your phone only. They aren&rsquo;t sent to me, and there&rsquo;s no account. You can delete them all in the app, under Me, and deleting the app deletes them too. If you ask to be told when a brand&rsquo;s answer changes, your phone checks my public list and makes the notification itself.</p>\n'
+         '<p>When you send someone your wish list, the list (your first name, your rabbit, the brands and the things you typed) is inside the link itself. Anyone with the link can read it, so only send it to people you want to see it. The page that shows it doesn&rsquo;t save it or send it anywhere, and has no usage counts on it.</p>\n')
+    def f(t):
+        if 'id="the-app"' in t: return t
+        i = t.find('<p class="section-label" style="margin-top:32px;">barcodes and brands you send in</p>')
+        if i < 0: print("  privacy page: could not find the place for the app section"); return t
+        t = t[:i] + H + t[i:]
+        return t.replace("Last updated: 6 October 2026.", "Last updated: 25 December 2026.")
+    _rw("privacy.html", f)
+    import os as _o
+    miss = [x for x in ("for.html", "js/rabbit.js", "images/share-wish.jpg") if not _o.path.exists(x)]
+    print("Section 127 applied: wish list page and the app on the privacy page" + (" (MISSING: " + ", ".join(miss) + ")" if miss else ""))
+_s127()
+
+
 # 104. The scanners' slim brand file, rebuilt from brands.json on every run so it never goes stale.
 def _s104():
     import json as _j
