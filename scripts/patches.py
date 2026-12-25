@@ -5617,6 +5617,34 @@ def _s128():
 _s128()
 
 
+# 130. ONME Soho London (Ash, 25 Dec: her Peachii Soho London travel skincare set). The pack says "cruelty-free" next to a rabbit
+#   that isn't any certifier's logo, and "vegan friendly" next to a leaf: its own word, not certified. Its website says nothing
+#   about animal testing. PETA lists a different company called ONME (onmeshop.ru), so the two are kept apart: that one is taken
+#   out of the extra search list, or typing "On Me" would give this brand PETA's answer.
+def _s130():
+    import json as _j, re as _r, unicodedata as _u
+    P_ = "data/brands.json"; raw_ = _j.load(open(P_)); B_ = raw_["brands"] if isinstance(raw_, dict) else raw_
+    def nk(s): return _r.sub(r"[^a-z0-9]", "", _u.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower().replace("&", "and"))
+    if not any(b.get("slug") == "onme-soho-london" for b in B_):
+        B_.append({
+            "slug": "onme-soho-london", "name": "ONME Soho London", "aliases": ["On Me Soho London", "ONME Soho", "ONME", "Peachii Soho London", "Peachii"], "tier": "unverified",
+            "note": "ONME Soho London, which makes Peachii, says on its packs that it's cruelty-free and vegan friendly. That's its own word: it isn't certified, and the rabbit on the pack isn't PETA's or Leaping Bunny's logo. I couldn't find an animal testing policy on its website. PETA lists a different company called ONME, with a Russian website, so don't mix the two up. ONME Soho London says its parent company is PDS Ltd.",
+            "claim": "Its packs say \"cruelty-free\" and \"vegan friendly\", with a rabbit that isn't a certifier's logo.",
+            "category": ["skincare", "body-shower"], "region": "", "parentCompany": "PDS Ltd",
+            "certs": {"lb": False, "peta": False}, "vegan": "full", "veganBasis": "brand", "veganConfidence": "low", "evidence": "",
+            "products": [], "alternatives": [], "links": [], "lastVerified": "2026-12-25",
+            "sources": [
+                {"label": "ONME Soho London: its own website (nothing on it about animal testing; I read the cruelty-free and vegan claims on the pack)", "url": "https://www.onmesoho.com/", "kind": ["cf", "vegan"]},
+                {"label": "ONME Soho London: meet the team (\"our parent company PDS Ltd\")", "url": "https://www.onmesoho.com/about-us", "kind": ["owner"]},
+                {"label": "Companies House: ONME Soho Health and Beauty Limited, London", "url": "https://find-and-update.company-information.service.gov.uk/company/16017681", "kind": ["owner"]},
+            ]})
+        _j.dump(raw_, open(P_, "w"), indent=2, ensure_ascii=False); open(P_, "a").write("\n")
+    X = _j.load(open("data/search-extra.json")); keep = [x for x in X if nk(x[0]) != "onme"]
+    if len(keep) != len(X): _j.dump(keep, open("data/search-extra.json", "w"), ensure_ascii=False, separators=(",", ":"))
+    print("Section 130 applied: ONME Soho London added (says it's cruelty-free and vegan, not certified)")
+_s130()
+
+
 # 120. One answer everywhere (Ash, 17 Dec: "Make sure nothing like this can happen across the site... I don't want any
 #   mismatch of info, especially when it comes to people getting a direct result of a search"). BPerfect's page said
 #   "Vegan status varies by product" while its own answer below said certified vegan: every brand on that answer got

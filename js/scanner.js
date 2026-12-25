@@ -161,7 +161,7 @@
     else if (a === "film") startFilm();
     else if (a === "front-snap") snapFront();
     else if (a === "front-search") stopAll();
-    else if (a === "pick-none") showPanel("ask", true);
+    else if (a === "pick-none") { if (picks && picks.typed) missing(picks.typed); else showPanel("ask", true); }
     else if (a === "to-barcode") { if (can("barcode")) { o.frontFirst = false; setMode("barcode", true); } else { stopAll(); location.href = GO.barcode + (side === "vegan" ? "&ask=vegan" : ""); } }
     else if (a === "to-type") setMode("type", true);
     else if (a === "type-brand") showTypeBrand();
@@ -438,9 +438,11 @@
     // in the app, every other look that found nothing is a sideways one, for brands printed up the side of the pack
     var side = checking || live.askSlug ? live.deg || 0 : window.AHKFront.hasNative && AHKFront.hasNative() ? [0, 90, 0, 270][live.turn = ((live.turn || 0) + 1) % 4] : 0;
     live.deg = side;
+    var now = live;   // closed while the picture was being read: nothing left to update
     live.busy = true; live.at = Date.now();
     window.AHKFront.read(turned(c, side), { live: !checking }).then(function (r) {
-      live.busy = false; live.at = Date.now();
+      now.busy = false; now.at = Date.now();
+      if (live !== now) return;
       if (done || panel !== "ask" || mode !== "front" || !root.classList.contains("open") || root.classList.contains("reading")) return;
       if (!o.frontFirst && r && r.codes && r.codes.length) { found(r.codes[0], BAR_SAY); return; }
       var m = o.matchFront(r) || {};
@@ -464,7 +466,7 @@
         pill(live.say);
         q('[data-act="front-snap"]').classList.toggle("nudge", live.unsure >= 3);
       } else { live.askSlug = ""; live.say = ""; pill(basePill()); }
-    }).catch(function () { live.busy = false; live.at = Date.now() + 60000; });
+    }).catch(function () { now.busy = false; now.at = Date.now() + 60000; });
   }
   /* The picture turned a quarter: 90 reads writing that runs up the pack, 270 writing that runs down it */
   function turned(c, deg) {
@@ -599,10 +601,10 @@
     measure();
   }
   var lastM = null;   // what the last read saw on the pack ("vegan formula", hair colour), kept if the brand is typed
-  function showPick(m) {
+  function showPick(m, typed) {
     lastM = m;
     q("#ahkTypeB").placeholder = "Or type the brand";
-    picks = { list: m.candidates.slice(0, 3), m: m };
+    picks = { list: m.candidates.slice(0, 3), m: m, typed: typed || "" };
     var one = picks.list.length === 1, nm = picks.list[0].name, pm = /^(.*?)\s*\((.+)\)$/.exec(nm);
     var main = pm ? pm[1] : nm, desc = pm ? pm[2] : "", shown = main === main.toLowerCase() ? "“" + main + "”" : main;   // "all (laundry detergent)": Is it “all”? The laundry detergent brand.
     q("#ahkPickH").textContent = one ? "Is it " + shown + "?" : "Is it one of these?";
@@ -614,7 +616,7 @@
     q("#ahkPickNone").hidden = one;   // "No, it isn't" sits next to "Yes" instead
     q("#ahkPickNone").textContent = one ? "No, it isn’t" : "None of these";
     showPanel("pick");
-    pill("I’m not sure which brand this is");
+    pill(typed ? "" : "I’m not sure which brand this is");
     buzz(20);
   }
   function showNone(m, why) {
@@ -633,6 +635,10 @@
     var hit = typeof o.onTypeBrand === "function" ? o.onTypeBrand(v) : null;
     var seen = lastM || {};
     if (hit && hit.top) { goFront(hit.top, { guess: seen.guess || "", claims: seen.claims || {}, candidates: [], category: seen.category || "", categoryKey: seen.categoryKey || "" }, "typed"); return; }
+    if (hit && hit.ask) { showPick({ candidates: hit.ask, guess: seen.guess || "", claims: seen.claims || {}, category: seen.category || "", categoryKey: seen.categoryKey || "" }, v); return; }
+    missing(v);
+  }
+  function missing(v) {
     var miss = o.onTypeBrandMissing;
     done = true;
     close(true);

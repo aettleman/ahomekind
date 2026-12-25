@@ -54588,7 +54588,7 @@
     "lastVerified": "2026-12-25",
     "sources": [
       {
-        "label": "PETA: lists Nail HQ (Bespoke Europe) as cruelty-free",
+        "label": "PETA: Nail HQ company page",
         "url": "https://crueltyfree.peta.org/company/nail-hq-bespoke-europe/",
         "kind": [
           "cf"
@@ -54612,6 +54612,62 @@
       {
         "label": "Morrisons: Nail HQ strengthener, manufactured for Invogue Ltd",
         "url": "https://groceries.morrisons.com/products/nail-hq-essentials-strengthener-633540011",
+        "kind": [
+          "owner"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "onme-soho-london",
+    "name": "ONME Soho London",
+    "aliases": [
+      "On Me Soho London",
+      "ONME Soho",
+      "ONME",
+      "Peachii Soho London",
+      "Peachii"
+    ],
+    "tier": "unverified",
+    "note": "ONME Soho London, which makes Peachii, says on its packs that it's cruelty-free and vegan friendly. That's its own word: it isn't certified, and the rabbit on the pack isn't PETA's or Leaping Bunny's logo. I couldn't find an animal testing policy on its website. PETA lists a different company called ONME, with a Russian website, so don't mix the two up. ONME Soho London says its parent company is PDS Ltd.",
+    "claim": "Its packs say \"cruelty-free\" and \"vegan friendly\", with a rabbit that isn't a certifier's logo.",
+    "category": [
+      "skincare",
+      "body-shower"
+    ],
+    "region": "",
+    "parentCompany": "PDS Ltd",
+    "certs": {
+      "lb": false,
+      "peta": false
+    },
+    "vegan": "full",
+    "veganBasis": "brand",
+    "veganConfidence": "low",
+    "evidence": "",
+    "products": [],
+    "alternatives": [],
+    "links": [],
+    "lastVerified": "2026-12-25",
+    "sources": [
+      {
+        "label": "ONME Soho London: its own website (nothing on it about animal testing; I read the cruelty-free and vegan claims on the pack)",
+        "url": "https://www.onmesoho.com/",
+        "kind": [
+          "cf",
+          "vegan"
+        ]
+      },
+      {
+        "label": "ONME Soho London: meet the team (\"our parent company PDS Ltd\")",
+        "url": "https://www.onmesoho.com/about-us",
+        "kind": [
+          "owner"
+        ]
+      },
+      {
+        "label": "Companies House: ONME Soho Health and Beauty Limited, London",
+        "url": "https://find-and-update.company-information.service.gov.uk/company/16017681",
         "kind": [
           "owner"
         ]

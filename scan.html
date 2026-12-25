@@ -2253,7 +2253,13 @@ function openScanner(opt){
       if(out.length < 4 && window.AHKListed) AHKListed.suggest(text, 8).forEach(function(b){ if(out.length < 4 && !findExactFull(b.name)) out.push(b.name); });
       return out;
     },
-    onTypeBrand: function(text){ var b = findBrand(text); if(!b) return null; var full = fullRecord(b) || b; return { top: { slug: full.slug, name: full.name, brand: full } }; },
+    onTypeBrand: function(text){
+      var b = findBrand(text), full = b && (fullRecord(b) || b);
+      if(full) return { top: { slug: full.slug, name: full.name, brand: full } };
+      /* only part of a name ("elf", "kapa nui"): ask which one, rather than say it isn't on my list */
+      var k = kNorm(text), c = k.length < 3 ? [] : this.suggestBrands(text).filter(function(n){ return bKey(n).indexOf(k) === 0; }).slice(0, 3).map(function(n){ var f = findBrand(n), r = f && (fullRecord(f) || f); return r && { slug: r.slug || r.key || "", name: r.name, brand: r }; }).filter(Boolean);
+      return c.length ? { ask: c } : null;
+    },
     onTypeBrandMissing: function(text){ var t = String(text || "").trim().slice(0, 80); if(link && t) submitToInbox({ barcode: link, brand: t, product: "", brandOnList: false, via: "typed" }); render({ product_name: "", brands: t }, link); },
     onClose: link ? function(){ render(null, link); } : null });
 }
