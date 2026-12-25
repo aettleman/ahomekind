@@ -226,11 +226,31 @@ function mount(root, opts){
     var r = out.getBoundingClientRect();
     if (r.top > window.innerHeight * .55) window.scrollBy({ top:r.top - 110, behavior:'smooth' });
   }
+  /* "I need micellar water": the product finder (js/finder.js, loaded when first needed) lists the certified
+     cruelty-free brands that make it, the same list as /find.html */
+  var finderP = null;
+  function loadFinder(){
+    if (finderP) return finderP;
+    function js(src){ return new Promise(function(ok, no){ var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+    finderP = (window.AHKVerdict ? Promise.resolve() : js('/js/verdict.js?v=1')).then(function(){ return window.AHKFinder ? 0 : js('/js/finder.js?v=1'); })
+      .then(function(){ return window.AHKFinder.load(); }).catch(function(){ return null; });
+    return finderP;
+  }
+  function productAnswer(t, q){
+    var F = window.AHKFinder, list = F.brandsFor(t.id, 0), top6 = list.slice(0, 6);
+    out.innerHTML = '<article class="ask-a">' + you(q) + '<h3>' + esc(t.label) + '</h3>' +
+      (list.length ? '<p class="ask-p">' + list.length + ' certified cruelty-free brand' + (list.length === 1 ? '' : 's') + ' on my list make it. Vegan ones first:</p><ul class="ask-p" style="padding-left:18px;margin:6px 0 10px">' +
+        top6.map(function(b){ return '<li><a href="/brands/' + encodeURIComponent(b.slug) + '/">' + esc(b.name) + '</a> &middot; ' + F.veg(b) + (b.tier === 'warn' ? ' &middot; owner isn&rsquo;t cruelty-free' : '') + '</li>'; }).join('') + '</ul>'
+        : '<p class="ask-p">No certified cruelty-free brand on my list makes this yet.</p>') +
+      '<a class="ask-go" href="/find.html?q=' + encodeURIComponent(t.label) + '">See them all, and filter by price &rarr;</a></article>';
+  }
   function run(q){
     q = (q || '').trim(); if (!q) return;
-    loadData().then(function(){ setTimeout(reveal, 30); }).then(function(){
+    Promise.all([loadData(), loadFinder()]).then(function(){ setTimeout(reveal, 30); }).then(function(){
       var top = score(q), best = top[0], ing = findIng(q), br = findBrand(q);
       if (br && br.exact && !(best.s >= 4 && best.hit && best.hit.indexOf(br.k) >= 0)) return brandAnswer(br, q);
+      var pt = window.AHKFinder && !br ? window.AHKFinder.match(q, true)[0] : null;
+      if (pt && !(best.s >= 4)) return productAnswer(pt, q);
       if (br && !br.exact && best.s < 2.5) return brandAnswer(br, q);
       if (ing && !(best.s >= 3 && best.hit && (best.hit.indexOf(ing.k) >= 0 || ing.k.indexOf(best.hit) >= 0))) return ingAnswer(ing, q);
       if (best.s >= 2.5) return answer(best.a, q, top.slice(1).filter(function(x){ return x.s >= 2.5; }).slice(0, 3).map(function(x){ return x.a; }));

@@ -211,8 +211,56 @@ function sk(n) { return bk(String(n || "").replace(/&/g, " and ")); }   // stric
 var OWNK = {}; B.forEach(function (b) { [b.name].concat(b.aliases || []).forEach(function (n) { OWNK[sk(n)] = b; }); });
 J("data/search-extra.json").forEach(function (x) { var o = OWNK[sk(x[0])]; if (o && !x[1]) bad("search data", o, "the extra search list also has '" + x[0] + "' (answer '" + x[2] + "') as a separate brand"); });
 
+/* ---------- 8. the product finder (find.html, Ask) ---------- */
+var FJ = fs.existsSync(path.join(ROOT, "data/finder.json")) ? JSON.parse(rd("data/finder.json")) : null;
+if (!FJ) bad("finder", null, "data/finder.json is missing (scripts/build-finder.js)");
+else {
+  var fpage = rd("find.html");
+  if (fpage.indexOf("js/verdict.js") < 0 || fpage.indexOf("js/verdict.js") > fpage.indexOf("js/finder.js")) bad("finder", null, "find.html must load js/verdict.js before js/finder.js (one set of vegan words)");
+  Object.keys(FJ.sells).forEach(function (tid) { Object.keys(FJ.sells[tid]).forEach(function (s) { if (!BY[s]) bad("finder", { name: s }, "listed as making '" + tid + "' but isn't on the brand list"); }); });
+  var fctx = { window: { AHKVerdict: V }, document: { getElementById: function () { return null; } }, console: console,
+    fetch: function (u) { var f = path.join(ROOT, u.replace(/^\//, "")); return Promise.resolve({ ok: true, json: function () { return Promise.resolve(JSON.parse(fs.readFileSync(f, "utf8"))); } }); } };
+  fctx.window.fetch = fctx.fetch; vm.createContext(fctx);
+  vm.runInContext(rd("js/finder.js"), fctx);
+}
+async function finderCheck() {
+  if (!FJ || !vm.runInContext("typeof window !== 'undefined' && window.AHKFinder", fctx)) return;
+  var F = vm.runInContext("window.AHKFinder", fctx);
+  await F.load();
+  FJ.types.forEach(function (t) {
+    F.brandsFor(t.id, 0).forEach(function (b0) {
+      var b = BY[b0.slug];
+      if (!b || ["good", "check", "warn"].indexOf(b.tier) < 0) bad("finder", b || b0, "shown for '" + t.label + "' but isn't certified cruelty-free");
+      else if (["cert", "says", "varies"].indexOf(V.vegan(b)) < 0) bad("finder", b, "shown for '" + t.label + "' but vegan is '" + V.vegan(b) + "'");
+    });
+  });
+}
+
+/* ---------- 9. Kind Five, the daily puzzle (daily.html) ---------- */
+(function () {
+  var f = path.join(ROOT, "data/daily.json");
+  if (!fs.existsSync(f)) { bad("daily", null, "data/daily.json is missing (scripts/build-daily.js)"); return; }
+  var D = JSON.parse(fs.readFileSync(f, "utf8")), page = fs.existsSync(path.join(ROOT, "daily.html")) ? rd("daily.html") : "";
+  if (!page) bad("daily", null, "daily.html is missing");
+  else if (page.indexOf("js/verdict.js") < 0 || page.indexOf("js/verdict.js") > page.indexOf("js/daily.js")) bad("daily", null, "daily.html must load js/verdict.js before js/daily.js (one set of words)");
+  var p0 = D.start.split("-"), s0 = Date.UTC(+p0[0], +p0[1] - 1, +p0[2]), now = new Date(), t0 = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  var today = Math.max(1, Math.round((t0 - s0) / 864e5) + 1);
+  if (D.days.length < today + 60) bad("daily", null, "fewer than 60 days scheduled ahead (run scripts/build-daily.js)");
+  for (var d = today + 1; d < today + 60 && d <= D.days.length; d++) {
+    var day = D.days[d - 1] || [];
+    if (day.length !== 5) bad("daily", null, "day " + d + " has " + day.length + " brands, not 5");
+    day.forEach(function (s) {
+      var b = BY[s];
+      if (!b) bad("daily", { name: s }, "in day " + d + " but isn't on the brand list");
+      else if (!b.tier || b.tier === "unverified") bad("daily", b, "in day " + d + " but isn't certified either way, so it has no answer (run scripts/build-daily.js, which swaps it out)");
+    });
+  }
+})();
+
 /* ---------- report ---------- */
-var order = ["data", "note", "scanner data", "search data", "brand page", "brand check", "scanner", "find", "pack reading", "swaps", "barcodes", "vegan list", "paid links"];
+finderCheck().catch(function (e) { bad("finder", null, "couldn't run the finder: " + e.message); }).then(report);
+function report() {
+var order = ["data", "note", "scanner data", "search data", "brand page", "brand check", "scanner", "find", "pack reading", "swaps", "barcodes", "vegan list", "paid links", "finder", "daily"];
 order.concat(Object.keys(byKind).filter(function (k) { return order.indexOf(k) < 0; })).forEach(function (k) {
   var list = probs.filter(function (p) { return p[0] === k; }); if (!list.length) return;
   console.log("\n" + k.toUpperCase() + " (" + list.length + ")");
@@ -220,3 +268,4 @@ order.concat(Object.keys(byKind).filter(function (k) { return order.indexOf(k) <
 });
 console.log("\n" + (probs.length ? probs.length + " problems" : "No mismatches found") + " across " + B.length + " brands.");
 process.exit(probs.length ? 1 : 0);
+}

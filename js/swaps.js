@@ -145,7 +145,8 @@
           '<ul class="ahk-swl">' + type.picks.map(pickHTML).join('') + '</ul>' +
           '<p class="ahk-ifoot">Prices are bands, not promises.' +
             (DATA.updated ? ' Last checked ' + esc(DATA.updated) + '.' : '') + '</p>'
-        : noneHTML(type));
+        : noneHTML(type)) +
+      '<p class="ahk-ifoot"><a href="/find.html?q=' + encodeURIComponent(type.label) + '">Every certified cruelty-free brand that makes ' + esc(type.label.toLowerCase()) + ' &rarr;</a></p>';
 
     el.hidden = false;
     return type;

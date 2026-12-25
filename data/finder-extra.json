@@ -1,0 +1,4 @@
+{"_note": "Added by hand, each from the brand's or a UK retailer's own product page (checked 19 Dec 2026): Bio-D fabric conditioner (biod.co.uk); Miniml fabric conditioner and washing-up liquid (minimlrefills.co.uk); Astonish non-bio laundry liquid and washing-up liquid (retailer listings).",
+ "fabric-conditioner": ["bio-d", "miniml"],
+ "washing-up": ["miniml", "astonish"],
+ "laundry": ["astonish", "bio-d", "miniml"]}

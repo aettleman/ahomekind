@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Kind Five: Certified Cruelty-Free or Not? - a home kind</title>
+<meta name="description" content="A daily puzzle: five well-known brands, and you guess which are certified cruelty-free. New brands every day. Free, no sign-up.">
+<meta property="og:title" content="Kind Five: certified cruelty-free or not?">
+<meta property="og:description" content="Five well-known brands. Guess which are certified cruelty-free. New ones every day.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ahomekind.com/daily">
+<meta property="og:image" content="https://ahomekind.com/images/share-daily.jpg?v=1">
+<meta property="og:site_name" content="a home kind">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css?v=9">
+<link rel="manifest" href="manifest.json?v=2">
+<meta name="theme-color" content="#3A1F3D">
+<link rel="icon" href="favicon.ico?v=2" sizes="any"><link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32-v2.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16-v2.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-v2.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="A Home Kind">
+<link rel="canonical" href="https://ahomekind.com/daily">
+<style>
+.kf { --plum:#3A1F3D; --ink:#2A1630; --muted:#6A535D; --apricot:#E8804C; --deep:#A85523; --cream:#FBF4EF; --card:#FFFDFB; --line:#EAD9CF;
+  --yes:#5E8259; --yes-bg:#E6EFE2; --no:#B0501D; --no-bg:#FBE3D3;
+  max-width:560px; margin:0 auto; padding:24px 18px 64px; font-family:'Hanken Grotesk', system-ui, sans-serif; color:var(--ink); }
+.kf * { box-sizing:border-box; }
+.kf-top { display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
+.kf-k { font:800 11px 'Hanken Grotesk', sans-serif; letter-spacing:.18em; text-transform:uppercase; color:var(--deep); }
+.kf-k b { color:var(--ink); font-weight:800; }
+.kf-how { font:600 13px 'Hanken Grotesk', sans-serif; color:var(--muted); }
+.kf h1 { font:400 clamp(34px,8vw,48px)/1.02 'Gloock', Georgia, serif; margin:10px 0 0; letter-spacing:-.01em; text-wrap:balance; }
+.kf h1 em { font-style:normal; color:var(--apricot); }
+.kf-sub { margin:10px 0 18px; font-size:15.5px; line-height:1.5; color:#4A3540; max-width:42ch; }
+.kf-dots { display:flex; gap:6px; margin:0 0 12px; }
+.kf-dot { flex:1; height:6px; border-radius:99px; background:var(--line); transition:background .25s; }
+.kf-dot.now { background:var(--plum); }
+.kf-dot.ok { background:var(--yes); } .kf-dot.no { background:var(--no); }
+.kf-card { position:relative; overflow:hidden; background:var(--card); border:1.5px solid var(--line); border-radius:24px; padding:22px 20px 20px; min-height:300px;
+  box-shadow:0 1px 0 rgba(58,31,61,.04), 0 14px 30px -18px rgba(58,31,61,.25); animation:kfIn .28s ease-out; }
+.kf-card.is-yes { background:var(--yes-bg); border-color:#C9DBC3; }
+.kf-card.is-no { background:var(--no-bg); border-color:#F2C9AE; }
+.kf-of { font:700 11px 'Hanken Grotesk', sans-serif; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+.kf-name { font:400 clamp(36px,10vw,54px)/1.02 'Gloock', Georgia, serif; margin:14px 0 6px; letter-spacing:-.015em; overflow-wrap:anywhere; text-wrap:balance; max-width:80%; }
+.kf-cat { margin:0; font:600 13.5px 'Hanken Grotesk', sans-serif; color:var(--muted); }
+.kf-q { margin:28px 0 10px; font:700 15px 'Hanken Grotesk', sans-serif; }
+.kf-btns { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.kf-btn { font:800 16px 'Hanken Grotesk', sans-serif; padding:16px 10px; border-radius:16px; border:2px solid transparent; cursor:pointer; transition:transform .12s; }
+.kf-btn:active { transform:scale(.97); }
+.kf-btn.yes { background:var(--yes); color:#fff; }
+.kf-btn.no { background:var(--card); border-color:var(--no); color:var(--no); }
+.kf-btn:focus-visible, .kf-next:focus-visible, .kf-share:focus-visible, .kf a:focus-visible { outline:3px solid var(--apricot); outline-offset:2px; }
+.kf-stamp { position:absolute; right:14px; top:18px; font:800 13px 'Hanken Grotesk', sans-serif; letter-spacing:.14em; text-transform:uppercase; padding:7px 11px;
+  border:2.5px solid currentColor; border-radius:10px; transform:rotate(8deg); animation:kfStamp .32s cubic-bezier(.2,1.6,.4,1) both; }
+.is-yes .kf-stamp { color:var(--yes); } .is-no .kf-stamp { color:var(--no); }
+.kf-res { margin:4px 0 0; font:800 18px 'Hanken Grotesk', sans-serif; }
+.kf-res.ok { color:var(--yes); } .kf-res.no { color:var(--no); }
+.kf-res span { font-weight:500; font-size:14px; color:var(--muted); }
+.kf-head { margin:14px 0 4px; font:400 22px/1.2 'Gloock', Georgia, serif; }
+.kf-why { margin:0; font-size:14.5px; line-height:1.5; color:#4A3540; }
+.kf-after { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-top:20px; }
+.kf-link { font:700 14px 'Hanken Grotesk', sans-serif; color:var(--ink); }
+.kf-next, .kf-share { font:800 15px 'Hanken Grotesk', sans-serif; padding:14px 22px; border:0; border-radius:14px; background:var(--plum); color:var(--cream); cursor:pointer; }
+.kf-end { text-align:center; background:var(--card); border:1.5px solid var(--line); border-radius:24px; padding:26px 20px 22px; animation:kfIn .28s ease-out; }
+.kf-score { margin:0; font:400 26px 'Gloock', Georgia, serif; color:var(--muted); }
+.kf-score b { font:400 84px/1 'Gloock', Georgia, serif; color:var(--ink); }
+.kf-hand { margin:4px 0 14px; font:700 26px 'Caveat', cursive; color:var(--plum); transform:rotate(-2deg); }
+.kf-grid { display:flex; justify-content:center; gap:8px; margin:0 0 18px; }
+.kf-tile { display:inline-block; width:34px; height:34px; border-radius:9px; flex:0 0 auto; }
+.kf-tile.ok { background:var(--yes); } .kf-tile.no { background:var(--no); }
+.kf-toast { min-height:1.4em; margin:8px 0 0; font-size:13.5px; color:var(--muted); white-space:pre-line; }
+.kf-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:12px 0 0; }
+.kf-stats div { background:var(--cream); border-radius:14px; padding:10px 6px; }
+.kf-stats dt { font:700 10.5px 'Hanken Grotesk', sans-serif; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+.kf-stats dd { margin:2px 0 0; font:400 28px 'Gloock', Georgia, serif; font-variant-numeric:tabular-nums; }
+.kf-next-in { margin:16px 0 0; font-size:14px; color:var(--muted); }
+.kf-next-in b { color:var(--ink); font-variant-numeric:tabular-nums; }
+.kf-h2 { font:400 24px 'Gloock', Georgia, serif; margin:28px 0 10px; }
+.kf-recap { list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+.kf-recap li { display:flex; align-items:center; gap:12px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 12px; }
+.kf-recap .kf-tile { width:14px; height:14px; border-radius:4px; }
+.kf-recap a { flex:1; min-width:0; font:700 15.5px 'Hanken Grotesk', sans-serif; color:var(--ink); }
+.kf-ans { font:700 11px 'Hanken Grotesk', sans-serif; letter-spacing:.08em; text-transform:uppercase; padding:5px 8px; border-radius:99px; white-space:nowrap; }
+.kf-ans.y { background:var(--yes-bg); color:var(--yes); } .kf-ans.n { background:var(--no-bg); color:var(--no); }
+.kf-cta { display:grid; gap:8px; margin-top:18px; }
+.kf-cta a { display:block; padding:14px 16px; border-radius:14px; background:var(--plum); color:var(--cream); font:700 15px 'Hanken Grotesk', sans-serif; text-decoration:none; }
+.kf-cta a + a { background:transparent; color:var(--plum); border:1.5px solid var(--plum); }
+.kf-err { background:var(--card); border:1px dashed var(--line); border-radius:16px; padding:16px; }
+.kf-foot { margin-top:26px; font-size:12.5px; line-height:1.6; color:var(--muted); }
+.kf-foot a { color:inherit; }
+@keyframes kfIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+@keyframes kfStamp { from { opacity:0; transform:rotate(8deg) scale(1.8); } to { opacity:1; transform:rotate(8deg) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .kf-card, .kf-end, .kf-stamp { animation:none; } }
+@media (min-width:900px) { .kf { padding-top:40px; } }
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">skip to content</a>
+<header class="site-header">
+<div class="wrap">
+<a href="/" class="logo" aria-label="a home kind, home">
+<span>a home kind</span>
+</a>
+<nav class="main-nav">
+<a href="/brand-check.html">Check</a>
+<a href="/learn.html">Learn</a>
+<a href="/vegan.html">Vegan</a>
+<a href="/shop.html">Shop</a>
+<a href="/take-action.html">Take action</a>
+<a href="/scan.html" class="nav-scan-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M10 8v8M13.5 8v8M17 8v8"/></svg>Scan a product</a>
+</nav>
+</div>
+</header>
+
+<main class="page-shell k-page" id="main">
+<div class="kf">
+<div class="kf-top"><span class="kf-k">kind five &middot; <b id="kfNum"></b></span><span class="kf-how">new every day</span></div>
+<h1>Certified cruelty-free, <em>or not?</em></h1>
+<p class="kf-sub">Five well-known brands. For each one, guess: is it certified cruelty-free? Some answers might surprise you.</p>
+<div class="kf-dots" id="kfDots" aria-hidden="true"></div>
+<section id="kfPlay" aria-live="polite"><div class="kf-card"></div></section>
+<p class="kf-foot">Certified means approved by Leaping Bunny / Cruelty Free International, PETA or The Vegan Society. The answers come from my brand list, the same as every brand page. Your score and streak are saved on this device only. <a href="/how-i-decide.html">How I decide</a></p>
+</div>
+</main>
+<footer class="site-footer">a home kind. &middot; est. 2026 &middot; <a href="about.html">about</a> &middot; <a href="how-i-decide.html">how I decide</a> &middot; <a href="parent-companies.html">parent companies</a> &middot; <a href="how-this-site-is-funded.html">how this site is funded</a> &middot; <a href="take-action.html">take action</a> &middot; <a href="privacy.html">privacy</a> &middot; <a href="https://ko-fi.com/ahomekind" target="_blank" rel="noopener">support a home kind</a> &middot; <a href="https://instagram.com/ahomekind" target="_blank" rel="noopener" aria-label="a home kind on Instagram" class="footer-ig"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="vertical-align:-3px;"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg></a></footer>
+<script src="js/site.js?v=11"></script>
+<script src="js/verdict.js?v=1"></script>
+<script src="js/daily.js?v=1"></script>
+</body>
+</html>

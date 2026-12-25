@@ -1811,6 +1811,41 @@
    }
   },
   {
+   "id": "fabric-conditioner",
+   "label": "Fabric conditioner",
+   "cat": "laundry",
+   "match": [
+    "fabric conditioner",
+    "fabric softener",
+    "softener"
+   ],
+   "obf": [
+    "fabric-softeners"
+   ],
+   "picks": [
+    {
+     "brand": "Bio-D",
+     "slug": "bio-d",
+     "cert": "leaping-bunny",
+     "price": "£",
+     "note": "",
+     "where": []
+    },
+    {
+     "brand": "Miniml",
+     "slug": "miniml",
+     "cert": "leaping-bunny",
+     "price": "££",
+     "note": "",
+     "where": []
+    }
+   ],
+   "none": {
+    "nearest": "",
+    "note": ""
+   }
+  },
+  {
    "id": "laundry",
    "label": "Laundry detergent",
    "cat": "laundry",
@@ -1867,6 +1902,59 @@
      "where": []
     }
    ],
+   "none": {
+    "nearest": "",
+    "note": ""
+   }
+  },
+  {
+   "id": "washing-up",
+   "label": "Washing-up liquid",
+   "cat": "household-cleaning",
+   "match": [
+    "washing up",
+    "washing-up",
+    "dish soap",
+    "dishwashing",
+    "dish wash"
+   ],
+   "obf": [
+    "dishwashing-liquids"
+   ],
+   "picks": [
+    {
+     "brand": "Astonish",
+     "slug": "astonish",
+     "cert": "both",
+     "price": "£",
+     "note": "",
+     "where": []
+    },
+    {
+     "brand": "Miniml",
+     "slug": "miniml",
+     "cert": "leaping-bunny",
+     "price": "££",
+     "note": "",
+     "where": []
+    }
+   ],
+   "none": {
+    "nearest": "",
+    "note": ""
+   }
+  },
+  {
+   "id": "dishwasher",
+   "label": "Dishwasher tablets",
+   "cat": "household-cleaning",
+   "match": [
+    "dishwasher"
+   ],
+   "obf": [
+    "dishwasher-detergents"
+   ],
+   "picks": [],
    "none": {
     "nearest": "",
     "note": ""

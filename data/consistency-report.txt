@@ -1,12 +1,13 @@
 vegan full but tier check: 3INA
+vegan full but tier check: 7th Heaven
 vegan full but tier check: Abbott
 vegan full but tier check: Almora Botanica
 tests on animals with no source: Anna Sui
 vegan full but tier check: Aqua Natural
 vegan full but tier check: Arbonne International
 vegan full but tier check: AREU AREU
-tier good but vegan not full: Arkive Headcare
 vegan full but tier check: Aunt Fannie's
+vegan full but tier check: Avon (outside North America)
 vegan full but tier check: Bali Body
 vegan full but tier check: Beauty Without Cruelty
 vegan full but tier check: Biossance
@@ -67,7 +68,6 @@ tests on animals with no source: For Beloved One
 tests on animals with no source: Formula 409
 tests on animals with no source: Fresh Step
 vegan full but tier check: Function of Beauty
-tier good but vegan not full: Fussy
 tests on animals with no source: Gain
 tests on animals with no source: Gillette Co.
 tests on animals with no source: Giorgio Armani
@@ -145,7 +145,7 @@ tests on animals with no source: Nice 'n Easy
 tests on animals with no source: Nina Ricci
 vegan full but tier check: NIOD
 tests on animals with no source: Nioxin
-tier good but vegan not full: NSFA Beauty
+vegan full but tier check: NSFA Beauty
 tests on animals with no source: Nu Skin International
 vegan full but tier check: Obsessive Compulsive Cosmetics
 tests on animals with no source: Off
@@ -224,14 +224,13 @@ tests on animals with no source: Soft Scrub
 tests on animals with no source: SoftSheen
 vegan full but tier check: Sol de Janeiro
 tests on animals with no source: Spray 'N Wash
-tier good but vegan not full: Sukin
+vegan full but tier check: Sukin
 vegan full but tier check: Surya Brasil
 tests on animals with no source: Swiffer
-tier good but vegan not full: Symbiosis London
 tests on animals with no source: Talika
 vegan full but tier check: Technic Cosmetics
 tests on animals with no source: The History of Whoo
-tier good but vegan not full: The Natural Deodorant Co
+vegan full but tier check: The Natural Deodorant Co
 tests on animals with no source: Thermacare
 vegan full but tier check: Thrive Causemetics
 tests on animals with no source: Thursday Plantation
@@ -259,13 +258,23 @@ no category (only shows under 'other'): Billie Eilish Fragrances
 no category (only shows under 'other'): Ariana Grande Fragrances
 no category (only shows under 'other'): Stella McCartney fragrances
 no category (only shows under 'other'): Ted Baker Beauty and Fragrance
+vegan full but tier check: Well People
+vegan full but tier check: Vacation
+vegan full but tier check: ECOS
+vegan full but tier check: Orly
 vegan full but tier check: One with Nature
 vegan full but tier check: Dashing Diva
+vegan full but tier check: Haus Labs
+vegan full but tier check: Montagne Jeunesse
 vegan full but tier check: Dose of Colors
 vegan full but tier check: Grace Cole
 vegan full but tier check: SOSU by Suzanne Jackson
 vegan full but tier check: Beauty Bakerie Cosmetics
 vegan full but tier check: Morrocco Method
+vegan full but tier check: EO Products
+vegan full but tier check: Peace Out Skincare
+vegan full but tier check: Rovectin
+vegan full but tier check: haruharu wonder
 vegan full but tier check: Truly Beauty
 tests on animals with no source: Blistex
 tests on animals with no source: CLIO
