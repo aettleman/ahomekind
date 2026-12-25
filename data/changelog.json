@@ -7,6 +7,13 @@
     "summary": "Nail HQ was added (worth a closer look)."
   },
   {
+    "date": "2026-12-25",
+    "type": "added",
+    "slug": "onme-soho-london",
+    "name": "ONME Soho London",
+    "summary": "ONME Soho London was added (not certified)."
+  },
+  {
     "date": "2026-12-19",
     "type": "tier-change",
     "slug": "7th-heaven",
@@ -1391,12 +1398,5 @@
     "slug": "youth-to-the-people",
     "name": "Youth To The People",
     "summary": "Youth To The People’s listing was updated: “Certified cruelty-free by Leaping Bunny / Cruelty Free International. PETA lists Youth To The People as cruelty-free and vegan, which means…”"
-  },
-  {
-    "date": "2026-10-26",
-    "type": "note-update",
-    "slug": "zoflora",
-    "name": "Zoflora",
-    "summary": "Zoflora’s listing was updated: “Zoflora says it doesn't test its products on animals and that its suppliers don't test the ingredients, but it isn't certified by Leaping B…”"
   }
 ]
