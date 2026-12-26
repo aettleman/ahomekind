@@ -29,6 +29,7 @@
   function headline(b) {
     if (b.tier === "unverified" && b.claim) return "Says it's cruelty-free. Not certified yet.";
     if (b.tier !== "good" && b.tier !== "check") return HEAD[b.tier] || HEAD.unverified;
+    if (b.ownerNotCertified) return "Cruelty-free, but its owner isn't certified.";   // not the same as an owner that tests
     var v = vegan(b);
     if (v === "cert") return "Cruelty-free and vegan.";
     if (v === "says") return "Cruelty-free. Says it's vegan.";
@@ -65,6 +66,7 @@
     if (b.tier === "unverified") return b.claim ? "says it's cruelty-free, not certified" : "not certified";
     if (b.tier === "warn") return "cruelty-free itself, parent company isn't";
     if (b.tier === "bad") return "tested on animals";
+    if (b.ownerNotCertified) return "cruelty-free, but its owner isn't certified";
     var v = vegan(b);
     if (v === "cert") return b.tier === "good" ? "fully cruelty-free &amp; vegan" : "cruelty-free &amp; vegan";
     if (v === "says") return "cruelty-free, says it's vegan";

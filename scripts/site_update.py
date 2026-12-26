@@ -288,6 +288,7 @@ def owner_group(kids):
     r = _REC.get(_pk(nm)); certs = (r or {}).get("certs") or {}
     if r and r.get("tier") in ("good", "check") and (certs.get("lb") or certs.get("peta")):
         return "certified-vegan" if r.get("tier") == "good" else "certified"
+    if any(b.get("ownerNotCertified") for b in kids) and not any(b.get("tier") in ("warn", "bad") for b in kids): return "notcert"
     if any(b.get("parentTestsOnAnimals") for b in kids) or (r and r.get("tier") in ("bad", "warn")) or any(b.get("tier") in ("warn", "bad") for b in kids): return "notcf"
     if all(b.get("tier") in ("good", "check") for b in kids): return "allcf"
     return "notcert"
@@ -303,6 +304,7 @@ for ps, kids in groups.items():
     elif _g == "notcf": st = "This company isn't cruelty-free: it, or a brand it owns, tests on animals or sells where animal testing is required."
     elif False in flags: st = "This company doesn't test on animals."
     elif _g in ("certified", "certified-vegan"): st = "This company is certified cruelty-free itself."
+    elif _g == "notcert" and any(b.get("ownerNotCertified") for b in kids): st = "This company isn't certified cruelty-free: the certifier that lists its brands says the owner itself isn't covered. That doesn't mean it tests on animals. The brands below are certified."
     elif _g == "notcert": st = "This company isn't on Leaping Bunny / Cruelty Free International or PETA's cruelty-free list (I checked PETA's list on %s). That doesn't mean it tests on animals. It just hasn't been certified." % OWNERS_CHECKED
     else: st = "I haven't confirmed this company's own animal testing policy yet, but every brand I list from it is cruelty-free."
     pol = PARENT_POLICY.get(name) or next((PARENT_POLICY[k] for k in PARENT_POLICY if slugify(k) == ps), None)

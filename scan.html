@@ -872,7 +872,7 @@ var BRANDS = [
 {match:["barry m"], name:"Barry M", tier:"good", note:"PETA certified. UK, 100% vegan since 2020."},
 {match:["astonish"], name:"Astonish", tier:"good", note:"Cruelty Free International approved, Vegan Society certified."},
 {match:["pink stuff"], name:"The Pink Stuff", tier:"good", note:"Leaping Bunny certified worldwide."},
-{match:["b. by superdrug"], name:"B. by Superdrug", tier:"good", note:"100% vegan own-brand line. Superdrug's own brand is Leaping Bunny certified."},
+{match:["b. by superdrug"], name:"B. by Superdrug", tier:"check", note:"Superdrug says B. is vegan. Its own-brand beauty is approved by Cruelty Free International (Leaping Bunny)."},
 {match:["bio-d","biod"], name:"Bio-D", tier:"good", note:"Vegan Society and Cruelty Free International certified."},
 {match:["zoflora"], name:"Zoflora", tier:"unverified", note:"Zoflora says it's cruelty-free and vegan, but it isn't certified by Leaping Bunny / Cruelty Free International or PETA, and it has no vegan certification."},
 {match:["miniml"], name:"Miniml", tier:"good", note:"Cruelty Free International and Vegan Society certified."},
@@ -1324,7 +1324,7 @@ function verdictHTML(brand){
   var logoSlug = full && full.slug && AHK_LOGOS.indexOf(full.slug) !== -1 ? full.slug : "";
   var boxHTML = logoSlug ? '<div class="k-arch-box has-logo"><img src="/images/brand-logos/' + logoSlug + '.png" alt="' + escapeAttr(brand.name) + ' logo" loading="lazy"></div>' : '<div class="k-arch-box" style="background:' + K_WASH[tier] + '"><div class="pk ' + shape + '" style="--c:' + cols[h % cols.length] + ';--cap:#3A1F3D"><i></i></div></div>';
   out += '<div class="bp">' + boxHTML + '<div><p class="k-kick bp-k">' + catLabel + '</p><h1>' + escapeAttr(brand.name) + '</h1><p>' + sub + '</p></div></div>';
-  out += '<div class="vcard tier-' + tier + '"><div class="bigst"><span>' + K_STAMP[tier] + '</span></div><h2>' + (tier === 'unverified' && full && full.claim ? 'Says it\'s cruelty-free. Not certified.' : K_HEAD[tier]) + '</h2><p>' + brand.note + '</p></div>';
+  out += '<div class="vcard tier-' + tier + '"><div class="bigst"><span>' + K_STAMP[tier] + '</span></div><h2>' + (tier === 'unverified' && full && full.claim ? 'Says it\'s cruelty-free. Not certified.' : full && full.ownerNotCertified ? 'Cruelty-free, but its owner isn\'t certified.' : K_HEAD[tier]) + '</h2><p>' + brand.note + '</p></div>';
   if (full && full.parentCompany) {
     var pn = kNorm(full.parentCompany), fam = AHK_ALL.filter(function(b){ return kNorm(b.parentCompany) === pn; }).length;
     var prec = null; for (var q = 0; q < AHK_ALL.length; q++) { if (kNorm(AHK_ALL[q].name) === pn) { prec = AHK_ALL[q]; break; } }

@@ -240,7 +240,7 @@ function mount(root, opts){
     var F = window.AHKFinder, list = F.brandsFor(t.id, 0), top6 = list.slice(0, 6);
     out.innerHTML = '<article class="ask-a">' + you(q) + '<h3>' + esc(t.label) + '</h3>' +
       (list.length ? '<p class="ask-p">' + list.length + ' certified cruelty-free brand' + (list.length === 1 ? '' : 's') + ' on my list make it. Vegan ones first:</p><ul class="ask-p" style="padding-left:18px;margin:6px 0 10px">' +
-        top6.map(function(b){ return '<li><a href="/brands/' + encodeURIComponent(b.slug) + '/">' + esc(b.name) + '</a> &middot; ' + F.veg(b) + (b.tier === 'warn' ? ' &middot; owner isn&rsquo;t cruelty-free' : '') + '</li>'; }).join('') + '</ul>'
+        top6.map(function(b){ return '<li><a href="/brands/' + encodeURIComponent(b.slug) + '/">' + esc(b.name) + '</a> &middot; ' + F.veg(b) + (b.tier === 'warn' ? ' &middot; owner isn&rsquo;t cruelty-free' : b.ownerNotCertified ? ' &middot; owner isn&rsquo;t certified' : '') + '</li>'; }).join('') + '</ul>'
         : '<p class="ask-p">No certified cruelty-free brand on my list makes this yet.</p>') +
       '<a class="ask-go" href="/find.html?q=' + encodeURIComponent(t.label) + '">See them all, and filter by price &rarr;</a></article>';
   }

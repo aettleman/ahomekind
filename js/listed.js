@@ -34,6 +34,8 @@
     if (!p) p = (get ? get("/data/search-extra.json") : fetch("/data/search-extra.json").then(function (r) { if (!r.ok) throw 0; return r.json(); })).then(take).catch(function () { p = null; return []; });
     return p;
   }
+  /* the newest copy, swapped in only if it arrives whole (the app shows the copy inside it first) */
+  function renew(get) { return get("/data/search-extra.json").then(function (d) { if (Array.isArray(d) && d.length > 1000) { take(d); p = Promise.resolve(rows); } }).catch(function () {}); }
   function find(name) { var k = nz(name); return k.length < 2 ? null : by[k] || by[nz(String(name).replace(/^\s*the\s+/i, ""))] || null; }
   /* As someone types: names that start with it, then names with a word that starts with it */
   function suggest(q, max) {
@@ -59,5 +61,5 @@
     ls.forEach(function (l, i) { look(l.t.join(" "), l.h); if (ls[i + 1]) look(l.t.join(" ") + " " + ls[i + 1].t.join(" "), Math.min(l.h, ls[i + 1].h)); });
     return best && best.b;
   }
-  root.AHKListed = { load: load, take: take, find: find, byKey: function (k) { return by[String(k || "").replace(/^~/, "")] || null; }, suggest: suggest, onPack: onPack, isReady: function () { return ready; } };
+  root.AHKListed = { load: load, renew: renew, take: take, find: find, byKey: function (k) { return by[String(k || "").replace(/^~/, "")] || null; }, suggest: suggest, onPack: onPack, isReady: function () { return ready; } };
 })(typeof window !== "undefined" ? window : globalThis);

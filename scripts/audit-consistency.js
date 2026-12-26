@@ -20,12 +20,15 @@ var lc = function (s) { return String(s || "").toLowerCase(); };
 
 /* ---------- 1. the brand list itself ---------- */
 var CF = { good: 1, check: 1, warn: 1 };
+var OWNERS_TEST = {}; B.forEach(function (b) { if (b.tier === "bad") OWNERS_TEST[lc(b.name)] = 1; });   // companies with their own page that test
 B.forEach(function (b) {
   var c = b.certs || {}, v = V.vegan(b), n = lc(b.note);
   if (!b.tier || !V.TIERS[b.tier]) bad("data", b, "unknown tier " + b.tier);
   if (CF[b.tier] && !(c.lb || c.peta || c.vs)) bad("data", b, b.tier + " (certified cruelty-free) but no certifier on file");
   if (b.tier === "good" && v !== "cert") bad("data", b, "shown as cruelty-free AND vegan, but vegan is '" + v + "'");
   if (b.tier === "warn" && !b.parentCompany) bad("data", b, "owner-isn't answer with no owner named");
+  if (b.ownerNotCertified && (!b.parentCompany || (b.tier !== "good" && b.tier !== "check") || b.parentTestsOnAnimals)) bad("data", b, "marked as an owner that isn't certified, but the owner or the answer says something else");
+  if ((b.tier === "good" || b.tier === "check") && b.parentCompany && OWNERS_TEST[lc(b.parentCompany)]) bad("data", b, "its owner, " + b.parentCompany + ", is on file as testing on animals, so it needs the owner warning");
   if (c.vs && (v === "unknown")) bad("data", b, "has Vegan Society products but vegan is unknown");
   if (v === "unknown" || v === "no") n.split(/[.;]\s/).forEach(function (s) {   // a whole-range claim, not about one product or with an exception
     if (/\b(100% vegan|fully vegan|entirely vegan|whole range is (?:vegan|free of animal)|all (?:of )?its products are vegan|always vegan)\b/.test(s) && !/\b(not|isn'?t|doesn'?t|except|one|only|no longer)\b/.test(s)) bad("note", b, "note says fully vegan, but vegan is '" + v + "'");

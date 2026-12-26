@@ -133,7 +133,7 @@ function plainText(s) {
 // "Is X cruelty-free?" answered in one or two sentences, first word first
 function cfAnswer(brand) {
   const n = escapeHtml(brand.name), p = brand.parentCompany ? escapeHtml(brand.parentCompany) : null;
-  if (brand.tier === 'good' || brand.tier === 'check') return 'Yes. ' + n + ' is certified cruelty-free by ' + certNames(brand) + '.';
+  if (brand.tier === 'good' || brand.tier === 'check') return 'Yes. ' + n + ' is certified cruelty-free by ' + certNames(brand) + '.' + (brand.ownerNotCertified ? ' Its owner, ' + p + ', isn\'t certified.' : '');
   if (brand.tier === 'warn') return 'The brand is, but its owner isn\'t. ' + n + ' is certified cruelty-free by ' + certNames(brand) + ', but ' + (p || 'the company that owns it') + ' tests on animals or sells where the law requires it.';
   if (brand.tier === 'bad') return 'No. ' + n + ' tests on animals, or sells where animal testing is required by law' + (p ? '. It\'s owned by ' + p : '') + '.';
   if (brand.claim) return 'Not certified. ' + n + ' says it doesn\'t test on animals, but it isn\'t certified by Leaping Bunny / Cruelty Free International, PETA or The Vegan Society, so nobody independent has checked.';
@@ -222,7 +222,7 @@ function buildSwaps(brand, allBrands) {
   if (!cat) return '';
   const pool = allBrands.filter(function(b){
     if (b.slug === brand.slug) return false;
-    if (b.tier !== 'good' && b.tier !== 'check') return false;   // certified only
+    if (b.tier !== 'good' && b.tier !== 'check' || b.ownerNotCertified) return false;   // certified, and nothing to say about its owner
     if (!V.swapFits(brand, b)) return false;   // same price or cheaper (section 121)
     if (cat && b.category && b.category.indexOf(cat) === -1) return false;
     return true;
@@ -348,7 +348,7 @@ function renderBrandPage(brand) {
     + QH + 'Is ' + escapeHtml(brand.name) + ' vegan?</h2>' + QP + veganAnswer(brand) + ' <a href="/vegan-vs-cruelty-free">Why vegan and cruelty-free aren\'t the same</a>.</p></section>');
   if (brand.claim && brand.tier === 'unverified') lines.push(claimBox(brand));
   lines.push(veganButNotCrueltyFreeWarning);
-  lines.push('<dl class="k-facts"><div><dt>Vegan</dt><dd>' + veganLine + '</dd></div><div><dt>Owner</dt><dd>' + (brand.parentCompany ? escapeHtml(brand.parentCompany) : ownerWord(brand)) + '</dd></div>' + (brand.price ? '<div><dt>Price</dt><dd>' + escapeHtml(brand.price) + '</dd></div>' : '') + '</dl>');
+  lines.push('<dl class="k-facts"><div><dt>Vegan</dt><dd>' + veganLine + '</dd></div><div><dt>Owner</dt><dd>' + (brand.parentCompany ? escapeHtml(brand.parentCompany) + (brand.ownerNotCertified ? ' (not certified)' : '') : ownerWord(brand)) + '</dd></div>' + (brand.price ? '<div><dt>Price</dt><dd>' + escapeHtml(brand.price) + '</dd></div>' : '') + '</dl>');
   lines.push('</div><div class="k-bp-r">');
   const _ab = aboutText(brand);
   if (_ab) lines.push('<div class="k-sec"><p class="section-label">about ' + escapeHtml(brand.name) + '</p><p style="font-size:14px;margin:0 0 6px">' + escapeHtml(_ab) + '</p></div>');
@@ -371,6 +371,8 @@ function renderBrandPage(brand) {
 
   return lines.join('\n');
 }
+
+
 
 
 

@@ -52,7 +52,7 @@
     var v = V.vegan(b), paid = (b.links || []).filter(function (l) { return l && l.affiliate && l.active !== false && /^https:\/\//.test(l.url || ""); });
     return '<li class="fd-row"><span class="fd-dot ' + v + (b.tier === "warn" ? " owner" : "") + '" aria-hidden="true"></span><div class="fd-b">' +
       '<a class="fd-n" href="/brands/' + encodeURIComponent(b.slug) + '/">' + esc(b.name) + '</a>' +
-      '<p class="fd-l">' + veg(b) + ' &middot; Cruelty-free' + (certOf(b) ? " (" + esc(certOf(b)) + ")" : "") + (b.tier === "warn" ? ', but <b>its owner' + (b.parentCompany ? " (" + esc(b.parentCompany) + ")" : "") + ' isn&rsquo;t</b>' : "") + '</p>' +
+      '<p class="fd-l">' + veg(b) + ' &middot; Cruelty-free' + (certOf(b) ? " (" + esc(certOf(b)) + ")" : "") + (b.ownerNotCertified ? ', but its owner' + (b.parentCompany ? " (" + esc(b.parentCompany) + ")" : "") + ' isn&rsquo;t certified' : "") + (b.tier === "warn" ? ', but <b>its owner' + (b.parentCompany ? " (" + esc(b.parentCompany) + ")" : "") + ' isn&rsquo;t</b>' : "") + '</p>' +
       (paid.length ? '<p class="fd-buy"><a href="' + esc(paid[0].url) + '" target="_blank" rel="sponsored nofollow noopener">' + esc(paid[0].label || "Buy") + ' &rarr;</a><span class="fd-paid">paid link</span></p>' : "") +
       '</div>' + (b.price ? '<span class="fd-pr">' + esc(b.price) + '</span>' : "") + '</li>';
   }

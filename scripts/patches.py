@@ -924,14 +924,33 @@ if _av:
     _addsrc(_av, "Regent: its website (investment holding company)", "https://www.regentco.com/")
     _addsrc(_av, "Modaes: Natura closes the sale of Avon International to Regent (7 January 2026)", "https://www.modaes.com/global/companies/brazils-natura-closes-the-sale-of-avon-international-to-regent-lp")
 # Superdrug own brands
-_SD = "Owned by A.S. Watson Group, which allows its products to be sold where animal testing may be required by law. Superdrug says it sets its own brand policies independently."
 for _s in ("superdrug", "b-by-superdrug", "superdrug-own-brand-wider-range", "solait-by-superdrug", "superdrug-own-brand-dental", "superdrug-pro-care"):
     _b = by.get(_s)
     if not _b: continue
-    _b.update(parentCompany="A.S. Watson Group", parentTestsOnAnimals=True, tier="warn", lastVerified=today)
-    if _SD not in _b["note"]: _b["note"] = _b["note"].rstrip() + " " + _SD
+    _b["parentCompany"] = "A.S. Watson Group"
     _addsrc(_b, "Superdrug: its corporate governance page (part of A.S. Watson Group)", "https://www.superdrug.com/corporate/governance")
-_sdp = by.get("superdrug")
+def _owners132(L):   # section 132's answers. Here because sections 67 (the count) and 99 (which brings back older answers) need them too
+    BY = {b["slug"]: b for b in L}
+    W = " Its owner, A.S. Watson Group, isn't certified: Cruelty Free International lists it as not approved. That doesn't mean it tests on animals."
+    N = {"superdrug": "The UK's second largest beauty and health retailer. All of its own-brand toiletries and beauty products are approved by Cruelty Free International (Leaping Bunny). Vegan status varies by product." + W,
+         "b-by-superdrug": "Superdrug says B. is a vegan beauty brand (no vegan certification found). All Superdrug own-brand beauty and toiletries are approved by Cruelty Free International (Leaping Bunny)." + W,
+         "superdrug-own-brand-wider-range": "All Superdrug own-brand toiletries and beauty products are approved by Cruelty Free International (Leaping Bunny). Over 1,500 own-brand products are vegan; check labels." + W,
+         "solait-by-superdrug": "Superdrug's own-brand suncare range, covered by Cruelty Free International's approval of all Superdrug own-brand toiletries and beauty products. Superdrug says the Solait range is vegan and cruelty-free." + W,
+         "superdrug-own-brand-dental": "Superdrug's own-brand toiletries and beauty products, including its dental range, are approved by Cruelty Free International (Leaping Bunny). This covers Superdrug's own-label products only, not the third-party brands it stocks." + W,
+         "superdrug-pro-care": "Superdrug own-brand range. Cruelty Free International (Leaping Bunny) approves all Superdrug own-brand toiletries and beauty products; vegan products are marked individually." + W}
+    n = 0
+    for s, note in N.items():
+        b = BY.get(s)
+        if not b: print("  132: no brand", s); continue
+        b.update(tier="check", note=note, ownerNotCertified=True, lastVerified="2026-12-26"); b.pop("parentTestsOnAnimals", None); n += 1
+    for s in ("lime-crime", "jr-watkins"):
+        if s in BY and BY[s]["tier"] in ("good", "check"): BY[s]["ownerNotCertified"] = True; n += 1
+    a = BY.get("aesop")
+    if a and a["tier"] == "check": a.update(tier="warn", note="Certified cruelty-free by Leaping Bunny / Cruelty Free International. Owned by L'Oréal, which PETA lists as a company that tests on animals. Makes skin, hair and body care.")
+    _al = "https://www.loreal.com/en/press-release/group/loreal-completes-acquisition-of-aesop/"
+    if a and not any(s.get("url") == _al for s in a["sources"]): a["sources"].append({"label": "L'Oréal: completes acquisition of Aesop (30 August 2023)", "url": _al, "kind": ["owner"]})
+    return n
+_owners132(brands)
 # new brands
 _E = _EH if False else None
 _m = _new("missha", "Missha", "unverified", "Missha says it doesn't conduct animal testing, but it isn't certified by Leaping Bunny / Cruelty Free International or PETA. Its own FAQ has no information on animal testing, and older links to it are broken. Apparently it tests where required by law, but I couldn't find that stated publicly. Owned by ABLE C&C.",
@@ -4774,6 +4793,8 @@ def _s99():
     json.dump(raw, open("data/brands.json", "w", encoding="utf-8"), indent=2, ensure_ascii=False); open("data/brands.json", "a").write("\n")
     return n
 print("Section 99 applied: full-site re-check part 1 (%d pages updated)" % _s99())
+_raw99 = json.load(open("data/brands.json", encoding="utf-8")); _owners132(_raw99["brands"] if isinstance(_raw99, dict) else _raw99)
+open("data/brands.json", "w", encoding="utf-8").write(json.dumps(_raw99, indent=2, ensure_ascii=False) + "\n")
 
 
 # ---- Section 100 (26 Oct): refresh the brand-change log (data/changelog.json) from git history ----
@@ -5993,7 +6014,7 @@ def _s131():
     import re as _r
     R = [("Be kind.", "No bad language or insults, and nothing nasty about anyone&rsquo;s looks, body, beliefs or background."), ("Talk about products, not people.", "Don&rsquo;t name or pick on anyone, here or anywhere else."),
          ("Keep private things private.", "No surnames, addresses, emails, phone numbers or usernames."), ("Only say what you know.", "Don&rsquo;t say a brand tests on animals unless it&rsquo;s true. Its answer shows beside it, so check that first."),
-         ("No links, adverts or selling.", ""), ("Nothing illegal, hateful, violent or sexual.", "It won&rsquo;t stay up, and I&rsquo;ll stop you posting."), ("Feeling unwell, or worried about a pet?", "Ask a doctor or a vet, not the Hub.")]
+         ("No links, adverts or selling.", ""), ("Nothing illegal, hateful, violent or sexual.", "And nothing that encourages suicide, self-harm or eating disorders. It won&rsquo;t stay up, and I&rsquo;ll stop you posting. It&rsquo;s always OK to say you&rsquo;re struggling."), ("Feeling unwell, or worried about a pet?", "Ask a doctor or a vet, not the Hub.")]
     lab = lambda t: '<p class="section-label" style="margin-top:32px;">%s</p>\n' % t
     body = ('<main class="wrap" id="main">\n<div class="k-ph"><p class="k-kick">in the a home kind app</p><h1 class="k-h1">The Kind Hub rules</h1></div>\n'
             '<p>The Kind Hub is where people using the app ask questions and share good swaps. You need to be 16 or over to post. Anyone can read it.</p>\n'
@@ -6016,6 +6037,7 @@ def _s131():
     P = ('<p class="section-label" id="the-hub" style="margin-top:32px;">the kind hub and messages to me</p>\n'
          '<p>You can read the Kind Hub in the app without joining. If you join, I keep the name you choose, what your rabbit looks like, the date you joined, and what you write there. There&rsquo;s no password and I don&rsquo;t ask for your email or real name. A private key on your phone shows that it&rsquo;s you. Everyone using the app can see your name, your rabbit and any of your posts and replies that are up. Everything you write is checked automatically for bad language and anything hurtful before it goes up.</p>\n'
          '<p>You can take down anything you&rsquo;ve written, or leave and delete everything straight away, in the app under Hub, then Mine. Posts I don&rsquo;t put up are deleted after 30 days. If you report something, I see what you reported and why, and reports I&rsquo;ve dealt with are deleted after 180 days. If you send me a message, I keep it, and your email if you gave one, until I&rsquo;ve dealt with it and it&rsquo;s at least 30 days old. To limit spam, a scrambled version of your internet address, which changes every day, is kept for about two days.</p>\n'
+         '<p>The iPhone app is published on the App Store by my brother&rsquo;s company, Ettleman Group Ltd. I make it and run it myself.</p>\n'
          '<p>This is all held by Cloudflare, the company that also hosts this site. I use it to run the Hub, keep it safe and reply to you, and for nothing else. The <a href="/hub-rules.html">Kind Hub rules</a> say how it works.</p>\n')
     def f(t):
         if 'id="the-hub"' in t:   # already there: keep it up to date
@@ -6032,11 +6054,67 @@ def _s131():
 _s131()
 
 
+# 132. "Its owner isn't certified" is not the same as "its owner tests" (Ash, 26 Dec: Superdrug). Cruelty Free International says
+#   "This parent company is not approved" about A.S. Watson, and nothing on file says A.S. Watson tests on animals. So these brands
+#   are cruelty-free with an owner that isn't certified: ownerNotCertified, worded in js/verdict.js. Lime Crime and J.R. Watkins are
+#   the same (Leaping Bunny notes their owners aren't certified). They still aren't offered as swaps. The other way round, Aesop's
+#   owner L'Oreal is on file as testing, so Aesop gets the owner warning like L'Oreal's other brands. The audit now checks both.
+def _s132():
+    import json as _j
+    D = _j.load(open("data/brands.json", encoding="utf-8")); L = D["brands"] if isinstance(D, dict) else D
+    n = _owners132(L)
+    open("data/brands.json", "w", encoding="utf-8").write(_j.dumps(D, indent=2, ensure_ascii=False) + "\n")
+
+    def rep(path, pairs):   # old text -> new text; says so if a page has changed shape
+        def f(t):
+            for o, w in pairs:
+                if w in t: continue
+                if o not in t: print("  132: could not find a line in %s: %s" % (path, o[:70])); continue
+                t = t.replace(o, w)
+            return t
+        _rw(path, f)
+    rep("js/verdict.js", [
+        ("""    var v = vegan(b);
+    if (v === "cert") return "Cruelty-free and vegan.";""",
+         """    if (b.ownerNotCertified) return "Cruelty-free, but its owner isn't certified.";   // not the same as an owner that tests
+    var v = vegan(b);
+    if (v === "cert") return "Cruelty-free and vegan.";"""),
+        ("""    var v = vegan(b);
+    if (v === "cert") return b.tier === "good\"""",
+         """    if (b.ownerNotCertified) return "cruelty-free, but its owner isn't certified";
+    var v = vegan(b);
+    if (v === "cert") return b.tier === "good\"""")])
+    rep("scripts/generate-brand-pages.js", [
+        ("  if (brand.tier === 'good' || brand.tier === 'check') return 'Yes. ' + n + ' is certified cruelty-free by ' + certNames(brand) + '.';",
+         "  if (brand.tier === 'good' || brand.tier === 'check') return 'Yes. ' + n + ' is certified cruelty-free by ' + certNames(brand) + '.' + (brand.ownerNotCertified ? ' Its owner, ' + p + ', isn\\'t certified.' : '');"),
+        ("  if (brand.tier === 'good' || brand.tier === 'check') return 'No. ' + n + ' is certified cruelty-free by ' + certNames(brand) + '.' + regionSentence(brand) + ' The sources are below.';",
+         "  if (brand.tier === 'good' || brand.tier === 'check') return 'No. ' + n + ' is certified cruelty-free by ' + certNames(brand) + '.' + (brand.ownerNotCertified ? ' Its owner, ' + p + ', isn\\'t certified.' + (ALL_BRANDS.some(function (x) { return x.parentCompany === brand.parentCompany && x.tier === 'bad'; }) ? '' : ' That doesn\\'t mean it tests on animals.') : '') + regionSentence(brand) + ' The sources are below.';"),
+        ("<dt>Owner</dt><dd>' + (brand.parentCompany ? escapeHtml(brand.parentCompany) :", "<dt>Owner</dt><dd>' + (brand.parentCompany ? escapeHtml(brand.parentCompany) + (brand.ownerNotCertified ? ' (not certified)' : '') :"),
+        ("    if (b.tier !== 'good' && b.tier !== 'check') return false;   // certified only\n", "    if (b.tier !== 'good' && b.tier !== 'check' || b.ownerNotCertified) return false;   // certified, and nothing to say about its owner\n")])
+    rep("js/finder.js", [("""(b.tier === "warn" ? ', but <b>its owner'""", """(b.ownerNotCertified ? ', but its owner' + (b.parentCompany ? " (" + esc(b.parentCompany) + ")" : "") + ' isn&rsquo;t certified' : "") + (b.tier === "warn" ? ', but <b>its owner'""")])
+    rep("js/ask.js", [("(b.tier === 'warn' ? ' &middot; owner isn&rsquo;t cruelty-free' : '')", "(b.tier === 'warn' ? ' &middot; owner isn&rsquo;t cruelty-free' : b.ownerNotCertified ? ' &middot; owner isn&rsquo;t certified' : '')")])
+    rep("scripts/site_update.py", [
+        ("""    if any(b.get("parentTestsOnAnimals") for b in kids) or (r and""", """    if any(b.get("ownerNotCertified") for b in kids) and not any(b.get("tier") in ("warn", "bad") for b in kids): return "notcert"
+    if any(b.get("parentTestsOnAnimals") for b in kids) or (r and"""),
+        ("""    elif _g == "notcert": st = "This company isn't on""", """    elif _g == "notcert" and any(b.get("ownerNotCertified") for b in kids): st = "This company isn't certified cruelty-free: the certifier that lists its brands says the owner itself isn't covered. That doesn't mean it tests on animals. The brands below are certified."
+    elif _g == "notcert": st = "This company isn't on"""),
+        ("""A brand can be cruelty-free while the company that owns it isn't, so I show both.</p>%s%s<div""", """A brand can be cruelty-free while the company that owns it isn't, so I show both.</p>%s%s<div""")])
+    rep("scan.html", [("""(tier === 'unverified' && full && full.claim ? 'Says it\\'s cruelty-free. Not certified.' : K_HEAD[tier])""", """(tier === 'unverified' && full && full.claim ? 'Says it\\'s cruelty-free. Not certified.' : full && full.ownerNotCertified ? 'Cruelty-free, but its owner isn\\'t certified.' : K_HEAD[tier])"""),
+        ("""{match:["b. by superdrug"], name:"B. by Superdrug", tier:"good", note:"100% vegan own-brand line. Superdrug's own brand is Leaping Bunny certified."}""", """{match:["b. by superdrug"], name:"B. by Superdrug", tier:"check", note:"Superdrug says B. is vegan. Its own-brand beauty is approved by Cruelty Free International (Leaping Bunny)."}""")])
+    rep("scripts/audit-consistency.js", [("""  if (c.vs && (v === "unknown"))""", """  if (b.ownerNotCertified && (!b.parentCompany || (b.tier !== "good" && b.tier !== "check") || b.parentTestsOnAnimals)) bad("data", b, "marked as an owner that isn't certified, but the owner or the answer says something else");
+  if ((b.tier === "good" || b.tier === "check") && b.parentCompany && OWNERS_TEST[lc(b.parentCompany)]) bad("data", b, "its owner, " + b.parentCompany + ", is on file as testing on animals, so it needs the owner warning");
+  if (c.vs && (v === "unknown"))"""),
+        ("""var CF = { good: 1, check: 1, warn: 1 };\n""", """var CF = { good: 1, check: 1, warn: 1 };\nvar OWNERS_TEST = {}; B.forEach(function (b) { if (b.tier === "bad") OWNERS_TEST[lc(b.name)] = 1; });   // companies with their own page that test\n"""),
+        ("""isn't certified cruelty-free");""", """isn't certified cruelty-free");""")])
+    print("Section 132 applied: owner not certified on %d brands; Aesop has its owner warning" % n)
+_s132()
+
+
 # 104. The scanners' slim brand file, rebuilt from brands.json on every run so it never goes stale.
 def _s104():
     import json as _j
     B = _j.load(open("data/brands.json")); B = B["brands"] if isinstance(B, dict) else B
-    K = ["slug", "name", "tier", "note", "vegan", "veganBasis", "veganCert", "parentCompany", "category", "price", "claim", "aliases", "certs", "links"]   # certs and links: the product finder (find.html) names certifiers and paid links
+    K = ["slug", "name", "tier", "note", "vegan", "veganBasis", "veganCert", "parentCompany", "category", "price", "claim", "aliases", "certs", "links", "ownerNotCertified"]   # certs and links: the product finder (find.html) names certifiers and paid links
       # vegan basis and certifier: the scan result says "Certified" or "Its own claim"
     _j.dump([{k: b[k] for k in K if b.get(k) not in (None, "", [])} for b in B], open("data/brands-lite.json", "w"), ensure_ascii=False, separators=(",", ":"))
     print("Section 104 applied: scanner brand file rebuilt (%d brands)" % len(B))
