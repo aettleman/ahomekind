@@ -8,6 +8,7 @@ vegan full but tier check: Arbonne International
 vegan full but tier check: AREU AREU
 vegan full but tier check: Aunt Fannie's
 vegan full but tier check: Avon (outside North America)
+vegan full but tier check: B. by Superdrug
 vegan full but tier check: Bali Body
 vegan full but tier check: Beauty Without Cruelty
 vegan full but tier check: Biossance
@@ -223,6 +224,7 @@ vegan full but tier check: skyn ICELAND
 tests on animals with no source: Soft Scrub
 tests on animals with no source: SoftSheen
 vegan full but tier check: Sol de Janeiro
+vegan full but tier check: Solait (Superdrug)
 tests on animals with no source: Spray 'N Wash
 vegan full but tier check: Sukin
 vegan full but tier check: Surya Brasil

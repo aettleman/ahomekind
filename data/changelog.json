@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-26",
+    "type": "tier-change",
+    "slug": "aesop",
+    "name": "Aesop",
+    "summary": "Aesop moved from worth a closer look to cruelty-free itself, parent company isn’t."
+  },
+  {
+    "date": "2026-12-26",
+    "type": "tier-change",
+    "slug": "b-by-superdrug",
+    "name": "B. by Superdrug",
+    "summary": "B. by Superdrug moved from cruelty-free itself, parent company isn’t to worth a closer look."
+  },
+  {
+    "date": "2026-12-26",
+    "type": "tier-change",
+    "slug": "solait-by-superdrug",
+    "name": "Solait (Superdrug)",
+    "summary": "Solait (Superdrug) moved from cruelty-free itself, parent company isn’t to worth a closer look."
+  },
+  {
+    "date": "2026-12-26",
+    "type": "tier-change",
+    "slug": "superdrug",
+    "name": "Superdrug",
+    "summary": "Superdrug moved from cruelty-free itself, parent company isn’t to worth a closer look."
+  },
+  {
+    "date": "2026-12-26",
+    "type": "tier-change",
+    "slug": "superdrug-own-brand-wider-range",
+    "name": "Superdrug own brand (wider range)",
+    "summary": "Superdrug own brand (wider range) moved from cruelty-free itself, parent company isn’t to worth a closer look."
+  },
+  {
+    "date": "2026-12-26",
+    "type": "tier-change",
+    "slug": "superdrug-own-brand-dental",
+    "name": "Superdrug own-brand (dental range)",
+    "summary": "Superdrug own-brand (dental range) moved from cruelty-free itself, parent company isn’t to worth a closer look."
+  },
+  {
+    "date": "2026-12-26",
+    "type": "tier-change",
+    "slug": "superdrug-pro-care",
+    "name": "Superdrug Pro Care",
+    "summary": "Superdrug Pro Care moved from cruelty-free itself, parent company isn’t to worth a closer look."
+  },
+  {
     "date": "2026-12-25",
     "type": "added",
     "slug": "nail-hq",
@@ -1349,54 +1398,5 @@
     "slug": "thrive-causemetics",
     "name": "Thrive Causemetics",
     "summary": "Thrive Causemetics’s listing was updated: “PETA lists Thrive Causemetics as cruelty-free and vegan, which means its whole range is free of animal-derived ingredients. Certified cruel…”"
-  },
-  {
-    "date": "2026-10-26",
-    "type": "note-update",
-    "slug": "tresemm",
-    "name": "TRESemmé",
-    "summary": "TRESemmé’s listing was updated: “PETA lists TRESemmé as cruelty-free, but it's owned by Unilever, which isn't cruelty-free. I couldn't find a source on which products are v…”"
-  },
-  {
-    "date": "2026-10-26",
-    "type": "note-update",
-    "slug": "true-botanicals",
-    "name": "True Botanicals",
-    "summary": "True Botanicals’s listing was updated: “PETA lists True Botanicals as cruelty-free and vegan, which means its whole range is free of animal-derived ingredients. Certified cruelty-…”"
-  },
-  {
-    "date": "2026-10-26",
-    "type": "note-update",
-    "slug": "urban-decay",
-    "name": "Urban Decay",
-    "summary": "Urban Decay’s listing was updated: “PETA lists Urban Decay as cruelty-free, but it's owned by L'Oréal, which PETA lists as a company that tests on animals.”"
-  },
-  {
-    "date": "2026-10-26",
-    "type": "note-update",
-    "slug": "vosene",
-    "name": "Vosene",
-    "summary": "Vosene’s listing was updated: “Vosene's own site says its products have never been tested on animals, but that statement names a different brand (Witch Skincare), so I'm…”"
-  },
-  {
-    "date": "2026-10-26",
-    "type": "note-update",
-    "slug": "waken",
-    "name": "Waken",
-    "summary": "Waken’s listing was updated: “Waken's own site says it is \"Always vegan and cruelty-free. No exceptions.\" and that its formulas are vegan approved by the Vegetarian Soci…”"
-  },
-  {
-    "date": "2026-10-26",
-    "type": "note-update",
-    "slug": "yankee-candle",
-    "name": "Yankee Candle",
-    "summary": "Yankee Candle’s listing was updated: “Owned by Newell Brands. PETA lists Yankee Candle as a company that may not be cruelty-free, as it hasn't signed PETA's statement of assuran…”"
-  },
-  {
-    "date": "2026-10-26",
-    "type": "note-update",
-    "slug": "youth-to-the-people",
-    "name": "Youth To The People",
-    "summary": "Youth To The People’s listing was updated: “Certified cruelty-free by Leaping Bunny / Cruelty Free International. PETA lists Youth To The People as cruelty-free and vegan, which means…”"
   }
 ]

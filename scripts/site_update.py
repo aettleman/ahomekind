@@ -305,6 +305,7 @@ for ps, kids in groups.items():
     elif False in flags: st = "This company doesn't test on animals."
     elif _g in ("certified", "certified-vegan"): st = "This company is certified cruelty-free itself."
     elif _g == "notcert" and any(b.get("ownerNotCertified") for b in kids): st = "This company isn't certified cruelty-free: the certifier that lists its brands says the owner itself isn't covered. That doesn't mean it tests on animals. The brands below are certified."
+    elif _g == "notcert" and any(b.get("ownerNotCertified") for b in kids): st = "This company isn't certified cruelty-free itself. That doesn't mean it tests on animals. The brands below are certified."
     elif _g == "notcert": st = "This company isn't on Leaping Bunny / Cruelty Free International or PETA's cruelty-free list (I checked PETA's list on %s). That doesn't mean it tests on animals. It just hasn't been certified." % OWNERS_CHECKED
     else: st = "I haven't confirmed this company's own animal testing policy yet, but every brand I list from it is cruelty-free."
     pol = PARENT_POLICY.get(name) or next((PARENT_POLICY[k] for k in PARENT_POLICY if slugify(k) == ps), None)

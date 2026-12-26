@@ -949,6 +949,18 @@ def _owners132(L):   # section 132's answers. Here because sections 67 (the coun
     if a and a["tier"] == "check": a.update(tier="warn", note="Certified cruelty-free by Leaping Bunny / Cruelty Free International. Owned by L'Oréal, which PETA lists as a company that tests on animals. Makes skin, hair and body care.")
     _al = "https://www.loreal.com/en/press-release/group/loreal-completes-acquisition-of-aesop/"
     if a and not any(s.get("url") == _al for s in a["sources"]): a["sources"].append({"label": "L'Oréal: completes acquisition of Aesop (30 August 2023)", "url": _al, "kind": ["owner"]})
+    # The Body Shop (Ash asked me to dig, 26 Dec). Auréa Group bought it out of administration in September 2024. Nothing I could find says
+    # Auréa tests, or sells where tests are required: its other brands say they don't test. It isn't certified and has no policy, that's all.
+    _AU = [("Auréa Group: the brands it has invested in (The Body Shop, Herbivore Botanicals and others)", "https://www.aureagroup.com/our-portfolio", ["owner"]),
+           ("Ethical Consumer: its Body Shop page (Auréa has no policy against animal testing for its other brands)", "https://www.ethicalconsumer.org/health-beauty/body-shop-boycott", ["owner"])]
+    _AW = " Its owner, Auréa Group, is an investment company. It isn't certified, and I couldn't find an animal testing policy from it. That doesn't mean it tests on animals."
+    for s, note in (("the-body-shop", "Leaping Bunny and PETA certified cruelty-free. It's no longer fully vegan: it quietly dropped its 100% vegan claim after it was sold, so check each product." + _AW),
+                    ("herbivore-botanicals", "PETA lists Herbivore Botanicals as cruelty-free and vegan, which means its whole range is free of animal-derived ingredients. Certified cruelty-free by Leaping Bunny / Cruelty Free International." + _AW)):
+        b = BY.get(s)
+        if not b: print("  132: no brand", s); continue
+        b.update(tier="check" if b["tier"] == "warn" else b["tier"], parentCompany="Auréa Group", note=note, ownerNotCertified=True, lastVerified="2026-12-26"); b.pop("parentTestsOnAnimals", None); n += 1
+        for lab, url, kind in _AU:
+            if not any(x.get("url") == url for x in b["sources"]): b["sources"].append({"label": lab, "url": url, "kind": kind})
     return n
 _owners132(brands)
 # new brands
@@ -6096,7 +6108,7 @@ def _s132():
     rep("scripts/site_update.py", [
         ("""    if any(b.get("parentTestsOnAnimals") for b in kids) or (r and""", """    if any(b.get("ownerNotCertified") for b in kids) and not any(b.get("tier") in ("warn", "bad") for b in kids): return "notcert"
     if any(b.get("parentTestsOnAnimals") for b in kids) or (r and"""),
-        ("""    elif _g == "notcert": st = "This company isn't on""", """    elif _g == "notcert" and any(b.get("ownerNotCertified") for b in kids): st = "This company isn't certified cruelty-free: the certifier that lists its brands says the owner itself isn't covered. That doesn't mean it tests on animals. The brands below are certified."
+        ("""    elif _g == "notcert": st = "This company isn't on""", """    elif _g == "notcert" and any(b.get("ownerNotCertified") for b in kids): st = "This company isn't certified cruelty-free itself. That doesn't mean it tests on animals. The brands below are certified."
     elif _g == "notcert": st = "This company isn't on"""),
         ("""A brand can be cruelty-free while the company that owns it isn't, so I show both.</p>%s%s<div""", """A brand can be cruelty-free while the company that owns it isn't, so I show both.</p>%s%s<div""")])
     rep("scan.html", [("""(tier === 'unverified' && full && full.claim ? 'Says it\\'s cruelty-free. Not certified.' : K_HEAD[tier])""", """(tier === 'unverified' && full && full.claim ? 'Says it\\'s cruelty-free. Not certified.' : full && full.ownerNotCertified ? 'Cruelty-free, but its owner isn\\'t certified.' : K_HEAD[tier])"""),
