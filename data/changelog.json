@@ -49,6 +49,20 @@
     "summary": "Superdrug Pro Care moved from cruelty-free itself, parent company isn’t to worth a closer look."
   },
   {
+    "date": "2026-12-26",
+    "type": "note-update",
+    "slug": "herbivore-botanicals",
+    "name": "Herbivore Botanicals",
+    "summary": "Herbivore Botanicals’s listing was updated: “PETA lists Herbivore Botanicals as cruelty-free and vegan, which means its whole range is free of animal-derived ingredients. Certified cru…”"
+  },
+  {
+    "date": "2026-12-26",
+    "type": "tier-change",
+    "slug": "the-body-shop",
+    "name": "The Body Shop",
+    "summary": "The Body Shop moved from cruelty-free itself, parent company isn’t to worth a closer look."
+  },
+  {
     "date": "2026-12-25",
     "type": "added",
     "slug": "nail-hq",
@@ -1384,19 +1398,5 @@
     "slug": "superdrug-pro-care",
     "name": "Superdrug Pro Care",
     "summary": "Superdrug Pro Care’s listing was updated: “Superdrug own-brand range. Cruelty Free International (Leaping Bunny) approves all Superdrug own-brand toiletries and beauty products; vega…”"
-  },
-  {
-    "date": "2026-10-26",
-    "type": "note-update",
-    "slug": "tarte-cosmetics",
-    "name": "Tarte Cosmetics",
-    "summary": "Tarte Cosmetics’s listing was updated: “PETA certified cruelty-free. Owned by KOSÉ, whose policy allows animal testing where required by authorities in particular countries.”"
-  },
-  {
-    "date": "2026-10-26",
-    "type": "note-update",
-    "slug": "thrive-causemetics",
-    "name": "Thrive Causemetics",
-    "summary": "Thrive Causemetics’s listing was updated: “PETA lists Thrive Causemetics as cruelty-free and vegan, which means its whole range is free of animal-derived ingredients. Certified cruel…”"
   }
 ]

@@ -274,6 +274,7 @@ function renderBrandPage(brand) {
   lines.push('<head>');
   lines.push('<meta charset="UTF-8">');
   lines.push('<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">');
+  lines.push('<meta name="apple-itunes-app" content="app-id=6852262436">');
   lines.push('<title>' + escapeHtml(title) + '</title>');
   lines.push('<meta name="description" content="' + description + '">');
   lines.push('<link rel="canonical" href="' + canonical + '">');
@@ -371,6 +372,8 @@ function renderBrandPage(brand) {
 
   return lines.join('\n');
 }
+
+
 
 
 

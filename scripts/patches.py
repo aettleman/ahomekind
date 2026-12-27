@@ -6122,6 +6122,38 @@ def _s132():
 _s132()
 
 
+# 133. The app is out (approved 27 Dec 2026, live in the App Store the same day). Two ways in from the website:
+#   Apple's own bar at the top in Safari on iPhones (one meta tag, Apple draws it and it never shows inside the app), and a strip on
+#   the homepage for everyone else, like people arriving inside Instagram or TikTok, where Apple's bar doesn't show.
+def _s133():
+    import glob as _gl
+    URL = "https://apps.apple.com/app/id6852262436"
+    BAN = '<meta name="apple-itunes-app" content="app-id=6852262436">'
+    VP = '<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">'
+    import re as _r
+    n = 0
+    for f in sorted(_gl.glob("*.html") + _gl.glob("games/**/*.html", recursive=True)):
+        if f in ("admin-scan.html", "owner-tool.html", "offline.html", "post-studio.html", "reel-studio.html", "carousel-build.html"): continue
+        n += _rw(f, lambda t: t if "apple-itunes-app" in t else _r.sub(r'(<meta name="viewport"[^>]*>)', lambda m: m.group(1) + "\n" + BAN, t, count=1))
+    _rw("scripts/generate-brand-pages.js", lambda t: t if "apple-itunes-app" in t else t.replace("  lines.push('" + VP + "');\n", "  lines.push('" + VP + "');\n  lines.push('" + BAN + "');\n", 1))
+    STRIP = ('<!-- get the app -->\n'
+      '<style>.k-getapp{display:flex;align-items:center;gap:16px;max-width:1160px;margin:26px auto 8px;width:calc(100% - 44px);padding:16px 18px;border-radius:28px;background:#3A1F3D;color:#FBF4EF;text-decoration:none;box-sizing:border-box}'
+      '.k-getapp img{width:64px;height:64px;border-radius:15px;flex:none}.k-getapp span{flex:1;min-width:0;font:500 15px/1.4 "Hanken Grotesk",system-ui,sans-serif}'
+      '.k-getapp b{display:block;font:400 25px/1.1 Gloock,Georgia,serif;margin-bottom:4px}'
+      '.k-getapp i{flex:none;font:700 15px/1 "Hanken Grotesk",system-ui,sans-serif;background:#E8804C;color:#2A1630;padding:14px 20px;border-radius:999px;transition:transform .2s}.k-getapp:hover i{transform:scale(1.04)}'
+      '.k-getapp:focus-visible{outline:3px solid #E8804C;outline-offset:3px}.ahk-app .k-getapp{display:none}</style>\n'
+      '<a class="k-getapp" href="' + URL + '" target="_blank" rel="noopener"><img src="icons/apple-touch-icon-v2.png" width="64" height="64" alt=""><span><b>The app is here.</b>Scan things in the shop. Free for iPhone.</span><i>Get it</i></a>\n'
+      '<!-- /get the app -->\n')
+    def home(t):
+        if "<!-- get the app -->" in t: return t[:t.index("<!-- get the app -->")] + STRIP + t[t.index("<!-- /get the app -->\n") + 22:]
+        k = '<div class="k-four-wrap ahk-reveal">'
+        if k not in t: print("  133: could not find the place on the homepage"); return t
+        return t.replace(k, STRIP + k, 1)
+    _rw("index.html", home)
+    print("Section 133 applied: the app on the homepage, and Apple's bar on %d pages" % n)
+_s133()
+
+
 # 104. The scanners' slim brand file, rebuilt from brands.json on every run so it never goes stale.
 def _s104():
     import json as _j
