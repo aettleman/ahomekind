@@ -19,7 +19,7 @@ var isHome = path === '/' || /\/index\.html$/.test(path) || path === '/ahomekind
 if(isHome) return;
 // The five tab pages are top-level destinations (the bottom nav and header
 // already get you anywhere), so the mockup has no back link on them.
-if(/\/(brand-check|learn|impact|vegan|shop|scan|quiz)(\.html)?$/.test(path) || /^\/brands\//.test(path)) return;
+if(/\/(brand-check|learn|impact|vegan|receipts|shop|scan|quiz)(\.html)?$/.test(path) || /^\/brands\//.test(path)) return;
 
 var PAGE_LABELS = {
 'index.html': 'home',
@@ -32,6 +32,7 @@ var PAGE_LABELS = {
 'take-action.html': 'take action',
 'impact.html': 'your impact',
 'vegan.html': 'vegan',
+'receipts.html': 'the receipts',
 'about.html': 'about'
 };
 
@@ -504,7 +505,7 @@ var bnIcons = {
   shop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>'
 };
 function bnItem(href, icon, label, key){
-var active = key === 'home' ? isActive(['/', '/index.html']) : isActive([href]);
+var active = key === 'home' ? isActive(['/', '/index.html']) : isActive(key === 'vegan' ? [href, '/receipts.html'] : [href]);
 return '<a href="' + href + '" class="bn-item' + (key === 'scan' ? ' bn-scan' : '') + (active ? ' active' : '') + '"' + (key === 'scan' ? ' aria-label="Scan a barcode"' : '') + '>' +
 '<span class="bn-icon-wrap"><span class="bn-icon">' + icon + '</span></span>' +
 '<span class="bn-label">' + label + '</span></a>';
@@ -545,7 +546,7 @@ var RATE_PER_SECOND = 87896724892 / (365.25 * 24 * 3600);
 // busy up there. So this no longer branches on the page: every page,
 // homepage included, gets the plain footer counter.
 var labelHtml =
-  'land animals killed for meat worldwide, since this page loaded &middot; <a href="/vegan.html#numbers">see the full picture</a>';
+  'land animals killed for meat worldwide, since this page loaded &middot; <a href="/receipts.html#numbers">see the full picture</a>';
 var footer = document.querySelector('footer.site-footer');
 if (!footer) return;
 var wrap = document.createElement('div');

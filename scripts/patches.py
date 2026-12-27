@@ -6176,6 +6176,51 @@ def _s134():
 _s134()
 
 
+# 135. The vegan page starts again (Ash, 27 Dec: "leave animals alone", the why before the what). vegan.html is the new page and is
+#   written by hand; the old one, with the receipts, the dots and the numbers, moved whole to receipts.html. This section points
+#   everything that used to open the old page at the right one, puts the new page on the homepage, and adds ahomekind.com/alone,
+#   the short link people send. Old links like /vegan#dots are sent on by the page itself.
+def _s135():
+    import os as _o
+    if not (_o.path.exists("receipts.html") and _o.path.exists("vegan.html") and 'id="alTen"' in open("vegan.html", encoding="utf-8").read()):
+        print("  135: the new vegan page isn't here yet"); return
+    miss = []
+    def rep(f, pairs):
+        def go(t):
+            for a, b in pairs:
+                if b in t: continue
+                if a not in t: miss.append(f + ": " + a[:60]); continue
+                t = t.replace(a, b)
+            return t
+        return _rw(f, go)
+    n = rep("js/site.js", [("(brand-check|learn|impact|vegan|shop|scan|quiz)", "(brand-check|learn|impact|vegan|receipts|shop|scan|quiz)"),
+                           ("'vegan.html': 'vegan',\n", "'vegan.html': 'vegan',\n'receipts.html': 'the receipts',\n"),
+                           ('<a href="/vegan.html#numbers">see the full picture</a>', '<a href="/receipts.html#numbers">see the full picture</a>'),
+                           ("isActive(['/', '/index.html']) : isActive([href]);", "isActive(['/', '/index.html']) : isActive(key === 'vegan' ? [href, '/receipts.html'] : [href]);")])
+    n += rep("js/ask.js", [("go:['Scroll to see it','/vegan.html#numbers']", "go:['Scroll to see it','/receipts.html#numbers']"),
+                           ("go:['See the holiday receipt','/vegan.html']", "go:['See the holiday receipt','/receipts.html']"),
+                           ("The vegan page has a link with a warning first.", "There&rsquo;s a link on the vegan page too.")])
+    n += rep("learn.html", [('<a href="/vegan.html">The receipt they don&rsquo;t print', '<a href="/receipts.html">The receipt they don&rsquo;t print')])
+    n += rep("impact.html", [('<a class="hm-btn hm-btn-g" href="/vegan.html">What are you paying for? &rarr;</a>', '<a class="hm-btn hm-btn-g" href="/receipts.html">What are you paying for? &rarr;</a>')])
+    CARD = ('<a class="k-exc k-exc-vg" href="/vegan.html">\n<span class="k-exc-kick">vegan</span>\n<h3>Can you leave her alone?</h3>\n'
+            '<p>Ten seconds. Don&rsquo;t touch anything.</p>\n<b class="k-exc-go">Try it &rarr;</b>\n</a>')
+    CSS = (".k-exc-vg { background:linear-gradient(#1d0f2280, #1d0f2200 34%, #1d0f2226 48%, #1d0f22f2 86%), #241318 url(images/vegan/sheep-card.webp) 50% 30%/cover no-repeat; color:#FBF4EF; }\n"
+           ".k-exc-vg h3 { margin-top:auto !important; font-size:36px !important; }\n.k-exc-vg .k-exc-go { margin-top:0; }\n")
+    def home(t):
+        a = t.find('<a class="k-exc k-exc-vg" href="/vegan.html">'); b = t.find("</a>", a) + 4
+        if a < 0: miss.append("index.html: the vegan card"); return t
+        t = t[:a] + CARD + t[b:]
+        return t if "sheep-card" in t else t.replace(".k-exc-vg { background:#1F0F24; color:#FBF4EF; }\n", CSS, 1)
+    n += _rw("index.html", home)
+    if "sheep-card" not in open("index.html", encoding="utf-8").read(): miss.append("index.html: the card's picture")
+    n += _rw("_redirects", lambda t: t if "\n/alone " in t else t.rstrip("\n") + "\n# 27 Dec 2026: the short link people send for the ten seconds\n/alone /vegan 302\n/alone/ /vegan 302\n")
+    # the list search engines read: it's rebuilt by generate-brand-pages.js, which never had the vegan page or the Ask page in it
+    n += _rw("scripts/generate-brand-pages.js", lambda t: t if "'receipts'," in t else t.replace("'brand-check', 'find', 'daily', 'hub-rules',", "'brand-check', 'find', 'daily', 'hub-rules', 'vegan', 'receipts', 'ask',", 1))
+    if "'receipts'," not in open("scripts/generate-brand-pages.js", encoding="utf-8").read(): miss.append("generate-brand-pages.js: the page list")
+    print("Section 135 applied: the new vegan page and the receipts, %d files" % n + ("; COULD NOT FIND: " + "; ".join(miss) if miss else ""))
+_s135()
+
+
 # 104. The scanners' slim brand file, rebuilt from brands.json on every run so it never goes stale.
 def _s104():
     import json as _j
