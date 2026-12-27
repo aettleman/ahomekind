@@ -6049,7 +6049,6 @@ def _s131():
     P = ('<p class="section-label" id="the-hub" style="margin-top:32px;">the kind hub and messages to me</p>\n'
          '<p>You can read the Kind Hub in the app without joining. If you join, I keep the name you choose, what your rabbit looks like, the date you joined, and what you write there. There&rsquo;s no password and I don&rsquo;t ask for your email or real name. A private key on your phone shows that it&rsquo;s you. Everyone using the app can see your name, your rabbit and any of your posts and replies that are up. Everything you write is checked automatically for bad language and anything hurtful before it goes up.</p>\n'
          '<p>You can take down anything you&rsquo;ve written, or leave and delete everything straight away, in the app under Hub, then Mine. Posts I don&rsquo;t put up are deleted after 30 days. If you report something, I see what you reported and why, and reports I&rsquo;ve dealt with are deleted after 180 days. If you send me a message, I keep it, and your email if you gave one, until I&rsquo;ve dealt with it and it&rsquo;s at least 30 days old. To limit spam, a scrambled version of your internet address, which changes every day, is kept for about two days.</p>\n'
-         '<p>The iPhone app is published on the App Store by my brother&rsquo;s company, Ettleman Group Ltd. I make it and run it myself.</p>\n'
          '<p>This is all held by Cloudflare, the company that also hosts this site. I use it to run the Hub, keep it safe and reply to you, and for nothing else. The <a href="/hub-rules.html">Kind Hub rules</a> say how it works.</p>\n')
     def f(t):
         if 'id="the-hub"' in t:   # already there: keep it up to date
@@ -6152,6 +6151,29 @@ def _s133():
     _rw("index.html", home)
     print("Section 133 applied: the app on the homepage, and Apple's bar on %d pages" % n)
 _s133()
+
+
+# 134. Who runs what (Ash, 27 Dec): the website is hers, the iPhone app is published by Ettleman Group Ltd. A company has to show its
+#   number, its registered office and where it's registered (gov.uk, signs and stationery). Details from Companies House, 27 Dec 2026;
+#   the address changed on 26 Dec 2026, so check it there before changing anything here. The page also said nobody has to pay the
+#   ICO fee because the site has no income: income isn't the test, and the Kind Hub keeps names and posts, so that line has gone.
+def _s134():
+    import re as _r
+    WHO = ('<p class="section-label" style="margin-top:32px;">who runs this</p>\n'
+           '<p>This website is run by me, Ash, as an individual. It isn&rsquo;t run by a company.</p>\n'
+           '<p>The a home kind app for iPhone is published by Ettleman Group Ltd, a limited company registered in England and Wales, company number 16431246. Its registered office is Suite A, 82 James Carter Road, Mildenhall, Bury St. Edmunds, IP28 7DE. I make the app and look after it myself.</p>\n'
+           '<p>Whichever one you use, I&rsquo;m the person to ask about your information: <a href="mailto:hello@ahomekind.com">hello@ahomekind.com</a>.</p>\n')
+    def f(t):
+        a = t.find('<p class="section-label" style="margin-top:32px;">who runs this'); b = t.find('<p class="section-label" style="margin-top:32px;">no mailing list</p>')
+        if a < 0 or b < a: print("  134: the privacy page has changed shape"); return t
+        t = t[:a] + WHO + "\n" + t[b:]
+        t = _r.sub(r'<p style="font-size:13px; color:#6A535D;">As this site isn.t currently trading or earning income[^<]*</p>\n?', "", t)
+        t = _r.sub(r"If this site starts earning income[^<]*", "If how this site or the app collects information changes, I&rsquo;ll update this page and the date at the top.", t)
+        t = t.replace("when you use this website. It's written", "when you use this website or the iPhone app. It's written")
+        return _r.sub(r"Last updated: \d+ December 2026\.", "Last updated: 27 December 2026.", t)
+    _rw("privacy.html", f)
+    print("Section 134 applied: who runs the website and who publishes the app")
+_s134()
 
 
 # 104. The scanners' slim brand file, rebuilt from brands.json on every run so it never goes stale.
