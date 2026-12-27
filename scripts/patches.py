@@ -5033,7 +5033,7 @@ def _s105():
     css = open("css/stamps.css").read() if _o.path.exists("css/stamps.css") else ""
     if css and ".ahk-stamp-vs" not in css:
         open("css/stamps.css", "a").write("\n.ahk-stamp-vs{background:#2F5A2A;border-color:#2F5A2A;color:#F4E6DE}\n"); n += 1
-    n += tp("learn.html", [
+    n += tp(("testing.html" if __import__("os").path.exists("testing.html") else "learn.html"), [
         ("The vegan seals (the sunflower, the Certified Vegan heart from vegan.org, and the Vegetarian Society's Vegan Approved) all confirm the same thing in the other direction: no animal ingredients, not whether animals were tested on to make it. A brand can carry a vegan seal and still test on animals elsewhere, which is exactly why the two questions, cruelty-free and vegan, need checking separately.",
          "The Vegan Society's sunflower covers both questions: the product is vegan, and it hasn't been tested on animals by the company or on its behalf (<a href=\"" + VS + "\" target=\"_blank\" rel=\"noopener\">The Vegan Society explains it here</a>). It certifies products rather than whole companies, though, so the company that owns a brand can still test other products on animals. Other vegan seals, like the Certified Vegan heart from vegan.org and the Vegetarian Society's Vegan Approved, each have their own rules, so it's still worth checking the brand on here.",
          "The Vegan Society's sunflower covers both questions")])
@@ -5377,7 +5377,7 @@ def _s114():
         ('<img src="images/games-trio.webp" width="360" height="200" alt="Cartoon Peggy the pig, Callie the cow, Rubie the rabbit and Rosie the rat" loading="lazy">',
          '<img src="images/happy-herd-card.webp" width="360" height="200" alt="Three cartoon cows lined up in a row, with a pig, a sheep, a rabbit, a chick and a dog" loading="lazy">'),
     ])
-    rep("learn.html", [
+    rep(("testing.html" if __import__("os").path.exists("testing.html") else "learn.html"), [
         ('<p>Build a sanctuary for Peggy, Rubie and friends in Kind Acres. Every fact in it is real.</p>\n<a href="/games" class="btn-outline">play &rarr;</a>',
          '<p>Happy Herd: swap Brenda the pig, Peggy the cow and friends to make rows of three. 120 levels, free.</p>\n<a href="/games/happy-herd" class="btn-outline">play &rarr;</a>'),
     ])
@@ -6200,7 +6200,7 @@ def _s135():
     n += rep("js/ask.js", [("go:['Scroll to see it','/vegan.html#numbers']", "go:['Scroll to see it','/receipts.html#numbers']"),
                            ("go:['See the holiday receipt','/vegan.html']", "go:['See the holiday receipt','/receipts.html']"),
                            ("The vegan page has a link with a warning first.", "There&rsquo;s a link on the vegan page too.")])
-    n += rep("learn.html", [('<a href="/vegan.html">The receipt they don&rsquo;t print', '<a href="/receipts.html">The receipt they don&rsquo;t print')])
+    n += rep(("testing.html" if __import__("os").path.exists("testing.html") else "learn.html"), [('<a href="/vegan.html">The receipt they don&rsquo;t print', '<a href="/receipts.html">The receipt they don&rsquo;t print')])
     n += rep("impact.html", [('<a class="hm-btn hm-btn-g" href="/vegan.html">What are you paying for? &rarr;</a>', '<a class="hm-btn hm-btn-g" href="/receipts.html">What are you paying for? &rarr;</a>')])
     CARD = ('<a class="k-exc k-exc-vg" href="/vegan.html">\n<span class="k-exc-kick">vegan</span>\n<h3>Can you leave her alone?</h3>\n'
             '<p>Ten seconds. Don&rsquo;t touch anything.</p>\n<b class="k-exc-go">Try it &rarr;</b>\n</a>')
@@ -6266,6 +6266,77 @@ def _s136():
     ok = open("privacy.html", encoding="utf-8").read()
     print("Section 136 applied: the privacy page" if "data controller for the website and the app" in ok and "Commissioner" not in ok and ok.count("your rights</p>") == 1 else "Section 136 NOT applied: check privacy.html")
 _s136()
+
+
+# 137. Learn is five doors in order with a certificate (Ash, 27 Dec, from her brother's notes); the old Learn page is kept whole as
+#   testing.html, "the long version". Ask is a deck of cards. The app asks three questions when it's first opened, and the privacy page says so.
+def _s137():
+    import os as _o
+    if not (_o.path.exists("testing.html") and 'id="lnL"' in open("learn.html", encoding="utf-8").read()):
+        print("  137: the new Learn page isn't here yet"); return
+    miss = []
+    def rep(f, pairs):
+        def go(t):
+            for a, b in pairs:
+                if b in t: continue
+                if a not in t: miss.append(f + ": " + a[:60]); continue
+                t = t.replace(a, b)
+            return t
+        return _rw(f, go)
+    n = rep("js/site.js", [("(brand-check|learn|impact|vegan|receipts|shop|scan|quiz)", "(brand-check|learn|testing|impact|vegan|receipts|ask|shop|scan|quiz)"),
+                           ("'learn.html': 'learn',\n", "'learn.html': 'learn',\n'testing.html': 'the long version',\n"),
+                           ("isActive(key === 'vegan' ? [href, '/receipts.html'] : [href]);", "isActive(key === 'vegan' ? [href, '/receipts.html', '/ask.html'] : key === 'learn' ? [href, '/testing.html'] : [href]);")])
+    n += rep("_redirects", [("/start-here.html /learn.html#start 301", "/start-here.html /testing.html#start 301"),
+                            ("/what-testing-means.html /learn.html#testing 301", "/what-testing-means.html /testing.html#testing 301"),
+                            ("/money.html /learn.html#money 301", "/money.html /testing.html#testing 301")])
+    n += rep("scripts/generate-brand-pages.js", [("'vegan', 'receipts', 'ask',", "'vegan', 'receipts', 'ask', 'testing',")])
+    n += rep("impact.html", [('href="/ask.html">Got a question? Ask it &rarr;</a>', 'href="/ask.html">&ldquo;Yeah, but&hellip;&rdquo; &rarr;</a>')])
+    n += rep("index.html", [('<h3>Got a question?</h3>\n<p>Short answers, each with its receipt. Honey, milk, protein, a brand, an ingredient.</p>', '<h3>&ldquo;Yeah, but&hellip;&rdquo;</h3>\n<p>Honey. Milk. Protein. Tap a card for the answer, or type your own.</p>')])
+    # Kind Five asks "is it cruelty-free?" with Yes and No (Ash, 27 Dec: people don't know what "certified" means yet). Every brand in it is either certified or tests, never just "not certified".
+    n += rep("js/daily.js", [('<p class="kf-q">Certified cruelty-free?</p>', '<p class="kf-q">Is it cruelty-free?</p>'), ('data-a="1">Certified</button>', 'data-a="1">Yes</button>'), ('data-a="0">Not certified</button>', 'data-a="0">No</button>'),
+        ('(yes ? "Certified" : "Not certified") + \'</span>\'', '(yes ? "Yes" : "No") + \'</span>\''), ('(said ? "certified" : "not certified")', '(said ? "yes" : "no")'), ('(yes ? "certified" : "not certified") + \'</span></li>\'', '(yes ? "yes" : "no") + \'</span></li>\''), ("Certified cruelty-free or not? ahomekind.com/daily", "Cruelty-free or not? ahomekind.com/daily")])
+    n += rep("daily.html", [("js/daily.js?v=1", "js/daily.js?v=2"), ("Kind Five: Certified Cruelty-Free or Not? - a home kind", "Kind Five: Cruelty-Free or Not? - a home kind"), ("and you guess which are certified cruelty-free.", "and you guess which are cruelty-free."), ("Kind Five: certified cruelty-free or not?", "Kind Five: cruelty-free or not?"), ("Guess which are certified cruelty-free. New ones", "Guess which are cruelty-free. New ones"),
+        ("<h1>Certified cruelty-free, <em>or not?</em></h1>", "<h1>Cruelty-free, <em>or not?</em></h1>"), ("For each one, guess: is it certified cruelty-free?", "For each one, guess: is it cruelty-free?"), ('<p class="kf-foot">Certified means approved by', '<p class="kf-foot">Yes means it&rsquo;s certified by')])
+    HELLO = ('<p>The first time you open the app, it asks a few quick questions, like what you&rsquo;d use it for. You can skip them. Your answers are saved on your phone, so the app can start in the right place, and I get a count of how many people picked each one, so I know what to make next. They aren&rsquo;t linked to you. If you finish the Learn course, the name you put on your certificate stays on your phone or computer too.</p>\n')
+    def priv(t):
+        if "it asks a few quick questions" in t: return t
+        a = t.find("<p>The a home kind app for iPhone works the same way as this site"); b = t.find("</p>\n", a)
+        if a < 0 or b < 0: miss.append("privacy.html: the app paragraph"); return t
+        return t[:b + 5] + HELLO + t[b + 5:]
+    n += _rw("privacy.html", priv)
+    print("Section 137 applied: Learn in five doors, the cards, the first questions, %d files" % n + ("; COULD NOT FIND: " + "; ".join(miss) if miss else ""))
+_s137()
+
+
+# 138. The Scan button at the bottom on phones: a proper barcode and the word Scan (Ash, 27 Dec: her mum couldn't find the scanner).
+#   The app's button is the same (native/app-native.js). And the scanner says it reads barcodes as well as brands when it opens.
+def _s138():
+    import re as _r
+    BIG = '<svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M4 12V8a4 4 0 0 1 4-4h4M28 4h4a4 4 0 0 1 4 4v4M36 28v4a4 4 0 0 1-4 4h-4M12 36H8a4 4 0 0 1-4-4v-4"/><g fill="currentColor"><rect x="9.20" y="10.5" width="2.06" height="19"/><rect x="12.47" y="10.5" width="1.03" height="19"/><rect x="14.72" y="10.5" width="2.81" height="19"/><rect x="18.74" y="10.5" width="1.03" height="19"/><rect x="20.98" y="10.5" width="1.03" height="19"/><rect x="23.23" y="10.5" width="2.24" height="19"/><rect x="26.68" y="10.5" width="1.03" height="19"/><rect x="28.93" y="10.5" width="1.87" height="19"/></g></svg>'
+    miss = []
+    def icon(t):
+        if BIG in t: return t
+        n = _r.sub(r"(?m)^(\s*scan: )'<svg[^\n]*</svg>',", lambda m: m.group(1) + "'" + BIG + "',", t, count=1)
+        if n == t: miss.append("the scan icon")
+        return n
+    n = _rw("js/site.js", icon) + _rw("js/nav.js", icon)
+    CSS = """
+/* 138: the Scan button at the bottom on phones says Scan */
+body .bottom-nav .bn-item.bn-scan { width: 74px; height: auto; margin: 0; padding: 31px 0 6px; background: transparent !important; box-shadow: none; border-radius: 0; color: #FBF4EF; justify-content: flex-end; }
+body .bottom-nav .bn-item.bn-scan .bn-icon-wrap { position: absolute; left: 50%; top: -40px; width: 64px; height: 64px; margin-left: -32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #E8804C !important; color: #2A1630; box-shadow: 0 0 0 5px var(--ahk-bg), 0 10px 20px -8px rgba(232,128,76,0.7) !important; }
+body .bottom-nav .bn-item.bn-scan .bn-icon { display: flex; }
+body .bottom-nav .bn-item.bn-scan .bn-icon svg { width: 38px; height: 38px; }
+body .bottom-nav .bn-item.bn-scan .bn-label { display: block; position: static; width: auto; height: auto; overflow: visible; clip: auto; font-weight: 800; font-size: 11.5px; color: #FBF4EF; }
+"""
+    n += _rw("css/app.css", lambda t: t if "/* 138:" in t else t.rstrip("\n") + "\n" + CSS)
+    def hint(t):
+        a = "Point at the brand. It scans by itself."; b = "Point at the barcode or the brand"
+        if b in t: return t
+        if a not in t: miss.append("the scanner's words"); return t
+        return t.replace(a, b)
+    n += _rw("js/scanner.js", hint)
+    print("Section 138 applied: the Scan button says Scan, %d files" % n + ("; COULD NOT FIND: " + "; ".join(miss) if miss else ""))
+_s138()
 
 
 # 104. The scanners' slim brand file, rebuilt from brands.json on every run so it never goes stale.

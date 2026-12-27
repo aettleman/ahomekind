@@ -5,9 +5,9 @@
 # real pages again as of 2026-09-11, so those two rules are gone -- leaving
 # them in place sent every request for the new pages back to swap-guide,
 # which then bounced it forward again: an endless loop.
-/start-here.html /learn.html#start 301
-/what-testing-means.html /learn.html#testing 301
-/money.html /learn.html#money 301
+/start-here.html /testing.html#start 301
+/what-testing-means.html /testing.html#testing 301
+/money.html /testing.html#testing 301
 /instead-of.html /learn.html 301
 
 # ---------------------------------------------------------------

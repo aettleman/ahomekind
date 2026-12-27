@@ -19,7 +19,7 @@ var isHome = path === '/' || /\/index\.html$/.test(path) || path === '/ahomekind
 if(isHome) return;
 // The five tab pages are top-level destinations (the bottom nav and header
 // already get you anywhere), so the mockup has no back link on them.
-if(/\/(brand-check|learn|impact|vegan|receipts|shop|scan|quiz)(\.html)?$/.test(path) || /^\/brands\//.test(path)) return;
+if(/\/(brand-check|learn|testing|impact|vegan|receipts|ask|shop|scan|quiz)(\.html)?$/.test(path) || /^\/brands\//.test(path)) return;
 
 var PAGE_LABELS = {
 'index.html': 'home',
@@ -29,6 +29,7 @@ var PAGE_LABELS = {
 'ingredient-check.html': 'ingredient check',
 'shop.html': 'shop',
 'learn.html': 'learn',
+'testing.html': 'the long version',
 'take-action.html': 'take action',
 'impact.html': 'your impact',
 'vegan.html': 'vegan',
@@ -498,14 +499,14 @@ return paths.some(function(p){ return normalizePath(p) === current; });
 // these read consistently across every OS/browser, unlike system emoji fonts.
 var bnIcons = {
   /* The exact icons from the approved Kindred remade mockup. */
-  scan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M10 8v8M13.5 8v8M17 8v8"/></svg>',
+  scan: '<svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M4 12V8a4 4 0 0 1 4-4h4M28 4h4a4 4 0 0 1 4 4v4M36 28v4a4 4 0 0 1-4 4h-4M12 36H8a4 4 0 0 1-4-4v-4"/><g fill="currentColor"><rect x="9.20" y="10.5" width="2.06" height="19"/><rect x="12.47" y="10.5" width="1.03" height="19"/><rect x="14.72" y="10.5" width="2.81" height="19"/><rect x="18.74" y="10.5" width="1.03" height="19"/><rect x="20.98" y="10.5" width="1.03" height="19"/><rect x="23.23" y="10.5" width="2.24" height="19"/><rect x="26.68" y="10.5" width="1.03" height="19"/><rect x="28.93" y="10.5" width="1.87" height="19"/></g></svg>',
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg>',
   learn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.3 5 7.8 4.5 4 4.5v13c3.8 0 6.3.5 8 2 1.7-1.5 4.2-2 8-2v-13c-3.8 0-6.3.5-8 2Z"/><path d="M12 6.5v13"/></svg>',
   impact: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19c3-4 6-7 10-9"/></svg>',
   shop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>'
 };
 function bnItem(href, icon, label, key){
-var active = key === 'home' ? isActive(['/', '/index.html']) : isActive(key === 'vegan' ? [href, '/receipts.html'] : [href]);
+var active = key === 'home' ? isActive(['/', '/index.html']) : isActive(key === 'vegan' ? [href, '/receipts.html', '/ask.html'] : key === 'learn' ? [href, '/testing.html'] : [href]);
 return '<a href="' + href + '" class="bn-item' + (key === 'scan' ? ' bn-scan' : '') + (active ? ' active' : '') + '"' + (key === 'scan' ? ' aria-label="Scan a barcode"' : '') + '>' +
 '<span class="bn-icon-wrap"><span class="bn-icon">' + icon + '</span></span>' +
 '<span class="bn-label">' + label + '</span></a>';

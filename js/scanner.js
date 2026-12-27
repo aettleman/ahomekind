@@ -177,7 +177,7 @@
   }
   function pill(text) { var p = q(".ahk-scn-pill"); if (p.textContent !== text) p.textContent = text; }
   function basePill() {
-    if (mode === "front") return o.hint || "Point at the brand. It scans by itself.";
+    if (mode === "front") return o.hint || "Point at the barcode or the brand";
     if (mode === "barcode") return "Looking for a barcode";
     if (mode === "label") return shots.length ? "Turn it a little, then snap again" : "Point at the ingredients list";
     return "";

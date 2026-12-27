@@ -55,10 +55,10 @@
         '<span class="kf-of">' + (i + 1) + ' of ' + BR.length + '</span>' +
         '<h2 class="kf-name">' + esc(b.name) + '</h2>' +
         (cats.length ? '<p class="kf-cat">' + esc(cats.join(" \u00b7 ")) + '</p>' : '') +
-        '<p class="kf-q">Certified cruelty-free?</p>' +
+        '<p class="kf-q">Is it cruelty-free?</p>' +
         '<div class="kf-btns">' +
-          '<button type="button" class="kf-btn yes" data-a="1">Certified</button>' +
-          '<button type="button" class="kf-btn no" data-a="0">Not certified</button>' +
+          '<button type="button" class="kf-btn yes" data-a="1">Yes</button>' +
+          '<button type="button" class="kf-btn no" data-a="0">No</button>' +
         '</div>' +
       '</div>';
     Array.prototype.forEach.call(document.querySelectorAll(".kf-btn"), function (x) {
@@ -76,10 +76,10 @@
       : (b.parentCompany ? "Owned by " + esc(b.parentCompany) + "." : "");
     $("kfCard").className = "kf-card shown " + (yes ? "is-yes" : "is-no");
     $("kfCard").innerHTML =
-      '<span class="kf-stamp" aria-hidden="true">' + (yes ? "Certified" : "Not certified") + '</span>' +
+      '<span class="kf-stamp" aria-hidden="true">' + (yes ? "Yes" : "No") + '</span>' +
       '<span class="kf-of">' + (i + 1) + ' of ' + BR.length + '</span>' +
       '<h2 class="kf-name">' + esc(b.name) + '</h2>' +
-      '<p class="kf-res ' + (right ? "ok" : "no") + '">' + (right ? "You got it." : "Not this time.") + ' <span>You said ' + (said ? "certified" : "not certified") + '.</span></p>' +
+      '<p class="kf-res ' + (right ? "ok" : "no") + '">' + (right ? "You got it." : "Not this time.") + ' <span>You said ' + (said ? "yes" : "no") + '.</span></p>' +
       '<p class="kf-head">' + esc(V.headline(b)) + '</p>' +
       (why ? '<p class="kf-why">' + why + '</p>' : '') +
       '<div class="kf-after">' +
@@ -119,7 +119,7 @@
       '<h2 class="kf-h2">Today\u2019s five</h2>' +
       '<ul class="kf-recap">' + BR.map(function (b, k) {
         var yes = certified(b), ok = st.picks[k] === yes;
-        return '<li><span class="kf-tile ' + (ok ? "ok" : "no") + '"></span><a href="/brands/' + encodeURIComponent(b.slug) + '/">' + esc(b.name) + '</a><span class="kf-ans ' + (yes ? "y" : "n") + '">' + (yes ? "certified" : "not certified") + '</span></li>';
+        return '<li><span class="kf-tile ' + (ok ? "ok" : "no") + '"></span><a href="/brands/' + encodeURIComponent(b.slug) + '/">' + esc(b.name) + '</a><span class="kf-ans ' + (yes ? "y" : "n") + '">' + (yes ? "yes" : "no") + '</span></li>';
       }).join("") + '</ul>' +
       '<div class="kf-cta"><a href="/scan.html">Check what&rsquo;s in your bathroom &rarr;</a><a href="/find.html">Find a certified swap &rarr;</a></div>';
     $("kfShare").addEventListener("click", share);
@@ -136,7 +136,7 @@
   }
 
   function share() {
-    var text = "Kind Five #" + N + "  " + score() + "/" + BR.length + "\n" + grid(true) + "\nCertified cruelty-free or not? ahomekind.com/daily";
+    var text = "Kind Five #" + N + "  " + score() + "/" + BR.length + "\n" + grid(true) + "\nCruelty-free or not? ahomekind.com/daily";
     function toast(m) { var t = $("kfToast"); t.textContent = m; }
     if (navigator.share) { navigator.share({ text: text }).catch(function () {}); return; }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { toast("Copied. Paste it anywhere."); }, function () { toast(text); });

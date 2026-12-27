@@ -3077,3 +3077,10 @@ header.site-header { view-transition-name: ahk-header; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
   .ahk-rv { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
+
+/* 138: the Scan button at the bottom on phones says Scan */
+body .bottom-nav .bn-item.bn-scan { width: 74px; height: auto; margin: 0; padding: 31px 0 6px; background: transparent !important; box-shadow: none; border-radius: 0; color: #FBF4EF; justify-content: flex-end; }
+body .bottom-nav .bn-item.bn-scan .bn-icon-wrap { position: absolute; left: 50%; top: -40px; width: 64px; height: 64px; margin-left: -32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #E8804C !important; color: #2A1630; box-shadow: 0 0 0 5px var(--ahk-bg), 0 10px 20px -8px rgba(232,128,76,0.7) !important; }
+body .bottom-nav .bn-item.bn-scan .bn-icon { display: flex; }
+body .bottom-nav .bn-item.bn-scan .bn-icon svg { width: 38px; height: 38px; }
+body .bottom-nav .bn-item.bn-scan .bn-label { display: block; position: static; width: auto; height: auto; overflow: visible; clip: auto; font-weight: 800; font-size: 11.5px; color: #FBF4EF; }

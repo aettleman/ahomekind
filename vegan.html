@@ -57,6 +57,7 @@ main.al{display:block;max-width:none;width:auto;margin:0;padding:0;background:va
 #alTen.done img{transform:scale(1.24);transition:transform 2.6s cubic-bezier(.2,.7,.2,1),filter 1s}
 #alTen:after{content:"";position:absolute;inset:0;background:linear-gradient(#1d0f22b8,#1d0f2200 34%,#1d0f2200 52%,#1d0f22e8);pointer-events:none;transition:background 1s}
 #alSay{position:absolute;z-index:2;left:0;right:0;padding:0 24px;pointer-events:none;bottom:calc(124px + var(--bt));transition:opacity .4s}#alSay h1{max-width:12ch}#alSay p{margin-top:12px;font-size:19px;max-width:30ch}
+@media(max-width:700px) and (max-height:740px){#alTen img{top:-20%;height:121%;object-position:47% 80%}#alSay h1{font-size:clamp(38px,6.6vh,48px)}#alSay{bottom:calc(108px + var(--bt))}.al #alSkip{bottom:calc(50px + var(--bt))}#alSay p{margin-top:8px;font-size:18px}}
 #alRing{position:absolute;z-index:2;right:24px;bottom:calc(26px + var(--bt));width:72px;height:72px;transition:opacity .5s}#alRing text{font:400 24px var(--serif);fill:var(--cream);text-anchor:middle}
 .al #alSkip{position:absolute;z-index:3;left:24px;bottom:calc(38px + var(--bt));min-height:46px;text-decoration:underline;text-underline-offset:4px;font-size:16px;opacity:.86}
 #alGo{position:absolute;z-index:3;left:24px;right:24px;bottom:calc(24px + var(--bt));display:flex;gap:10px;opacity:0;pointer-events:none;transition:opacity .8s .9s}#alGo .ab{flex:0 1 auto;padding:0 clamp(12px,5vw,28px);font-size:clamp(15px,4.4vw,18px);white-space:nowrap}
@@ -240,7 +241,7 @@ main.al{display:block;max-width:none;width:auto;margin:0;padding:0;background:va
 </div></div>
 
 <div id="alBut" role="region" aria-label="Common questions"><div class="aw"><h2 class="up">&ldquo;Yeah, but&hellip;&rdquo;</h2><div data-list="but"></div>
-<a class="ab l up" href="/receipts.html">See all the numbers</a></div></div>
+<a class="ab c up" href="/ask.html">More &ldquo;yeah, but&rdquo;s</a> <a class="ab l up" href="/receipts.html">See all the numbers</a></div></div>
 
 <div id="alOne" role="region" aria-label="Start with one thing"><div class="aw">
 <h2 class="up">Start with one thing.</h2>
