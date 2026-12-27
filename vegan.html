@@ -33,7 +33,9 @@
 /* Leave her alone. Ash's vegan page, 27 Dec 2026. Everything lives under .al so nothing here touches another page. */
 html{overflow-x:hidden;background:#1D0F22}body.al-page{overflow-x:visible;animation:none;background:#F4E6DE}
 .al-page header.site-header{position:absolute;top:0;left:0;right:0;z-index:5;background:transparent;border:0}
-.al-page header.site-header a:not(.nav-scan-btn),.al-page .header-social a,.al-page .ahk-share-btn{color:#FBF4EF}.al-page .header-social,.al-page .ahk-share-btn{position:absolute;z-index:6}.al-page .ahk-share-btn{color:#FBF4EF!important}
+.al-page header.site-header a:not(.nav-scan-btn),.al-page .header-social a,.al-page .ahk-share-btn{color:#FBF4EF}.al-page .ahk-share-btn{color:#FBF4EF!important}
+/* on phones these little icons are fixed to the screen everywhere else; here they stay with the photo. On wider screens they sit in the header row as usual */
+@media(max-width:760px){.al-page .header-social,.al-page .ahk-share-btn{position:absolute;z-index:6}}
 .al-page .ambient-counter,.al-page .site-footer{position:relative;z-index:1}
 .al{--plum:#3A1F3D;--deep:#1D0F22;--ink:#2A1630;--pink:#F4E6DE;--cream:#FBF4EF;--ap:#E8804C;--sage:#A9C4A3;--rose:#F6D3BD;--serif:'Gloock',Georgia,serif;--sans:'Hanken Grotesk',system-ui,sans-serif;--tp:0px;--bt:0px;color:var(--ink);font:500 18px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
 main.al{display:block;max-width:none;width:auto;margin:0;padding:0;background:var(--pink)}
@@ -150,7 +152,7 @@ main.al{display:block;max-width:none;width:auto;margin:0;padding:0;background:va
 #alFaces{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}.al .af,.al .af:last-child{width:calc((100% - 60px)/4);aspect-ratio:3/4.3;border-radius:999px 999px 26px 26px}
 #alMe .aw{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}#alMe img{margin:0}
 .al .ahalf>div{padding-left:max(24px,calc(50vw - 540px));padding-right:32px}.al .ahalf+.ahalf>div{padding-left:36px}.al .ahalf h2{min-height:2.1em}
-#alTen img{object-position:50% 46%}#alTen:after,#alTen.done:after{background:linear-gradient(90deg,#1d0f22d9,#1d0f2200 58%),linear-gradient(#1d0f2299,#1d0f2200 34%,#1d0f2200 56%,#1d0f22d9)}
+#alTen img{width:124%;object-position:50% 46%}#alSay h1{font-size:clamp(56px,6.6vw,96px)}#alTen:after,#alTen.done:after{background:linear-gradient(90deg,#1d0f22d9,#1d0f2200 58%),linear-gradient(#1d0f2299,#1d0f2200 34%,#1d0f2200 56%,#1d0f22d9)}
 #alTen{--in:max(40px,calc(50vw - 560px))}#alSay,#alTen.done #alSay{bottom:150px;padding:0 var(--in)}.al #alSkip,#alGo{left:var(--in);bottom:58px}#alRing{right:var(--in);bottom:46px}.al .ahalf img.dog{object-position:50% 42%}
 #alLine{min-height:2.8em}#alWins{flex-wrap:nowrap;justify-content:flex-start;gap:20px}.al .awin{font-size:17px;max-width:none}#alEye{background-size:120% auto;background-position:41% 69%}}
 @media(max-width:759px){#alSky{padding-top:28px;padding-bottom:calc(var(--bt) + 84px);gap:16px}#alLine{min-height:5.4em}#alWins{gap:10px 12px}.al .awin{width:var(--ww,calc((100% - 28px)/3));max-width:none}.al .awin i{margin-bottom:5px}#alSky.one #alClock{font-size:62px}#alSky.one #alLine{font-size:18px}#alSky.one #alWins{flex-wrap:nowrap;gap:8px}#alSky.one .awin{width:calc((100% - 32px)/5);font-size:13px}}
