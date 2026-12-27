@@ -6221,6 +6221,53 @@ def _s135():
 _s135()
 
 
+# 136. The privacy page says everything UK GDPR article 13 asks for (Ash, 27 Dec, after her brother's list): who the data controller
+#   is (Ash, for the website and the app), the legal reason for each use, who else handles information and where, children, all the
+#   rights, and complaints to her first (Data (Use and Access) Act 2025, from 19 June 2026). The regulator has been the Information
+#   Commission since 30 September 2026, still "the ICO". Facts read 27 Dec: Cloudflare's DPA v6.4, PostHog's DPA and its EU pages.
+def _s136():
+    lab = lambda x: '<p class="section-label" style="margin-top:32px;">' + x + '</p>\n'
+    li = lambda *a: '<ul style="padding-left:20px;margin:12px 0;">\n' + "".join('<li style="margin:0 0 9px;">' + x + '</li>\n' for x in a) + '</ul>\n'
+    ME = '<a href="mailto:hello@ahomekind.com">hello@ahomekind.com</a>'
+    CTRL = ('<p>I&rsquo;m the data controller for the website and the app. That means I decide what happens to your information, and I&rsquo;m responsible for it. Nothing described on this page goes to Ettleman Group Ltd. Apple shows the company&rsquo;s account its own totals, such as how many times the app has been downloaded.</p>\n'
+            '<p>You can ask me anything about your information at ' + ME + '.</p>\n')
+    MORE = ('<!-- 136 -->\n' + lab("why I use it, and my legal reason")
+        + li('<strong>Usage counts, and barcodes and brands you send in.</strong> My legal reason is legitimate interests: I need to know what gets used and which brands to add next. The counts can&rsquo;t be traced back to you, so I keep them to compare one year with another.',
+             '<strong>Your internet address, used briefly to stop spam.</strong> Legitimate interests: it keeps the site and the app working for everyone.',
+             '<strong>Your Kind Hub name, rabbit, posts and replies.</strong> A contract: you&rsquo;ve asked to join, and I can&rsquo;t run the Hub for you without them.',
+             '<strong>Checking posts and dealing with reports.</strong> A legal obligation, because the Online Safety Act says I have to deal with illegal content, and legitimate interests in keeping the Hub kind.',
+             '<strong>Messages and emails you send me.</strong> Legitimate interests: so I can answer you.')
+        + '<p>I don&rsquo;t sell your information, and I don&rsquo;t use it for adverts. A computer checks the words in Hub posts, but nothing else is decided about you automatically. If it gets one of yours wrong, email me and I&rsquo;ll look at it myself.</p>\n'
+        + '<p>Everyone using the app can see what you write in the Hub, so only share things about your health or beliefs that you&rsquo;re happy for people to read.</p>\n\n'
+        + lab("who else handles it, and where")
+        + li('<strong>Cloudflare</strong> hosts the website, the Kind Hub and messages to me. It&rsquo;s an American company with a network all over the world, so information can be handled outside the UK.',
+             '<strong>PostHog</strong> does the usage counts and stores them in Frankfurt, Germany. It&rsquo;s an American company too, and its staff can sometimes see data from outside the EU.',
+             '<strong>Open Food Facts and Open Beauty Facts</strong>, run by a French non-profit, look up the barcodes you scan. They get the barcode and, like any website, your internet address.',
+             '<strong>Google</strong> supplies the fonts on the website. The app has its own copy.')
+        + '<p>UK law counts EU countries as safe places to send information. For the United States, Cloudflare and PostHog have both signed up to the UK&rsquo;s part of the Data Privacy Framework, which UK law accepts, and their contracts have a backup if that ever ends. Email me if you&rsquo;d like to see those terms.</p>\n'
+        + '<p>I don&rsquo;t give your information to anyone else unless the law says I have to.</p>\n\n'
+        + lab("children")
+        + '<p>The app is rated 13 and over, and you need to be 16 or over to post in the Kind Hub. The website and the app aren&rsquo;t aimed at children under 13, and I don&rsquo;t knowingly keep anything about them. If you think a child has sent me something, email me and I&rsquo;ll delete it.</p>\n\n'
+        + lab("your rights")
+        + '<p>You can ask me to:</p>\n'
+        + li("tell you what I hold about you, and give you a copy", "correct it", "delete it", "stop using it, or only use it in certain ways while something is sorted out", "send it to you, or to someone else, as a file a computer can read")
+        + '<p>You can also object to me using it. If I ever ask for your permission for something, you can change your mind at any time. It&rsquo;s free, and I&rsquo;ll answer within a month. Email ' + ME + '. I can&rsquo;t look you up in the usage counts, because they aren&rsquo;t linked to anyone.</p>\n\n'
+        + lab("if you&rsquo;re not happy")
+        + '<p>You have the right to complain to me about how I&rsquo;ve used your information. Email ' + ME + '. I&rsquo;ll tell you I&rsquo;ve got it within 30 days, look into it straight away and let you know what I find.</p>\n'
+        + '<p>You can also complain to the Information Commission (the ICO), the UK&rsquo;s data protection regulator, at <a href="https://ico.org.uk" target="_blank" rel="noopener">ico.org.uk</a>. You can do that at any time.</p>\n\n')
+    def f(t):
+        import re as _r
+        t = _r.sub(r'<p>(Whichever one you use, I&rsquo;m the person to ask|I&rsquo;m the data controller for)[\s\S]*?(?=\n*<p class="section-label"[^>]*>no mailing list</p>)', lambda m: CTRL.rstrip("\n") + "\n", t, count=1)
+        c = '<p class="section-label" style="margin-top:32px;">contact</p>'
+        a = t.find("<!-- 136 -->"); a = a if a > 0 else t.find(lab("your rights").rstrip("\n")); b = t.find(c)
+        if a < 0 or b < a: print("  136: the privacy page has changed shape"); return t
+        return t[:a] + MORE + t[b:]
+    _rw("privacy.html", f)
+    ok = open("privacy.html", encoding="utf-8").read()
+    print("Section 136 applied: the privacy page" if "data controller for the website and the app" in ok and "Commissioner" not in ok and ok.count("your rights</p>") == 1 else "Section 136 NOT applied: check privacy.html")
+_s136()
+
+
 # 104. The scanners' slim brand file, rebuilt from brands.json on every run so it never goes stale.
 def _s104():
     import json as _j
