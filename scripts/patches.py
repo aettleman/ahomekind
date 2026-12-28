@@ -6032,6 +6032,7 @@ def _s131():
             '<p>The Kind Hub is where people using the app ask questions and share good swaps. You need to be 16 or over to post. Anyone can read it.</p>\n'
             '<ol style="padding-left:22px;line-height:1.7;">' + "".join("<li style=\"margin-bottom:8px;\"><b>%s</b>%s</li>" % (a, " " + b if b else "") for a, b in R) + "</ol>\n"
             + lab("before anything goes up") + "<p>Every post and reply is checked automatically. Bad language, and anything sexual or hateful, won&rsquo;t send. If something could go either way, I read it first. The rest goes straight up, and I look through it myself after. If I take yours down, or don&rsquo;t put it up, I tell you why in the app, under Hub, then Mine.</p>\n"
+            + lab("emoji reactions") + "<p>If you&rsquo;ve joined, you can tap an emoji under someone&rsquo;s post or reply. Everyone sees which ones it has, never how many or who from. Tap yours again to take it off.</p>\n"
             + lab("if you see something wrong") + "<p>Tap the three dots on any post or reply, then Report. You don&rsquo;t have to join to do that. If I haven&rsquo;t looked at it yet, it comes down straight away until I have. If I have, it comes down when a second person reports it, until I&rsquo;ve looked again. Anything illegal is taken down as soon as I know about it. If someone is in danger, call 999.</p>\n"
             + lab("if you think i got it wrong") + "<p>If I didn&rsquo;t put something up, took it down, or stopped you posting, and you think that was a mistake, email me and I&rsquo;ll look at it again and reply. You can use the same address to complain about anything in the Hub.</p>\n"
             + lab("taking your own words down") + "<p>You can take down anything you&rsquo;ve written, or leave and delete all of it, in the app under Hub, then Mine.</p>\n"
@@ -6047,7 +6048,7 @@ def _s131():
     h = _r.sub(r'(property="og:title" content=")[^"]*(")', r"\1The Kind Hub rules\2", h); h = _r.sub(r'(property="og:description" content=")[^"]*(")', r"\1Be kind, no links or selling, and everything is checked before it goes up.\2", h)
     if not __import__("os").path.exists("hub-rules.html") or open("hub-rules.html", encoding="utf-8").read() != h: open("hub-rules.html", "w", encoding="utf-8").write(h)
     P = ('<p class="section-label" id="the-hub" style="margin-top:32px;">the kind hub and messages to me</p>\n'
-         '<p>You can read the Kind Hub in the app without joining. If you join, I keep the name you choose, what your rabbit looks like, the date you joined, and what you write there. There&rsquo;s no password and I don&rsquo;t ask for your email or real name. A private key on your phone shows that it&rsquo;s you. Everyone using the app can see your name, your rabbit and any of your posts and replies that are up. Everything you write is checked automatically for bad language and anything hurtful before it goes up.</p>\n'
+         '<p>You can read the Kind Hub in the app without joining. If you join, I keep the name you choose, what your rabbit looks like, the date you joined, what you write there, and any emoji you tap under a post. There&rsquo;s no password and I don&rsquo;t ask for your email or real name. A private key on your phone shows that it&rsquo;s you. Everyone using the app can see your name, your rabbit and any of your posts and replies that are up. They can see which emojis a post has, but not how many or who tapped them. Everything you write is checked automatically for bad language and anything hurtful before it goes up.</p>\n'
          '<p>You can take down anything you&rsquo;ve written, or leave and delete everything straight away, in the app under Hub, then Mine. Posts I don&rsquo;t put up are deleted after 30 days. If you report something, I see what you reported and why, and reports I&rsquo;ve dealt with are deleted after 180 days. If you send me a message, I keep it, and your email if you gave one, until I&rsquo;ve dealt with it and it&rsquo;s at least 30 days old. To limit spam, a scrambled version of your internet address, which changes every day, is kept for about two days.</p>\n'
          '<p>This is all held by Cloudflare, the company that also hosts this site. I use it to run the Hub, keep it safe and reply to you, and for nothing else. The <a href="/hub-rules.html">Kind Hub rules</a> say how it works.</p>\n')
     def f(t):
@@ -6337,6 +6338,88 @@ body .bottom-nav .bn-item.bn-scan .bn-label { display: block; position: static; 
     n += _rw("js/scanner.js", hint)
     print("Section 138 applied: the Scan button says Scan, %d files" % n + ("; COULD NOT FIND: " + "; ".join(miss) if miss else ""))
 _s138()
+
+
+# 139. The ingredients page, tidied (Ash, 28 Dec: "it's just or, or, or" and "a bit text heavy"). One big camera button, three equal
+#   choices under it, and the box to type in only appears when it's wanted. In the app this page never shows (native/app/scan-skin.js).
+def _s139():
+    import re as _r
+    SV = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+    WAYS = """<div class="icx-ways">
+<button type="button" id="icTypeOpen" aria-expanded="false" aria-controls="icTypeBox">""" + SV + """<rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg>Type them</button>
+<label for="file">""" + SV + """<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5.2-5.2a1.5 1.5 0 0 0-2.1 0L5 19.5"/></svg>Choose a photo</label>
+<a href="/scan.html">""" + SV + """<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M10 8v8M13.5 8v8M17 8v8"/></svg>Scan the barcode</a>
+</div>
+"""
+    CSS = """/* 139: three equal choices, and the box only when it's wanted */
+.icx-hero { background:#3A1F3D; box-shadow:none; }
+.icx-hero::before { display:none; }
+.icx-go { box-shadow:none !important; }
+.icx-ways { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px; max-width:460px; margin:12px auto 0; }
+.icx-ways > * { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:9px; min-height:96px; padding:12px 6px; border:0; border-radius:24px; background:#FBF4EF; color:#2A1630; font:700 14.5px/1.2 'Hanken Grotesk', sans-serif !important; letter-spacing:0 !important; text-transform:none !important; text-align:center; text-decoration:none; cursor:pointer; box-shadow:none; }
+.icx-ways > *:focus-visible, .icx-ways label:focus-within { outline:3px solid #E8804C; outline-offset:3px; }
+.icx-ways [aria-expanded="true"] { background:#2A1630; color:#FBF4EF; }
+.icx-type { box-shadow:none; border:0; }
+.icx-type[hidden] { display:none; }
+.icx-works { max-width:460px; margin:20px auto 0; text-align:center; font-size:15px; }
+.icx-med { max-width:460px; margin:14px auto 0; box-sizing:border-box; border-radius:20px; padding:14px 18px; font-size:15px; }
+.iw-lookup { margin-top:44px; }
+.iw-h { font:400 32px/1.05 'Gloock', Georgia, serif; color:#2A1630; margin:0 0 8px; }
+.ic-small { max-width:620px; margin:30px 0 0; font-size:14px; line-height:1.6; color:#6A535D; }
+"""
+    JS = """<script>
+/* 139: the box to type in opens from its button, and when the words from a photo need fixing */
+(function(){
+var b = document.getElementById("icTypeOpen"), t = document.getElementById("icTypeBox"); if(!b || !t) return;
+function show(on){ t.hidden = !on; b.setAttribute("aria-expanded", on ? "true" : "false"); }
+b.addEventListener("click", function(){ var on = t.hidden; show(on); if(on) document.getElementById("icText").focus(); });
+document.addEventListener("click", function(e){ if(e.target.closest && e.target.closest("#icFix, #icType")) show(true); }, true);
+})();
+</script>
+"""
+    miss = []
+    def page(t):
+        if "icx-ways" in t: return t
+        i, j = t.find('<div class="icx-type">'), t.find('<input type="file" id="file"')
+        if i < 0 or j < i: miss.append("the box on ingredient-check.html"); return t
+        box = t[i:j]; med = _r.search(r'<p class="icx-med".*?</p>', box, _r.S); ta = _r.search(r'<textarea id="icText".*?</textarea>\s*<div class="icx-type-row">.*?</div>', box, _r.S)
+        if not med or not ta: miss.append("the medicine note or the box"); return t
+        new = WAYS + '<div class="icx-type" id="icTypeBox" hidden>\n<label class="visually-hidden" for="icText">The ingredients</label>\n' + ta.group(0) + '\n</div>\n'
+        t = t[:i] + new + t[j:]
+        a = '<div id="results"></div>'
+        if t.count(a) != 1: miss.append("the results"); return t
+        t = t.replace(a, a + '\n<p class="icx-works">Food, drink, make-up, skincare, cleaning products, pet food, supplements and medicine.</p>\n' + med.group(0))
+        for x, y in (('<p class="section-label">or just look one up</p>', '<h2 class="iw-h">Look one up</h2>'), ("Every ingredient this page knows about, in plain English. Tap one to see what it is.", "Every ingredient I know about, in plain English.")):
+            if x not in t: miss.append(x[:40])
+            t = t.replace(x, y)
+        t, n = _r.subn(r'<p style="margin-top:30px; font-size:12\.5px;[^>]*>For the clearest read:.*?</p>', '<p class="ic-small">Hold the phone straight on, with just the ingredients in the frame and no glare. I can miss things if a photo reads badly, and &ldquo;parfum&rdquo; can hide what&rsquo;s in it, so it&rsquo;s a good first check, not a guarantee. Nothing leaves your phone.</p>', t, flags=_r.S)
+        if n != 1: miss.append("the small print")
+        k = t.rfind("</style>", 0, t.find("</head>")); t = t[:k] + CSS + t[k:]
+        k = t.rfind("</body>"); return t[:k] + JS + t[k:]
+    n = _rw("ingredient-check.html", page)
+    print("Section 139 applied: the ingredients page is tidier, %d files" % n + ("; COULD NOT FIND: " + "; ".join(miss) if miss else ""))
+_s139()
+
+
+# 140. Veganuary, on the vegan page (Ash, 28 Dec: good for newbies). A plain link to the charity's sign-up: no logo, not paid.
+#   Checked on veganuary.com 28 Dec: free, 31 days of emails and recipes, pick your own start date, charity 1168566.
+VEGANUARY = """<div id="alJan" role="region" aria-label="Try vegan for 31 days" style="background:var(--sage);padding:112px 0 104px"><div class="aw">
+<h2 class="up">Try vegan for 31 days.</h2>
+<p class="up" style="font-size:21px;margin:18px 0 28px;max-width:32ch">Veganuary sends you recipes and help, free, for a month. Start in January, or pick any day you like.</p>
+<a class="ab p up" href="https://veganuary.com/try-vegan/" target="_blank" rel="noopener">Go to Veganuary</a>
+<small class="up" style="display:block;margin-top:22px;font-size:17px;line-height:1.45;max-width:34ch">They&rsquo;re a charity, and I don&rsquo;t get paid to promote them. I just think they&rsquo;re a great place to start.</small>
+</div></div>
+
+"""
+def _s140():
+    miss = []
+    def page(t):
+        if 'id="alJan"' in t: return t
+        if t.count('<div id="alMe">') != 1: miss.append("Ash's note on vegan.html"); return t
+        return t.replace('<div id="alMe">', VEGANUARY + '<div id="alMe">')
+    n = _rw("vegan.html", page)
+    print("Section 140 applied: Veganuary on the vegan page, %d files" % n + ("; COULD NOT FIND: " + "; ".join(miss) if miss else ""))
+_s140()
 
 
 # 104. The scanners' slim brand file, rebuilt from brands.json on every run so it never goes stale.

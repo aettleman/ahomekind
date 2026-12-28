@@ -186,6 +186,21 @@
 .icx-cfbtn { flex:none; min-height:44px; padding:0 14px; border-radius:999px; background:#3A1F3D; color:#FBF4EF !important; font:800 14px 'Hanken Grotesk', sans-serif; text-decoration:none; display:inline-flex; align-items:center; }
 .icx-cfbtn:focus-visible { outline:3px solid #E8804C; outline-offset:2px; }
 @media (max-width:360px) { .icx-word { font-size:40px; } .icx-cfbtn { padding:0 11px; font-size:13px; } }
+/* 139: three equal choices, and the box only when it's wanted */
+.icx-hero { background:#3A1F3D; box-shadow:none; }
+.icx-hero::before { display:none; }
+.icx-go { box-shadow:none !important; }
+.icx-ways { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px; max-width:460px; margin:12px auto 0; }
+.icx-ways > * { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:9px; min-height:96px; padding:12px 6px; border:0; border-radius:24px; background:#FBF4EF; color:#2A1630; font:700 14.5px/1.2 'Hanken Grotesk', sans-serif !important; letter-spacing:0 !important; text-transform:none !important; text-align:center; text-decoration:none; cursor:pointer; box-shadow:none; }
+.icx-ways > *:focus-visible, .icx-ways label:focus-within { outline:3px solid #E8804C; outline-offset:3px; }
+.icx-ways [aria-expanded="true"] { background:#2A1630; color:#FBF4EF; }
+.icx-type { box-shadow:none; border:0; }
+.icx-type[hidden] { display:none; }
+.icx-works { max-width:460px; margin:20px auto 0; text-align:center; font-size:15px; }
+.icx-med { max-width:460px; margin:14px auto 0; box-sizing:border-box; border-radius:20px; padding:14px 18px; font-size:15px; }
+.iw-lookup { margin-top:44px; }
+.iw-h { font:400 32px/1.05 'Gloock', Georgia, serif; color:#2A1630; margin:0 0 8px; }
+.ic-small { max-width:620px; margin:30px 0 0; font-size:14px; line-height:1.6; color:#6A535D; }
 </style>
 <link rel="stylesheet" href="css/scanner.css?v=5">
 </head>
@@ -219,28 +234,31 @@
 <span class="icx-go">Open camera <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
 </button>
 
-<div class="icx-type">
-<p class="icx-works">Works on food, drink, make-up, skincare, cleaning products, pet food, supplements and medicine boxes or leaflets (use the &ldquo;other ingredients&rdquo; list).</p>
-<p class="icx-med" role="note"><b>Taking medicine?</b> Never stop or swap a prescribed medicine because of anything on this site. Always talk to your GP or pharmacist first: your health comes first.</p>
-<label class="icx-type-h" for="icText">Or type or speak them</label>
+<div class="icx-ways">
+<button type="button" id="icTypeOpen" aria-expanded="false" aria-controls="icTypeBox"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg>Type them</button>
+<label for="file"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5.2-5.2a1.5 1.5 0 0 0-2.1 0L5 19.5"/></svg>Choose a photo</label>
+<a href="/scan.html"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M10 8v8M13.5 8v8M17 8v8"/></svg>Scan the barcode</a>
+</div>
+<div class="icx-type" id="icTypeBox" hidden>
+<label class="visually-hidden" for="icText">The ingredients</label>
 <textarea id="icText" rows="3" placeholder="Type, paste or say the ingredients, e.g. aqua, glycerin, beeswax" autocomplete="off" autocapitalize="none" spellcheck="false"></textarea>
 <div class="icx-type-row"><button type="button" class="icx-say" id="icSay" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span id="icSayLabel">Speak</span></button><button type="button" class="icx-check" id="icCheck">Check</button></div>
 </div>
-<label class="icx-photo" for="file"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5.2-5.2a1.5 1.5 0 0 0-2.1 0L5 19.5"/></svg>Or choose a photo</label>
-<a class="icx-photo" href="/scan.html"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M10 8v8M13.5 8v8M17 8v8"/></svg>Or scan the barcode (checks the brand too)</a>
 <input type="file" id="file" accept="image/*" hidden>
 <div id="status" class="icx-status" aria-live="polite"></div>
 
 
 <div id="results"></div>
+<p class="icx-works">Food, drink, make-up, skincare, cleaning products, pet food, supplements and medicine.</p>
+<p class="icx-med" role="note"><b>Taking medicine?</b> Never stop or swap a prescribed medicine because of anything on this site. Always talk to your GP or pharmacist first: your health comes first.</p>
 
 <!-- Not everyone arrives with a bottle in hand. Some people already have
      the word -- they read "shellac" on a label an hour ago and just want
      to know. Same rows as the food & kitchen section of the swap guide,
      but drawing on both dictionaries, so it covers cosmetics too. -->
 <section class="iw-lookup" id="iwLookup">
-<p class="section-label">or just look one up</p>
-<p class="iw-lead">Every ingredient this page knows about, in plain English. Tap one to see what it is.</p>
+<h2 class="iw-h">Look one up</h2>
+<p class="iw-lead">Every ingredient I know about, in plain English.</p>
 <div class="pill-input iw-search">
 <span class="pill-input-icon" aria-hidden="true">
 <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.7"/><line x1="15.5" y1="15.5" x2="20.5" y2="20.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -253,7 +271,7 @@
 <p class="iw-empty" id="iwNone" hidden>Nothing matching that. It might still be animal-derived - this list isn't exhaustive.</p>
 </section>
 
-<p style="margin-top:30px; font-size:12.5px; color:#6A535D; line-height:1.9;">For the clearest read: fit just the ingredients text inside the frame, hold the phone straight-on rather than at an angle, and make sure there's no glare across the panel. This only recognises ingredient names already in my dictionary and can miss things a photo reads badly - it's a helpful first pass, not a guarantee, and it's not a substitute for a brand's own vegan claim. "Fragrance"/"parfum" can legally hide undisclosed ingredients that no OCR tool can see. Nothing leaves your phone - the reading happens in your browser.</p>
+<p class="ic-small">Hold the phone straight on, with just the ingredients in the frame and no glare. I can miss things if a photo reads badly, and &ldquo;parfum&rdquo; can hide what&rsquo;s in it, so it&rsquo;s a good first check, not a guarantee. Nothing leaves your phone.</p>
 <p class="beta-foot">Something not working? <a href="mailto:hello@ahomekind.com">hello@ahomekind.com</a></p>
 </main>
 <div class="ic-cam" id="icCam" role="dialog" aria-modal="true" aria-label="Photograph the ingredients" hidden>
@@ -852,6 +870,15 @@ if(/[?&]camera=1/.test(location.search)){
 try { history.replaceState(null, "", location.pathname + location.search.replace(/([?&])camera=1&?/, "$1").replace(/[?&]$/, "") + location.hash); } catch(e){}
 openCam();
 }
+})();
+</script>
+<script>
+/* 139: the box to type in opens from its button, and when the words from a photo need fixing */
+(function(){
+var b = document.getElementById("icTypeOpen"), t = document.getElementById("icTypeBox"); if(!b || !t) return;
+function show(on){ t.hidden = !on; b.setAttribute("aria-expanded", on ? "true" : "false"); }
+b.addEventListener("click", function(){ var on = t.hidden; show(on); if(on) document.getElementById("icText").focus(); });
+document.addEventListener("click", function(e){ if(e.target.closest && e.target.closest("#icFix, #icType")) show(true); }, true);
 })();
 </script>
 </body>
