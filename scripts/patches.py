@@ -5932,6 +5932,9 @@ _s123()
 #   and data/finder-extra.json (added by hand); scripts/build-finder.js turns that into data/finder.json on every run.
 #   Three new kinds of product: fabric conditioner, washing-up liquid and dishwasher tablets (before laundry and
 #   cleaning, which they used to fall under). Brand check links to the finder.
+#   Rebuilt 28 Dec (Ash: "I want the search to recognise pretty much any word... I want people to know that there are so many
+#   alternatives"): real products by name from the brands' own shops (data/find/), 120 kinds of thing (data/find-kinds.json),
+#   everyday words (data/find-words.json), a new page (js/find.js) and a search that understands (js/finder.js).
 def _s125():
     import json as _j, subprocess as _sp, os as _o
     SW = _j.load(open("data/swaps.json")); ids = [t.get("id") for t in SW["types"]]; n = 0
@@ -6103,7 +6106,6 @@ def _s132():
          "  if (brand.tier === 'good' || brand.tier === 'check') return 'No. ' + n + ' is certified cruelty-free by ' + certNames(brand) + '.' + (brand.ownerNotCertified ? ' Its owner, ' + p + ', isn\\'t certified.' + (ALL_BRANDS.some(function (x) { return x.parentCompany === brand.parentCompany && x.tier === 'bad'; }) ? '' : ' That doesn\\'t mean it tests on animals.') : '') + regionSentence(brand) + ' The sources are below.';"),
         ("<dt>Owner</dt><dd>' + (brand.parentCompany ? escapeHtml(brand.parentCompany) :", "<dt>Owner</dt><dd>' + (brand.parentCompany ? escapeHtml(brand.parentCompany) + (brand.ownerNotCertified ? ' (not certified)' : '') :"),
         ("    if (b.tier !== 'good' && b.tier !== 'check') return false;   // certified only\n", "    if (b.tier !== 'good' && b.tier !== 'check' || b.ownerNotCertified) return false;   // certified, and nothing to say about its owner\n")])
-    rep("js/finder.js", [("""(b.tier === "warn" ? ', but <b>its owner'""", """(b.ownerNotCertified ? ', but its owner' + (b.parentCompany ? " (" + esc(b.parentCompany) + ")" : "") + ' isn&rsquo;t certified' : "") + (b.tier === "warn" ? ', but <b>its owner'""")])
     rep("js/ask.js", [("(b.tier === 'warn' ? ' &middot; owner isn&rsquo;t cruelty-free' : '')", "(b.tier === 'warn' ? ' &middot; owner isn&rsquo;t cruelty-free' : b.ownerNotCertified ? ' &middot; owner isn&rsquo;t certified' : '')")])
     rep("scripts/site_update.py", [
         ("""    if any(b.get("parentTestsOnAnimals") for b in kids) or (r and""", """    if any(b.get("ownerNotCertified") for b in kids) and not any(b.get("tier") in ("warn", "bad") for b in kids): return "notcert"
@@ -6198,7 +6200,7 @@ def _s135():
                            ("'vegan.html': 'vegan',\n", "'vegan.html': 'vegan',\n'receipts.html': 'the receipts',\n"),
                            ('<a href="/vegan.html#numbers">see the full picture</a>', '<a href="/receipts.html#numbers">see the full picture</a>'),
                            ("isActive(['/', '/index.html']) : isActive([href]);", "isActive(['/', '/index.html']) : isActive(key === 'vegan' ? [href, '/receipts.html'] : [href]);")])
-    n += rep("js/ask.js", [("go:['Scroll to see it','/vegan.html#numbers']", "go:['Scroll to see it','/receipts.html#numbers']"),
+    n += rep("js/ask.js", [("go:['Scroll to see it','/vegan.html#numbers']", "go:['See it for yourself','/receipts.html#numbers']"),
                            ("go:['See the holiday receipt','/vegan.html']", "go:['See the holiday receipt','/receipts.html']"),
                            ("The vegan page has a link with a warning first.", "There&rsquo;s a link on the vegan page too.")])
     n += rep(("testing.html" if __import__("os").path.exists("testing.html") else "learn.html"), [('<a href="/vegan.html">The receipt they don&rsquo;t print', '<a href="/receipts.html">The receipt they don&rsquo;t print')])

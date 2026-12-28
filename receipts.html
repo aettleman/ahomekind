@@ -236,13 +236,19 @@
 .vg .dotsv.on {display:block; }
 .vg .dotsv canvas {position:fixed; inset:0; width:100%; height:100%; }
 .vg .dotsv .sc {position:absolute; inset:0; overflow-y:auto; }
-.vg .dv-top {position:fixed; left:0; right:0; top:0; z-index:3; padding:16px 18px 18px; background:linear-gradient(var(--night) 70%, rgba(31,15,36,0)); }
+.vg .dv-top {position:fixed; left:0; right:0; top:0; z-index:3; padding:16px 18px 34px; background:linear-gradient(var(--night) calc(100% - 32px), rgba(31,15,36,0)); }
 .vg .dv-row {display:flex; align-items:center; justify-content:space-between; gap:12px; }
 .vg .dv-key {display:inline-flex; align-items:center; gap:8px; font:700 12px var(--sans); color:var(--apricot-l); letter-spacing:.06em; }
 .vg .dv-key i {width:8px; height:8px; border-radius:50%; background:var(--apricot-l); }
 .vg .dv-x {width:40px; height:40px; border-radius:50%; border:0; background:rgba(251,244,239,.1); color:#FBF4EF; display:grid; place-items:center; cursor:pointer; }
 .vg .dv-x svg {width:18px; height:18px; }
 .vg .dv-count {margin-top:12px; font:400 34px/1 var(--serif); color:#FBF4EF; font-variant-numeric:tabular-nums; }
+.vg .dv-keep {display:inline-flex; align-items:center; gap:6px; flex:none; font:800 16px/1 var(--sans); color:#2A1630; background:var(--apricot-l); border-radius:20px; padding:10px 12px 10px 15px; }
+.vg .dv-keep svg {width:16px; height:16px; animation:dvk 1.5s ease-in-out infinite; }
+.vg .dv-keep.done {visibility:hidden; }
+@keyframes dvk {0%,100% {transform:translateY(-2px); } 50% {transform:translateY(3px); } }
+.vg .dv-count + .dv-key {margin-top:8px; font-size:14px; letter-spacing:.02em; }
+@media (prefers-reduced-motion:reduce) {.vg .dv-keep svg {animation:none; } }
 .vg .dv-sub {margin-top:6px; font-size:13.5px; color:#CDB7C4; }
 .vg .dv-end {position:absolute; left:0; right:0; padding:40px 24px 160px; text-align:center; }
 .vg .dv-end h3 {font-size:34px; color:#FBF4EF; }
@@ -486,7 +492,7 @@ main.vg { padding:0; display:block; }
 <p class="s">That&rsquo;s more than ten for every person alive.</p>
 <a class="rc" style="color:var(--apricot-l)" href="https://ourworldindata.org/grapher/land-animals-slaughtered-for-meat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><b>Receipt:</b> Our World in Data</a>
 <div class="cta">
-<button class="vbtn vbtn-a" id="openDots" type="button">Scroll to see it <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+<button class="vbtn vbtn-a" id="openDots" type="button">Tap to see it</button>
 <button class="vbtn vbtn-sh" id="shareDots" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>Share this</button><p class="sh-msg" id="shareDotsMsg" aria-live="polite"></p>
 </div>
 <p class="fish">And that&rsquo;s without fish. <b>Another 1.1 to 2.2 trillion</b> are caught from the wild every year. Nobody counts them one by one, so it&rsquo;s a range.</p>
@@ -664,9 +670,10 @@ main.vg { padding:0; display:block; }
 <div class="sc" id="dotsc"><div id="dotsp"></div><div class="dv-end" id="dvEnd"><h3>That was one year.</h3><p>And it starts again on the first of January.</p><button class="vbtn vbtn-a" type="button" id="dotsShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>Send this to someone</button><p class="sh-msg" id="dotsShareMsg" aria-live="polite"></p>
 <button class="vbtn vbtn-a" type="button" id="dotsDone">Back to the page</button></div></div>
 <div class="dv-top">
-<div class="dv-row"><span class="dv-key"><i></i>1 dot = 100,000 animals</span><button class="dv-x" id="closeDots" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="dv-row"><span class="dv-keep" id="dvKeep">Keep scrolling<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span><button class="dv-x" id="closeDots" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="dv-count" id="dvCount">0</div>
-<div class="dv-sub" id="dvSub">Keep scrolling. A dot for every single animal would take about 7 million phone screens, so this is the short version.</div>
+<span class="dv-key"><i></i>1 dot = 100,000 animals</span>
+<div class="dv-sub" id="dvSub">A dot for every single animal would take about 7 million phone screens, so this is the short version.</div>
 </div>
 </div>
 </div>
@@ -913,9 +920,9 @@ else {
 }
 
 /* ---- scroll to see it ---- */
-var TOTAL = 878967, PER = 1e5, GAP = 5, R = 1.25, PADX = 20, TOPPAD = 150;
+var TOTAL = 878967, PER = 1e5, GAP = 5, R = 1.25, PADX = 20, TOPPAD = 215;
 var ov = $('dotsv'), sc = $('dotsc'), sp = $('dotsp'), cv = $('dotc'), ctx = cv.getContext('2d'), cols = 70, rows = 0, dpr = 1, lastTen = 0;
-var countEl = $('dvCount'), subEl = $('dvSub'), endEl = $('dvEnd');
+var countEl = $('dvCount'), subEl = $('dvSub'), endEl = $('dvEnd'), keepEl = $('dvKeep');
 function buzz(){ try { var H = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.Haptics; if (H) H.impact({ style:'LIGHT' }); else if (navigator.vibrate) navigator.vibrate(8); } catch(e){} }
 function layout(){ dpr = Math.min(window.devicePixelRatio || 1, 2); cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; cols = Math.max(20, Math.floor((Math.min(innerWidth, 720) - PADX * 2) / GAP)); rows = Math.ceil(TOTAL / cols); sp.style.height = (TOPPAD + rows * GAP) + 'px'; endEl.style.top = (TOPPAD + rows * GAP) + 'px'; draw(); }
 function stillToGo(p){ var b = (TOTAL - p) * PER / 1e9; return (Math.round(b * 10) / 10).toLocaleString('en-GB') + ' billion still to go.'; }
@@ -925,7 +932,7 @@ function draw(){
   ctx.fillStyle = 'rgba(246,198,168,0.9)';
   for (var r = first; r < last; r++){ var y = TOPPAD + r * GAP - y0, n = Math.min(cols, TOTAL - r * cols); for (var c = 0; c < n; c++){ ctx.beginPath(); ctx.arc(ox + c * GAP, y, R, 0, 6.2832); ctx.fill(); } }
   var passed = Math.min(TOTAL, Math.max(0, Math.floor((y0 + innerHeight * 0.55 - TOPPAD) / GAP)) * cols);
-  countEl.textContent = fmt(passed * PER);
+  countEl.textContent = fmt(passed * PER); keepEl.className = 'dv-keep' + (passed >= TOTAL ? ' done' : '');
   if (passed > 0) subEl.textContent = passed >= TOTAL ? 'All of them. That was one year.' : stillToGo(passed);
   var ten = Math.floor(passed * PER / 1e10); if (ten > lastTen){ lastTen = ten; buzz(); }
 }

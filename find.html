@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-itunes-app" content="app-id=6852262436">
 <title>Find a Cruelty-Free, Vegan Product - a home kind</title>
-<meta name="description" content="Need micellar water, laundry liquid or mascara? See every certified cruelty-free brand that makes it, vegan ones first, with sources.">
+<meta name="description" content="Type anything: shampoo, greasy hair, even the brand you want to stop buying. See real vegan products from brands certified cruelty-free.">
 <meta property="og:title" content="Find a cruelty-free, vegan product">
-<meta property="og:description" content="Need micellar water, laundry liquid or mascara? See every certified cruelty-free brand that makes it, vegan ones first.">
+<meta property="og:description" content="Type anything: shampoo, greasy hair, even the brand you want to stop buying. See real vegan products from certified cruelty-free brands.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ahomekind.com/find">
 <meta property="og:image" content="https://ahomekind.com/images/share-brandcheck.jpg?v=2">
@@ -26,42 +26,102 @@
 <meta name="apple-mobile-web-app-title" content="A Home Kind">
 <link rel="canonical" href="https://ahomekind.com/find">
 <style>
-.fd { max-width:720px; margin:0 auto; padding:26px 18px 60px; font-family:'Hanken Grotesk', system-ui, sans-serif; color:#2A1630; }
-.fd-k { font:700 11px 'Hanken Grotesk', sans-serif; letter-spacing:.18em; text-transform:uppercase; color:#6A535D; }
-.fd h1 { font:400 40px/1.05 'Gloock', Georgia, serif; margin:10px 0 0; letter-spacing:-.01em; text-wrap:balance; }
-.fd h1 em { font-style:normal; color:#E8804C; }
-.fd-sub { margin:12px 0 20px; font-size:15.5px; line-height:1.55; max-width:46ch; color:#4A3540; }
-.fd-form { display:flex; gap:8px; }
-.fd-form input { flex:1; min-width:0; font:500 17px 'Hanken Grotesk', sans-serif; padding:14px 16px; border:1.5px solid #E5CFC4; border-radius:14px; background:#FFFDFB; color:#2A1630; }
-.fd-form input:focus { outline:2px solid #E8804C; outline-offset:1px; border-color:#E8804C; }
-.fd-form button { font:700 15px 'Hanken Grotesk', sans-serif; padding:0 18px; border:0; border-radius:14px; background:#3A1F3D; color:#FBF4EF; cursor:pointer; }
-.fd-chips { display:flex; flex-wrap:wrap; gap:7px; margin:14px 0 0; }
-.fd-chip { font:600 13px 'Hanken Grotesk', sans-serif; padding:8px 12px; border-radius:999px; border:1.5px solid #E5CFC4; background:#FFFDFB; color:#3A1F3D; cursor:pointer; }
-.fd-chip.on { background:#3A1F3D; border-color:#3A1F3D; color:#FBF4EF; }
-.fd-res { margin-top:26px; }
-.fd-res h2 { font:400 26px/1.15 'Gloock', Georgia, serif; margin:0 0 4px; }
-.fd-count { font-size:13.5px; color:#6A535D; margin:0 0 12px; }
-.fd-price { display:flex; gap:6px; flex-wrap:wrap; margin:0 0 6px; }
-.fd-price button { font:600 12.5px 'Hanken Grotesk', sans-serif; padding:6px 11px; border-radius:999px; border:1.5px solid #E5CFC4; background:transparent; color:#3A1F3D; cursor:pointer; }
-.fd-price button.on { background:#EAD5CB; border-color:#EAD5CB; }
-.fd-g { font:700 11px 'Hanken Grotesk', sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#6A535D; margin:22px 0 8px; }
-.fd-list { list-style:none; margin:0; padding:0; display:grid; gap:8px; }
-.fd-row { display:flex; gap:12px; align-items:flex-start; background:#FFFDFB; border:1px solid #F1E3DB; border-radius:16px; padding:12px 14px; }
-.fd-dot { flex:0 0 12px; height:12px; border-radius:50%; margin-top:5px; background:#7C9A78; }
-.fd-dot.says { background:#A9C4A3; } .fd-dot.varies { background:#D9B98A; } .fd-dot.owner { box-shadow:0 0 0 3px #FBE3D3; }
-.fd-b { flex:1; min-width:0; }
-.fd-b a.fd-n { font:700 16px 'Hanken Grotesk', sans-serif; color:#2A1630; text-decoration:none; }
-.fd-b a.fd-n:hover { text-decoration:underline; }
-.fd-l { font-size:13.5px; line-height:1.45; color:#4A3540; margin:2px 0 0; }
-.fd-l b { font-weight:600; color:#A85523; }
-.fd-buy { font-size:13px; margin:6px 0 0; }
-.fd-buy a { color:#2A1630; font-weight:700; }
-.fd-paid { font:600 10.5px 'Hanken Grotesk', sans-serif; letter-spacing:.04em; text-transform:uppercase; opacity:.7; margin-left:4px; }
-.fd-pr { font:600 13px 'Hanken Grotesk', sans-serif; color:#6A535D; white-space:nowrap; }
-.fd-none { background:#FFFDFB; border:1px dashed #E5CFC4; border-radius:16px; padding:16px; font-size:14.5px; line-height:1.55; }
-.fd-foot { margin-top:26px; font-size:12.5px; line-height:1.6; color:#6A535D; }
-.fd-foot a { color:inherit; }
-@media (min-width:900px) { .fd h1 { font-size:56px; } .fd { padding-top:40px; } }
+#main.k-page { max-width:none; padding:0; }
+#main.k-page > .ahk-back-link { max-width:1080px; margin:16px auto 0; padding:0 20px; }
+.fd { --plum:#3A1F3D; --ink:#2A1630; --cream:#FBF4EF; --mil:#F4E6DE; --mut:#6A4A58; --apr:#E8804C; max-width:1080px; margin:0 auto; padding:8px 20px 60px; font:600 17px/1.4 'Hanken Grotesk', system-ui, sans-serif; color:var(--ink); }
+.fd *, .fd *::before { box-sizing:border-box; }
+.fd svg { display:block; flex:none; }
+.fd h1, .fd h2 { font-family:'Gloock', Georgia, serif; font-weight:400; letter-spacing:-.02em; color:inherit; margin:0; outline:0; text-wrap:balance; }
+.fd p { margin:0; color:inherit; }
+.fd button { font:inherit; color:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+.fd a { color:inherit; -webkit-tap-highlight-color:transparent; }
+.fd :focus-visible { outline:3px solid var(--apr); outline-offset:2px; }
+#fdHi { text-align:center; padding:10px 0 2px; }
+#fdHi h1 { font-size:clamp(44px, 12vw, 76px); line-height:1.02; }
+.fd-q { position:relative; display:flex; align-items:center; gap:12px; height:60px; border-radius:30px; background:var(--cream); padding:0 10px 0 22px; margin:18px auto 0; max-width:620px; box-shadow:0 0 0 1.5px rgba(58,31,61,.07); }
+.fd-q:focus-within { box-shadow:0 0 0 3px var(--apr); }
+.fd-q input { flex:1; min-width:0; height:100%; border:0; background:none; font:600 18px/1 'Hanken Grotesk', system-ui, sans-serif; color:var(--ink); outline:0; -webkit-appearance:none; appearance:none; }
+.fd-q input:focus-visible { outline:0; }
+.fd-q input::-webkit-search-cancel-button { display:none; }
+.fd-q input::placeholder { color:var(--mut); opacity:1; }
+#fdX { width:40px; height:40px; border:0; border-radius:20px; background:var(--mil); display:flex; align-items:center; justify-content:center; padding:0; }
+#fdX[hidden], .fd [hidden] { display:none !important; }
+.fd-sug { max-width:620px; margin:12px auto 0; display:grid; gap:8px; }
+.fd-s { display:flex; align-items:center; gap:14px; width:100%; min-height:62px; padding:8px 18px 8px 9px; border:0; border-radius:22px; background:var(--cream); text-align:left; }
+.fd-s i { width:46px; height:46px; border-radius:15px; display:flex; align-items:flex-end; justify-content:center; overflow:hidden; flex:none; }
+.fd-s i svg { width:32px; height:32px; }
+.fd-s b { flex:1; min-width:0; font-weight:800; line-height:1.2; }
+.fd-s small { display:block; font:600 14px/1.25 'Hanken Grotesk', system-ui, sans-serif; color:var(--mut); }
+.fd-s span { font-weight:600; font-size:15px; color:var(--mut); white-space:nowrap; }
+.fd-s.find { background:var(--plum); color:var(--cream); padding-left:22px; }
+.fd.typing #fdRes, .fd.typing #fdHi { display:none; }
+.fd-tot { text-align:center; margin:16px auto 22px !important; max-width:34ch; font-size:17px; color:var(--mut) !important; text-wrap:balance; }
+.fd-tot b { color:var(--ink); font-weight:800; }
+.fd-shelves { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; }
+.fd-sh { position:relative; display:block; height:138px; border-radius:30px; padding:16px 16px 0; overflow:hidden; text-decoration:none; transition:transform .15s ease; }
+.fd-sh:active, .fd-k:active, .fd-s:active, .fd-c:active, .fd-all:active { transform:scale(.98); }
+.fd-sh b { position:relative; z-index:1; display:block; font:400 22px/1.04 'Gloock', Georgia, serif; letter-spacing:-.01em; max-width:7.4em; text-wrap:balance; }
+.fd-pic { position:absolute; right:10px; bottom:0; width:78px; height:78px; }
+.fd-top { display:flex; align-items:flex-end; justify-content:space-between; gap:10px; border-radius:34px; margin-top:16px; padding:22px 14px 0 22px; min-height:136px; overflow:hidden; }
+.fd-top > div { padding-bottom:22px; min-width:0; }
+.fd-top h1 { font-size:clamp(34px, 9.4vw, 58px); line-height:1.02; overflow-wrap:break-word; }
+.at-shelf .fd-top h1 { padding-bottom:22px; }
+.fd-top p { margin-top:8px; font-size:16.5px; font-weight:600; line-height:1.3; }
+.fd-top p b { font-weight:800; } .fd-nb { white-space:nowrap; }
+.fd-top-p { width:104px; height:104px; }
+.fd-kinds { display:grid; gap:8px; margin-top:14px; }
+.fd-k { display:flex; align-items:center; gap:10px; min-height:62px; padding:8px 14px 8px 20px; border-radius:22px; background:var(--cream); text-decoration:none; }
+.fd-k b { flex:1; font-weight:800; line-height:1.2; }
+.fd-k span { color:var(--mut); font-size:15.5px; }
+.fd-row { display:flex; align-items:center; gap:8px; overflow-x:auto; scrollbar-width:none; margin:12px -20px 0; padding:2px 20px; }
+.fd-row::-webkit-scrollbar { display:none; }
+.fd-row > span { font-weight:800; padding-right:2px; }
+.fd-c { display:flex; align-items:center; gap:7px; flex:none; min-height:44px; padding:0 17px; border:0; border-radius:22px; background:var(--cream); font-weight:800 !important; font-size:16px !important; white-space:nowrap; }
+.fd-c.on { background:var(--plum); color:var(--cream); }
+.fd-row:not(.fl) .fd-c { background:transparent; box-shadow:inset 0 0 0 2px var(--plum); }
+.fd-note { margin:14px 2px 0 !important; font-size:16.5px; line-height:1.4; }
+.fd-note a { font-weight:800; text-underline-offset:3px; }
+.fd-strip { display:flex; align-items:center; gap:12px; margin-top:14px; padding:15px 14px 15px 20px; border-radius:22px; text-decoration:none; line-height:1.32; background:#E2D7DC; }
+.fd-strip span { flex:1; }
+.fd-strip b { font-weight:800; }
+.fd-strip b::after { content:"."; }
+.fd-strip.no { background:#8E2F43; color:var(--cream); }
+.fd-strip.yes { background:#4F7350; color:var(--cream); }
+.fd h2 { font-size:26px; line-height:1.1; margin:28px 2px 12px; display:flex; align-items:baseline; gap:10px; }
+.fd h2 span { font:800 16px/1 'Hanken Grotesk', system-ui, sans-serif; letter-spacing:0; color:var(--mut); }
+.fd-list { display:grid; gap:12px; grid-template-columns:minmax(0, 1fr); align-items:start; }
+.fd-row.fl + .fd-list { margin-top:16px; }
+.fd-card { background:var(--cream); border-radius:28px; padding:18px 18px 8px; }
+.fd-br { display:flex; align-items:baseline; justify-content:space-between; gap:12px; text-decoration:none; }
+.fd-br b { font:400 25px/1.1 'Gloock', Georgia, serif; letter-spacing:-.01em; overflow-wrap:anywhere; }
+.fd-br i { font-style:normal; font-weight:800; font-size:16px; color:var(--mut); }
+.fd-tags { display:flex; flex-wrap:wrap; gap:6px; margin:9px 0 10px !important; }
+.fd-t { font-weight:800; font-size:14px; line-height:1; padding:7px 11px; border-radius:14px; }
+.fd-t.g { background:#4F7350; color:var(--cream); } .fd-t.l { background:#C9D3A2; } .fd-t.y { background:#F6D77A; } .fd-t.n { background:#E2D7DC; } .fd-t.p { background:var(--mil); }
+.fd-ow { font-size:15.5px; line-height:1.35; margin:-2px 0 10px !important; color:#8E3F12 !important; }
+.fd-items { list-style:none; margin:0; padding:0; }
+.fd-items li { border-top:1.5px solid #EFDFD6; }
+.fd-items li > a, .fd-items li > span { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:46px; padding:8px 0; text-decoration:none; line-height:1.28; }
+.fd-items a svg { color:var(--mut); }
+.fd-more { display:flex; align-items:center; justify-content:space-between; width:100%; min-height:46px; padding:0; border:0; border-top:1.5px solid #EFDFD6; background:none; font-weight:800 !important; }
+.fd-more + .fd-items li:first-child { border-top:1.5px solid #EFDFD6; }
+.fd-buy { display:flex; align-items:center; gap:10px; padding:10px 0; border-top:1.5px solid #EFDFD6; }
+.fd-buy a { font-weight:800; text-underline-offset:3px; } .fd-buy span { font-size:14px; color:var(--mut); }
+.fd-all, .fd-btn { display:flex; align-items:center; justify-content:center; width:100%; min-height:58px; margin-top:12px; border:0; border-radius:29px; background:transparent; box-shadow:inset 0 0 0 2.5px var(--plum); font-weight:800 !important; font-size:18px !important; text-decoration:none; padding:8px 20px; text-align:center; }
+.fd-btn { background:var(--plum); color:var(--cream) !important; box-shadow:none; max-width:420px; margin-top:18px; }
+.fd-d { margin-top:14px; background:var(--cream); border-radius:24px; padding:0 18px; }
+.fd-d summary { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:62px; cursor:pointer; list-style:none; }
+.fd-d summary::-webkit-details-marker { display:none; }
+.fd-d summary b { font-weight:800; line-height:1.25; } .fd-d[open] summary svg { transform:rotate(180deg); }
+.fd-d p { font-size:16px; color:var(--mut); padding-bottom:12px; }
+.fd-d div { display:flex; flex-wrap:wrap; gap:8px; padding-bottom:18px; }
+.fd-d div a { background:var(--mil); border-radius:18px; padding:9px 14px; text-decoration:none; font-size:15.5px; line-height:1.2; }
+.fd-none { padding:16px 2px 24px; } .fd-none h1 { font-size:clamp(36px, 10vw, 56px); line-height:1.04; } .fd-none p { margin-top:10px; font-size:18px; max-width:44ch; }
+.fd-foot { margin:26px 2px 0 !important; font-size:14px; font-weight:500; line-height:1.5; color:var(--mut) !important; max-width:80ch; }
+@media (max-width:350px) { .fd-sh { height:128px; } .fd-sh b { font-size:20px; } .fd-pic { width:68px; height:68px; } }
+@media (min-width:640px) { .fd-shelves { grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; } .fd-sh { height:190px; padding:20px 20px 0; } .fd-sh b { font-size:26px; } .fd-pic { width:104px; height:104px; right:16px; } .fd-list { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px; } .fd-kinds { grid-template-columns:repeat(2, minmax(0, 1fr)); } .fd-top { padding:30px 34px 0; } .fd-top > div { padding-bottom:30px; } .fd-top-p { width:150px; height:150px; } .fd-row { flex-wrap:wrap; margin-left:0; margin-right:0; padding-left:0; } .fd-all { max-width:340px; margin-left:auto; margin-right:auto; } .fd-sh:hover { transform:translateY(-3px); } }
+@media (min-width:980px) { .fd-list { grid-template-columns:repeat(3, minmax(0, 1fr)); } .fd-kinds { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion:reduce) { .fd * { transition:none !important; } }
 </style>
 </head>
 <body>
@@ -83,23 +143,22 @@
 </header>
 
 <main class="page-shell k-page" id="main">
-<div class="fd">
-<span class="fd-k">find a product</span>
-<h1>What do you <em>need?</em></h1>
-<p class="fd-sub">Type a product, like micellar water or laundry liquid. You&rsquo;ll see every brand on my list that makes it and is certified cruelty-free, vegan ones first.</p>
-<form class="fd-form" id="fdForm" role="search">
-<label for="fdQ" class="visually-hidden">Product</label>
-<input id="fdQ" type="search" autocomplete="off" placeholder="e.g. micellar water" enterkeyhint="search">
-<button type="submit">Find</button>
+<div class="fd at-home" id="fd">
+<div id="fdHi"><h1>What do you need?</h1></div>
+<form class="fd-q" id="fdForm" role="search" action="/find.html">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.500 16.500L21 21"/></svg>
+<label for="fdQ" class="visually-hidden">What do you need?</label>
+<input id="fdQ" name="q" type="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Shampoo, or greasy hair" enterkeyhint="search">
+<button type="button" id="fdX" aria-label="Clear" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </form>
-<div class="fd-chips" id="fdChips" aria-label="Popular products"></div>
-<section class="fd-res" id="fdRes" aria-live="polite"></section>
-<p class="fd-foot">Brands are matched to products from their product listings on Open Beauty Facts and Open Products Facts, their own websites, and my swaps. A brand may not stock every product everywhere. Every brand here is certified cruelty-free by Leaping Bunny / Cruelty Free International, PETA or The Vegan Society. <a href="/how-i-decide.html">How I decide</a> &middot; <a href="/how-this-site-is-funded.html">How this site is funded</a></p>
+<div class="fd-sug" id="fdSug" aria-live="polite" hidden></div>
+<section id="fdRes" aria-live="polite"></section>
 </div>
 </main>
 <footer class="site-footer">a home kind. &middot; est. 2026 &middot; <a href="about.html">about</a> &middot; <a href="how-i-decide.html">how I decide</a> &middot; <a href="parent-companies.html">parent companies</a> &middot; <a href="how-this-site-is-funded.html">how this site is funded</a> &middot; <a href="take-action.html">take action</a> &middot; <a href="privacy.html">privacy</a> &middot; <a href="https://ko-fi.com/ahomekind" target="_blank" rel="noopener">support a home kind</a> &middot; <a href="https://instagram.com/ahomekind" target="_blank" rel="noopener" aria-label="a home kind on Instagram" class="footer-ig"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="vertical-align:-3px;"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg></a></footer>
 <script src="js/site.js?v=11"></script>
 <script src="js/verdict.js?v=1"></script>
-<script src="js/finder.js?v=1"></script>
+<script src="js/finder.js?v=2"></script>
+<script src="js/find.js?v=1"></script>
 </body>
 </html>

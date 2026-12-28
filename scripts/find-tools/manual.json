@@ -1,0 +1,327 @@
+{
+"bio-d": {
+"laundry": [
+"Non-Bio Laundry Liquid, Cotton Fresh",
+"Non-Bio Laundry Liquid, Fragrance Free",
+"Non-Bio Laundry Liquid, Fresh Juniper",
+"Non-Bio Laundry Liquid, Lavender",
+"Concentrated Washing Powder"
+],
+"fabric-conditioner": [
+"Fabric Conditioner, Lavender",
+"Fabric Conditioner, Juniper",
+"Fabric Conditioner, Fragrance Free"
+],
+"washing-up": [
+"Washing Up Liquid, Pink Grapefruit",
+"Washing Up Liquid, Fragrance Free"
+],
+"dishwasher": [
+"Dishwasher Tablets"
+],
+"bathroom-cleaner": [
+"Bathroom Cleaner, Pine & Cedarwood",
+"Bathroom Cleaner"
+],
+"floor": [
+"Concentrated Floor Cleaner"
+],
+"cleaning": [
+"All Purpose Sanitiser Spray",
+"All Purpose Sanitiser Spray, Yorkshire Rhubarb"
+],
+"hand-wash": [
+"Cleansing Hand Wash, Rosemary & Thyme",
+"Cleansing Hand Wash, Plum & Mulberry",
+"Cleansing Hand Wash, Geranium & Grapefruit",
+"Sanitising Hand Wash, Lime & Aloe Vera",
+"Sanitising Hand Wash, Fragrance Free"
+]
+},
+"smol": {
+"laundry": [
+"Laundry Capsules, Bio",
+"Laundry Capsules, Non-Bio",
+"Laundry Capsules, Fragrance Free Non-Bio",
+"Laundry Liquid, Bio",
+"Laundry Liquid, Non-Bio"
+],
+"fabric-conditioner": [
+"Fabric Conditioner"
+],
+"stain-remover": [
+"Stain Gel"
+],
+"dishwasher": [
+"Dishwasher Tablets"
+],
+"washing-up": [
+"Washing Up Liquid"
+],
+"cleaning": [
+"Multi-Purpose Tablet Spray",
+"Surface Reset"
+],
+"bathroom-cleaner": [
+"Bathroom Tablet Spray",
+"Bathroom Reset"
+],
+"floor": [
+"Floor Cleaner",
+"Floor Reset"
+],
+"hand-wash": [
+"Foaming Handwash",
+"Hand Wash Bar"
+],
+"shampoo-bar": [
+"Shampoo Bar"
+],
+"soap": [
+"Body Wash Bar",
+"Soap Bars"
+],
+"deodorant": [
+"Anti-Perspirant"
+],
+"toothpaste": [
+"Toothpaste"
+]
+},
+"ecover": {
+"laundry": [
+"Non-Bio Concentrated Laundry Liquid",
+"Sensitive Non-Bio Laundry Liquid",
+"Bio Laundry Liquid, Honeysuckle & Jasmine",
+"Non-Bio Laundry Liquid, Lavender & Eucalyptus",
+"Delicate Laundry Liquid",
+"Black & Dark Laundry Liquid, Lime & Lotus",
+"Colour Washing Liquid",
+"Non-Bio Laundry Capsules",
+"Zero Non-Bio Laundry Liquid"
+],
+"washing-up": [
+"Washing Up Liquid, Camomile & Clementine",
+"Washing Up Liquid, Lemon & Aloe Vera",
+"Sensitive Washing Up Liquid, Pomegranate & Fig",
+"Zero Washing Up Liquid"
+],
+"toilet-cleaner": [
+"Toilet Cleaner, Pine & Mint"
+],
+"cleaning": [
+"Multi-Action Surface Cleaner, Orange"
+],
+"dishwasher": [
+"All in One Dishwasher Tablets"
+]
+},
+"ecozone": {
+"laundry": [
+"Non-Bio Laundry Liquid",
+"Non-Bio Laundry Capsules",
+"Bio Laundry Liquid",
+"Ultra Concentrated Biological Laundry Liquid"
+],
+"fabric-conditioner": [
+"Fabric Conditioner",
+"Concentrated Radiance Fabric Conditioner"
+],
+"dishwasher": [
+"Classic All-in-One Dishwasher Tablets",
+"Classic Dishwasher Tablets",
+"Optimum All-in-One Dishwasher Tablets",
+"Elite All-in-One Dishwasher Capsules",
+"Washing Machine & Dishwasher Cleaner"
+],
+"washing-up": [
+"Concentrated Washing Up Liquid, Orange Blossom & Coconut"
+],
+"drain": [
+"Kitchen Drain Unblocker",
+"Enzymatic Drain Cleaning Sticks, Citrus"
+],
+"bathroom-cleaner": [
+"Limescale Remover",
+"3 in 1 Bathroom Cleaner & Limescale Remover"
+],
+"kitchen-cleaner": [
+"3 in 1 Kitchen Cleaner & Degreaser Spray",
+"Kettle & Iron Descaler",
+"Coffee Machine Cleaner & Descaler",
+"Multi Purpose Appliance Descaler"
+],
+"toilet-cleaner": [
+"Forever Flush 2000 Toilet Blocks"
+],
+"cleaning": [
+"3 in 1 Antibacterial Multi Surface Cleaner, Aloe & Cucumber"
+]
+},
+"the-pink-stuff": {
+"cleaning": [
+"The Miracle Cleaning Paste",
+"Squeezable Miracle Cleaning Paste"
+]
+},
+"natracare": {
+"period": [
+"Organic Cotton Tampons, Regular",
+"Organic Cotton Tampons, Super",
+"Natural Pads, Ultra Regular",
+"Organic Cotton Pantyliners",
+"Maternity Pads"
+],
+"intimate": [
+"Organic Intimate Wipes"
+]
+},
+"totm": {
+"period": [
+"Organic Cotton Applicator Tampons",
+"Organic Cotton Non-Applicator Tampons",
+"Organic Cotton Pads",
+"Organic Cotton Liners",
+"Menstrual Cup"
+]
+},
+"salt-of-the-earth": {
+"deodorant": [
+"Natural Deodorant Spray, Spiced Gingerbread",
+"Crystal Deodorant Classic",
+"Refillable Roll-On, Lavender & Vanilla",
+"Natural Deodorant Spray, Ocean & Coconut",
+"Refillable Roll-On, Unscented",
+"Refillable Roll-On, Amber & Sandalwood",
+"Refillable Roll-On, Neroli & Orange Blossom",
+"Natural Deodorant Spray, Clary Sage & Mint",
+"Roll-On, Vetiver & Citrus",
+"Natural Deodorant Spray, Vetiver & Citrus",
+"Deodorant Balm, Amber & Sandalwood",
+"Refillable Roll-On, Peony Blossom",
+"Natural Deodorant Spray, Peppermint & Tea Tree",
+"Natural Deodorant Spray, Melon & Cucumber"
+]
+},
+"sukin": {
+"micellar": [
+"Micellar Cleansing Water"
+]
+},
+"carex": {
+"hand-wash": [
+"Original Antibacterial Hand Wash",
+"Hand Wash Refill"
+],
+"hand-sanitiser": [
+"Cleansing Hand Gel"
+]
+},
+"original-source": {
+"shower": [
+"Shower Gel, Lime",
+"Shower Gel, Tropical Coconut & Shea Butter",
+"Shower Gel, Sea Salt & Samphire",
+"Shower Gel, Cherry & Almond Milk",
+"Shower Gel, Vanilla & Raspberry",
+"Shower Gel, Mango"
+],
+"hand-wash": [
+"Hand Wash, Lemongrass & Sweet Orange",
+"Hand Wash, Cedarwood & Eucalyptus"
+]
+},
+"the-ordinary": {
+"cleansing-balm": [
+"Squalane Cleanser"
+],
+"cleanser": [
+"Squalane Cleanser"
+],
+"eye-cream": [
+"Caffeine Solution 5% + EGCG"
+],
+"exfoliator": [
+"AHA 30% + BHA 2% Peeling Solution",
+"Lactic Acid 10% + HA"
+],
+"face-oil": [
+"100% Organic Cold-Pressed Rose Hip Seed Oil"
+],
+"moisturiser": [
+"Natural Moisturizing Factors + HA"
+],
+"retinol": [
+"Granactive Retinoid 5% in Squalane",
+"Granactive Retinoid 2% Emulsion"
+]
+},
+"niod": {
+"serum": [
+"Copper Amino Isolate Serum 3 1:1",
+"Multi-Molecular Hyaluronic Complex"
+],
+"face-mist": []
+},
+"aveda": {
+"shampoo": [
+"Shampure Shampoo",
+"Color Conserve Shampoo"
+],
+"conditioner": [
+"Shampure Conditioner"
+],
+"dry-shampoo": [
+"Shampure Dry Shampoo"
+],
+"hand-cream": [
+"Hand Cream"
+],
+"foot-care": [
+"Foot Relief"
+],
+"hairspray": [
+"Volumizing Tonic"
+]
+},
+"bleach-london": {
+"shampoo": [
+"Rose Shampoo"
+]
+},
+"pureology": {
+"shampoo": [
+"Hydrate Shampoo"
+]
+},
+"wild": {
+"deodorant": [
+"Natural Deodorant Refill",
+"Cherry Blossom Deodorant Refill"
+]
+},
+"ecos": {
+"washing-up": [
+"Dishmate"
+],
+"laundry": [
+"Laundry Detergent"
+]
+},
+"seventh-generation": {
+"dishwasher": [
+"Dishwasher Detergent Packs, Lemon"
+],
+"laundry": [
+"Laundry Detergent, Free & Clear"
+]
+},
+"one-with-nature": {
+"soap": [
+"Dead Sea Mud Soap",
+"Dead Sea Salt Soap",
+"Activated Charcoal Soap",
+"Sulfur & Chamomile Soap"
+]
+}
+}
